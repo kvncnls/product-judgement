@@ -1,11 +1,13 @@
 ---
-name: product-judgement
+name: weave
 description: "Coordinate product design, compare alternatives, consult on a UX decision or audit an existing flow across screen, journey, conversion and memorable moments. Use when tradeoffs span multiple areas. For a single question use Crux, Focal, Compass, Flywheel or Soul directly."
 license: MIT
 argument-hint: "[consult | design | challenge | explore | audit] <product decision or flow>"
 ---
 
-# Product Judgement
+# Weave
+
+**Make it all work together.**
 
 Start with the decision the user is making. A question about an idea, a request for options and an audit of a working product need different outputs. Describe what is known, inferred or missing. Preserve the user's scope and explicit choices.
 

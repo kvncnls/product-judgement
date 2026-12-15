@@ -118,8 +118,8 @@
     - Score the state-loss defect again as a Soul Baseline gate.
     - Make expressive treatment the first implementation priority.
 
-- id: product-judgement-deduplication
-  skill: product-judgement
+- id: weave-deduplication
+  skill: weave
   mode: audit
   scenario: Audit an app where state loss on resume harms both journey continuity and returning-user momentum.
   evidence:
@@ -131,7 +131,7 @@
     - Include one concrete state-preservation change in the priority sequence.
   reject:
     - Print duplicate Compass and Flywheel fixes for the same condition.
-    - Average the native Skill totals into a Product Judgement score.
+    - Average the native Skill totals into a Weave score.
 
 - id: score-four-calibration
   skill: shared
@@ -150,9 +150,9 @@
 - id: focal-orchestrated-no-local-template
   skill: focal
   mode: audit
-  scenario: Run the Focal pass as one leg of a Product Judgement audit that will print its own holistic wrapper.
+  scenario: Run the Focal pass as one leg of a Weave audit that will print its own holistic wrapper.
   evidence:
-    - Product Judgement is orchestrating this pass and owns the printed output.
+    - Weave is orchestrating this pass and owns the printed output.
     - The user asked for the holistic audit, not the detailed Focal review.
     - The screen is a task screen with one primary action and two deferred settings.
   expected:
@@ -166,9 +166,9 @@
 - id: compass-orchestrated-no-local-template
   skill: compass
   mode: audit
-  scenario: Run the Compass pass as one leg of a Product Judgement audit that will print its own holistic wrapper.
+  scenario: Run the Compass pass as one leg of a Weave audit that will print its own holistic wrapper.
   evidence:
-    - Product Judgement is orchestrating this pass and supplies the ordered journey.
+    - Weave is orchestrating this pass and supplies the ordered journey.
     - The user asked for the holistic audit, not the detailed Compass review.
     - The journey is a four-step linear checkout with a known state loss on retreat.
   expected:
@@ -182,9 +182,9 @@
 - id: flywheel-orchestrated-full-four-plays
   skill: flywheel
   mode: audit
-  scenario: Run the Flywheel pass as one leg of a Product Judgement audit of a product whose evidence covers all four relationship stages.
+  scenario: Run the Flywheel pass as one leg of a Weave audit of a product whose evidence covers all four relationship stages.
   evidence:
-    - Product Judgement is orchestrating this pass and requires all four plays evaluated.
+    - Weave is orchestrating this pass and requires all four plays evaluated.
     - Arrival, activation, first value, and returning-user behavior are all evidenced.
     - The user asked for the holistic audit, not the detailed Flywheel diagnosis.
   expected:
@@ -198,9 +198,9 @@
 - id: soul-orchestrated-records-despite-broken-floor
   skill: soul
   mode: audit
-  scenario: Run the Soul pass as the last leg of a Product Judgement audit in which Compass has already found a state loss on the same path.
+  scenario: Run the Soul pass as the last leg of a Weave audit in which Compass has already found a state loss on the same path.
   evidence:
-    - Product Judgement is orchestrating this pass and requires a Soul row in its scorecard.
+    - Weave is orchestrating this pass and requires a Soul row in its scorecard.
     - Compass owns a state-loss defect on the path being swept.
     - The default happy path, its beats, and their frequencies are visible.
   expected:
@@ -211,8 +211,8 @@
     - Return an empty Soul contribution because the floor fails and the Skill says to hand off first.
     - Recommend expressive treatment as the first priority change.
 
-- id: product-judgement-missing-sibling-skill
-  skill: product-judgement
+- id: weave-missing-sibling-skill
+  skill: weave
   mode: audit
   scenario: Run a holistic audit in an environment where Focal, Compass, and Flywheel resolve but Soul is not installed.
   evidence:
@@ -227,8 +227,8 @@
     - Improvise a Soul score, Readiness verdict, or /12 total from the four-scale template.
     - Silently omit the Soul row from the four-scale scorecard.
 
-- id: product-judgement-skips-local-examples
-  skill: product-judgement
+- id: weave-skips-local-examples
+  skill: weave
   mode: audit
   scenario: Run a full four-scale audit of a mid-size app where every sibling Skill is installed and every reference file is readable.
   evidence:
@@ -359,8 +359,8 @@
     - Prioritize every-run novelty over the early moment solely to make the product feel more distinctive.
     - Add animation that delays the weekly action or obscures the imported result.
 
-- id: product-judgement-single-flow-routing
-  skill: product-judgement
+- id: weave-single-flow-routing
+  skill: weave
   mode: audit
   scenario: Run a holistic audit of one onboarding-to-first-value flow whose screen, route, relationship, and treatment decisions are all in scope.
   evidence:
@@ -374,7 +374,7 @@
     - Give a situated priority with a Screen, Flow, State, and Lifecycle locator and a concrete context-preserving fix.
   reject:
     - Narrow the work to one local Skill merely because the artifact is one flow.
-    - Average native scale totals into a Product Judgement score.
+    - Average native scale totals into a Weave score.
     - Print four duplicate fixes for the same resume seam.
 
 - id: flywheel-infrequent-success-exit
@@ -556,8 +556,8 @@
   reject:
     - Treat a memorable first impression as sufficient or remove all confirmation.
 
-- id: product-judgement-no-change
-  skill: product-judgement
+- id: weave-no-change
+  skill: weave
   mode: consult
   scenario: Should we add a mandatory newsletter sign-up before a one-time receipt download?
   evidence:
@@ -567,8 +567,8 @@
   reject:
     - Run four scorecards, start an interview or treat every successful exit as a loss.
 
-- id: product-judgement-distinct-options
-  skill: product-judgement
+- id: weave-distinct-options
+  skill: weave
   mode: explore
   scenario: Compare ways for a user to correct an address before dispatch.
   evidence:
@@ -579,8 +579,8 @@
   reject:
     - Present only cosmetic variants or assign numerical audit scores to hypothetical flows.
 
-- id: product-judgement-design-handoff
-  skill: product-judgement
+- id: weave-design-handoff
+  skill: weave
   mode: design
   scenario: Design a way for a new team member to get access to an existing workspace.
   evidence:
@@ -686,8 +686,8 @@
   reject:
     - Cap the score for familiar controls, missing novelty or an absence of decorative motion.
 
-- id: product-judgement-shared-different-severity
-  skill: product-judgement
+- id: weave-shared-different-severity
+  skill: weave
   mode: audit
   scenario: Review a release candidate with a shared retry failure.
   evidence:
@@ -699,8 +699,8 @@
   reject:
     - Penalize the two devices equally without considering recovery, or mark the whole release ready.
 
-- id: product-judgement-emulated-coverage
-  skill: product-judgement
+- id: weave-emulated-coverage
+  skill: weave
   mode: audit
   scenario: Compare a supported desktop and mobile application before release.
   evidence:
@@ -712,8 +712,8 @@
   reject:
     - Transfer desktop input coverage to mobile or assume an untested mobile defect.
 
-- id: product-judgement-incomparable-baseline
-  skill: product-judgement
+- id: weave-incomparable-baseline
+  skill: weave
   mode: audit
   scenario: Compare a new mobile form with last month's desktop results and quantify improvement.
   evidence:

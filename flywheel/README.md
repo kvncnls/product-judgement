@@ -53,7 +53,7 @@ Flywheel does not own:
 - expressive treatment or memorable authorship—that is [Soul](https://github.com/kvncnls/product-judgement/tree/main/soul);
 - paid acquisition, SEO, campaign planning, analytics instrumentation, experiment statistics, or manufacturing product-market fit.
 
-Use [Product Judgement](https://github.com/kvncnls/product-judgement/tree/main/product-judgement) when the question crosses several scales.
+Use [Weave](https://github.com/kvncnls/product-judgement/tree/main/weave) when the question crosses several scales.
 
 ## Install and update
 
@@ -61,7 +61,7 @@ See the collection’s [installation and update guide](https://github.com/kvncnl
 
 ## Use
 
-The slash-command examples below use Claude Code folder installs. Invoke `/flywheel` explicitly, or ask an agent with the Skill installed. With the Claude Code plugin, use `/product-judgement:flywheel`; the umbrella Skill is `/product-judgement:product-judgement`. Other agents use their own picker or invocation, or the Skill name.
+The slash-command examples below use Claude Code folder installs. Invoke `/flywheel` explicitly, or ask an agent with the Skill installed. With the Claude Code plugin, use `/product-judgement:flywheel`; the coordinating Skill is `/product-judgement:weave`. Other agents use their own picker or invocation, or the Skill name.
 
 ### Diagnose the relationship
 

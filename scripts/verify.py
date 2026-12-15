@@ -151,8 +151,7 @@ for skill in SKILLS:
 
 
 # Every Skill folder is installed, zipped, and symlinked whole, so they must
-# carry the same files. This is the check that would have caught ABOUT.md
-# living in two of five folders and product-judgement shipping no LICENSE.
+# carry the same files.
 for skill in SKILLS:
     for required in ["SKILL.md", "README.md", "LICENSE", "agents/openai.yaml"]:
         if not (ROOT / skill / required).is_file():
@@ -359,7 +358,7 @@ for skill in SKILLS:
     spine = f"{skill}/SKILL.md"
     references = {
         "crux": ["challenge", "decisions"],
-        "product-judgement": ["design", "audit"],
+        "weave": ["design", "audit"],
     }.get(skill, ["review", "build"])
     for mode in references:
         reference = f"reference/{mode}.md"
@@ -386,7 +385,7 @@ required_docs = ["README.md"] + [f"{skill}/README.md" for skill in SKILLS]
 for path in required_docs:
     if not (ROOT / path).is_file():
         errors.append(f"{path}: missing")
-require_text("README.md", "pnpm dlx skills update -g product-judgement focal compass flywheel soul crux", "global update command")
+require_text("README.md", "pnpm dlx skills update -g weave focal compass flywheel soul crux", "global update command")
 require_text("README.md", "`/12` for Focal, Compass, and Soul", "native totals")
 require_text("README.md", "`N/E` means **not evaluated**, not zero", "N/E explanation")
 require_text("README.md", "no runtime build step", "runtime/build distinction")
@@ -481,12 +480,12 @@ for skill in REVIEWERS:
         errors.append(f"{rel}: missing the orchestrated-pass override")
     if "do not read [reference/examples.md](reference/examples.md)" not in content.lower():
         errors.append(f"{rel}: orchestrated pass must suppress the examples calibration read")
-    if "Never hand a cross-scale request back to Product Judgement" not in content:
+    if "Never hand a cross-scale request back to Weave" not in content:
         errors.append(f"{rel}: orchestrated pass must forbid handing a cross-scale request back")
 
-require_text("product-judgement/reference/audit.md", "N/E—Skill not installed", "uninstalled-scale verdict")
-require_text("product-judgement/reference/audit.md", "This wrapper supersedes local output instructions", "local-output supersession")
-require_text("README.md", "a scale whose Skill is not installed alongside Product Judgement", "third permitted N/E use")
+require_text("weave/reference/audit.md", "N/E—Skill not installed", "uninstalled-scale verdict")
+require_text("weave/reference/audit.md", "This wrapper supersedes local output instructions", "local-output supersession")
+require_text("README.md", "a scale whose Skill is not installed alongside Weave", "third permitted N/E use")
 
 
 # The behavioral fixtures have a runner. It spends real model tokens, so it must

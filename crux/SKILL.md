@@ -1,6 +1,6 @@
 ---
 name: crux
-description: "Decide whether a product, feature or pivot is worth building. Use for idea validation, competing requests, differentiation, scope, discovery, or choosing the first experiment. Challenge mode interviews one question at a time on explicit request. For an existing UX audit use Product Judgement."
+description: "Decide whether a product, feature or pivot is worth building. Use for idea validation, competing requests, differentiation, scope, discovery, or choosing the first experiment. Challenge mode interviews one question at a time on explicit request. For an existing UX audit use Weave."
 license: MIT
 argument-hint: "[consult | challenge | explore] <idea, observation, or decision>"
 ---

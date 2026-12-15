@@ -81,6 +81,9 @@ class InstallerTest:
     def target(self, skill: str) -> Path:
         return self.project_root / ".claude" / "skills" / skill
 
+    def legacy_target(self) -> Path:
+        return self.target("product-judgement")
+
     def assert_success(self, result: subprocess.CompletedProcess[str], message: str = "installer should succeed"):
         self.assert_(result.returncode == 0, f"{message}\nstdout: {result.stdout}\nstderr: {result.stderr}")
         return result
@@ -115,6 +118,42 @@ class InstallerTest:
             self.assert_(not self.path_present(self.target(skill)), f"{skill} link should be removed")
             self.assert_((self.source_root / skill / "SKILL.md").is_file(), f"{skill} source should remain")
         self.assert_("removed" in uninstall.stdout, "uninstall should report removed links")
+
+    def test_legacy_product_judgement_link_is_migrated_only_when_owned(self) -> None:
+        skills_root = self.project_root / ".claude" / "skills"
+        skills_root.mkdir(parents=True)
+        legacy = self.legacy_target()
+        legacy.symlink_to(Path(os.path.realpath(self.source_root)) / "product-judgement")
+
+        result = self.assert_success(
+            self.invoke(self.project_arguments()),
+            "a legacy link from this checkout should migrate to Weave",
+        )
+        self.assert_(not self.path_present(legacy), "owned legacy link should be removed")
+        weave = self.target("weave")
+        self.assert_(weave.is_symlink(), "Weave should be installed as a link")
+        self.assert_equal(os.path.realpath(self.source_root / "weave"), os.path.realpath(weave))
+        self.assert_("removed" in result.stdout, "legacy migration should report removal")
+
+        external = self.temporary_root / "other-checkout" / "nested" / "product-judgement"
+        external.parent.mkdir(parents=True)
+        legacy.symlink_to(external)
+        self.assert_success(
+            self.invoke(self.project_arguments()),
+            "a legacy link from another checkout should not block installation",
+        )
+        self.assert_(legacy.is_symlink(), "an unrelated legacy link must be preserved")
+        self.assert_equal(str(external), os.readlink(legacy))
+
+        legacy.unlink()
+        legacy.mkdir()
+        preserved = legacy / "keep-me.txt"
+        preserved.write_text("user copy\n", encoding="utf-8")
+        self.assert_success(
+            self.invoke(self.project_arguments()),
+            "an old copied directory should be preserved",
+        )
+        self.assert_equal("user copy\n", preserved.read_text(encoding="utf-8"))
 
     def test_copy_install_tracks_content_updates_and_refuses_customization(self) -> None:
         arguments = self.project_arguments() + ["--copy"]

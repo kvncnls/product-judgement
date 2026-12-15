@@ -1,4 +1,0 @@
-interface:
-  display_name: "Product Judgement"
-  short_description: "Design, compare or audit product experiences"
-  default_prompt: "Use $product-judgement to weigh the main tradeoff in this experience and recommend what to do first."

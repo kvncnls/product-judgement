@@ -67,6 +67,15 @@ class EvaluationHelperTests(unittest.TestCase):
             {"consult", "challenge", "explore"},
         )
 
+    def test_weave_uses_the_collection_plugin_namespace(self):
+        rows = EVAL.expand_rows(
+            EVAL.load_fixtures(EVAL.FIXTURE_PATH), EVAL.default_options(), EVAL.load_plugin_name()
+        )
+        weave = [row for row in rows if row["skill"] == "weave"]
+        self.assertTrue(weave)
+        for row in weave:
+            self.assertEqual(row["prompt"], "/product-judgement:weave " + row["ablation_prompt"])
+
     def test_prompt_and_excerpt_self_checks_pass(self):
         self.assertTrue(all(ok for _label, ok in EVAL.excerpt_selftest()))
         rows = EVAL.expand_rows(

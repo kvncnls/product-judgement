@@ -1,8 +1,10 @@
-# Product Judgement
+# Weave
+
+> **Make it all work together.**
+
+Weave coordinates design decisions and UX reviews across the Product Judgement collection.
 
 Lead with whether to build, readiness to ship and what to improve first. Show separate desktop and mobile scorecards, tagging device-specific and shared findings. Keep totals secondary. A critical failure for any supported input blocks a positive release recommendation. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
-
-> **Choose what to build, compare alternatives and audit the result.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
@@ -19,18 +21,18 @@ A full audit runs all four against one evidence map, preserves their boundaries 
 
 ## When to use it
 
-Reach for Product Judgement when:
+Reach for Weave when:
 
 - you want to audit a whole app, product area, or consequential flow across several scales;
 - the product feels incoherent but the source of the problem is unclear;
 - several local Skills identify related symptoms and you need one implementation order;
 - a screen, path, relationship stage, and memorable moment depend on one another.
 
-Scope follows the decisions involved, not the number of screens. One onboarding flow may warrant Product Judgement if the question includes its screens, route, first value, intended completion or return, and authorship. A clearly local question should use the corresponding foundational Skill directly. A finite or infrequent service may define success through completion, handoff, and safe exit; carry that outcome into Flywheel instead of assuming return.
+Scope follows the decisions involved, not the number of screens. One onboarding flow may warrant Weave if the question includes its screens, route, first value, intended completion or return, and authorship. A clearly local question should use the corresponding foundational Skill directly. A finite or infrequent service may define success through completion, handoff, and safe exit; carry that outcome into Flywheel instead of assuming return.
 
 ## How the Skills work together
 
-Product Judgement assigns every condition one primary owner while preserving legitimate downstream consequences:
+Weave assigns every condition one primary owner while preserving legitimate downstream consequences:
 
 | Question | Primary owner |
 |---|---|
@@ -61,15 +63,15 @@ Every component score must explain **evidence → consequence → rubric anchor 
 
 ## Use
 
-The slash-command examples below use Claude Code folder installs. With the Claude Code plugin, use `/product-judgement:product-judgement`; other agents use their own picker or invocation, or the Skill name.
+The slash-command examples below use Claude Code folder installs. With the Claude Code plugin, use `/product-judgement:weave`; other agents use their own picker or invocation, or the Skill name.
 
 ```text
-/product-judgement audit the app
+/weave audit the app
 ```
 
 You can point the agent at a codebase, live product, prototype, Figma or Paper frames, screenshots, or a product description. A codebase is recommended because it can expose routes, state transitions, persistence, validation, copy, failure behavior, and re-entry that static frames cannot prove.
 
-For Figma or Paper, select the relevant frames in sequence and include meaningful loading, empty, error, success, permission, interruption, and re-entry variants. Product Judgement marks unsupported behavior `not shown` rather than inventing it.
+For Figma or Paper, select the relevant frames in sequence and include meaningful loading, empty, error, success, permission, interruption, and re-entry variants. Weave marks unsupported behavior `not shown` rather than inventing it.
 
 ## Give it context
 
@@ -79,18 +81,18 @@ Missing context does not stop the audit. It becomes an explicit assumption or ev
 
 ## Install and update
 
-A complete Product Judgement audit requires all four foundational Skills. If two or three are available, run a partial audit, mark each missing scale `N/E—Skill not installed`, and make reconciliation provisional. With fewer than two available scales, stop the holistic pass and offer the available local review. Use the complete plugin or installer in the [installation and update guide](https://github.com/kvncnls/product-judgement#install), which includes native plugins, protected folder installation, upload packages, and generated single-file bundles.
+A complete Weave audit requires all four foundational Skills. If two or three are available, run a partial audit, mark each missing scale `N/E—Skill not installed`, and make reconciliation provisional. With fewer than two available scales, stop the holistic pass and offer the available local review. Use the complete plugin or installer in the [installation and update guide](https://github.com/kvncnls/product-judgement#install), which includes native plugins, protected folder installation, upload packages, and generated single-file bundles.
 
 ## Boundaries
 
-Product Judgement does not implement the changes it recommends. It is not a design-system analyzer, component or token validator, visual-regression suite, animation library, user-research substitute, analytics platform, or production renderer. Soul may identify where motion earns its place; another tool implements it.
+Weave does not implement the changes it recommends. It is not a design-system analyzer, component or token validator, visual-regression suite, animation library, user-research substitute, analytics platform, or production renderer. Soul may identify where motion earns its place; another tool implements it.
 
 For detailed local design work, choose the relevant output: Focal’s Screen Spec, Compass’s Flow Spec, Flywheel’s Stage Spec, or Soul’s Moment Spec.
 
 ## What is inside
 
 ```text
-product-judgement/
+weave/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE

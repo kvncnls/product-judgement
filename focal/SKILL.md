@@ -58,7 +58,7 @@ typography, color or spacing systems, motion implementation, research,
 marketing pages, backend work, or the path across screens. Hand cross-screen
 navigation to [Compass](../compass), activation/value/return leaks to
 [Flywheel](../flywheel), memorable treatment to [Soul](../soul), and
-cross-scale audits to [Product Judgement](../product-judgement).
+cross-scale audits to [Weave](../weave).
 
 Classify before judging. Walk this tree top to bottom and answer what the user
 came to do, not what the current layout happens to resemble:
@@ -179,9 +179,9 @@ wants to build a new screen or review an existing one.
 - **Multi-screen flow or navigation:** hand off to Compass. If the issue is
   activation, first value, value recognition, or return, also hand off to
   Flywheel. Do not turn a path problem into a screen-local fix.
-- **Whole-app or cross-scale audit:** hand off to Product Judgement.
+- **Whole-app or cross-scale audit:** hand off to Weave.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](../product-judgement/SKILL.md) loads Focal for a cross-scale audit, treat the pass as review over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Product Judgement during this pass. Do not read [reference/examples.md](reference/examples.md) in this mode.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Weave](../weave/SKILL.md) loads Focal for a cross-scale audit, treat the pass as review over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Weave during this pass. Do not read [reference/examples.md](reference/examples.md) in this mode.
 
 Before a direct build or review, read [reference/examples.md](reference/examples.md)
 for calibration. This calibration read is skipped in the orchestrated pass.
