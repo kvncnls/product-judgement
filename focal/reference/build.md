@@ -5,7 +5,7 @@ functional screen. The output is a proposal, not a score. Read
 [SKILL.md](../SKILL.md) first for the intent test, register tree, action
 models, and decision procedures. Read [patterns.md](patterns.md) only when a
 technique or anti-pattern is relevant. Before a direct build, calibrate from
-[examples.md](examples.md); an orchestrated Product Judgement pass skips that
+[examples.md](examples.md); an orchestrated Weave pass skips that
 calibration read.
 
 ## The five moves

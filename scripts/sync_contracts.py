@@ -30,7 +30,7 @@ def main(argv: list[str]) -> int:
     targets: list[tuple[str, list[str]]] = [
         (f"{skill}/reference/review.md", [*AUDIT, "anchors", "severity"]) for skill in REVIEWERS
     ]
-    targets.append(("product-judgement/reference/audit.md", AUDIT))
+    targets.append(("weave/reference/audit.md", AUDIT))
     targets.append(("crux/SKILL.md", ["confidence"]))
     targets.extend((f"{skill}/SKILL.md", ["consult"]) for skill in SKILLS)
 

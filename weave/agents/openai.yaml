@@ -1,0 +1,4 @@
+interface:
+  display_name: "Weave"
+  short_description: "Design, compare or audit product experiences"
+  default_prompt: "Use $weave to weigh the main tradeoff in this experience and recommend what to do first."

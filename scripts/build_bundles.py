@@ -65,20 +65,20 @@ BUNDLES: dict[str, dict[str, object]] = {
             "soul/reference/examples.md",
         ],
     },
-    "product-judgement": {
-        "title": "Product Judgement",
+    "weave": {
+        "title": "Weave",
         "summary": "Coordinate a product decision, compare alternatives or audit an existing experience.",
-        "files": ["product-judgement/SKILL.md"],
+        "files": ["weave/SKILL.md"],
     },
 }
 
 # The complete collection as one file, for environments that accept a single
-# upload. Product Judgement leads because it routes to the other skills.
+# upload. Weave leads because it routes to the other skills.
 COMBINED = {
     "name": "all",
     "title": "Product Judgement—complete collection",
-    "summary": "All six Skills in one file. Crux examines the premise. Product Judgement coordinates design and four UX reviews.",
-    "order": ["product-judgement", "crux", "focal", "compass", "flywheel", "soul"],
+    "summary": "All six Skills in one file. Crux examines the premise. Weave coordinates design and four UX reviews.",
+    "order": ["weave", "crux", "focal", "compass", "flywheel", "soul"],
 }
 
 
@@ -146,7 +146,7 @@ def combined_header() -> str:
 
 
 def header(name: str, config: dict[str, object]) -> str:
-    if name == "product-judgement":
+    if name == "weave":
         holistic_note = (
             "For discovery include the optional `crux.md` bundle. For audits in a single-file "
             "environment, load this file together with `focal.md`, `compass.md`, `flywheel.md`, and `soul.md`."

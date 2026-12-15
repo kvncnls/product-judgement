@@ -9,7 +9,7 @@
     {
       "name": "product-judgement",
       "source": "./",
-      "description": "Crux, Focal, Compass, Flywheel, Soul and the Product Judgement orchestrator.",
+      "description": "Crux, Focal, Compass, Flywheel, Soul and Weave.",
       "version": "1.2.0",
       "category": "Design"
     }

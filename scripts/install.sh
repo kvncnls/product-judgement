@@ -7,8 +7,9 @@
 
 set -eu
 
-SKILLS="focal compass flywheel soul crux product-judgement"
+SKILLS="focal compass flywheel soul crux weave"
 ALL_SKILLS="$SKILLS"
+LEGACY_SKILL="product-judgement"
 ROOT=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd -P)
 MARKER_NAME=".product-judgement-install"
 
@@ -176,7 +177,7 @@ known_agent() {
 
 known_skill() {
   case "$1" in
-    focal|compass|flywheel|soul|crux|product-judgement) return 0 ;;
+    focal|compass|flywheel|soul|crux|weave) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -242,6 +243,16 @@ canonical_parent() {
     candidate=$next
   done
   canonical_existing "$candidate"
+}
+
+legacy_link_is_owned() {
+  legacy_destination=$1
+  legacy_source="$ROOT/$LEGACY_SKILL"
+  # Previous versions wrote absolute links to the source directory. Only
+  # recognize that exact spelling after the old source has disappeared.
+  [ ! -e "$legacy_source" ] && [ ! -L "$legacy_source" ] || return 1
+  [ -L "$legacy_destination" ] || return 1
+  [ "$(readlink "$legacy_destination" 2>/dev/null || :)" = "$legacy_source" ]
 }
 
 path_within() {
@@ -498,6 +509,14 @@ destination_kind() {
 
   if ! has_path "$dest"; then
     printf '%s\n' absent
+    return 0
+  fi
+  if [ "$skill" = "$LEGACY_SKILL" ]; then
+    if legacy_link_is_owned "$dest"; then
+      printf '%s\n' link
+    else
+      printf '%s\n' unowned
+    fi
     return 0
   fi
   if [ -L "$dest" ]; then
@@ -816,6 +835,15 @@ remove_owned() {
   return 1
 }
 
+migrate_legacy_link() (
+  migration_target=$1
+  migration_destination="$migration_target/$LEGACY_SKILL"
+  migration_source="$ROOT/$LEGACY_SKILL"
+  migration_kind=$(destination_kind "$migration_destination" "$LEGACY_SKILL" "$migration_source")
+  [ "$migration_kind" = link ] || exit 0
+  remove_owned "$migration_destination" "$migration_target" "$LEGACY_SKILL" "$migration_source" link
+)
+
 while [ "$#" -gt 0 ]; do
   option=$1
   case "$option" in
@@ -827,7 +855,7 @@ while [ "$#" -gt 0 ]; do
       ;;
     --skill)
       require_value "$@"
-      known_skill "$2" || die "unknown Skill '$2'; use one of focal, compass, flywheel, soul, crux, or product-judgement" 2
+      known_skill "$2" || die "unknown Skill '$2'; use one of focal, compass, flywheel, soul, crux, or weave" 2
       if ! list_contains "$selected" "$2"; then selected="$selected $2"; fi
       shift 2
       ;;
@@ -975,6 +1003,7 @@ for agent in $agents; do
 
     if [ "$needs_install" -eq 0 ]; then
       echo "unchanged $dest"
+      if [ "$skill" = weave ] && ! migrate_legacy_link "$target"; then failures=1; fi
       continue
     fi
 
@@ -988,6 +1017,7 @@ for agent in $agents; do
       else
         echo "linked   $dest -> $source"
       fi
+      if [ "$skill" = weave ] && ! migrate_legacy_link "$target"; then failures=1; fi
     else
       failures=1
       discard_stage

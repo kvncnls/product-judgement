@@ -53,7 +53,7 @@ Focal does not own:
 - the placement of memorable or expressive moments—that is [Soul](https://github.com/kvncnls/product-judgement/tree/main/soul);
 - typography, color, spacing systems, animation implementation, marketing pages, or backend work.
 
-Use [Product Judgement](https://github.com/kvncnls/product-judgement/tree/main/product-judgement) when the question crosses several of those scales.
+Use [Weave](https://github.com/kvncnls/product-judgement/tree/main/weave) when the question crosses several of those scales.
 
 ## Install and update
 
