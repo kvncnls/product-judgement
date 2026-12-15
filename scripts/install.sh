@@ -7,7 +7,7 @@
 
 set -eu
 
-SKILLS="focal compass flywheel soul product-judgement"
+SKILLS="focal compass flywheel soul crux product-judgement"
 ALL_SKILLS="$SKILLS"
 ROOT=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd -P)
 MARKER_NAME=".product-judgement-install"
@@ -35,7 +35,7 @@ Usage: scripts/install.sh [options]
 
   --agent NAME     claude | codex | cursor | gemini | opencode | all
                    Repeatable. Default: every agent detected on this machine.
-  --skill NAME     Repeatable. Default: all five Skills.
+  --skill NAME     Repeatable. Default: all six Skills.
   --scope SCOPE    user | project                     (default: user)
   --project DIR    Project root for --scope project   (default: current directory)
   --copy           Copy the Skill folders instead of symlinking them.
@@ -176,7 +176,7 @@ known_agent() {
 
 known_skill() {
   case "$1" in
-    focal|compass|flywheel|soul|product-judgement) return 0 ;;
+    focal|compass|flywheel|soul|crux|product-judgement) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -827,7 +827,7 @@ while [ "$#" -gt 0 ]; do
       ;;
     --skill)
       require_value "$@"
-      known_skill "$2" || die "unknown Skill '$2'; use one of focal, compass, flywheel, soul, or product-judgement" 2
+      known_skill "$2" || die "unknown Skill '$2'; use one of focal, compass, flywheel, soul, crux, or product-judgement" 2
       if ! list_contains "$selected" "$2"; then selected="$selected $2"; fi
       shift 2
       ;;

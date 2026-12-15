@@ -92,6 +92,7 @@ A failed drop test is not automatically release-critical: assign severity from c
 
 *For this journey type, is this the least needless effort without cutting protection?*
 
+- Compare the current path with a credible alternative for the same job. Observe the heaviest decision, repeated entry, scrolling, forced input switches, waits and rework. Check keyboard-only completion from trigger through correction to focus return, plus touch and pointer where applicable. Record what was exercised. Avoid inventing times or adding unlike costs into a single number.
 - Count the honest work. For a task list, include task completion and the hops through the hub, but respect user chosen order and do not invent one canonical route.
 - Merge redundant screens and round trips where the result remains comprehensible. Defer screen density questions to Focal.
 - Infer or default only safe, useful values. The inferred value and its source or meaning must be visible and correctable; provide a manual route when confidence is low.
@@ -101,10 +102,10 @@ A failed drop test is not automatically release-critical: assign severity from c
 | Score | Criteria |
 |-------|----------|
 | 0 | The path cannot be completed as designed—branches that dead-end, or a required step the user cannot satisfy |
-| 1 | Completable but badly bloated (roughly double the honest step count), a setup wall before first value, or a "shortcut" that hides cost or skips protection |
-| 2 | Some waste—one or two redundant steps, or a round-trip that should be one screen |
+| 1 | Completable but burdened by major avoidable effort or switching, a setup wall before first value, or a "shortcut" that hides cost or skips protection |
+| 2 | A material but recoverable burden, such as unnecessary re-entry or a forced pointer detour |
 | 3 | Lean, purposeful path with protection intact; only minor opportunities, if any, remain |
-| 4 | The fewest honest steps; every screen earns its place; nothing protective was cut |
+| 4 | Unusually effective reduction of effort for a demanding task with protective checks and recovery intact. Name the comparison |
 
 ## Gate 3: Continuity
 
@@ -113,6 +114,7 @@ A failed drop test is not automatically release-critical: assign severity from c
 - Check for a memory bridge. Within the same process, previously entered information that is required again should be visible or available to select, subject to essential, security, and invalid-data exceptions. See [W3C's Redundant Entry guidance](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html); it does not require storage between sessions.
 - Test state on Back and refresh where those transitions are exposed. Back is a retreat, not a reset, when retaining that state is safe.
 - Treat cross session save and return as conditional. Evaluate whether the service safely and permissibly stores the data, tells the user what is retained and when it expires, applies the authentication and authorization appropriate to the data and service at re entry, revalidates stale or consequential data, handles revoked access or conflicts, and offers a recoverable re entry path. Do not make “return tomorrow resumes everything” a universal requirement.
+- Trace a slow submit, a known failure and a lost response where relevant. Does the user know what happened, what is safe to retry, and how to check without triggering a duplicate? Verify whether cancellation stops the work or only dismisses the UI. Mark unseen guarantees unknown. Use simulated requests for consequential tests.
 - Test deep links, notifications, and search results where shown. They should land in context rather than at an unrelated start screen.
 - Check whether consecutive screens keep the same object, anchors, and mental model.
 

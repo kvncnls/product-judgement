@@ -1,5 +1,7 @@
 # Focal
 
+Decision clarity connects the existing three dimensions. Check what the user predicts before acting against what actually happens, including realistic content and keyboard order. For quick advice, request a consultation without a scorecard.
+
 > **One screen, one clear intent.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)

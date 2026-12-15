@@ -27,7 +27,9 @@ Return this template in order. Mark `[x]` only when the proposal actually satisf
 ## The leak
 - Today: <what is lost here, and the evidence—measured, diagnosed from an artifact, or `not shown`>
 - Hypothesis: <the mechanism that may explain the loss, or `None—insufficient evidence`>
-- Confirm with: <the specific metric or behavior that would settle it>
+- Alternative: <another explanation and what would distinguish it>
+- Confirm with: <specific behavior or eligible cohort, unique event, window, comparison and downstream outcome per starter>
+- Reconsider if: <harm to watch and a result that would change the choice>
 
 ## The design
 - <what the user encounters, in order>

@@ -1,5 +1,7 @@
 # Compass
 
+Compare effort across typing, reaching, waiting, input switching and recovery. Include uncertain outcomes such as a lost response after submission. For quick advice, request a consultation without a scorecard.
+
 > **Never lost.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)

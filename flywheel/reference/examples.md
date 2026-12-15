@@ -11,7 +11,7 @@ Two worked examples in the locked output templates—one incomplete full diagnos
 **Flywheel's output:**
 
 ```
-**Verdict:** Friction · setup precedes any chance to inspect a report · **N/E**
+**Verdict:** Trust is the earliest gap. Friction is the first repair · setup precedes any chance to inspect a report · **N/E**
 
 **Product:** support-ticket analytics for support and product teams · first value: a user reads a prioritized report · cadence: recurring weekly · success outcome: repeated weekly analysis that informs a support or product decision · stakes: low
 **Scope:** full relationship diagnosis
@@ -20,7 +20,7 @@ Two worked examples in the locked output templates—one incomplete full diagnos
 **State:** first encounter, required setup, empty dashboard, report loading, and report success
 **Lifecycle:** arrival, activation before first value, and first value
 **Coverage:** landing promise, signup, pre-value setup, CSV upload, empty dashboard, report loading/success · gaps: measured activation cohorts, returning-user state, lapse timing, re-engagement, and advocacy not shown
-**Basis:** walked from a description · confirm with: share of signups that generate a first report, then weekly return among those who do
+**Basis:** walked from a description · confirm with: compare report use within seven days per eligible signup with the existing path, deduplicating retries. Check CSV availability as a rival explanation and weekly repeat analysis as a guardrail
 **Blocker:** None.
 
 ## Scorecard

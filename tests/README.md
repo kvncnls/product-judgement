@@ -12,7 +12,7 @@ Complete the [maintainer setup](../CONTRIBUTING.md#setup) first.
 uv run scripts/eval.py --dry-run
 ```
 
-`--dry-run` renders every audit and build prompt, resolves every argv, checks the excerpt verifier, verifies the namespaced invocation and ablation body, and checks that expected/reject text is withheld. It spends nothing. Run it first, every time. A real pass adds the baseline arm:
+`--dry-run` renders every candidate prompt, resolves every argv, checks the excerpt verifier, verifies the namespaced invocation and ablation body, and checks that expected/reject text is withheld. It spends nothing. Run it first, every time. A real pass adds the baseline arm:
 
 ```bash
 uv run scripts/eval.py --ablation --repeat 3
@@ -28,7 +28,7 @@ Exit codes separate what was learned from what was not: `0` green, `1` a behavio
 
 Read this before treating a green run as coverage.
 
-- **Twenty-eight fixture scenarios out of hundreds of possible boundaries.** The set now includes static evidence gaps, named finite progress without numeric counters, finite user-chosen task lists, safe sensitive resume, contextual expert density, Soul moment selection, one-flow cross-scale routing, infrequent-service exits, and one representative build for each local Skill. It still does not cover every rubric anchor, reference, routing branch, or content shape. Green means "the boundaries we thought of still hold".
+- **These scenarios cover selected decisions.** Cases include a mistaken premise, costly retries, qualified conversions, restrained feedback, an unchanged flow and competing designs. A challenge case tests the first question only. The harness cannot tell whether later questions adapt to an answer. No prompt check measures an actual lift in conversion or usability.
 - **The default mode skips the most common real failure.** `--invoke slash` hands the model the Skill. In production a Skill fires, or fails to, off its `description`. `--invoke auto` tests that, at higher variance and cost.
 - **`--repeat 3` is underpowered.** A regression that fails 20% of the time reads as PASS about half the time at N=3. It catches gross regressions and is blind to drift.
 - **The judge is a model, and its agreement with a human is unmeasured.** Excerpt verification catches fabricated quotes, not misreading. `--calibrate` grades hand-labeled transcripts in `tests/judge-calibration/` when that directory exists.
