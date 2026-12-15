@@ -11,13 +11,13 @@ Evaluate a screen against the three disciplines and the overarching methodology,
 
 ## Step 0—Notice, frame, and name the intent
 
-Before judging, *notice*. Most people glance; a reviewer sees. Count the elements. Name the colors. Identify the type sizes. Read the labels verbatim. The specificity of your observation is the ceiling on the quality of your critique.
+Before judging, *notice*. Most people glance; a reviewer sees. Count the elements. Name the colors and type sizes only where observable. Avoid guessing exact values from an image. Read the labels verbatim. The specificity of your observation is the ceiling on the quality of your critique.
 
 Then frame, in one or two sentences each:
 - **What is this?** App type, screen purpose, target user.
-- **What's the user's state?** Anxious, rushed, casual, distracted, one-handed? A checkout under time pressure demands different care than a Sunday-morning feed scroll. Name it; the critique must respect it.
+- **What's the user's state?** Anxious, rushed, casual, distracted, one-handed? A checkout under time pressure demands different care than a Sunday-morning feed scroll. Label it as a hypothesis when the context is inferred.
 - **Which app state and lifecycle moment is this?** Name the rendered state—default/full, loading, empty, partial data or failure, error, success, expanded, permission-denied, interruption, or recovery—and when it occurs—first run, setup, recurring use, re-entry, or post-action. If the artifact shows several variants, inventory them. If it does not, mark material states `not shown` rather than assuming them.
-- **What's the bar?** Every product category has an invisible standard set by its best-in-class tool. A notes screen is judged against Apple Notes and Bear; a dashboard against Linear, Stripe, and Vercel; a checkout against Stripe and Shop Pay. Ask: *what would the best-in-class product in this category do here?*
+- **What's the bar?** Use an evidenced, relevant comparator when available and name the specific advantage. Otherwise compare with the user’s existing way of doing the task. A notes screen is judged against Apple Notes and Bear; a dashboard against Linear, Stripe, and Vercel; a checkout against Stripe and Shop Pay. Ask: *what would the best-in-class product in this category do here?*
 - **The register.** Classify it by walking the decision tree in **Scope and register** in [SKILL.md](../SKILL.md)—take the first match, and don't re-derive the categories here. This sets how the gates should be read; see *Adjust for register* below.
 - **The methodology lens.** State the screen's apparent **organizing intent** in one sentence, then name its apparent **action model**: one primary action, an inherent co-equal set, ranked routes, or content-led exploration. On a task screen, an "and" fails only when it joins independently completable outcomes; multiple primary-weight actions fail only when they compete rather than form an inherent binary or dual-mode set. For a hub, the intent is *routing*; for exploration, *browsing one coherent content space*.
 
@@ -43,6 +43,10 @@ Read the gates through the register you classified in Step 0. The disciplines st
 - **Audience:** weigh expertise. The working-memory budget is ~4 *chunks*, and experts read dense displays as a few learned groups. Don't score a pro tool's dense panel as overload if its users chunk it; do score a novice or first-run screen strictly. Density is a function of who's reading it.
 
 **A region can carry its own register.** A data table or log inside a task screen is an exploration *region*: score the screen by its own register, and apply a local contextual-density diagnostic within that region rather than counting its rows against the screen's decision point. Say which region you scored separately. A row or card with many unfamiliar facts may still be clear when facts are grouped, ranked, familiar, or needed together; it may overload when those conditions do not hold. There is no fixed row/card count that fails Gate 2. Judge the local density from expertise, stakes, device, content length, hierarchy, and whether each fact changes the current decision.
+
+## Decision clarity across the three gates
+
+Trace one decision from its visible and accessible label through the commitment to the actual result. For example, “Get report” could suggest immediate delivery where “Request report” describes a handoff. A static frame can expose the wording but cannot prove the eventual outcome or what users believe. Ask a first-time user to predict the result, let them act, then compare the prediction with the receipt. Use a realistic stress case such as a long translated label, empty price or keyboard-only traversal. Record the issue under its root cause in the three existing gates. Missing evidence goes in Coverage.
 
 ## The three gates
 

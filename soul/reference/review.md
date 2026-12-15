@@ -10,7 +10,7 @@ Map the working happy path, decide where expressive treatment belongs, and retur
 
 ## Step 0—Map the path and check readiness
 
-Build the happy path with the seven-part skeleton in [SKILL.md](../SKILL.md), then expand only where a beat changes understanding, action, system response, or feeling. Tag each beat with its touchpoint, frequency, and stakes; if one is not evidenced, write `not shown` and name the check. State the intended ending feeling; `unnamed` is a finding, not permission to invent brand personality.
+Build the happy path with the seven-part skeleton in [SKILL.md](../SKILL.md), then expand only where a beat changes understanding, action, system response, or feeling. Tag each beat with its touchpoint, frequency, and stakes; if one is not evidenced, write `not shown` and name the check. State the intended ending feeling; mark an unknown intention as an evidence gap.
 
 Then run Readiness before choosing treatment:
 
@@ -37,6 +37,7 @@ Use the narrowest defensible locator. `Payment notification · invoice-to-paymen
 
 ### Gate 1—Placement *(where does expressiveness belong?)*
 
+- Judge observable treatment and consequences. The absence of internal design notes alone cannot prove lack of care. Compare what someone can understand or do with the simplest credible treatment. When expression is unwarranted, identify the quiet craft to preserve.
 - List every deliberate expressive touch and every meaningful beat kept Expected.
 - Check whether treatment follows the contextual reach × likely memory comparison rather than low implementation risk.
 - Check the selection bar, frequency and stakes constraints, and load-bearing conventions before promoting any beat. Treat Elevated as the default ceiling for every-run or high-stakes beats, with Net-New allowed only when evidence-backed utility, reassurance, records, or control justify the exception.
@@ -45,10 +46,10 @@ Use the narrowest defensible locator. `Payment notification · invoice-to-paymen
 | Score | Criteria |
 |---|---|
 | 0 | Backwards or harmful—expressiveness concentrates in dumping grounds, obstructs the path, or exploits failure while consequential beats are neglected |
-| 1 | Unauthored—no deliberate treatment decisions and no evidence that Expected restraint was chosen |
-| 2 | Partial—some on-path craft exists, but placement is scattered, inherited, or unsupported by a clear restraint receipt |
+| 1 | A consequential moment observably lacks needed feedback or care while incidental moments get attention |
+| 2 | Partial—some on-path craft exists, but an identifiable mismatch leaves a more useful moment underserved |
 | 3 | Deliberate—every meaningful beat has a defensible tier; Elevated craft is distributed where useful; zero to three Net-New moments are chosen only when justified |
-| 4 | Exemplary—treatment and restraint are ranked against the strongest available candidates, alternatives were explicitly refused, and each choice is unusually effective for its context |
+| 4 | Exemplary—treatment and restraint are ranked against the strongest available candidates, specific alternatives can be ruled out on evidence, and each choice is unusually effective for its context |
 
 ### Gate 2—Proportion *(does intensity fit frequency, magnitude, and stakes?)*
 

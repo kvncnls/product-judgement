@@ -1,7 +1,7 @@
 {
   "name": "product-judgement",
-  "version": "1.1.0",
-  "description": "Skills for making better product decisions across the screen, the journey, the relationship, and the memory.",
+  "version": "1.2.0",
+  "description": "Decide what to build, explore alternatives and audit the screen, journey, value and craft of a product.",
   "author": {
     "name": "Kevin Canlas",
     "url": "https://github.com/kvncnls"
@@ -19,6 +19,7 @@
     "design-review"
   ],
   "skills": [
+    "./crux",
     "./focal",
     "./compass",
     "./flywheel",

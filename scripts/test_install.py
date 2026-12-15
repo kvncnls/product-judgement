@@ -19,9 +19,14 @@ from pathlib import Path
 from typing import Iterator
 
 
+if __package__:
+    from .skill_catalog import SKILLS
+else:
+    from skill_catalog import SKILLS
+
+
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 INSTALLER = REPOSITORY_ROOT / "scripts" / "install.sh"
-SKILLS = ["focal", "compass", "flywheel", "soul", "product-judgement"]
 
 
 class InstallerTest:
@@ -89,7 +94,7 @@ class InstallerTest:
         return path.exists() or path.is_symlink()
 
     def test_all_skills_link_install_reinstall_and_uninstall(self) -> None:
-        self.assert_success(self.invoke(self.project_arguments()), "all five Skills should install as links")
+        self.assert_success(self.invoke(self.project_arguments()), "all six Skills should install as links")
 
         for skill in SKILLS:
             destination = self.target(skill)

@@ -1,5 +1,7 @@
 # Flywheel
 
+Separate a symptom from its possible causes. Define qualified conversion, a comparison group and a safeguard before recommending a change. For quick advice, request a consultation without a scorecard.
+
 > **Earn the next valuable step.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
@@ -19,7 +21,7 @@ A funnel ends. A recurring product relationship can feed useful return and recom
 | **Wins** | Did value happen, can I recognize it, and is the intended next step earned? | People reach value but do not recognize it, complete, continue, or convert when that outcome is intended. |
 | **Emotion** | Does the intended next use preserve or compound something I value? | A recurring relationship drifts, or a finite service ends without confidence or control. |
 
-The order matters because upstream loss reduces the population that can experience anything downstream. A full diagnosis scans all four plays, identifies the earliest consequential leak, and recommends one stage to fix first when a leak is supported; otherwise it reports the validation needed. “Earliest” governs non-critical investment, not emergency response: a P0 at any stage must be stopped or repaired first.
+Scan upstream to downstream, distinguishing successful exits from lost value. Report the earliest supported loss separately from the highest-priority repair. Prioritize safety and severity, then compare consequences, reach, recovery, confidence, dependencies and cost. Stage order breaks ties.
 
 A **relationship leak** is the first point where momentum materially drops against the intended outcome: before engagement, before first value, after value but before recognition or completion, or after repeat use when repeat use is intended. A finite or infrequent service is not defective merely because users do not return. The audit can identify evidence and association, but it does not prove causality without research or experiment data.
 
@@ -70,7 +72,7 @@ A full diagnosis returns:
 - **Verdict**—the earliest evidenced relationship leak, `No leak observed`, or the evidence gap that prevents ordering, plus one stage to fix first when needed.
 - **Coverage and Basis**—the exact Screen · Flow · State · Lifecycle reviewed, evidence gaps, and a confirming behavior or metric.
 - **Scorecard**—Trust, Friction, Wins, and Emotion scored `0–4` when supported, for a native total of `/16` only when all four are evaluable.
-- **Issues**—P0–P3 findings ordered by priority first, then by Trust → Friction → Wins → Emotion within each priority, with exact locators and concrete fixes.
+- **Issues**—P0–P3 findings ordered by severity and impact, with stage order breaking remaining ties, with exact locators and concrete fixes.
 - **Fix this first**—one stage, or `None—no leak observed; validate <check>`, with no invented intervention.
 - **Handoffs**—local screen, journey, or authored-treatment work owned by Focal, Compass, or Soul.
 
@@ -125,11 +127,9 @@ flywheel/
 ## Quick reference
 
 ```text
-DIAGNOSE  leave before engagement → Trust · engage, no first value → Friction
-          value occurs, no intended completion/recognition → Wins
-          recurring use then drifts → Emotion · finite service ends well → completion, handoff, or safe exit may be success
-EARLIEST  among non-critical work, fix the earliest evidenced leak first
-P0        stop or repair immediately at any stage; then resume earliest-stage order
+DIAGNOSE  define success, compare rival explanations and identify a distinguishing test
+MEASURE   eligible starters, unique completion, window, baseline, downstream quality and guardrail
+PRIORITY  repair by severity, then impact and feasibility, using stage order for ties
 FRICTION  remove accidental and cognitive drag · keep protective and productive effort
 ASKS      follow relevant value · preserve earned value when declined · disclose tradeoffs
 NEVER     hide cost, permission, risk, or reversibility to increase action

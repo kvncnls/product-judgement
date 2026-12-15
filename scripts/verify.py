@@ -19,13 +19,14 @@ from typing import Any
 import yaml
 
 try:  # Running as ``python scripts/verify.py`` has no package context.
+    from skill_catalog import MODES, REVIEWERS, SKILLS
     from yaml_utils import safe_load
 except ImportError:  # pragma: no cover - supports ``python -m scripts.verify``.
+    from scripts.skill_catalog import MODES, REVIEWERS, SKILLS
     from scripts.yaml_utils import safe_load
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ["focal", "compass", "flywheel", "soul", "product-judgement"]
 errors: list[str] = []
 
 
@@ -165,9 +166,7 @@ for skill in SKILLS:
         errors.append(
             f"{skill}: unexpected top-level Markdown {quoted(extra)}; reference material belongs in reference/"
         )
-# product-judgement legitimately has no reference/ — it is audit-only and its
-# contract is always needed, so it lives in the spine.
-for skill in [name for name in SKILLS if name != "product-judgement"]:
+for skill in SKILLS:
     if not list((ROOT / skill / "reference").glob("*.md")):
         errors.append(f"{skill}/reference: must contain at least one Markdown file")
 
@@ -214,7 +213,7 @@ for skill in SKILLS:
 
 
 # Plugin manifests are the install path for Claude Code, Cursor, and Codex, so
-# every one of them must stay valid, agree on a version, and expose all five
+# every one of them must stay valid, agree on a version, and expose all six
 # Skills. A manifest that silently drops a Skill installs a broken collection.
 PLUGIN_MANIFESTS = [
     ".claude-plugin/plugin.json",
@@ -295,6 +294,17 @@ if len({json.dumps(version, sort_keys=True) for _, version in versions}) > 1:
     errors.append(f"plugin manifests disagree on version: {detail}")
 
 
+# The registry, source folders, npm allowlist and interactive installer must agree.
+if sorted(item.parent.name for item in ROOT.glob("*/SKILL.md")) != sorted(SKILLS):
+    errors.append("scripts/skill_catalog.py: registered Skills differ from source folders")
+package = json.loads(read("package.json"))
+for skill in SKILLS:
+    if f"{skill}/" not in package.get("files", []):
+        errors.append(f"package.json: npm tarball omits {skill}/")
+    if f"value: '{skill}'" not in read("bin/cli.mjs"):
+        errors.append(f"bin/cli.mjs: missing installer option for {skill}")
+
+
 # The universal installer must stay runnable and cover every Skill and agent.
 install_script = ROOT / "scripts" / "install.sh"
 if install_script.is_file():
@@ -345,9 +355,13 @@ for path in markdown_files:
 
 # Verify structure here; scenario fixtures and opt-in evaluations test judgment.
 # Phrase matching cannot establish whether an instruction improves a real audit.
-for skill in [name for name in SKILLS if name != "product-judgement"]:
+for skill in SKILLS:
     spine = f"{skill}/SKILL.md"
-    for mode in ["review", "build"]:
+    references = {
+        "crux": ["challenge", "decisions"],
+        "product-judgement": ["design", "audit"],
+    }.get(skill, ["review", "build"])
+    for mode in references:
         reference = f"reference/{mode}.md"
         if not (ROOT / skill / reference).is_file():
             errors.append(f"{spine}: missing {mode} reference")
@@ -372,7 +386,7 @@ required_docs = ["README.md"] + [f"{skill}/README.md" for skill in SKILLS]
 for path in required_docs:
     if not (ROOT / path).is_file():
         errors.append(f"{path}: missing")
-require_text("README.md", "pnpm dlx skills update -g product-judgement focal compass flywheel soul", "global update command")
+require_text("README.md", "pnpm dlx skills update -g product-judgement focal compass flywheel soul crux", "global update command")
 require_text("README.md", "`/12` for Focal, Compass, and Soul", "native totals")
 require_text("README.md", "`N/E` means **not evaluated**, not zero", "N/E explanation")
 require_text("README.md", "no runtime build step", "runtime/build distinction")
@@ -404,10 +418,8 @@ try:
 
             if fixture.get("skill") not in [*SKILLS, "shared"]:
                 errors.append(f"tests/behavioral-contracts.yml: fixture {index} names an unknown Skill")
-            if fixture.get("mode", "audit") not in ["audit", "build"]:
-                errors.append(f"tests/behavioral-contracts.yml: fixture {index} has an unsupported mode")
-            if fixture.get("skill") == "product-judgement" and fixture.get("mode") == "build":
-                errors.append("tests/behavioral-contracts.yml: Product Judgement is audit-only")
+            elif fixture.get("mode") not in MODES[fixture["skill"]]:
+                errors.append(f"tests/behavioral-contracts.yml: fixture {index} has an unsupported mode for its Skill")
 
             for key in ["evidence", "expected", "reject"]:
                 value = fixture.get(key)
@@ -462,7 +474,7 @@ for row in BAND_ROWS_16:
 # The orchestration override is what stops a local Skill printing its own locked
 # template, asking a framing question, or routing back to the orchestrator from
 # inside an orchestrated pass. Losing it silently breaks every holistic audit.
-for skill in [name for name in SKILLS if name != "product-judgement"]:
+for skill in REVIEWERS:
     rel = f"{skill}/SKILL.md"
     content = read(rel)
     if "**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.**" not in content:
@@ -472,8 +484,8 @@ for skill in [name for name in SKILLS if name != "product-judgement"]:
     if "Never hand a cross-scale request back to Product Judgement" not in content:
         errors.append(f"{rel}: orchestrated pass must forbid handing a cross-scale request back")
 
-require_text("product-judgement/SKILL.md", "N/E—Skill not installed", "uninstalled-scale verdict")
-require_text("product-judgement/SKILL.md", "This wrapper supersedes local output instructions", "local-output supersession")
+require_text("product-judgement/reference/audit.md", "N/E—Skill not installed", "uninstalled-scale verdict")
+require_text("product-judgement/reference/audit.md", "This wrapper supersedes local output instructions", "local-output supersession")
 require_text("README.md", "a scale whose Skill is not installed alongside Product Judgement", "third permitted N/E use")
 
 

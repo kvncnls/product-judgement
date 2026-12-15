@@ -4,9 +4,9 @@ Find where a product loses value and name the one stage to fix first, or say tha
 
 ## Input modes
 
-- **A symptom** ("they sign up and never return")—map it to a stage with the diagnosis tree in [SKILL.md](../SKILL.md), scan all four to catch an earlier leak, then audit the selected stage deepest.
+- **A symptom** ("they sign up and never return")—compare possible explanations using [SKILL.md](../SKILL.md), scan all four plays and examine the best-supported one deeply.
 - **A targeted stage** ("audit the upgrade moment")—run that play deeply. Mark the other rows `N/E—outside targeted scope`, and do not print a native total or common band. `N/E` means not evaluated, not zero.
-- **Funnel data**—the leak is where the drop-off is. Use cohorts with a shared start point, and read distributions rather than averages.
+- **Funnel data**—a drop-off locates a change in behavior. Establish whether it represents lost value and check at least one alternative cause. Use cohorts with a shared start point, and read distributions rather than averages.
 - **An artifact** (a screenshot, a page, a flow, a product)—diagnose heuristically from the play's own checks. This is the common case and it is legitimate; label it as diagnosed rather than measured. If the artifact and supplied context expose no evidence for a play, use `N/E—insufficient evidence` rather than inventing lifecycle behavior.
 - **A finite or infrequent service**—judge completion, handoff, safe exit, and any explicitly intended later use. Do not treat absent return, frequency, conversion, engagement, or sharing as a defect unless the product's intended outcome requires it.
 
@@ -15,10 +15,10 @@ Find where a product loses value and name the one stage to fix first, or say tha
 Before scoring, establish in one or two sentences each:
 
 - **What is this product, and who is it for?** A growth judgment with no audience is a guess.
-- **What is first value?** Name the event that changes the user's situation. If the team has not defined it, infer the strictest definition supported by the product evidence and label it as the audit's working definition—the tree below cannot be walked without one. Missing internal terminology does not cap a UX score by itself. If the evidence cannot establish a value-changing outcome, state the gap and use N/E for any play that depends on it. Score a weak outcome only when the observed product supports that finding.
+- **What is first value?** Name the event that changes the user's situation. If the team has not defined it, infer the strictest definition supported by the product evidence and label it as the audit's working definition—stage selection depends on it. Missing internal terminology does not cap a UX score by itself. If the evidence cannot establish a value-changing outcome, state the gap and use N/E for any play that depends on it. Score a weak outcome only when the observed product supports that finding.
 - **What is the intended cadence and success outcome?** Record `finite`, `one-off`, `infrequent`, `recurring`, or `unknown`, then name the outcome that defines success for that cadence. A finite service may succeed by completing and exiting; do not invent a return, conversion, upgrade, share, or engagement target.
 - **What are the stakes?** Low, medium, or high. In finance, health, children's products, employment, housing, education, identity, and safety, protective friction is a foundation and its removal is a defect, not an optimization.
-- **Where is the leak?** Walk the diagnosis tree in **[SKILL.md](../SKILL.md)**—take the first evidenced match, and don't re-derive the categories here. If two stages leak, take the earliest; loss compounds downstream. If no supported loss appears against the intended outcome, write `No leak observed` and give the fastest validation check instead of proposing an intervention.
+- **Where is the loss?** Use the competing explanations in [SKILL.md](../SKILL.md). Distinguish a successful exit from lost value. Record the earliest supported loss separately from the first repair. If the evidence cannot establish a loss, state what to check. For conversion include the eligible group, unique outcome, window, baseline, downstream quality per starter and a guardrail. Distinguish a signal from causal evidence.
 - **Which relationship and app states are covered?** Inventory evidence across arrival, consideration, activation before value, first value, completion/exit, and—only when the cadence calls for it—return, lapse, re-engagement, and advocacy. Mark consequential stages or states `not shown` rather than filling them in from assumption.
 - **Measured or diagnosed?** State which. Findings from data and findings from reading an artifact carry different weight, and blending them silently is how a heuristic becomes a false certainty.
 
@@ -141,10 +141,9 @@ When all four plays are scored, cap the band by the weakest play: a minimum of `
 - If more than one independent failure sits in a play, score the *worst* one, then list the others as separate issues.
 
 - **A dark pattern is a critical blocker regardless of total.** Hiding cost, permission, risk, or reversibility to increase action; weaponizing emotion; or removing informed choice must be tagged P0 and named in **Blocker**. Do not mechanically force an unrelated play to 0; score the play using its rubric.
-- **The earliest evidenced leaking stage governs non-critical investment.** A 1 at Trust and a 1 at Emotion is a Trust problem; fixing Emotion first spends effort on people who never arrive. If a needed play is `N/E`, call the ordering provisional and put its validating check before downstream investment. A P0 at any stage overrides that order for immediate stop or repair and becomes **Fix this first**. After the critical condition is removed, resume from the earliest remaining evidenced leak.
-- **Do not average away a safety or accessibility failure.** Give it its own issue line and blocker state when warranted rather than hiding it inside the total.
+- **Sequence repairs by severity.** P0 overrides other investment. Where evidence gaps affect sequencing, call the order provisional and name the check. Report the earliest evidenced loss even when a later, more serious issue gets repaired first.
 
-Dimension score, overall quality band, issue severity, critical blocker, and the earliest leaking stage are separate. Every P0 is a blocker, but a blocker does not automatically rewrite a score to 0; a score of 0 does not automatically imply P0. Non-critical methodology failures belong in the local verdict, score, sequencing, or handoff—not in **Blocker**. P0 stop-or-repair work governs **Fix this first**; otherwise the earliest leaking stage does.
+A score measures the quality of one play. Assign severity independently from consequence, reach and recovery. Every P0 is a blocker. A score of 0 alone does not establish P0.
 
 ## Issue severity
 
@@ -160,7 +159,7 @@ Assign severity from consequence, reach, and recoverability. A methodology rule 
 <!-- END SHARED: severity -->
 
 
-**Ordering (one rule):** sort by priority, P0 first. Within the same priority, break ties by stage order—Trust, then Friction, then Wins, then Emotion—because upstream fixes change the population that reaches everything downstream. Never reorder across priorities; a P0 Emotion issue outranks a P1 Trust issue.
+**Ordering.** Use the same priority for Issues and Fix this first. Compare severity first, then consequence, reach, recoverability and confidence. Honor dependencies and prefer smaller reversible changes when benefits are comparable. Stage order breaks remaining ties.
 
 ## Output format—use this exact structure
 
@@ -176,7 +175,7 @@ Every diagnosis returns this template in this order. Keep the sections and fixed
 **State:** <exact rendered or system state(s) reviewed>
 **Lifecycle:** <exact relationship stage(s) reviewed>
 **Coverage:** <relationship stages and app states actually reviewed> · gaps: <material stages or states not shown or measured, or "none">
-**Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <the fastest validating check>
+**Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <rival explanation and distinguishing check, plus the conversion definition and guardrail when relevant>
 **Blocker:** <None. | concise blocker reason>
 
 ## Scorecard
@@ -194,7 +193,7 @@ Every diagnosis returns this template in this order. Keep the sections and fixed
 
 ## Fix this first
 **At:** screen: <exact touchpoint or `not applicable`> · flow: <named flow or transition or `not applicable`> · state: <exact app state or `not applicable`> · lifecycle: <exact relationship stage or `not applicable`>
-<the single leaking stage, and why fixing anything downstream is premature | `None—no leak observed; validate <the fastest check> before proposing an intervention.`>
+<the highest-priority repair and why, identifying any earlier supported loss separately | `None—no leak observed; validate <the fastest check> before proposing an intervention.`>
 
 ## Next
 - **Now**: **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage> · <the change at the leaking stage>

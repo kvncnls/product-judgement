@@ -19,12 +19,24 @@ Common uses include an instruction file, a rules file, or an uploaded knowledge 
 
 ---
 name: focal
-description: "Use when designing, reviewing, or decluttering a functional product, app, dashboard, or tool screen. Focal is the screen-local structure-and-attention lens: it defines one clear organizing intent, classifies task, hub, and exploration registers, chooses the matching action model, and decides what belongs, waits, and wins attention. It adapts density to expertise, stakes, and device. Use Compass for multi-screen flows, Flywheel for lifecycle momentum, and Soul for memorable treatment."
+description: "Improve a functional screen, form or dashboard. Assess decision clarity, information architecture, disclosure and attention for task, hub and exploration surfaces. Use for confusing controls, dense content and unclear next actions."
 license: MIT
-argument-hint: "[build | review] <screen, file, or description>"
+argument-hint: "[consult | build | review] <screen, file, or description>"
 ---
 
 # Focal
+
+<a id="shared-consult"></a>
+
+<!-- BEGIN SHARED: consult -->
+**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+
+**Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
+
+**Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
+<!-- END SHARED: consult -->
+
+**Quick decision.** Name the decision, the fact the user needs beside it and what they should predict before acting. Check whether the visible label, accessible name and actual result agree. For a consult, stop here. Full builds and reviews follow below.
 
 **One screen, one clear intent.**
 
@@ -147,7 +159,13 @@ thing is an action, name the control convention that makes it actionable; a
 heading can rank first and still be inert. Show a relationship or tradeoff
 with a useful summary or comparison while retaining exact values as evidence.
 
-### 5. Route state and evidence
+### 5. Check decision clarity
+
+Before an action, can someone say what changes, for whom, what they get and whether they can undo it? Afterward, can they tell what actually happened? Compare the promise in the label with the result, especially for request versus fulfillment, preview versus publish and save versus submit. A more prominent button cannot repair a misleading promise.
+
+Test the busiest decision with a novice and the repeat path with an expert where possible. Use realistic data, missing values, long labels, narrow layouts, keyboard focus order and the accessible name. In a review distinguish a proposed test from evidence of actual comprehension. Score the underlying cause once under IA for meaning, Disclosure for missing context or Hierarchy for misplaced emphasis. Keep three dimensions.
+
+### 6. Route state and evidence
 
 For a build, enumerate the states this screen can actually enter and specify
 the applicable behavior, including success/completion, partial data or
@@ -162,6 +180,8 @@ review contract defines when a dimension is N/E and how incomplete scorecards
 are printed; see [reference/review.md](#source-focal-reference-review-md).
 
 ## Routing
+
+For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
 
 When there is no argument, explain the method briefly and ask whether the user
 wants to build a new screen or review an existing one.
@@ -226,13 +246,13 @@ Evaluate a screen against the three disciplines and the overarching methodology,
 
 ## Step 0—Notice, frame, and name the intent
 
-Before judging, *notice*. Most people glance; a reviewer sees. Count the elements. Name the colors. Identify the type sizes. Read the labels verbatim. The specificity of your observation is the ceiling on the quality of your critique.
+Before judging, *notice*. Most people glance; a reviewer sees. Count the elements. Name the colors and type sizes only where observable. Avoid guessing exact values from an image. Read the labels verbatim. The specificity of your observation is the ceiling on the quality of your critique.
 
 Then frame, in one or two sentences each:
 - **What is this?** App type, screen purpose, target user.
-- **What's the user's state?** Anxious, rushed, casual, distracted, one-handed? A checkout under time pressure demands different care than a Sunday-morning feed scroll. Name it; the critique must respect it.
+- **What's the user's state?** Anxious, rushed, casual, distracted, one-handed? A checkout under time pressure demands different care than a Sunday-morning feed scroll. Label it as a hypothesis when the context is inferred.
 - **Which app state and lifecycle moment is this?** Name the rendered state—default/full, loading, empty, partial data or failure, error, success, expanded, permission-denied, interruption, or recovery—and when it occurs—first run, setup, recurring use, re-entry, or post-action. If the artifact shows several variants, inventory them. If it does not, mark material states `not shown` rather than assuming them.
-- **What's the bar?** Every product category has an invisible standard set by its best-in-class tool. A notes screen is judged against Apple Notes and Bear; a dashboard against Linear, Stripe, and Vercel; a checkout against Stripe and Shop Pay. Ask: *what would the best-in-class product in this category do here?*
+- **What's the bar?** Use an evidenced, relevant comparator when available and name the specific advantage. Otherwise compare with the user’s existing way of doing the task. A notes screen is judged against Apple Notes and Bear; a dashboard against Linear, Stripe, and Vercel; a checkout against Stripe and Shop Pay. Ask: *what would the best-in-class product in this category do here?*
 - **The register.** Classify it by walking the decision tree in **Scope and register** in [SKILL.md](#source-focal-skill-md)—take the first match, and don't re-derive the categories here. This sets how the gates should be read; see *Adjust for register* below.
 - **The methodology lens.** State the screen's apparent **organizing intent** in one sentence, then name its apparent **action model**: one primary action, an inherent co-equal set, ranked routes, or content-led exploration. On a task screen, an "and" fails only when it joins independently completable outcomes; multiple primary-weight actions fail only when they compete rather than form an inherent binary or dual-mode set. For a hub, the intent is *routing*; for exploration, *browsing one coherent content space*.
 
@@ -258,6 +278,10 @@ Read the gates through the register you classified in Step 0. The disciplines st
 - **Audience:** weigh expertise. The working-memory budget is ~4 *chunks*, and experts read dense displays as a few learned groups. Don't score a pro tool's dense panel as overload if its users chunk it; do score a novice or first-run screen strictly. Density is a function of who's reading it.
 
 **A region can carry its own register.** A data table or log inside a task screen is an exploration *region*: score the screen by its own register, and apply a local contextual-density diagnostic within that region rather than counting its rows against the screen's decision point. Say which region you scored separately. A row or card with many unfamiliar facts may still be clear when facts are grouped, ranked, familiar, or needed together; it may overload when those conditions do not hold. There is no fixed row/card count that fails Gate 2. Judge the local density from expertise, stakes, device, content length, hierarchy, and whether each fact changes the current decision.
+
+## Decision clarity across the three gates
+
+Trace one decision from its visible and accessible label through the commitment to the actual result. For example, “Get report” could suggest immediate delivery where “Request report” describes a handoff. A static frame can expose the wording but cannot prove the eventual outcome or what users believe. Ask a first-time user to predict the result, let them act, then compare the prediction with the receipt. Use a realistic stress case such as a long translated label, empty price or keyboard-only traversal. Record the issue under its root cause in the three existing gates. Missing evidence goes in Coverage.
 
 ## The three gates
 
@@ -814,6 +838,11 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 - On-demand: <deferred> → behind <perceptible cue>
 - Cut: <removed, or unsafe affordance replaced with what>
 
+## Decision
+- Before acting: <what is promised, the decisive fact and how the user can check it>
+- After acting: <the actual outcome and how it is conveyed>
+- Stress case: <long or incomplete real content, narrow layout or keyboard sequence that could break understanding>
+
 ## Hierarchy
 - Primary: <the visual entry point—the task action, read-first content, leading hub route/group, or exploration content field; when it is an action, say what makes it read as actionable>
 - Secondary: <ranked supporting elements or regions; `None` is valid>
@@ -829,6 +858,7 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 - [ ] Grouped + labeled; no orphans; no memory bridge
 - [ ] Decision load fits the audience and stakes; nothing essential deferred
 - [ ] One element or region is materially heaviest and expresses the action model; any primary action reads as actionable
+- [ ] The next action, accessible name and result agree in meaning with realistic inputs
 - [ ] Every applicable state is specified, including success, partial, permission, and recovery modes when relevant; irrelevant modes have a reason
 ```
 

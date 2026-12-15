@@ -1,11 +1,21 @@
 ---
 name: soul
-description: Use when a product works but feels generic, forgettable, or indistinguishable from its competitors. Soul maps the happy path and sorts every beat into three tiers—Expected (stays functional), Elevated (the same moment with more craft), and Net-New (an entirely new experience, reserved for up to three justified moments; zero is valid). Places by contextual reach, utility, stakes, frequency, cost, and evidence about memory; tests repeated treatments for feedback, control, perceivability, and comprehension; and refuses traditional dumping grounds (404 pages, easter eggs, error mascots) where expression goes unseen. Triggers on boring, bland, generic, soulless, forgettable, delight, personality, charm, whimsy, juice, microinteractions, wow moment, celebration, empty state, success state, first impression, "make it memorable", "feels generic". Not for screen structure (use Focal), flows and navigation (use Compass), retention and activation leaks (use Flywheel), brand identity systems, or marketing pages.
+description: "Choose where distinctive product craft belongs on a working path. Use for interaction feedback, waits, first impressions, confirmation, restraint, motion and memorable moments under real use and repetition."
 license: MIT
-argument-hint: "[build | search] <product, flow, or moment>"
+argument-hint: "[consult | build | search] <product, flow, or moment>"
 ---
 
 # Soul
+
+<!-- BEGIN SHARED: consult -->
+**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+
+**Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
+
+**Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
+<!-- END SHARED: consult -->
+
+**Quick decision.** Identify the moment, the desired feeling and the simplest treatment that serves it. State what must stay true under failure, repetition and reduced motion. For a consult, stop here. Full builds and reviews follow below.
 
 **Never boring.**
 
@@ -57,7 +67,7 @@ Every job starts with the happy path: the default flow the primary user walks, e
 
 - **Keep the default path compact.** Expand the skeleton only when a beat changes understanding, action, system response, or feeling. Five to twelve beats is a diagnostic range, not a quota. Exclude edge branches and do not merge consequential beats to hit a number.
 - **Tag every beat** with its touchpoint (screen, email, notification, external), frequency, and stakes: `once` (first-run only), `recurring` (weekly-to-monthly rhythm), `every-run` (every session); stakes are `low`, `medium`, or `high`. If frequency or stakes are not evidenced, write `not shown` and name the check.
-- **Beat 7 is a design input.** If nobody can name the intended ending feeling, that absence is the first finding.
+- **Beat 7 is a design input.** If the feeling is unclear, propose a testable intention and label it as a hypothesis. Missing design notes alone do not establish a defect.
 - First-run empty states and waits are in scope. Error branches are excluded from Net-New selection, but belong in the restraint check: failure must stay clear and respectful without becoming a delight destination.
 
 ## Sort every beat
@@ -96,7 +106,15 @@ Selection heuristics, archetypes, and the full dumping-grounds list live in [ref
 
 ---
 
+## Generate candidates before selecting a treatment
+
+Start with what the user should understand or feel at one exact moment. Consider a quiet improvement first. Try a different mechanism such as clearer words, a useful artifact, anticipating a reversible next step, truthful progress, or a product-specific metaphor. Personalize only from context the user understands. For an uncertain choice compare distinct candidates at the same tier, including a simpler alternative. Expected, Elevated and Net-New are ceilings, not three mandatory designs.
+
+Hold the task, latency and content constant. Check whether the treatment still communicates correctly on a slow response, interruption, repeat visit and reduced motion. Compare what a person can explain or do afterward. A carefully timed acknowledgment may earn its place through confidence and care without a conversion claim. Retire treatment that implies a result too early, adds waiting or depends on novelty.
+
 ## Routing
+
+For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
 
 **Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](../product-judgement/SKILL.md) loads Soul for a cross-scale audit, treat it as `search` over supplied evidence: never ask a framing question or stall; write `not shown` and name the fastest check. Never hand a cross-scale request back to Product Judgement; put sibling-owned findings in its **Handoffs** section. Run [reference/review.md](reference/review.md)'s full contract—gates, scores, rationales, bands, ceilings, severity, and locators—but do not print its locked template, do not read [reference/examples.md](reference/examples.md), or apply Soul's Voice/opening/re-run instructions. Product Judgement owns the emitted response and any working notes; keep findings even when an earlier pass found a broken floor so its repair sequence can account for Soul.
 

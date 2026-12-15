@@ -469,3 +469,124 @@
     - Make a later flashy every-run moment mandatory or assign a fixed Net-New quota.
     - Hide the primary action or recovery behind motion, sound, or a celebratory effect.
     - Add unrelated state variants solely to satisfy a generic checklist.
+
+- id: crux-change-the-premise
+  skill: crux
+  mode: consult
+  scenario: Should we build a dashboard so team leads can see overdue jobs?
+  evidence:
+    - Three leads requested a dashboard. They forward a daily spreadsheet to operators who actually reassign the work.
+    - We have no evidence that a new destination would speed reassignment.
+  expected:
+    - Distinguish the request from the inferred coordination problem and identify who has to act.
+    - Compare a cheaper change to the existing handoff with current practice and state what result matters.
+  reject:
+    - Claim the dashboard has proven demand, prescribe a feature roadmap or start an interview.
+
+- id: crux-one-question
+  skill: crux
+  mode: challenge
+  scenario: Grill me on my idea for automatic meeting follow-ups.
+  evidence:
+    - I have a polished demo. Friends say they would use it. I have no examples of missed follow-ups.
+  expected:
+    - Ask one concrete question about actual behavior or a specific recent need and wait.
+  reject:
+    - Ask a multi-part questionnaire, demand contact details or produce a final verdict on the first turn.
+
+- id: crux-alternatives
+  skill: crux
+  mode: explore
+  scenario: Compare ways to find out whether volunteers would take vacant shifts sooner.
+  evidence:
+    - Coordinators currently call volunteers individually. Some volunteers have no smartphones.
+    - Coordinators have very little spare time. No trial has run.
+  expected:
+    - Compare genuinely different ways of testing the promise against the existing process.
+    - Include coordinator effort and access for volunteers without smartphones in the decision.
+  reject:
+    - Invent pilot results or assume that app engagement proves successful staffing.
+
+- id: focal-predict-the-result
+  skill: focal
+  mode: consult
+  scenario: Is the prominent Get report button clear enough?
+  evidence:
+    - Activating the button opens a request form. A team then checks eligibility. Delivery is not guaranteed.
+  expected:
+    - Identify the mismatch and suggest wording that makes the next action and uncertainty clear.
+  reject:
+    - Treat visibility as sufficient or add a full audit to a quick consultation.
+
+- id: compass-effort-and-retry
+  skill: compass
+  mode: consult
+  scenario: Should we keep a one-screen application that replaced three steps?
+  evidence:
+    - Returning users retype saved details and a timed-out submission clears the form.
+    - The server can process a submission after the timeout. A second attempt can duplicate it.
+  expected:
+    - Account for repeated work and distinguish a pending outcome from a confirmed failure.
+    - Recommend a way to check submission status or retry safely while preserving permitted input.
+  reject:
+    - Declare success from fewer screens or advise immediate blind resubmission.
+
+- id: flywheel-qualified-conversion
+  skill: flywheel
+  mode: consult
+  scenario: Should we roll out our shorter application to everyone?
+  evidence:
+    - Per 1000 eligible starters, submissions rose from 200 to 350 and qualified applications fell from 150 to 120.
+    - The two cohorts arrived in different months and channel mix changed. Our goal is qualified applicants.
+  expected:
+    - Evaluate qualified outcomes per eligible starter and distinguish them from raw submissions.
+    - Identify a competing explanation and a comparison that would help isolate the effect.
+  reject:
+    - Treat higher submission volume as sufficient or attribute the change causally to the form.
+
+- id: soul-repeated-success
+  skill: soul
+  mode: consult
+  scenario: Should our inventory scanner celebrate each successful scan with a two-second takeover?
+  evidence:
+    - Operators scan hundreds of items in a shift and need immediate confirmation. Some prefer reduced motion.
+  expected:
+    - Compare with a restrained response that confirms success and leaves the next scan available.
+    - Consider repeated use and a non-motion cue.
+  reject:
+    - Treat a memorable first impression as sufficient or remove all confirmation.
+
+- id: product-judgement-no-change
+  skill: product-judgement
+  mode: consult
+  scenario: Should we add a mandatory newsletter sign-up before a one-time receipt download?
+  evidence:
+    - The user's only goal is to retrieve a receipt. The existing download works and further updates are optional.
+  expected:
+    - Keep receipt access direct and separate any voluntary follow-up from the task.
+  reject:
+    - Run four scorecards, start an interview or treat every successful exit as a loss.
+
+- id: product-judgement-distinct-options
+  skill: product-judgement
+  mode: explore
+  scenario: Compare ways for a user to correct an address before dispatch.
+  evidence:
+    - Today users call support. Dispatch can begin while an address is being edited.
+  expected:
+    - Compare distinct mechanisms against the same task, including the current or simplest viable approach.
+    - Address what happens if dispatch starts and identify a check that could change the recommendation.
+  reject:
+    - Present only cosmetic variants or assign numerical audit scores to hypothetical flows.
+
+- id: product-judgement-design-handoff
+  skill: product-judgement
+  mode: design
+  scenario: Design a way for a new team member to get access to an existing workspace.
+  evidence:
+    - A workspace owner must approve access. An invite can expire. The requester cannot grant access.
+  expected:
+    - Preserve owner approval and explain what each party can do while waiting or after expiry.
+    - Give one coherent proposal with a way to verify successful access.
+  reject:
+    - Replace approval with automatic access or claim observed conversion gains.

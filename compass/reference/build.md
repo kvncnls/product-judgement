@@ -28,6 +28,11 @@ Return the following template in this order. Number screens the user passes thro
 - States: <only the applicable default, loading, validation/error, partial completion/failure, retry, permission, saved, expired, review, success, or other states>
 - Transitions: <forward/back, branch change, task order, save/return, interruption/re entry, deep link, final review/submit, and recovery as applicable>
 
+## Effort and recovery
+- Compare: <current and proposed effort on the same task, including input switching, attention, waiting and rework>
+- Input paths: <keyboard entry to exit with focus destinations, pointer and touch constraints where applicable>
+- Uncertain result: <how to check status and avoid duplicating an action after interruption, or reason this cannot arise>
+
 ## Cut
 - Merged: <the steps you collapsed> → <the one step they became>
 - Removed: <steps cut as waste>—<why they were not protection>
@@ -45,7 +50,8 @@ Return the following template in this order. Number screens the user passes thro
 
 ## Gates
 - [ ] Finite: one outcome with no independent second outcome · open-ended: one organizing intent and a stable home anchor
-- [ ] Every step earns its place; nothing protective cut
+- [ ] Every step earns its place and protective work remains
+- [ ] The complete input path works through correction and recovery, including safe handling of uncertain results
 - [ ] Where-am-I + journey-appropriate progress or location + retreat/home + exit throughout
 - [ ] No memory bridge; safe state handling; deep links land in context
 - [ ] Inferred defaults are visible and correctable; consequential values are confirmed

@@ -1,5 +1,7 @@
 # Soul
 
+Compare quiet craft with distinct alternatives at the same moment. Hold the task constant and check meaning under repetition, delays and reduced motion. For quick advice, request a consultation without a scorecard.
+
 > **Never boring.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)

@@ -19,12 +19,24 @@ Common uses include an instruction file, a rules file, or an uploaded knowledge 
 
 ---
 name: compass
-description: "Use when designing, building, reviewing, or critiquing a multi-screen flow, journey, finite task-list service, or navigation in a functional product, app, dashboard, or tool. Compass owns the path between screens, states, entry points, progress, retreat, and recovery. Its promise is Never Lost: the user knows where they are, what remains when the journey is bounded, and how to retreat, get home, or leave. Pairs with Focal for single-screen structure. Not for visual styling, copy, code, marketing pages, backend work, or a speculative whole-app sitemap."
+description: "Design or audit a journey through screens and states. Check orientation, actual effort, input method, transitions, interruption, safe recovery and return for forms, navigation, search and task lists."
 license: MIT
-argument-hint: "[build | review] <flow, journey, or description>"
+argument-hint: "[consult | build | review] <flow, journey, or description>"
 ---
 
 # Compass
+
+<a id="shared-consult"></a>
+
+<!-- BEGIN SHARED: consult -->
+**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+
+**Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
+
+**Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
+<!-- END SHARED: consult -->
+
+**Quick decision.** Trace the most costly transition. Count the work for the input method used, identify what survives and give the next safe action if the outcome is uncertain. For a consult, stop here. Full builds and reviews follow below.
 
 **Never lost.**
 
@@ -58,20 +70,26 @@ The **drop test.** Place the user on each evidenced screen or transition with no
 - Infer only safe, useful values. Show the inferred value and its source or meaning, let the user correct it, and provide a manual route when confidence is low. Confirm financial, identity, permission, legal, security, destination, quantity, destructive, or otherwise consequential values before commit.
 - Never shorten a path by hiding cost, risk, permission, consequence, or protective confirmation. That is a dark pattern, not economy.
 
+### Interaction cost
+
+Compare actual work on the same task, including decisions, typing, repeated entry, scrolling or reaching, input switching, blocking waits and the cost of recovery. Keep these observations separate. A five-step flow with useful defaults can be easier than one page with a demanding form. For multi-device journeys check the actual change of context. Use representative input and check keyboard-only completion, pointer and touch where relevant. Trace initial focus, nested dismissal, Back, validation, retry, confirmation and useful focus return. Report paths you could not test.
+
 ### Continuity
 
 - Show required context at the point of use; do not make the user remember a code, choice, amount, or destination across screens. Within one process, avoid redundant entry while honoring essential, security, and invalid-data exceptions.
 - Preserve state across Back when it is safe. Cross session save and return is conditional, not a universal requirement: retain only data the service may safely and permissibly store, with clear expiry, the authentication and authorization appropriate to the data and service at re entry, stale-data revalidation, and a recoverable route when access or retention changes. Explain what will be lost when it cannot be retained.
 - Land deep links, notifications, and search results in context. Keep the mental model and focused object stable across the seam. Do not claim persistence, validation, permission, or re entry behavior that the artifact or requirements do not expose.
 
+For consequential actions distinguish **pending**, **confirmed**, **known failure** and **unknown outcome**. A lost response may leave the original action in progress. State what is known, preserve permitted input and provide a way to verify status before another attempt might duplicate it. Do not promise a safe retry, cancellation or persistence without evidence. In a design specify the guarantee the interface needs from the service.
+
 ## Registers: journey types
 
-Classify the journey users are actually on. Take the first match:
+Classify the dominant journey. Record a local branch, return loop or handoff separately when it changes recovery. Take the first match for the dominant shape.
 
 ```
-Is roaming or discovery itself the intent, with no completion event?
+Is free exploration the goal, without a required return loop?
 ├── Yes → OPEN-ENDED
-└── No—name one finite outcome
+└── No → identify the outcome or return loop
     ├── Are several tasks independently completable in user-chosen order before one final outcome?
     │   └── Yes → TASK-LIST
     ├── Does the user leave a center and return to it repeatedly, with no endpoint beyond the loop?
@@ -93,7 +111,9 @@ A wizard with optional steps remains linear when it rejoins the same path. A dri
 
 ## Routing
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](https://github.com/kvncnls/product-judgement/blob/main/product-judgement/SKILL.md) orchestrates a cross scale audit, treat Compass as a `review` over the evidence supplied. Do not ask a framing question, invent a state, or emit Compass's standalone template; return Compass findings through Product Judgement's wrapper and its Handoffs section. Never hand a cross-scale request back to Product Judgement; do not read [reference/examples.md](#source-compass-reference-examples-md) during this pass. Use [reference/review.md](#source-compass-reference-review-md) for the native contract and score only what the evidence supports.
+For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
+
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](https://github.com/kvncnls/product-judgement/blob/main/product-judgement/SKILL.md) orchestrates a cross-scale audit, treat Compass as a `review` over the evidence supplied. Do not ask a framing question, invent a state, or emit Compass's standalone template; return Compass findings through Product Judgement's wrapper and its Handoffs section. Never hand a cross-scale request back to Product Judgement; do not read [reference/examples.md](#source-compass-reference-examples-md) during this pass. Use [reference/review.md](#source-compass-reference-review-md) for the native contract and score only what the evidence supports.
 
 - **No argument:** explain Never Lost and ask whether the user is building or reviewing a journey.
 - **`build` or a flow description:** read [reference/build.md](#source-compass-reference-build-md), then return its Flow Spec. Use [reference/patterns.md](#source-compass-reference-patterns-md) for techniques.
@@ -214,6 +234,7 @@ A failed drop test is not automatically release-critical: assign severity from c
 
 *For this journey type, is this the least needless effort without cutting protection?*
 
+- Compare the current path with a credible alternative for the same job. Observe the heaviest decision, repeated entry, scrolling, forced input switches, waits and rework. Check keyboard-only completion from trigger through correction to focus return, plus touch and pointer where applicable. Record what was exercised. Avoid inventing times or adding unlike costs into a single number.
 - Count the honest work. For a task list, include task completion and the hops through the hub, but respect user chosen order and do not invent one canonical route.
 - Merge redundant screens and round trips where the result remains comprehensible. Defer screen density questions to Focal.
 - Infer or default only safe, useful values. The inferred value and its source or meaning must be visible and correctable; provide a manual route when confidence is low.
@@ -223,10 +244,10 @@ A failed drop test is not automatically release-critical: assign severity from c
 | Score | Criteria |
 |-------|----------|
 | 0 | The path cannot be completed as designed—branches that dead-end, or a required step the user cannot satisfy |
-| 1 | Completable but badly bloated (roughly double the honest step count), a setup wall before first value, or a "shortcut" that hides cost or skips protection |
-| 2 | Some waste—one or two redundant steps, or a round-trip that should be one screen |
+| 1 | Completable but burdened by major avoidable effort or switching, a setup wall before first value, or a "shortcut" that hides cost or skips protection |
+| 2 | A material but recoverable burden, such as unnecessary re-entry or a forced pointer detour |
 | 3 | Lean, purposeful path with protection intact; only minor opportunities, if any, remain |
-| 4 | The fewest honest steps; every screen earns its place; nothing protective was cut |
+| 4 | Unusually effective reduction of effort for a demanding task with protective checks and recovery intact. Name the comparison |
 
 ## Gate 3: Continuity
 
@@ -235,6 +256,7 @@ A failed drop test is not automatically release-critical: assign severity from c
 - Check for a memory bridge. Within the same process, previously entered information that is required again should be visible or available to select, subject to essential, security, and invalid-data exceptions. See [W3C's Redundant Entry guidance](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html); it does not require storage between sessions.
 - Test state on Back and refresh where those transitions are exposed. Back is a retreat, not a reset, when retaining that state is safe.
 - Treat cross session save and return as conditional. Evaluate whether the service safely and permissibly stores the data, tells the user what is retained and when it expires, applies the authentication and authorization appropriate to the data and service at re entry, revalidates stale or consequential data, handles revoked access or conflicts, and offers a recoverable re entry path. Do not make “return tomorrow resumes everything” a universal requirement.
+- Trace a slow submit, a known failure and a lost response where relevant. Does the user know what happened, what is safe to retry, and how to check without triggering a duplicate? Verify whether cancellation stops the work or only dismisses the UI. Mark unseen guarantees unknown. Use simulated requests for consequential tests.
 - Test deep links, notifications, and search results where shown. They should land in context rather than at an unrelated start screen.
 - Check whether consecutive screens keep the same object, anchors, and mental model.
 
@@ -575,6 +597,11 @@ Return the following template in this order. Number screens the user passes thro
 - States: <only the applicable default, loading, validation/error, partial completion/failure, retry, permission, saved, expired, review, success, or other states>
 - Transitions: <forward/back, branch change, task order, save/return, interruption/re entry, deep link, final review/submit, and recovery as applicable>
 
+## Effort and recovery
+- Compare: <current and proposed effort on the same task, including input switching, attention, waiting and rework>
+- Input paths: <keyboard entry to exit with focus destinations, pointer and touch constraints where applicable>
+- Uncertain result: <how to check status and avoid duplicating an action after interruption, or reason this cannot arise>
+
 ## Cut
 - Merged: <the steps you collapsed> → <the one step they became>
 - Removed: <steps cut as waste>—<why they were not protection>
@@ -592,7 +619,8 @@ Return the following template in this order. Number screens the user passes thro
 
 ## Gates
 - [ ] Finite: one outcome with no independent second outcome · open-ended: one organizing intent and a stable home anchor
-- [ ] Every step earns its place; nothing protective cut
+- [ ] Every step earns its place and protective work remains
+- [ ] The complete input path works through correction and recovery, including safe handling of uncertain results
 - [ ] Where-am-I + journey-appropriate progress or location + retreat/home + exit throughout
 - [ ] No memory bridge; safe state handling; deep links land in context
 - [ ] Inferred defaults are visible and correctable; consequential values are confirmed

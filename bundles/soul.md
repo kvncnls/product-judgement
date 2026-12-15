@@ -19,12 +19,24 @@ Common uses include an instruction file, a rules file, or an uploaded knowledge 
 
 ---
 name: soul
-description: Use when a product works but feels generic, forgettable, or indistinguishable from its competitors. Soul maps the happy path and sorts every beat into three tiers—Expected (stays functional), Elevated (the same moment with more craft), and Net-New (an entirely new experience, reserved for up to three justified moments; zero is valid). Places by contextual reach, utility, stakes, frequency, cost, and evidence about memory; tests repeated treatments for feedback, control, perceivability, and comprehension; and refuses traditional dumping grounds (404 pages, easter eggs, error mascots) where expression goes unseen. Triggers on boring, bland, generic, soulless, forgettable, delight, personality, charm, whimsy, juice, microinteractions, wow moment, celebration, empty state, success state, first impression, "make it memorable", "feels generic". Not for screen structure (use Focal), flows and navigation (use Compass), retention and activation leaks (use Flywheel), brand identity systems, or marketing pages.
+description: "Choose where distinctive product craft belongs on a working path. Use for interaction feedback, waits, first impressions, confirmation, restraint, motion and memorable moments under real use and repetition."
 license: MIT
-argument-hint: "[build | search] <product, flow, or moment>"
+argument-hint: "[consult | build | search] <product, flow, or moment>"
 ---
 
 # Soul
+
+<a id="shared-consult"></a>
+
+<!-- BEGIN SHARED: consult -->
+**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+
+**Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
+
+**Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
+<!-- END SHARED: consult -->
+
+**Quick decision.** Identify the moment, the desired feeling and the simplest treatment that serves it. State what must stay true under failure, repetition and reduced motion. For a consult, stop here. Full builds and reviews follow below.
 
 **Never boring.**
 
@@ -76,7 +88,7 @@ Every job starts with the happy path: the default flow the primary user walks, e
 
 - **Keep the default path compact.** Expand the skeleton only when a beat changes understanding, action, system response, or feeling. Five to twelve beats is a diagnostic range, not a quota. Exclude edge branches and do not merge consequential beats to hit a number.
 - **Tag every beat** with its touchpoint (screen, email, notification, external), frequency, and stakes: `once` (first-run only), `recurring` (weekly-to-monthly rhythm), `every-run` (every session); stakes are `low`, `medium`, or `high`. If frequency or stakes are not evidenced, write `not shown` and name the check.
-- **Beat 7 is a design input.** If nobody can name the intended ending feeling, that absence is the first finding.
+- **Beat 7 is a design input.** If the feeling is unclear, propose a testable intention and label it as a hypothesis. Missing design notes alone do not establish a defect.
 - First-run empty states and waits are in scope. Error branches are excluded from Net-New selection, but belong in the restraint check: failure must stay clear and respectful without becoming a delight destination.
 
 ## Sort every beat
@@ -115,7 +127,15 @@ Selection heuristics, archetypes, and the full dumping-grounds list live in [ref
 
 ---
 
+## Generate candidates before selecting a treatment
+
+Start with what the user should understand or feel at one exact moment. Consider a quiet improvement first. Try a different mechanism such as clearer words, a useful artifact, anticipating a reversible next step, truthful progress, or a product-specific metaphor. Personalize only from context the user understands. For an uncertain choice compare distinct candidates at the same tier, including a simpler alternative. Expected, Elevated and Net-New are ceilings, not three mandatory designs.
+
+Hold the task, latency and content constant. Check whether the treatment still communicates correctly on a slow response, interruption, repeat visit and reduced motion. Compare what a person can explain or do afterward. A carefully timed acknowledgment may earn its place through confidence and care without a conversion claim. Retire treatment that implies a result too early, adds waiting or depends on novelty.
+
 ## Routing
+
+For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
 
 **Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](https://github.com/kvncnls/product-judgement/blob/main/product-judgement/SKILL.md) loads Soul for a cross-scale audit, treat it as `search` over supplied evidence: never ask a framing question or stall; write `not shown` and name the fastest check. Never hand a cross-scale request back to Product Judgement; put sibling-owned findings in its **Handoffs** section. Run [reference/review.md](#source-soul-reference-review-md)'s full contract—gates, scores, rationales, bands, ceilings, severity, and locators—but do not print its locked template, do not read [reference/examples.md](#source-soul-reference-examples-md), or apply Soul's Voice/opening/re-run instructions. Product Judgement owns the emitted response and any working notes; keep findings even when an earlier pass found a broken floor so its repair sequence can account for Soul.
 
@@ -186,7 +206,7 @@ Map the working happy path, decide where expressive treatment belongs, and retur
 
 ## Step 0—Map the path and check readiness
 
-Build the happy path with the seven-part skeleton in [SKILL.md](#source-soul-skill-md), then expand only where a beat changes understanding, action, system response, or feeling. Tag each beat with its touchpoint, frequency, and stakes; if one is not evidenced, write `not shown` and name the check. State the intended ending feeling; `unnamed` is a finding, not permission to invent brand personality.
+Build the happy path with the seven-part skeleton in [SKILL.md](#source-soul-skill-md), then expand only where a beat changes understanding, action, system response, or feeling. Tag each beat with its touchpoint, frequency, and stakes; if one is not evidenced, write `not shown` and name the check. State the intended ending feeling; mark an unknown intention as an evidence gap.
 
 Then run Readiness before choosing treatment:
 
@@ -213,6 +233,7 @@ Use the narrowest defensible locator. `Payment notification · invoice-to-paymen
 
 ### Gate 1—Placement *(where does expressiveness belong?)*
 
+- Judge observable treatment and consequences. The absence of internal design notes alone cannot prove lack of care. Compare what someone can understand or do with the simplest credible treatment. When expression is unwarranted, identify the quiet craft to preserve.
 - List every deliberate expressive touch and every meaningful beat kept Expected.
 - Check whether treatment follows the contextual reach × likely memory comparison rather than low implementation risk.
 - Check the selection bar, frequency and stakes constraints, and load-bearing conventions before promoting any beat. Treat Elevated as the default ceiling for every-run or high-stakes beats, with Net-New allowed only when evidence-backed utility, reassurance, records, or control justify the exception.
@@ -221,10 +242,10 @@ Use the narrowest defensible locator. `Payment notification · invoice-to-paymen
 | Score | Criteria |
 |---|---|
 | 0 | Backwards or harmful—expressiveness concentrates in dumping grounds, obstructs the path, or exploits failure while consequential beats are neglected |
-| 1 | Unauthored—no deliberate treatment decisions and no evidence that Expected restraint was chosen |
-| 2 | Partial—some on-path craft exists, but placement is scattered, inherited, or unsupported by a clear restraint receipt |
+| 1 | A consequential moment observably lacks needed feedback or care while incidental moments get attention |
+| 2 | Partial—some on-path craft exists, but an identifiable mismatch leaves a more useful moment underserved |
 | 3 | Deliberate—every meaningful beat has a defensible tier; Elevated craft is distributed where useful; zero to three Net-New moments are chosen only when justified |
-| 4 | Exemplary—treatment and restraint are ranked against the strongest available candidates, alternatives were explicitly refused, and each choice is unusually effective for its context |
+| 4 | Exemplary—treatment and restraint are ranked against the strongest available candidates, specific alternatives can be ruled out on evidence, and each choice is unusually effective for its context |
 
 ### Gate 2—Proportion *(does intensity fit frequency, magnitude, and stakes?)*
 
@@ -777,6 +798,10 @@ Every standalone build returns this structure in this order. Fill the slots and 
 | Repeated use | <Applicable; N/A—reason; Not shown—check> | <...>
 | Reduced motion / low-motion | <Applicable; N/A—reason; Not shown—check> | <...>
 
+## Alternatives
+- <simplest useful treatment and, when the choice is uncertain, a different mechanism for the same moment>
+- Compare: <what stays constant, what a user should understand or do, and the observation that would change the pick>
+
 ## The rungs
 - **Expected:** <the floor—the obvious version, fully functional, shippable as-is>
 - **Elevated:** <the same moment with more craft, or `unavailable at this beat's ceiling` with the reason>
@@ -798,6 +823,6 @@ Every standalone build returns this structure in this order. Fill the slots and 
 - [ ] Honest without motion and without sound
 ```
 
-The pick between rungs belongs to the caller. The Target records the result of the sort; it does not force the caller to ship Net-New. A checked gate is not a score. If a gate is inapplicable, include its `N/A` reason in the output; if evidence is missing, include the check instead of claiming that the proposal passes or fails.
+Recommend a direction and its tradeoff. The final pick between rungs belongs to the caller. The Target records the result of the sort; it does not force the caller to ship Net-New. A checked gate is not a score. If a gate is inapplicable, include its `N/A` reason in the output; if evidence is missing, include the check instead of claiming that the proposal passes or fails.
 
 <!-- END GENERATED SOURCE: soul/reference/build.md -->
