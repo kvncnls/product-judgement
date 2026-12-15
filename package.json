@@ -1,7 +1,7 @@
 {
   "name": "product-judgement",
-  "version": "1.1.0",
-  "description": "Skills for making better product decisions across the screen, the journey, the relationship, and the memory.",
+  "version": "1.2.0",
+  "description": "Decide what to build, explore alternatives and audit the screen, journey, value and craft of a product.",
   "license": "MIT",
   "author": "Kevin Canlas (https://github.com/kvncnls)",
   "homepage": "https://github.com/kvncnls/product-judgement",
@@ -28,6 +28,7 @@
     "bin/",
     "scripts/install.sh",
     "contracts/",
+    "crux/",
     "focal/",
     "compass/",
     "flywheel/",

@@ -1,70 +1,48 @@
 ---
 name: flywheel
-description: Use when improving how a product turns attention into a valuable relationship—the growth and retention side of design. Establish cadence and success outcome, then find the loss across four ordered plays—Trust, Friction, Wins, and Emotion. Full diagnosis evaluates all four and reports /16 only when each is supportable; targeted review scores one play without a fabricated total. Recurring products may need return and advocacy; finite or infrequent services may succeed through completion, handoff, and exit. Triggers on growth, retention, activation, onboarding, conversion, churn, drop-off, first impression, time to value, empty state, upgrade prompt, referral, advocacy, "why do users leave", "nobody comes back", or "they sign up but never return". Not for screen structure (Focal), route mechanics (Compass), expressive treatment (Soul), paid channels, campaign copy, analytics instrumentation, or research protocols.
+description: "Diagnose conversion, activation, retention or value delivery. Assess trust, activation, value realization and the relationship. Use for drop-off, onboarding, upgrades, commitment timing, handoffs, re-entry and quality of completion."
 license: MIT
-argument-hint: "[build | diagnose] <product, stage, or symptom>"
+argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 ---
 
 # Flywheel
 
+<!-- BEGIN SHARED: consult -->
+**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+
+**Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
+
+**Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
+<!-- END SHARED: consult -->
+
+**Formal audits.** Use the device and evidence rules in [the review guide](reference/review.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+
+**Quick decision.** Name the intended outcome, the observed symptom, a rival explanation and a check that distinguishes them. For conversion include the eligible group, time window, downstream quality and a guardrail. For a consult, stop here. Full builds and reviews follow below.
+
 **Earn the next valuable step.**
 
-A product's journey is usually drawn as a funnel—attention narrowing to trust, to activation, to value, to payment. For a recurring product, people who return and bring others can feed the top again. For a finite or infrequent service, the intended success may be a completed task, safe handoff, and clean exit. Start with that product-specific outcome before assuming the chain should close. The useful question is whether the relationship stores value for the next step the product actually promises.
+## Diagnose the loss
 
-That changes what design is for. A funnel asks how to lose fewer people on the way down. A wheel asks how much energy the system stores, and whether the next intended step is easier, safer, or more valuable. For a one-off service, completion and exit can be the correct endpoint rather than a failed first turn.
+The four plays are **Trust**, **Activation**, **Value Realization** and **Relationship**. Accept older requests for Friction, Wins and Emotion as aliases for the last three, respectively. Use the current labels in the report. Reassess old examples under the current rubric before comparing scores.
 
-A real flywheel is hardest to start, stores useful value between pushes, and loses momentum when friction or forgettability outweighs what it gives back. That metaphor is a diagnostic tool, not a requirement that every product create recurring use.
+Name the audience, first useful outcome, cadence and intended success first. A recurring tool may support return. A one-off or infrequent service can succeed through completion, a safe handoff and exit. In a shared workflow separate the buyer's conversion from what the daily user receives. Use a working definition when necessary and label unknowns.
 
-**The four plays are the four parts of the wheel**, and they run in this order:
+Scan Trust, Activation, Value Realization and Relationship for a full diagnosis. A targeted request examines one play. Treat each symptom as a starting point. Locate the earliest supported loss, then prioritize repairs separately.
 
-| Play | The part | The question |
-|---|---|---|
-| **1. Trust** | the first push | Is this relevant, credible, and worth continuing? |
-| **2. Friction** | drag on the bearing | Can I reach value without getting lost or exposed? |
-| **3. Wins** | the power stroke | Did this improve my situation, and what now? |
-| **4. Emotion** | the mass | How did that feel, and do I prefer it? |
+| Observed behavior | Plausible alternatives | Discriminating check |
+| --- | --- | --- |
+| Leaves without another click | Question answered, wrong audience, slow load, unclear promise | Check the entry intent and whether they can give the answer they came for. |
+| Starts but stops before value | Missing prerequisite, reluctance to share data, blocked input, competing task | Observe the last successful action and compare completion after recovery for similar users. |
+| Receives a result without continuing | Goal met, result missed, unsuitable follow-up | Check understanding, actual use of the result and whether any next action is needed. |
+| Returns less frequently | Need ended, cadence changed, context lost, better alternative | Compare similar users with a continuing need and inspect re-entry. |
 
-The order is not a preference. Emotional polish cannot rescue a product that feels untrustworthy, and a perfectly timed referral prompt cannot rescue a product nobody reached value in. **You cannot add mass to a wheel that never started turning.**
+Separate the observation, a proposed mechanism and a credible rival. Use a check whose results distinguish them. Do not infer motivation from an exit or call a missing event a loss without checking measurement coverage. Report `No leak observed` if the intended outcome is met with no supported loss, or `undetermined` when the evidence cannot tell. An artifact can expose a concrete barrier without establishing its prevalence or effect on conversion.
 
----
+**Choose what to repair.** P0 first, then severity, consequences, reach, recoverability and confidence. Consider dependencies, effort and reversibility among comparable benefits. Prefer earlier stages for genuine dependencies or a tie. A minor Trust issue cannot displace a serious delivery failure. If consequential evidence is missing, give a provisional ordering and the fastest check.
 
-## When to use
+**Define conversion quality.** For conversion work name eligible users or attempts, the event counted once, observation window, baseline and meaningful downstream result using the same starting group. Specify how to handle retries, duplicate events and outcomes whose window has not elapsed. Compare similar segments by intent or source and check time distributions where relevant. Give a guardrail such as recovery, informed refusal, qualification or support load and a condition that would reverse the recommendation. Unknown numbers stay unknown. Observational differences alone do not identify a cause.
 
-Flywheel is for **what attention becomes**—turning arrival into trust, trust into activation, activation into value, and value into the next intended outcome. In recurring products that includes return, preference, and useful advocacy; in finite or infrequent services it may end with completion, handoff, and exit. Onboarding, empty states, success states, asks, re-entry, and win visibility are in scope only when the intended outcome calls for them.
-
-It is **not** for screen structure (use [Focal](../focal)), multi-screen route clarity (use [Compass](../compass)), expressive treatment (use [Soul](../soul)), paid channels or campaign copy, analytics instrumentation, research protocols, or experiment statistics. Flywheel decides which relationship stage is leaking, why, and what to change; the design system owns execution.
-
-**Flywheel cannot manufacture product-market fit.** It prevents a valuable product from hiding its value behind uncertainty, effort, silence, or forgettability. If the product does not solve a real problem, every play below will make a well-designed thing nobody wants.
-
----
-
-## Diagnose first—which play do you need?
-
-A **full relationship diagnosis evaluates all four plays**, because the earliest leak can sit upstream of the symptom. It scores supported plays and reports `/16` only when all four are evaluable, while selecting one stage to fix first when a leak is evidenced. A **targeted stage review or build runs one play deeply** and never invents a `/16` total. Walk this tree top to bottom and take the first evidenced match; if the intended outcome is met and no supported loss appears, report `No leak observed` with a validation check.
-
-```
-Where does the product lose value?
-├── They arrive and leave without engaging ............... TRUST
-│     the wheel never starts
-├── They engage but never reach first value ............. FRICTION
-│     drag steals the push
-├── They reach value but do not recognize or complete the intended next outcome ... WINS
-│     the power stroke lands and nothing useful is stored
-└── In a recurring relationship, they return for a while, then drift away ......... EMOTION
-      the wheel has no useful mass
-```
-
-**Name first value, cadence, and success before you walk the tree.** Branches 2 and 3 are separated by first value, while downstream judgments depend on whether the product expects return, infrequent use, or completed exit. Use the strictest evidence-backed value event, then record cadence—finite, one-off, infrequent, recurring, or unknown—and its success outcome. A finite service may succeed by completing and exiting; absent return, conversion, engagement, or sharing is not a defect unless evidence establishes that outcome. State the definitions used. Missing internal terminology is context to align, not an automatic UX score penalty.
-
-**If two stages both leak, take the earliest among non-critical improvements.** Loss compounds downstream: a fix at Wins is wasted on people who never got past Friction. A P0 at any stage overrides that investment order for immediate stop or repair; once the critical condition is removed, resume from the earliest remaining leak.
-
-### Diagnosing with data, and without it
-
-**With data**, locate drop-off relative to the intended outcome: stage conversion for recurring products, or completion, handoff, and safe exit for finite or infrequent services. Prefer shared-start cohorts and distributions over aggregate averages; a median time-to-value can hide a stuck tail.
-
-**Without data**, diagnose from the artifact using the play's checks. Label the finding as diagnosed, name the measurement that would confirm it, and never present a heuristic as measured. Both output templates provide a slot for this.
-
-**Pick one confirming metric by what would change the verdict.** Compare completion of the blamed step with the intended outcome—return or conversion for recurring relationships, completion, handoff, or safe exit for finite or infrequent services. Observational cohorts show association, not causation; use an experiment or added evidence before claiming the step caused the outcome.
+Example with hypothetical cohorts of 1,000 eligible starters each over equal windows: submissions rise from 200 to 350 while qualified requests fall from 150 to 120. Submission rate rose from 20% to 35%, but qualified requests per starter fell from 15% to 12%. If the latter is the goal, investigate qualification criteria, audience mix and incomplete follow-up before recommending expansion. Check separately whether the requested service helped recipients.
 
 ### Two modifiers
 
@@ -85,24 +63,24 @@ The user is deciding whether this is relevant, credible, and worth continuing. C
 
 Craft is not a substitute for truth. Its job is to make the product's real quality legible.
 
-### 2. Friction—drag on the bearing
+### 2. Activation — reaching first value
 *Read [reference/friction.md](reference/friction.md).*
 
 The goal is **useful momentum**, not zero friction. Remove accidental drag, reduce or explain cognitive drag, automate safe procedural work, move commitment after value, and keep **protective and productive friction**. Removing a safeguard transfers cost to the user.
 
 Define first value before redesigning onboarding: activation is experiencing value, not completing setup.
 
-### 3. Wins—the power stroke
+### 3. Value Realization — recognizing the result
 *Read [reference/wins.md](reference/wins.md).*
 
 Find the moments the user's situation measurably improves, make them visible, match feedback to magnitude, and place every ask *after* the value it extends.
 
 An ask before value converts momentum into resistance.
 
-### 4. Emotion—the mass
+### 4. Relationship — continued value or a confident exit
 *Read [reference/emotion.md](reference/emotion.md).*
 
-For recurring products, Emotion makes return easier or more valuable; for finite services, it can make completion, handoff, and exit feel controlled. Name the state and success behavior—confidence, control, momentum, or mastery—and test it. Restore context on re-entry only when re-entry is intended.
+For recurring products, assess whether returning is easier or more valuable. For finite services, assess confidence, control, handoff and exit. Name the state and success behavior—confidence, control, momentum, or mastery—and test it. Restore context on re-entry only when re-entry is intended.
 
 Flywheel owns relationship value and intended return, preference, or advocacy; Soul owns expressive treatment. Quiet continuity can create mass, while a finite service can earn trust through a complete, controlled ending without creating a habit.
 
@@ -110,12 +88,14 @@ Flywheel owns relationship value and intended return, preference, or advocacy; S
 
 ## Routing
 
+For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
+
 **Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](../product-judgement/SKILL.md) loads this Skill for a cross-scale audit, take this paragraph and skip the rest of this section. Treat the pass as `diagnose` over the evidence Product Judgement supplies: never ask a framing question and never stall—write `not shown` and name the fastest validating check instead. Never hand a cross-scale request back to Product Judgement, and send a sibling-owned finding to its **Handoffs** section rather than invoking that Skill. Run the whole contract in [reference/review.md](reference/review.md)—every gate, score, rationale, band, ceiling, severity, and locator—but do not print the locked template, do not read [reference/examples.md](reference/examples.md), and do not apply this Skill's **Voice**, opening-line, or re-run instructions: Product Judgement owns the emitted response, and prints this template only when the user asks for the detailed passes. When its wrapper has no slot for something this contract produces, hand that to Product Judgement in working notes—never append a line after its output. Run the full four-play diagnosis; read an individual play's reference file only when a next-point change cannot be grounded without it.
 
 - **No argument** → explain the wheel and the four plays briefly, then ask: diagnosing an existing product, or designing a relationship stage?
 - **A whole-app or cross-scale audit request** → hand off to [Product Judgement](../product-judgement/SKILL.md), which runs Flywheel with Focal, Compass, and Soul and reconciles the results.
 - **`diagnose` / `audit` / `review` of the product or relationship** → load and follow [reference/review.md](reference/review.md). A full diagnosis evaluates all four plays, scores every supported play 0–4, reports `/16` only when all four are evaluable, and selects the earliest evidenced leak. A request explicitly limited to one stage uses the same rubric but reports that play `/4` with no fabricated `/16` total. Both modes require evidence-based rationales, P0–P3 issues, and exact **Screen · Flow · State · Lifecycle** locators.
-- **`build` (a relationship stage to design)** → name first value, intended cadence, and success outcome; walk the diagnosis tree to confirm which stage; then read that play's reference and [reference/build.md](reference/build.md). That order is fixed: the tree cannot be walked before first value and the intended endpoint are named.
+- **`build` (a relationship stage to design)** → name first value, intended cadence, and success outcome; compare explanations to identify the relevant stage; then read that play's reference and [reference/build.md](reference/build.md). That order is fixed: define first value and the intended endpoint before selecting a stage.
 - **A question about one play** → read that play's reference file.
 
 Before emitting either output, read [reference/examples.md](reference/examples.md). It is the calibration for length, tone, and how the locked templates look when filled well. The orchestrated pass skips that read as stated above.

@@ -4,12 +4,13 @@ These examples calibrate the native review and build shapes. The review demonstr
 
 ## Example 1 — Review: a task list with an unseen re entry seam
 
-**Input:** A municipal license renewal service shows a start page, a task hub, and one task detail screen. The hub lists “Applicant details,” “Supporting evidence,” and “Review and submit”; the first task is marked Completed and the other tasks Incomplete. The description says users may choose their task order and return to the hub after each task. No frame or test shows Back, refresh, Save and return, expiry, permission changes, re entry, validation, or final submission.
+**Input:** Mobile · 390 × 844 · touch layout · selected frames. A municipal license renewal service shows a start page, a task hub, and one task detail screen. The hub lists “Applicant details,” “Supporting evidence,” and “Review and submit”; the first task is marked Completed and the other tasks Incomplete. The description says users may choose their task order and return to the hub after each task. No frame or test shows Back, refresh, Save and return, expiry, permission changes, re entry, validation, or final submission.
 
 **Compass's output:**
 
 ```text
 **Verdict:** N/E · the final outcome and re entry seam are not shown
+**Environment:** Mobile · 390 × 844 · touch layout · selected frames. Preferences unverified. Desktop N/E. Check the same task there.
 
 **Flow:** Municipal license renewal · type: task-list · audience: mixed
 **Outcome / anchor:** submitted renewal application
@@ -21,12 +22,14 @@ These examples calibrate the native review and build shapes. The review demonstr
 **Basis:** walked from a description and selected frames · confirm with: complete two tasks in different orders, leave and re-enter, then review and submit
 **Blocker:** None observed. The final submission and re-entry behavior are not shown.
 
+**Effort:** Task choice avoids forced sequencing. Input switching, waits, recovery and assistive technology completion remain untested.
+
 ## Scorecard
-| Discipline | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Orientation | 3/4 | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | Walk final review and submit plus error and permission states; change only what that evidence warrants. |
-| Path Economy | 3/4 | The service lets users choose task order and return to the hub, so it avoids an arbitrary linear funnel; the unseen task dependencies and final route prevent an exemplary judgment. | Confirm task dependencies and final review hops before proposing a cut. |
-| Continuity | N/E—insufficient evidence | The selected frames expose no Back, Save and return, refresh, expiry, permission, or re-entry seam, so this rubric cannot be judged without turning unknown behavior into a defect. | N/E—walk Save and return, expiry, permission, revalidation, and re-entry before proposing a change. |
+| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Orientation | 3/4 | Moderate | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | Walk final review and submit plus error and permission states; change only what that evidence warrants. |
+| Path Economy | 3/4 | Moderate | The service lets users choose task order and return to the hub, so it avoids an arbitrary linear funnel; the unseen task dependencies and final route prevent an exemplary judgment. | Confirm task dependencies and final review hops before proposing a cut. |
+| Continuity | N/E—insufficient evidence | Unknown | The selected frames expose no Back, Save and return, refresh, expiry, permission, or re-entry seam, so this rubric cannot be judged without turning unknown behavior into a defect. | N/E—walk Save and return, expiry, permission, revalidation, and re-entry before proposing a change. |
 
 ## Issues (most severe first)
 None above P3.
@@ -87,3 +90,18 @@ The missing variants do not erase the supported Orientation and Path Economy fin
 ```
 
 The task list remains finite without pretending that users follow one sequence. Its Save and return behavior is specified with safety, permission, expiry, revalidation, and recovery conditions; the W3C redundant-entry guidance is not used as a claim that every service must persist across sessions.
+
+## Example 3 — Same outcome, divergent device results
+
+A fictional before-and-after review follows a returning member through the same form on both versions. On desktop (1440 × 900, keyboard and pointer) and a physical phone (390 × 844, touch and soft keyboard), testers exercised corrections, submission and return with default preferences. Screen reader use was not tested.
+
+**Verdict.** Never Lost passes for both paths. Keep saved values and repair the new mobile detour. Release coverage is provisional pending the supported screen reader path.
+
+| Dimension | Desktop before → after | Mobile before → after | Evidence and next check |
+| --- | --- | --- | --- |
+| Orientation | 3 → 3 | 3 → 3 | Strong. Steps, retreat and completion remain clear in both runs. Preserve them. |
+| Path Economy | 2 → 3 | 3 → 2 | Strong. Saved details remove avoidable typing on desktop. A mobile layout change now requires dismissing the keyboard before Continue is visible. Retest with the keyboard open. |
+| Continuity | 3 → 3 | 3 → 3 | Strong. Entries survive Back, validation and a safe retry. Keep the same protections. |
+| Total | 8 → 9 / 12, Solid | 9 → 8 / 12, Solid | No further cap. The common band masks opposing changes. |
+
+**P2 · Mobile only · Strong.** Member details · application → review · keyboard open · repeat submission. Continue is obscured on the phone. The matched desktop path remains reachable. Keep the action accessible during editing and verify that no field is covered. Measured conversion impact remains unknown.

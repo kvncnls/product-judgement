@@ -18,8 +18,13 @@ import zipfile
 from pathlib import Path
 
 
+if __package__:
+    from .skill_catalog import SKILLS
+else:
+    from skill_catalog import SKILLS
+
+
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ["focal", "compass", "flywheel", "soul", "product-judgement"]
 
 # https://agentskills.io/specification — the complete allowed set.
 SPEC_KEYS = ["name", "description", "license", "compatibility", "metadata", "allowed-tools"]
@@ -41,7 +46,7 @@ def parser() -> argparse.ArgumentParser:
     )
     result.add_argument("--out", default=str(ROOT / "dist"), metavar="DIR", help="Output directory (default: dist/)")
     result.add_argument("--skill", action="append", default=[], metavar="NAME", help="Package only this Skill; repeatable")
-    result.add_argument("--no-combined", action="store_true", help="Skip the all-five package")
+    result.add_argument("--no-combined", action="store_true", help="Skip the combined package")
     result.add_argument("--check", action="store_true", help="Report what would be stripped; write nothing")
     return result
 

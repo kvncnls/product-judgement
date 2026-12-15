@@ -66,6 +66,10 @@ Every standalone build returns this structure in this order. Fill the slots and 
 | Repeated use | <Applicable; N/A—reason; Not shown—check> | <...>
 | Reduced motion / low-motion | <Applicable; N/A—reason; Not shown—check> | <...>
 
+## Alternatives
+- <simplest useful treatment and, when the choice is uncertain, a different mechanism for the same moment>
+- Compare: <what stays constant, what a user should understand or do, and the observation that would change the pick>
+
 ## The rungs
 - **Expected:** <the floor—the obvious version, fully functional, shippable as-is>
 - **Elevated:** <the same moment with more craft, or `unavailable at this beat's ceiling` with the reason>
@@ -87,4 +91,4 @@ Every standalone build returns this structure in this order. Fill the slots and 
 - [ ] Honest without motion and without sound
 ```
 
-The pick between rungs belongs to the caller. The Target records the result of the sort; it does not force the caller to ship Net-New. A checked gate is not a score. If a gate is inapplicable, include its `N/A` reason in the output; if evidence is missing, include the check instead of claiming that the proposal passes or fails.
+Recommend a direction and its tradeoff. The final pick between rungs belongs to the caller. The Target records the result of the sort; it does not force the caller to ship Net-New. A checked gate is not a score. If a gate is inapplicable, include its `N/A` reason in the output; if evidence is missing, include the check instead of claiming that the proposal passes or fails.

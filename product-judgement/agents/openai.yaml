@@ -1,4 +1,4 @@
 interface:
   display_name: "Product Judgement"
-  short_description: "Audit the app across four experience scales"
-  default_prompt: "Audit this app with Product Judgement across screen, journey, relationship, and memory."
+  short_description: "Design, compare or audit product experiences"
+  default_prompt: "Use $product-judgement to weigh the main tradeoff in this experience and recommend what to do first."

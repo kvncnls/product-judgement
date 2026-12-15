@@ -1,13 +1,26 @@
 # Product Judgement
 
-Skills for making better product decisions across the screen, the journey, the relationship, and the memory. The four foundational Skills—Focal, Compass, Flywheel, and Soul—each own a scale; Product Judgement combines them for holistic audits. The Skills are Markdown folders with no runtime build step or dependencies. Each also ships as a generated single-file bundle, so they work in Claude Code, Codex, ChatGPT, Cursor, and anything else that reads Markdown.
+Six skills for deciding what to build, exploring alternatives and improving existing products. Start with [Crux](./crux) for a new idea, [Product Judgement](./product-judgement) for a decision that spans several areas, or a focused reviewer below. Each folder works with no runtime build step. The combined bundle includes all six.
 
-The umbrella is **coherence**: focused within a screen, navigable across a journey, valuable across the relationship, memorable after the experience, and trustworthy throughout.
+| Ask | Example |
+| --- | --- |
+| Consult | “Should the receipt show another action? Keep this brief.” |
+| Challenge | “Use Crux to interview me about demand for a new dashboard.” |
+| Design | “Design the smallest flow that lets a teammate check a shared report.” |
+| Explore | “Compare the current flow, a direct link and an export. What would change the decision?” |
+| Audit | “Review the experience from first visit through a failed submission and retry.” |
+
+Use a quick consultation during implementation. Formal audits use four scorecards per evaluated device. An interview starts only on explicit request.
 
 ## Quick install
 
-One command, any agent. It asks where to install, which tools to set up, and
-which Skills you want:
+For all six skills from this checkout, run `./scripts/install.sh`. For the default branch, select the skills by name with the [Skills CLI](https://skills.sh/docs/cli).
+
+```sh
+npx skills@latest add kvncnls/product-judgement --skill crux product-judgement focal compass flywheel soul
+```
+
+Published installers and tagged archives include the skills present in that release. The interactive installer lets you choose the tools, skills and installation location.
 
 ```bash
 npx product-judgement
@@ -59,33 +72,31 @@ These Skills put product judgement back in the loop. They encode principles, dec
 
 They complement design systems: design systems standardize how decisions are rendered; these Skills help decide which decisions should be made.
 
-The four foundational Skills each own one scale: Focal sharpens the screen, Compass connects the journey, Flywheel strengthens the relationship, and Soul authors what gets remembered. They stay narrow so they can be combined when a problem crosses scales. **Product Judgement** is the holistic audit that runs all four, keeps their boundaries clear, and turns their findings into one prioritized sequence; it is not a fifth scale or an all-purpose product design system.
+Crux asks whether a change is warranted. Focal sharpens decisions, Compass checks effort and recovery, Flywheel assesses real outcomes, and Soul examines craft. Product Judgement can combine those perspectives into a proposal, compare alternatives or reconcile a formal audit.
 
-## What this repo is not
+## Scope
 
-This is not a design-system analyzer, component library, token validator, visual-regression suite, renderer, prototyping tool, animation library, or implementation framework. It produces product-design judgement, audits, and fixed specifications—not production UI or animation code. Soul can identify where motion or expressive treatment earns its place; other tools implement it.
-
-It is not context-free product wisdom. Because these Skills make product-design decisions, they work best with the context behind the decision: business goals, user intent, audience, constraints, stakes, the existing journey, and the evidence available. The more relevant context you provide, the more specific and useful the output; without it, the result is a hypothesis to validate, not a substitute for product knowledge.
-
-It is not user research, analytics, experimentation, marketing, or product strategy. It can form hypotheses, locate leaks, and name a confirming test or metric, but it does not collect evidence, prove causality, buy attention, set roadmaps, or manufacture product-market fit. It is not a whole-app sitemap or all-purpose UX system, and it does not replace design-system, accessibility, security, legal, or safety reviews.
+These skills propose product decisions and validation steps. They distinguish assumptions from observation and measured outcomes. Bring real examples, constraints and evidence when available. An implementation workflow can consume the recommendations, and a later review can compare results with the original goal. A score alone cannot establish demand, accessibility compliance or conversion lift.
 
 ## Skills
 
 | Skill | What it does | Reach for it when |
 |-------|--------------|------------------|
-| [**product-judgement**](./product-judgement) | Holistic audit. Runs all 4 Skills below against a shared evidence map, then reconciles their findings into one prioritized fix sequence. | The decisions span two or more scales, even within one flow, or related findings need a shared fix order. |
+| [**product-judgement**](./product-judgement) | Routes consultations, coordinates designs and comparisons, and reconciles four UX reviews. | Several decisions interact or you need one order of work. |
+| [**crux**](./crux) | Identifies the user, alternative, reason to switch, riskiest assumption and smallest credible test. | A feature request, new product or pivot needs a decision before investment. |
 | [**focal**](./focal) | One screen, one clear intent. Declutters and structures app/dashboard screens through three disciplines—Information Architecture, Progressive Disclosure, and Visual Hierarchy. Its action model adapts to task, hub, and exploration screens. | A screen feels crowded, unclear, or unable to make its organizing intent and action model legible. Use it to decide what belongs, what waits, and what wins attention. |
 | [**compass**](./compass) | Never lost. Guides multi-screen flows and navigation through three disciplines—Orientation, Path Economy, and Continuity. Build new flows or review existing ones. Pairs with Focal (single screens). | A task spans screens and users may be lost, facing too many steps, dead ends, retreat that resets or loses context, missing progress in a bounded flow, or lost state. |
-| [**flywheel**](./flywheel) | Earn the next valuable step. Establishes the product's intended cadence and success outcome, then examines Trust, Friction, Wins, and Emotion. Diagnose where value is leaking, or design the stage that supports the relationship. | People struggle to trust, reach value, recognize value, or take the intended next step. Success can mean return or advocacy, or safe completion, handoff, and exit for a finite service. |
+| [**flywheel**](./flywheel) | Earn the next valuable step. Establishes the product's intended cadence and success outcome, then examines Trust, Activation, Value Realization, and Relationship. Diagnose where value is leaking, or design the stage that supports the relationship. | People struggle to trust, reach value, recognize value, or take the intended next step. Success can mean return or advocacy, or safe completion, handoff, and exit for a finite service. |
 | [**soul**](./soul) | Never boring. Delight, placed: sorts every beat of the happy path into three tiers—Expected stays functional, Elevated adds craft to the small things, and up to three Net-New moments may be rebuilt entirely. Zero Net-New moments is valid when restraint is the better decision. | The happy path works but feels generic, forgettable, or over-designed. Use it to decide which moments stay conventional, gain craft, or become memorable—including where motion earns its place. |
 
 ## What each Skill returns
 
-The four foundational Skills have two output modes. **Build** proposes a new design as a fixed specification with an unscored gate checklist. **Audit-style modes**—review, diagnose, or search—evaluate an existing artifact with scores for supported dimensions, prioritized findings, and a local methodology verdict. Unsupported dimensions are marked `N/E`. Product Judgement is audit-only: it preserves the four native scorecards and adds cross-scale prioritization without inventing a fifth score.
+Use **Consult** for a short recommendation. Each of the four UX reviewers also supports **Build** for a proposal with unscored checks and **Audit** for an evidence-based review. Crux stays unscored throughout.
 
 | Skill | Build output | Audit-style output | Local conclusion |
 |---|---|---|---|
-| [**Product Judgement**](./product-judgement) | — | **Holistic audit**—four native scorecards with evidence-backed component rationales, shared coverage, deduplicated cross-scale findings, and a prioritized list of changes with Screen · Flow · State · Lifecycle locators | Are the four scales coherent, and what should be fixed first? |
+| [**Crux**](./crux) | Decision brief or opt-in interview | Unscored assumptions and next test | What deserves investment? |
+| [**Product Judgement**](./product-judgement) | Integrated design or comparison | **Holistic audit**—four native scorecards with evidence-backed component rationales, shared coverage, deduplicated cross-scale findings, and a prioritized list of changes with Screen · Flow · State · Lifecycle locators | Are the four scales coherent, and what should be fixed first? |
 | [**Focal**](./focal) | **Screen Spec**—organizing intent, action model, information, disclosure, hierarchy, states, and gates | **Screen review**—three-discipline `/12` scorecard with per-discipline rationales, issues, up to three top moves, and structural/executional next steps, all located by Screen · Flow · State · Lifecycle | Does the screen satisfy **One Screen, One Clear Intent**? |
 | [**Compass**](./compass) | **Flow Spec**—finite outcome or open-ended anchor, steps, cuts, orientation, continuity, and gates | **Flow review**—three-discipline `/12` scorecard with per-discipline rationales, issues, up to three top moves, and structural/executional next steps, all located by Screen · Flow · State · Lifecycle | Is the user **Never Lost**? |
 | [**Flywheel**](./flywheel) | **Stage Spec**—first value, cadence, success outcome, relationship leak, design, applicable states and exits, friction kept, ask placement or refusal, and gates | **Diagnosis**—a full four-play scan with `/16` only when every play is evaluable, or one targeted `/4` stage review, with rationales, issues, the earliest evidenced relationship stage to fix, and what follows, all located by Screen · Flow · State · Lifecycle | Where does progress toward the intended outcome break down, if an evidenced leak exists? |
@@ -94,6 +105,25 @@ The four foundational Skills have two output modes. **Build** proposes a new des
 For Flywheel, a **leak** is an evidenced loss of progress toward the intended outcome: people may leave before reaching value, fail to recognize value, or stop returning when recurring use serves their goal. Judge this against the product's cadence. A finite or infrequent service can succeed through safe completion, handoff, and exit; lack of return alone is not a leak.
 
 ## Shared audit contract
+
+### Desktop and mobile are separate assessments
+
+Lead with the decision and its evidence. Show one set of dimensions per device, then any valid totals. Never blend devices or add the four skills together. Include tablet when relevant. Respect a single-device brief. A desktop screenshot can establish layout at the shown size while mobile remains unverified.
+
+Report **quality** (0–4 or N/E), **evidence strength** (Strong, Moderate, Weak or Unknown) and **severity** (P0–P3 for issues) independently. A serious, repeatable keyboard trap has strong evidence even when the number of people affected is unknown. Record viewport, input, preferences, source and gaps. A physically tested phone, an emulated viewport and a static frame support different claims.
+
+Label findings Desktop only, Mobile only, Shared or Unverified. Use “Desktop observed · Mobile unverified” until equivalent testing establishes exclusivity. Document shared causes once with consequences per device. A P0 on any supported path blocks release. A P1 also requires repair before release. Missing critical coverage makes a positive decision provisional.
+
+#### Example of a matched Compass review
+
+These are hypothetical checks of the same form before and after one revision. Orientation and Continuity remain at 3 on both devices. The revisions differ in Path Economy.
+
+| Environment | Path Economy | Observation | Evidence | Priority | Secondary total |
+| --- | --- | --- | --- | --- | --- |
+| Desktop, keyboard, 1440 × 900 | 2 → 3 | Saved values remove repeated entry. | Strong | Resolved | 8 → 9 / 12 |
+| Mobile, touch, 390 × 844 | 3 → 2 | The keyboard covers Continue until manually dismissed. | Strong | P2 | 9 → 8 / 12 |
+
+Keep the desktop gain and repair the mobile regression. The next mobile check is completion with the keyboard open. A gap between devices alone cannot establish change over time. Compare matching tasks, cohorts, versions of the rubric and evidence conditions within each device. Measure actual conversion separately.
 
 Build outputs are proposals, so their gates remain unscored. Mark a gate pass, fail, or N/A with a reason; identify the states that apply to the proposed interaction. Audit-style outputs evaluate something that already exists, so every evaluated local dimension receives an integer score from `0–4`:
 
@@ -118,7 +148,7 @@ When all required dimensions are evaluable, the scorecard keeps each foundationa
 | **Solid** | `≥ 2.5` and `< 3.5` | `8–10` | `10–13` |
 | **Excellent** | `≥ 3.5` | `11–12` | `14–16` |
 
-For complete scorecards, the weakest dimension then caps the overall quality band: a lowest score of `0` caps it at **Broken**, `1` at **Significant rework**, `2` at **Solid**, and `3–4` adds no ceiling. This prevents a high total from hiding one failed dimension.
+For complete scorecards, the weakest dimension then caps the overall quality band: a lowest score of `0` caps it at **Broken**, `1` at **Significant rework**, `2` at **Solid**, and `3–4` adds no ceiling. A consequential comprehension failure also caps Focal at Solid. For example, a total of 8/12 from (4, 4, 0) is Broken, (4, 3, 1) requires Significant rework and (3, 3, 2) is Solid. Calculate bands before rounding the displayed average.
 
 `N/E` means **not evaluated**, not zero. Any dimension whose rubric cannot be supported by the available evidence uses `N/E—insufficient evidence`. A missing variant does not automatically invalidate an otherwise supported dimension. Targeted reviews may mark other plays `N/E—outside targeted scope`; a scale whose Skill is not installed alongside Product Judgement uses `N/E—Skill not installed`. When any required dimension is unevaluable, report supported findings and the evidence check, but no native total, average, common band, or weakest-dimension ceiling. Do not turn unknown behavior into a defect or an implementation recommendation.
 
@@ -135,7 +165,9 @@ Do not award credit for behavior the artifact does not expose, and do not turn a
 
 `Focal 7/12` is therefore incomplete. A valid result must show something like: `Information Architecture 2/4`—the screen groups the core content but leaves two independent jobs resident, so the user still sorts competing outcomes; split or demote one job to reach 3. `Progressive Disclosure 2/4`—the primary facts are visible but secondary history loads at full depth; cap the default and defer the rest to reach 3. `Visual Hierarchy 3/4`—the rendered screen gives the primary action clear emphasis and keeps supporting content legible, so the next action is easy to identify; this is dependable hierarchy, with no unusually effective quality evidenced to justify 4; next-point change: `None justified by the evidence`. Then report **7/12 · 2.3/4 · Significant rework**.
 
-Five concepts remain separate in every audit:
+Six concepts remain separate in every audit.
+
+- **Evidence strength** describes how directly the source supports the specific claim. Weak or missing support for an essential criterion calls for a check before assigning points.
 
 - **Dimension score**—quality within one Skill-specific discipline, play, or gate.
 - **Overall quality band**—the lower of the average-derived band and weakest-dimension ceiling.
@@ -163,6 +195,16 @@ Every audit also states its evidence **Basis** and the fastest test, behavior, o
 Designers and developers can use these Skills from a codebase, Figma, Paper, a clickable prototype, screenshots, or a product description. Point the LLM at the artifact and name the scale you want it to inspect.
 
 The slash-command examples below use **Claude Code folder installs**. With the Claude Code plugin, prefix the Skill name with `product-judgement:`, for example `/product-judgement:focal` or `/product-judgement:product-judgement`. In other agents, ask for the Skill by name or use the agent's own picker or invocation syntax.
+
+### Before there is a design
+
+```text
+/crux Should we build a dashboard for these support requests?
+/crux challenge me about the reasons teams would switch
+/product-judgement explore three ways to reduce the wait before first value
+/product-judgement design the smallest credible trial, preserving consent and recovery
+/product-judgement consult on the tradeoff between steps and typing
+```
 
 ### From Figma or Paper
 
@@ -240,7 +282,7 @@ codex plugin marketplace add kvncnls/product-judgement
 codex plugin add product-judgement@product-judgement
 ```
 
-In Claude Code, the equivalent session commands are `/plugin marketplace add kvncnls/product-judgement` and `/plugin install`. Confirm that the plugin lists all five Skills.
+In Claude Code, the equivalent session commands are `/plugin marketplace add kvncnls/product-judgement` and `/plugin install`. Confirm that the plugin lists all six Skills.
 
 ### Cursor manual install
 
@@ -271,11 +313,11 @@ Claude.ai takes a Skill as a `.zip` whose root is the Skill folder. Follow the [
 
 The published `v1.0.0` ZIPs predate the frontmatter compatibility fix. Do not use those archives for uploads. A newer release must pass the archive checks before replacing this source-build recommendation.
 
-Enable **Code execution and file creation** in Settings → Capabilities, then upload the `.zip` under Settings → Capabilities → Skills. Repeat for each Skill you want. A holistic `/product-judgement` audit needs all five, because the orchestration Skill calls the four local methodologies.
+Enable **Code execution and file creation** in Settings → Capabilities, then upload the `.zip` under Settings → Capabilities → Skills. Repeat for each Skill you want. A holistic `/product-judgement` audit uses Product Judgement and its four UX reviewers. Add Crux for discovery.
 
 ### ChatGPT, custom GPTs, and other single-file environments
 
-Some tools accept only one Markdown file. [`bundles/all.md`](./bundles/all.md) is the whole collection—all five Skills, generated from the same sources—in one file, which is what a holistic audit needs:
+Some tools accept only one Markdown file. [`bundles/all.md`](./bundles/all.md) is the whole collection—all six Skills, generated from the same sources—in one file, which is what a holistic audit needs:
 
 ```bash
 cp bundles/all.md ~/Desktop/product-judgement.md
@@ -332,13 +374,17 @@ Run `pnpm dlx skills add kvncnls/product-judgement` to be asked which Skills, ag
 pnpm dlx skills add kvncnls/product-judgement --skill focal -g
 ```
 
-Check for upstream changes with `pnpm dlx skills check`, then update this collection's five globally installed Skills:
+Check for upstream changes with `pnpm dlx skills check`, then update this collection's six globally installed Skills:
 
 ```bash
-pnpm dlx skills update -g product-judgement focal compass flywheel soul
+pnpm dlx skills update -g product-judgement focal compass flywheel soul crux
 ```
 
 Rerun the full `skills add` command when an update reports a failure, when a new Skill is added to the repository, when an agent link is missing, or when an installation predates the CLI lock record. Use `pnpm dlx skills list -g` to inspect what is installed.
+
+## Calibrating scores
+
+The [offline calibration guide](tests/README.md#score-calibration) explains how to compare the same cases across tools and model versions using separate device scores. The example ratings are proposed anchors until a human reviewer validates them.
 
 ## Contributing
 

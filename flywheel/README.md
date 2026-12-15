@@ -1,5 +1,9 @@
 # Flywheel
 
+Report separate desktop and mobile dimensions for Trust, Activation, Value Realization and Relationship. For each device distinguish the user outcome, business outcome and conversion event, then compare downstream quality per eligible starter and check for harm. A one-time service can earn full marks with a confident exit. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
+
+Separate a symptom from its possible causes. Define qualified conversion, a comparison group and a safeguard before recommending a change. For quick advice, request a consultation without a scorecard.
+
 > **Earn the next valuable step.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
@@ -15,26 +19,26 @@ A funnel ends. A recurring product relationship can feed useful return and recom
 | Play | Relationship question | Typical loss |
 |---|---|---|
 | **Trust** | Is this relevant, credible, and worth continuing? | People leave before meaningful engagement. |
-| **Friction** | Can I reach value without avoidable effort, confusion, or exposure? | People engage but do not reach first value. |
-| **Wins** | Did value happen, can I recognize it, and is the intended next step earned? | People reach value but do not recognize it, complete, continue, or convert when that outcome is intended. |
-| **Emotion** | Does the intended next use preserve or compound something I value? | A recurring relationship drifts, or a finite service ends without confidence or control. |
+| **Activation** | Can I reach value without avoidable effort, confusion, or exposure? | People engage but do not reach first value. |
+| **Value Realization** | Did value happen, can I recognize it, and is the intended next step earned? | People reach value but do not recognize it, complete, continue, or convert when that outcome is intended. |
+| **Relationship** | Can I finish with confidence or return with useful context? | A recurring relationship drifts, or a finite service ends without confidence or control. |
 
-The order matters because upstream loss reduces the population that can experience anything downstream. A full diagnosis scans all four plays, identifies the earliest consequential leak, and recommends one stage to fix first when a leak is supported; otherwise it reports the validation needed. “Earliest” governs non-critical investment, not emergency response: a P0 at any stage must be stopped or repaired first.
+Scan upstream to downstream, distinguishing successful exits from lost value. Report the earliest supported loss separately from the highest-priority repair. Prioritize safety and severity, then compare consequences, reach, recovery, confidence, dependencies and cost. Stage order breaks ties.
 
 A **relationship leak** is the first point where momentum materially drops against the intended outcome: before engagement, before first value, after value but before recognition or completion, or after repeat use when repeat use is intended. A finite or infrequent service is not defective merely because users do not return. The audit can identify evidence and association, but it does not prove causality without research or experiment data.
 
-## Flywheel Emotion versus Soul
+## Flywheel Relationship versus Soul
 
-Flywheel’s Emotion play is about substantive relationship behavior: continuity without reconstruction, accumulated value, meaningful preference, and the product’s intended return or completion outcome. [Soul](https://github.com/kvncnls/product-judgement/tree/main/soul) owns authored treatment and memory: which working moments deserve expressive craft and how much. A product can have a strong reason to return with quiet treatment, or a finite service can end with a clear, controlled handoff.
+Flywheel’s Relationship play is about substantive relationship behavior: continuity without reconstruction, accumulated value, meaningful preference, and the product’s intended return or completion outcome. [Soul](https://github.com/kvncnls/product-judgement/tree/main/soul) owns authored treatment and memory: which working moments deserve expressive craft and how much. A product can have a strong reason to return with quiet treatment, or a finite service can end with a clear, controlled handoff.
 
 ## What “build a stage” means
 
 A stage is one relationship transition, not a screen and not the whole lifecycle. Building a stage means designing the product behavior that helps a defined audience move through one play—for example:
 
 - from first encounter to willing engagement through **Trust**;
-- from engagement to first value through **Friction**;
-- from first value to recognized value and an earned next step through **Wins**;
-- from repeat use to continuity, preference, or advocacy through **Emotion**, when recurring use is intended; otherwise, through a confident completion and exit.
+- from engagement to first value through **Activation**;
+- from first value to recognized value and an earned next step through **Value Realization**;
+- from repeat use to continuity, preference, or advocacy through **Relationship**, when recurring use is intended; otherwise, through a confident completion and exit.
 
 The Stage Spec may touch several screens or states. Focal and Compass still own their local structure and path.
 
@@ -69,8 +73,8 @@ A full diagnosis returns:
 
 - **Verdict**—the earliest evidenced relationship leak, `No leak observed`, or the evidence gap that prevents ordering, plus one stage to fix first when needed.
 - **Coverage and Basis**—the exact Screen · Flow · State · Lifecycle reviewed, evidence gaps, and a confirming behavior or metric.
-- **Scorecard**—Trust, Friction, Wins, and Emotion scored `0–4` when supported, for a native total of `/16` only when all four are evaluable.
-- **Issues**—P0–P3 findings ordered by priority first, then by Trust → Friction → Wins → Emotion within each priority, with exact locators and concrete fixes.
+- **Scorecard**—Trust, Activation, Value Realization, and Relationship scored `0–4` when supported, for a native total of `/16` only when all four are evaluable.
+- **Issues**—P0–P3 findings ordered by severity and impact, with stage order breaking remaining ties, with exact locators and concrete fixes.
 - **Fix this first**—one stage, or `None—no leak observed; validate <check>`, with no invented intervention.
 - **Handoffs**—local screen, journey, or authored-treatment work owned by Focal, Compass, or Soul.
 
@@ -125,11 +129,9 @@ flywheel/
 ## Quick reference
 
 ```text
-DIAGNOSE  leave before engagement → Trust · engage, no first value → Friction
-          value occurs, no intended completion/recognition → Wins
-          recurring use then drifts → Emotion · finite service ends well → completion, handoff, or safe exit may be success
-EARLIEST  among non-critical work, fix the earliest evidenced leak first
-P0        stop or repair immediately at any stage; then resume earliest-stage order
+DIAGNOSE  define success, compare rival explanations and identify a distinguishing test
+MEASURE   eligible starters, unique completion, window, baseline, downstream quality and guardrail
+PRIORITY  repair by severity, then impact and feasibility, using stage order for ties
 FRICTION  remove accidental and cognitive drag · keep protective and productive effort
 ASKS      follow relevant value · preserve earned value when declined · disclose tradeoffs
 NEVER     hide cost, permission, risk, or reversibility to increase action

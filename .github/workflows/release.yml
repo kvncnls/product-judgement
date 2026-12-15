@@ -37,6 +37,7 @@ jobs:
           uv run --locked scripts/test_install.py
           uv run --locked scripts/test_packages.py
           uv run --locked scripts/test_tooling.py
+          uv run --locked scripts/test_calibration.py
           uv run --locked scripts/test_eval.py
           uv run --locked scripts/test_eval_cli.py
 
@@ -94,6 +95,6 @@ jobs:
             allows, so they upload to Claude.ai and the Skills API as-is.
 
             - `<skill>.zip` — one Skill, ready to upload to Claude.ai or Claude Desktop.
-            - `product-judgement-all-skills.zip` — all five Skill folders.
-            - `product-judgement-complete-bundle.md` — all five Skills as one Markdown
+            - `product-judgement-all-skills.zip` — all six Skill folders.
+            - `product-judgement-complete-bundle.md` — all six Skills as one Markdown
               file, for a ChatGPT Project, a custom GPT, or a single rules file.

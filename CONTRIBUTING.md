@@ -1,6 +1,6 @@
 # Contributing
 
-Each Skill owns one scale: Focal the screen, Compass the path, Flywheel the relationship, Soul authored memory, and Product Judgement the reconciliation between them. Changes should sharpen those boundaries.
+Crux handles discovery. Focal, Compass, Flywheel and Soul own the four scored UX reviews. Product Judgement routes by intent and reconciles decisions. Keep install and review membership distinct in `scripts/skill_catalog.py`. Changes should sharpen those boundaries.
 
 ## Setup
 
@@ -16,7 +16,7 @@ CI checks Python 3.11 and 3.14 on Linux and macOS. The shell installer continues
 
 ## Updating sources and bundles
 
-Shared evidence rules, score anchors, and severity definitions live in `contracts/` and are copied into each standalone Skill. Edit the canonical fragment, then regenerate its inline copies and the bundles:
+Shared consultation guidance, evidence rules, score anchors, and severity definitions live in `contracts/` and are copied into each standalone Skill. Edit the canonical fragment, then regenerate its inline copies and the bundles:
 
 ```bash
 uv run scripts/sync_contracts.py
@@ -24,6 +24,10 @@ uv run scripts/build_bundles.py
 ```
 
 Build instructions live in mode-specific references so an audit does not need to load a build template. Bundles are generated artifacts; regenerate them in the same commit as any source edit.
+
+## Score calibration
+
+Use the [offline score cases](tests/README.md#score-calibration) for a rubric change. Compare desktop and mobile separately. Preserve the proposed status of the ratings until a human has reviewed them. Record the rubric version in the fixture independently of installer-only changes.
 
 ## Verification
 
@@ -34,6 +38,7 @@ uv run scripts/verify.py
 uv run scripts/test_install.py
 uv run scripts/test_packages.py
 uv run scripts/test_tooling.py
+uv run scripts/test_calibration.py
 uv run scripts/test_eval.py
 uv run scripts/test_eval_cli.py
 ```
@@ -63,14 +68,14 @@ The `description` field is capped at 1024 characters; `scripts/verify.py` enforc
 
 ## Cutting a release
 
-The plugin version appears in four manifests: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.cursor-plugin/plugin.json`, and `.codex-plugin/plugin.json`. Bump all four plugin manifests, rebuild and inspect packages, and review the intended commit before publishing a new tag. Never move an existing release tag. For the prepared 1.1.0 release:
+The plugin version appears in four manifests: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.cursor-plugin/plugin.json`, and `.codex-plugin/plugin.json`. Bump all four plugin manifests and the package version in both package files, rebuild and inspect packages, and review the intended commit before publishing a new tag. Never move an existing release tag. For the prepared 1.2.0 release:
 
 ```bash
 uv run scripts/build_bundles.py
 uv run scripts/verify.py
 uv run scripts/package_skills.py --out dist
 uv run scripts/verify_packages.py --dir dist
-uv run scripts/check_version.py 1.1.0
+uv run scripts/check_version.py 1.2.0
 ```
 
 After reviewed changes are committed and pushed, publishing a new `v*` tag runs the checks, confirms that all four plugin versions match the tag, builds and validates the upload packages and combined bundle, and publishes the release. Verify published asset contents before restoring a download recommendation in [the README](./README.md#claude-desktop-and-claudeai).

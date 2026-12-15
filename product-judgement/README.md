@@ -1,10 +1,14 @@
 # Product Judgement
 
-> **Audit the product as a connected system.**
+Lead with whether to build, readiness to ship and what to improve first. Show separate desktop and mobile scorecards, tagging device-specific and shared findings. Keep totals secondary. A critical failure for any supported input blocks a positive release recommendation. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
+
+> **Choose what to build, compare alternatives and audit the result.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Product Judgement is the holistic audit for the four foundational Skills in this collection:
+Use **consult** for a short recommendation, **design** for a joined proposal, **explore** for side-by-side alternatives, or **audit** for a formal cross-scale review. The optional [Crux](../crux/SKILL.md) skill examines the problem and the smallest test. Ask for **challenge** to start a one-question-at-a-time interview.
+
+Four skills own the scored reviews:
 
 - [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal) owns decisions inside the screen.
 - [Compass](https://github.com/kvncnls/product-judgement/tree/main/compass) owns movement across the journey.
@@ -44,11 +48,11 @@ One condition may lower more than one local score, but it appears once in the cr
 
 ## What it returns
 
-Product Judgement is audit-only. It returns:
+A formal audit returns:
 
 - **Verdict**—the largest cross-scale issue and the kind of work the product needs.
 - **Coverage and Basis**—the exact Screen · Flow · State · Lifecycle reviewed, material gaps, evidence type, and a confirming check.
-- **Four native scorecards**—Focal `/12`, Compass `/12`, Flywheel `/16`, and Soul `/12` only when every required dimension is evaluable, each with component rationales.
+- **Four native scorecards per evaluated device**—Focal `/12`, Compass `/12`, Flywheel `/16`, and Soul `/12` only when every required dimension is evaluable, each with component rationales.
 - **Cross-scale issue ledger**—deduplicated P0–P3 findings with one primary owner and exact implementation locators.
 - **Priority changes**—zero to four concrete, warranted changes ordered by consequence and dependency; no filler and no reserved slot for any Skill.
 - **Handoffs and validation**—local work that belongs to a foundational Skill and the fastest check for the most consequential uncertain claim.
@@ -79,9 +83,9 @@ A complete Product Judgement audit requires all four foundational Skills. If two
 
 ## Boundaries
 
-Product Judgement does not implement the changes it recommends. It is not a design-system analyzer, component or token validator, visual-regression suite, animation library, user-research substitute, analytics platform, product strategy, or production renderer. Soul may identify where motion earns its place; another tool implements it.
+Product Judgement does not implement the changes it recommends. It is not a design-system analyzer, component or token validator, visual-regression suite, animation library, user-research substitute, analytics platform, or production renderer. Soul may identify where motion earns its place; another tool implements it.
 
-For build work, route to the local output you need: Focal’s Screen Spec, Compass’s Flow Spec, Flywheel’s Stage Spec, or Soul’s Moment Spec.
+For detailed local design work, choose the relevant output: Focal’s Screen Spec, Compass’s Flow Spec, Flywheel’s Stage Spec, or Soul’s Moment Spec.
 
 ## What is inside
 
@@ -90,6 +94,9 @@ product-judgement/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
+├── reference/
+│   ├── audit.md
+│   └── design.md
 └── agents/
     └── openai.yaml
 ```

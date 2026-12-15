@@ -61,6 +61,11 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 - On-demand: <deferred> → behind <perceptible cue>
 - Cut: <removed, or unsafe affordance replaced with what>
 
+## Decision
+- Before acting: <what is promised, the decisive fact and how the user can check it>
+- After acting: <the actual outcome and how it is conveyed>
+- Stress case: <long or incomplete real content, narrow layout or keyboard sequence that could break understanding>
+
 ## Hierarchy
 - Primary: <the visual entry point—the task action, read-first content, leading hub route/group, or exploration content field; when it is an action, say what makes it read as actionable>
 - Secondary: <ranked supporting elements or regions; `None` is valid>
@@ -76,6 +81,7 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 - [ ] Grouped + labeled; no orphans; no memory bridge
 - [ ] Decision load fits the audience and stakes; nothing essential deferred
 - [ ] One element or region is materially heaviest and expresses the action model; any primary action reads as actionable
+- [ ] The next action, accessible name and result agree in meaning with realistic inputs
 - [ ] Every applicable state is specified, including success, partial, permission, and recovery modes when relevant; irrelevant modes have a reason
 ```
 

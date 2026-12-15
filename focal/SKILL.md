@@ -1,11 +1,23 @@
 ---
 name: focal
-description: "Use when designing, reviewing, or decluttering a functional product, app, dashboard, or tool screen. Focal is the screen-local structure-and-attention lens: it defines one clear organizing intent, classifies task, hub, and exploration registers, chooses the matching action model, and decides what belongs, waits, and wins attention. It adapts density to expertise, stakes, and device. Use Compass for multi-screen flows, Flywheel for lifecycle momentum, and Soul for memorable treatment."
+description: "Improve a functional screen, form or dashboard. Assess decision clarity, information architecture, disclosure and attention for task, hub and exploration surfaces. Use for confusing controls, dense content and unclear next actions."
 license: MIT
-argument-hint: "[build | review] <screen, file, or description>"
+argument-hint: "[consult | build | review] <screen, file, or description>"
 ---
 
 # Focal
+
+<!-- BEGIN SHARED: consult -->
+**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+
+**Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
+
+**Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
+<!-- END SHARED: consult -->
+
+**Formal audits.** Use the device and evidence rules in [the review guide](reference/review.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+
+**Quick decision.** Name the decision, the fact the user needs beside it and what they should predict before acting. Check whether the visible label, accessible name and actual result agree. For a consult, stop here. Full builds and reviews follow below.
 
 **One screen, one clear intent.**
 
@@ -128,7 +140,13 @@ thing is an action, name the control convention that makes it actionable; a
 heading can rank first and still be inert. Show a relationship or tradeoff
 with a useful summary or comparison while retaining exact values as evidence.
 
-### 5. Route state and evidence
+### 5. Check decision clarity
+
+Before an action, can someone say what changes, for whom, what they get and whether they can undo it? Afterward, can they tell what actually happened? Compare the promise in the label with the result, especially for request versus fulfillment, preview versus publish and save versus submit. A more prominent button cannot repair a misleading promise.
+
+Test the busiest decision with a novice and the repeat path with an expert where possible. Use realistic data, missing values, long labels, narrow layouts, keyboard focus order and the accessible name. In a review distinguish a proposed test from evidence of actual comprehension. Score the underlying cause once under IA for meaning, Disclosure for missing context or Hierarchy for misplaced emphasis. Keep three dimensions.
+
+### 6. Route state and evidence
 
 For a build, enumerate the states this screen can actually enter and specify
 the applicable behavior, including success/completion, partial data or
@@ -143,6 +161,8 @@ review contract defines when a dimension is N/E and how incomplete scorecards
 are printed; see [reference/review.md](reference/review.md).
 
 ## Routing
+
+For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
 
 When there is no argument, explain the method briefly and ask whether the user
 wants to build a new screen or review an existing one.
