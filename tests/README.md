@@ -2,7 +2,26 @@
 
 [`behavioral-contracts.yml`](./behavioral-contracts.yml) contains representative prompts and evidence conditions that guard the collection’s decision boundaries. Each fixture states behavior an agent should produce and behavior it must reject.
 
-Two harnesses cover this repository, and the boundary between them matters. [`scripts/verify.py`](../scripts/verify.py) guards **text**: frontmatter, links, the cross-file identity of the shared audit contract, the plugin manifests, and exact bundle synchronization. It is free, runs on every push, and catches deletion and drift. [`scripts/eval.py`](../scripts/eval.py) guards **behavior**: it runs each fixture against a model and grades the result. It costs real tokens, so it is opt-in and never runs in CI. Do not move an assertion a string match can hold into the expensive harness.
+Use separate checks for source integrity, behavior and score calibration. [`scripts/verify.py`](../scripts/verify.py) guards **text**: frontmatter, links, the cross-file identity of the shared audit contract, the plugin manifests, and exact bundle synchronization. It is free, runs on every push, and catches deletion and drift. [`scripts/eval.py`](../scripts/eval.py) guards **behavior**: it runs each fixture against a model and grades the result. It costs real tokens, so it is opt-in and never runs in CI. [`scripts/calibrate_scores.py`](../scripts/calibrate_scores.py) compares recorded ratings against the reference cases below without calling a model.
+
+## Score calibration
+
+[Five reference cases](score-calibration.yml) exercise the four scored skills. Their proposed ratings are examples for review. A human reviewer should first assess the prompts without the proposed answers, reconcile the differences with the rationale and record their name, date and rubric revision in `human_review` only after accepting or correcting all cases. Leave it null until then. Reset it when a case, criterion or interpretation changes.
+
+Run these checks from the repository root. They make no model calls.
+
+```sh
+uv run scripts/test_calibration.py
+uv run scripts/calibrate_scores.py > review.json
+```
+
+For each tool or model being compared, provide only the blank JSON and the corresponding installed skills in a fresh context. Ask for a formal review of each task. Keep the full reasoning for human comparison. Copy each final dimension score into the indicated order in a separate copy of the JSON. Record the tool and model version. Keep the task, device set and rubric unchanged. Use JSON null for N/E scores, omitted bands and unassessed severity. Use "none" for no observed issue after review. For the main finding on each device record the evidence strength and highest supported severity. Keep unverified platforms Unknown.
+
+```sh
+uv run scripts/calibrate_scores.py review-a.json review-b.json
+```
+
+The report lists discrepancies separately per run, case, device and field. Exit 0 means agreement with the current anchors, 1 indicates differences and 2 indicates invalid inputs. A disagreement is a review prompt. Inspect cause, scope and remediation even when the numbers agree. Run several fresh sessions to check variability. Reassess the same evidence under a changed rubric before comparing versions. Never treat a change in test coverage as a product improvement.
 
 ## Running the fixtures
 
@@ -12,7 +31,7 @@ Complete the [maintainer setup](../CONTRIBUTING.md#setup) first.
 uv run scripts/eval.py --dry-run
 ```
 
-`--dry-run` renders every audit and build prompt, resolves every argv, checks the excerpt verifier, verifies the namespaced invocation and ablation body, and checks that expected/reject text is withheld. It spends nothing. Run it first, every time. A real pass adds the baseline arm:
+`--dry-run` renders every candidate prompt, resolves every argv, checks the excerpt verifier, verifies the namespaced invocation and ablation body, and checks that expected/reject text is withheld. It spends nothing. Run it first, every time. A real pass adds the baseline arm:
 
 ```bash
 uv run scripts/eval.py --ablation --repeat 3
@@ -28,7 +47,7 @@ Exit codes separate what was learned from what was not: `0` green, `1` a behavio
 
 Read this before treating a green run as coverage.
 
-- **Twenty-eight fixture scenarios out of hundreds of possible boundaries.** The set now includes static evidence gaps, named finite progress without numeric counters, finite user-chosen task lists, safe sensitive resume, contextual expert density, Soul moment selection, one-flow cross-scale routing, infrequent-service exits, and one representative build for each local Skill. It still does not cover every rubric anchor, reference, routing branch, or content shape. Green means "the boundaries we thought of still hold".
+- **These scenarios cover selected decisions.** Cases include a mistaken premise, costly retries, qualified conversions, restrained feedback, an unchanged flow and competing designs. A challenge case tests the first question only. The harness cannot tell whether later questions adapt to an answer. No prompt check measures an actual lift in conversion or usability.
 - **The default mode skips the most common real failure.** `--invoke slash` hands the model the Skill. In production a Skill fires, or fails to, off its `description`. `--invoke auto` tests that, at higher variance and cost.
 - **`--repeat 3` is underpowered.** A regression that fails 20% of the time reads as PASS about half the time at N=3. It catches gross regressions and is blind to drift.
 - **The judge is a model, and its agreement with a human is unmeasured.** Excerpt verification catches fabricated quotes, not misreading. `--calibrate` grades hand-labeled transcripts in `tests/judge-calibration/` when that directory exists.

@@ -19,12 +19,26 @@ Common uses include an instruction file, a rules file, or an uploaded knowledge 
 
 ---
 name: compass
-description: "Use when designing, building, reviewing, or critiquing a multi-screen flow, journey, finite task-list service, or navigation in a functional product, app, dashboard, or tool. Compass owns the path between screens, states, entry points, progress, retreat, and recovery. Its promise is Never Lost: the user knows where they are, what remains when the journey is bounded, and how to retreat, get home, or leave. Pairs with Focal for single-screen structure. Not for visual styling, copy, code, marketing pages, backend work, or a speculative whole-app sitemap."
+description: "Design or audit a journey through screens and states. Check orientation, actual effort, input method, transitions, interruption, safe recovery and return for forms, navigation, search and task lists."
 license: MIT
-argument-hint: "[build | review] <flow, journey, or description>"
+argument-hint: "[consult | build | review] <flow, journey, or description>"
 ---
 
 # Compass
+
+<a id="shared-consult"></a>
+
+<!-- BEGIN SHARED: consult -->
+**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+
+**Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
+
+**Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
+<!-- END SHARED: consult -->
+
+**Formal audits.** Use the device and evidence rules in [the review guide](#source-compass-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+
+**Quick decision.** Trace the most costly transition. Count the work for the input method used, identify what survives and give the next safe action if the outcome is uncertain. For a consult, stop here. Full builds and reviews follow below.
 
 **Never lost.**
 
@@ -58,20 +72,26 @@ The **drop test.** Place the user on each evidenced screen or transition with no
 - Infer only safe, useful values. Show the inferred value and its source or meaning, let the user correct it, and provide a manual route when confidence is low. Confirm financial, identity, permission, legal, security, destination, quantity, destructive, or otherwise consequential values before commit.
 - Never shorten a path by hiding cost, risk, permission, consequence, or protective confirmation. That is a dark pattern, not economy.
 
+### Interaction cost
+
+Compare actual work on the same task, including decisions, typing, repeated entry, scrolling or reaching, input switching, blocking waits and the cost of recovery. Keep these observations separate. A five-step flow with useful defaults can be easier than one page with a demanding form. For multi-device journeys check the actual change of context. Use representative input and check keyboard-only completion, pointer and touch where relevant. Trace initial focus, nested dismissal, Back, validation, retry, confirmation and useful focus return. Report paths you could not test.
+
 ### Continuity
 
 - Show required context at the point of use; do not make the user remember a code, choice, amount, or destination across screens. Within one process, avoid redundant entry while honoring essential, security, and invalid-data exceptions.
 - Preserve state across Back when it is safe. Cross session save and return is conditional, not a universal requirement: retain only data the service may safely and permissibly store, with clear expiry, the authentication and authorization appropriate to the data and service at re entry, stale-data revalidation, and a recoverable route when access or retention changes. Explain what will be lost when it cannot be retained.
 - Land deep links, notifications, and search results in context. Keep the mental model and focused object stable across the seam. Do not claim persistence, validation, permission, or re entry behavior that the artifact or requirements do not expose.
 
+For consequential actions distinguish **pending**, **confirmed**, **known failure** and **unknown outcome**. A lost response may leave the original action in progress. State what is known, preserve permitted input and provide a way to verify status before another attempt might duplicate it. Do not promise a safe retry, cancellation or persistence without evidence. In a design specify the guarantee the interface needs from the service.
+
 ## Registers: journey types
 
-Classify the journey users are actually on. Take the first match:
+Classify the dominant journey. Record a local branch, return loop or handoff separately when it changes recovery. Take the first match for the dominant shape.
 
 ```
-Is roaming or discovery itself the intent, with no completion event?
+Is free exploration the goal, without a required return loop?
 ├── Yes → OPEN-ENDED
-└── No—name one finite outcome
+└── No → identify the outcome or return loop
     ├── Are several tasks independently completable in user-chosen order before one final outcome?
     │   └── Yes → TASK-LIST
     ├── Does the user leave a center and return to it repeatedly, with no endpoint beyond the loop?
@@ -93,7 +113,9 @@ A wizard with optional steps remains linear when it rejoins the same path. A dri
 
 ## Routing
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](https://github.com/kvncnls/product-judgement/blob/main/product-judgement/SKILL.md) orchestrates a cross scale audit, treat Compass as a `review` over the evidence supplied. Do not ask a framing question, invent a state, or emit Compass's standalone template; return Compass findings through Product Judgement's wrapper and its Handoffs section. Never hand a cross-scale request back to Product Judgement; do not read [reference/examples.md](#source-compass-reference-examples-md) during this pass. Use [reference/review.md](#source-compass-reference-review-md) for the native contract and score only what the evidence supports.
+For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
+
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](https://github.com/kvncnls/product-judgement/blob/main/product-judgement/SKILL.md) orchestrates a cross-scale audit, treat Compass as a `review` over the evidence supplied. Do not ask a framing question, invent a state, or emit Compass's standalone template; return Compass findings through Product Judgement's wrapper and its Handoffs section. Never hand a cross-scale request back to Product Judgement; do not read [reference/examples.md](#source-compass-reference-examples-md) during this pass. Use [reference/review.md](#source-compass-reference-review-md) for the native contract and score only what the evidence supports.
 
 - **No argument:** explain Never Lost and ask whether the user is building or reviewing a journey.
 - **`build` or a flow description:** read [reference/build.md](#source-compass-reference-build-md), then return its Flow Spec. Use [reference/patterns.md](#source-compass-reference-patterns-md) for techniques.
@@ -121,6 +143,36 @@ Before a standalone build, read [reference/build.md](#source-compass-reference-b
 # Compass Review: the three discipline flow audit
 
 Use this reference for a `review` or `audit` of an existing flow, journey, finite task-list service, or navigation. Judge the route and its seams with evidence. Compass can report a supported finding without claiming that an unseen state exists.
+
+## Evidence and device coverage
+
+<a id="shared-confidence"></a>
+
+<!-- BEGIN SHARED: confidence -->
+Rate evidence for the specific claim separately from the direction of the finding or its severity.
+
+| Evidence | What supports this claim? |
+|---|---|
+| Strong | Direct, relevant evidence covers the consequential conditions. A reproducible test can establish a dead end. Estimating prevalence needs representative observations. |
+| Moderate | Relevant evidence covers part of the claim, with a named limitation such as one device or an incomplete sample. |
+| Weak | An indirect signal, an untested explanation or an isolated account suggests a hypothesis. Name what would verify it. |
+| Unknown | No applicable evidence. State the next check. |
+
+Do not multiply a score by confidence. A recording can strongly establish what happened in that session while leaving its cause or conversion impact unknown. State the source and limits. Where evidence conflicts, report the conflict and what would resolve it.
+<!-- END SHARED: confidence -->
+
+<a id="shared-devices"></a>
+
+<!-- BEGIN SHARED: devices -->
+### Score each experience separately
+
+- Establish supported devices, task, audience, version and coverage first. For a responsive product show **Desktop** and **Mobile** independently. Include **Tablet** or another environment when relevant. Respect a deliberately narrower scope. Distinguish outside scope from supported but untested. If the device is unknown, label the artifact **Unverified**. Score only what it establishes under that label and keep device-specific scores N/E. Never infer mobile behavior from desktop, or vice versa.
+- For each environment record device class, viewport if known, input (keyboard, pointer, touch or assistive technology), relevant preferences (zoom or reduced motion), and evidence source (frame, code, emulation, physical device, observation or analytics). A viewport does not establish input. Emulation can establish layout at that size. It cannot establish physical reach, real keyboard behavior or actual assistive technology use without appropriate testing.
+- Report the verdict, blocking condition and dimension scores with evidence strength first. Apply scoring rules, evidence gaps and ceilings independently per device. Put any eligible total last. Leave unsupported dimensions N/E. For a wholly untested supported device give one N/E row, the missing evidence and fastest check. No blended score, cross-device averaging, or imputation.
+- Tag each finding **Desktop only**, **Mobile only**, **Shared**, **Unverified** or an explicit device set. Use “only” when comparable checks rule the issue out elsewhere in scope. Otherwise write e.g. **Desktop observed · Mobile unverified**. A shared finding needs evidence on each named device. List it once with separate consequences, confidence and severity where they differ. Preserve the Screen · Flow · State · Lifecycle locator. Name the affected input or preference even when other inputs work.
+- Report strengths to preserve and observed pitfalls. A desktop–mobile gap is a difference, not a change over time. For comparable devices show the dimension gap and explain it. For revisions compare **before → after** within each device and flag gains, regressions and unchanged behavior. Require equivalent task, audience, rubric, state, input, evidence quality and coverage. Name changed conditions, omit invalid deltas and request a matching baseline. Never claim conversion lift from a score increase.
+- A confirmed **P0** on any supported device or input blocks a positive release recommendation everywhere. **P1** still requires repair before release. If critical coverage is missing, report readiness as provisional unless already blocked. Never let a stronger result elsewhere override a blocker.
+<!-- END SHARED: devices -->
 
 ## Input contract and modes
 
@@ -212,8 +264,13 @@ A failed drop test is not automatically release-critical: assign severity from c
 
 ## Gate 2: Path Economy
 
+Evaluate cognitive work, physical effort and input switching, waiting and uncertainty, error recovery and accessibility separately for the same task. On desktop check the keyboard path, shortcuts and pointer travel. On mobile check reach, the on-screen keyboard, gestures, interruption and recovery. Report observed differences, even when a pair of scores is equal.
+
+When a supported audience cannot complete the core task using its input method, record **P0** on that path, even if another method succeeds. A keyboard-only user who cannot reach Submit has a blocked path. A recoverable detour is a different finding. Name the affected route and score its root cause. An untested input is a coverage gap.
+
 *For this journey type, is this the least needless effort without cutting protection?*
 
+- Compare the current path with a credible alternative for the same job. Observe the heaviest decision, repeated entry, scrolling, forced input switches, waits and rework. Check keyboard-only completion from trigger through correction to focus return, plus touch and pointer where applicable. Record what was exercised. Avoid inventing times or adding unlike costs into a single number.
 - Count the honest work. For a task list, include task completion and the hops through the hub, but respect user chosen order and do not invent one canonical route.
 - Merge redundant screens and round trips where the result remains comprehensible. Defer screen density questions to Focal.
 - Infer or default only safe, useful values. The inferred value and its source or meaning must be visible and correctable; provide a manual route when confidence is low.
@@ -223,10 +280,10 @@ A failed drop test is not automatically release-critical: assign severity from c
 | Score | Criteria |
 |-------|----------|
 | 0 | The path cannot be completed as designed—branches that dead-end, or a required step the user cannot satisfy |
-| 1 | Completable but badly bloated (roughly double the honest step count), a setup wall before first value, or a "shortcut" that hides cost or skips protection |
-| 2 | Some waste—one or two redundant steps, or a round-trip that should be one screen |
+| 1 | Completable but burdened by major avoidable effort or switching, a setup wall before first value, or a "shortcut" that hides cost or skips protection |
+| 2 | A material but recoverable burden, such as unnecessary re-entry or an avoidable detour with an accessible alternative |
 | 3 | Lean, purposeful path with protection intact; only minor opportunities, if any, remain |
-| 4 | The fewest honest steps; every screen earns its place; nothing protective was cut |
+| 4 | Unusually effective reduction of effort for a demanding task with protective checks and recovery intact. Name the comparison |
 
 ## Gate 3: Continuity
 
@@ -235,6 +292,7 @@ A failed drop test is not automatically release-critical: assign severity from c
 - Check for a memory bridge. Within the same process, previously entered information that is required again should be visible or available to select, subject to essential, security, and invalid-data exceptions. See [W3C's Redundant Entry guidance](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html); it does not require storage between sessions.
 - Test state on Back and refresh where those transitions are exposed. Back is a retreat, not a reset, when retaining that state is safe.
 - Treat cross session save and return as conditional. Evaluate whether the service safely and permissibly stores the data, tells the user what is retained and when it expires, applies the authentication and authorization appropriate to the data and service at re entry, revalidates stale or consequential data, handles revoked access or conflicts, and offers a recoverable re entry path. Do not make “return tomorrow resumes everything” a universal requirement.
+- Trace a slow submit, a known failure and a lost response where relevant. Does the user know what happened, what is safe to retry, and how to check without triggering a duplicate? Verify whether cancellation stops the work or only dismisses the UI. Mark unseen guarantees unknown. Use simulated requests for consequential tests.
 - Test deep links, notifications, and search results where shown. They should land in context rather than at an unrelated start screen.
 - Check whether consecutive screens keep the same object, anchors, and mental model.
 
@@ -268,7 +326,7 @@ Score each evaluable discipline holistically against its local rubric. Do not us
 
 For an N/E row, explain why the available evidence cannot support that rubric and name the fastest evidence check. Do not award credit, invent failure, or propose implementation for unseen behavior. A missing variant can remain in **Coverage** while the supported dimension is scored.
 
-When all three disciplines are integer scores, keep the native total: `total = Orientation + Path Economy + Continuity`; calculate `average = total / 3`, rounded to one decimal place; then apply this band and weakest dimension ceiling:
+When all three disciplines are integer scores, keep the native total: `total = Orientation + Path Economy + Continuity`; calculate `average = total / 3`, rounded to one decimal place for display only. Use the exact average for this band and weakest dimension ceiling:
 
 | Band | Average rule | Native total |
 |---|---:|---:|
@@ -296,14 +354,17 @@ The Never Lost verdict is separate from the total. Use **Yes** only when every a
 Assign severity from consequence, reach, and recoverability. A methodology rule violation is not automatically P0.
 <!-- END SHARED: severity -->
 
-**Ordering (one rule):** sort by priority, P0 first. Within the same priority, break ties by type of harm—**Orientation** (the user is lost or trapped) outranks **Path Economy** (the path is longer or less honest than it should be) outranks **Continuity** (a seam drops context or state). Never reorder across priorities.
+**Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
 
-## Output format: use this exact structure
+## Output format
 
-Return this template in order. Keep every section. Emit issues and fixes only for evidenced behavior; for an evidence gap, use Coverage, Basis, or a scorecard N/E reason with the next evidence check. When any discipline is N/E, omit the native total segment from **Verdict** and omit the entire **Total** row from **Scorecard**; do not print an N/E pseudoaggregate. Emit the total, average, band, and weakest-dimension ceiling only when all three disciplines are scored.
+Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
+
+For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
 
 ```text
-**Verdict:** <No | Yes | N/E> · <the single biggest break or evidence gap, one phrase> [append ` · **<total>/12**` only when all three disciplines are scored]
+**Verdict:** <No | Yes | N/E> · <the single biggest break or evidence gap, one phrase>
+**Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Flow:** <name> · type: <linear | branching | hub-and-spoke | task-list | open-ended> · audience: <novice | mixed | expert>
 **Outcome / anchor:** <finite destination | open-ended organizing intent + home anchor>
@@ -313,19 +374,23 @@ Return this template in order. Keep every section. Emit issues and fixes only fo
 **Context:** <the user's state in a few words> · bar: <relevant supplied convention or comparator, or not provided>
 **Coverage:** <journey states and lifecycle paths actually reviewed> · gaps: <material paths not shown or tested, or "none">
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <the fastest validating check>
-**Blocker:** <None. | concise blocker reason>
+**Blocker:** <affected device and path, none observed or unverified>
+
+**Effort:** cognitive · physical and input switching · waiting · recovery · accessibility. Name the costliest evidenced transition and any unsupported checks.
 
 ## Scorecard
-| Discipline | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Orientation | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
-| Path Economy | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
-| Continuity | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
-| **Total** | **<_/12 · _._/4>** | **<band; exact sum of justified component scores>** | <weakest-dimension ceiling> |
+| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Orientation | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
+| Path Economy | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
+| Continuity | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
+| **Total** | **<_/12 · _._/4>** | — | **<band; exact sum of justified component scores>** | <weakest-dimension ceiling> |
+
+**Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
 ## Issues (most severe first)
-- **[P0 · Orientation]** **At:** screen: <source/destination screen or seam> · flow: <named flow and transition> · state: <exact state> · lifecycle: <exact journey moment>. <Name>—<observation>. <impact>. **Fix:** <specific change supported by the evidence>.
-- **[P1 · Path Economy]** **At:** screen: <source/destination screen or seam> · flow: <named flow and transition> · state: <exact state> · lifecycle: <exact journey moment>. <Name>—<observation>. <impact>. **Fix:** <specific change supported by the evidence>.
+- **[P0 · Orientation · <device scope> · <evidence strength>]** **At:** screen: <source/destination screen or seam> · flow: <named flow and transition> · state: <exact state> · lifecycle: <exact journey moment>. <Name>—<observation>. <impact>. **Fix:** <specific change supported by the evidence>.
+- **[P1 · Path Economy · <device scope> · <evidence strength>]** **At:** screen: <source/destination screen or seam> · flow: <named flow and transition> · state: <exact state> · lifecycle: <exact journey moment>. <Name>—<observation>. <impact>. **Fix:** <specific change supported by the evidence>.
 
 ## Top moves (up to 3)
 1. **At:** screen: <source/destination screen or seam> · flow: <named flow and transition> · state: <exact state> · lifecycle: <exact journey moment> · <highest-leverage evidenced change>
@@ -452,12 +517,13 @@ These examples calibrate the native review and build shapes. The review demonstr
 
 ## Example 1 — Review: a task list with an unseen re entry seam
 
-**Input:** A municipal license renewal service shows a start page, a task hub, and one task detail screen. The hub lists “Applicant details,” “Supporting evidence,” and “Review and submit”; the first task is marked Completed and the other tasks Incomplete. The description says users may choose their task order and return to the hub after each task. No frame or test shows Back, refresh, Save and return, expiry, permission changes, re entry, validation, or final submission.
+**Input:** Mobile · 390 × 844 · touch layout · selected frames. A municipal license renewal service shows a start page, a task hub, and one task detail screen. The hub lists “Applicant details,” “Supporting evidence,” and “Review and submit”; the first task is marked Completed and the other tasks Incomplete. The description says users may choose their task order and return to the hub after each task. No frame or test shows Back, refresh, Save and return, expiry, permission changes, re entry, validation, or final submission.
 
 **Compass's output:**
 
 ```text
 **Verdict:** N/E · the final outcome and re entry seam are not shown
+**Environment:** Mobile · 390 × 844 · touch layout · selected frames. Preferences unverified. Desktop N/E. Check the same task there.
 
 **Flow:** Municipal license renewal · type: task-list · audience: mixed
 **Outcome / anchor:** submitted renewal application
@@ -469,12 +535,14 @@ These examples calibrate the native review and build shapes. The review demonstr
 **Basis:** walked from a description and selected frames · confirm with: complete two tasks in different orders, leave and re-enter, then review and submit
 **Blocker:** None observed. The final submission and re-entry behavior are not shown.
 
+**Effort:** Task choice avoids forced sequencing. Input switching, waits, recovery and assistive technology completion remain untested.
+
 ## Scorecard
-| Discipline | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Orientation | 3/4 | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | Walk final review and submit plus error and permission states; change only what that evidence warrants. |
-| Path Economy | 3/4 | The service lets users choose task order and return to the hub, so it avoids an arbitrary linear funnel; the unseen task dependencies and final route prevent an exemplary judgment. | Confirm task dependencies and final review hops before proposing a cut. |
-| Continuity | N/E—insufficient evidence | The selected frames expose no Back, Save and return, refresh, expiry, permission, or re-entry seam, so this rubric cannot be judged without turning unknown behavior into a defect. | N/E—walk Save and return, expiry, permission, revalidation, and re-entry before proposing a change. |
+| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Orientation | 3/4 | Moderate | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | Walk final review and submit plus error and permission states; change only what that evidence warrants. |
+| Path Economy | 3/4 | Moderate | The service lets users choose task order and return to the hub, so it avoids an arbitrary linear funnel; the unseen task dependencies and final route prevent an exemplary judgment. | Confirm task dependencies and final review hops before proposing a cut. |
+| Continuity | N/E—insufficient evidence | Unknown | The selected frames expose no Back, Save and return, refresh, expiry, permission, or re-entry seam, so this rubric cannot be judged without turning unknown behavior into a defect. | N/E—walk Save and return, expiry, permission, revalidation, and re-entry before proposing a change. |
 
 ## Issues (most severe first)
 None above P3.
@@ -536,6 +604,21 @@ The missing variants do not erase the supported Orientation and Path Economy fin
 
 The task list remains finite without pretending that users follow one sequence. Its Save and return behavior is specified with safety, permission, expiry, revalidation, and recovery conditions; the W3C redundant-entry guidance is not used as a claim that every service must persist across sessions.
 
+## Example 3 — Same outcome, divergent device results
+
+A fictional before-and-after review follows a returning member through the same form on both versions. On desktop (1440 × 900, keyboard and pointer) and a physical phone (390 × 844, touch and soft keyboard), testers exercised corrections, submission and return with default preferences. Screen reader use was not tested.
+
+**Verdict.** Never Lost passes for both paths. Keep saved values and repair the new mobile detour. Release coverage is provisional pending the supported screen reader path.
+
+| Dimension | Desktop before → after | Mobile before → after | Evidence and next check |
+| --- | --- | --- | --- |
+| Orientation | 3 → 3 | 3 → 3 | Strong. Steps, retreat and completion remain clear in both runs. Preserve them. |
+| Path Economy | 2 → 3 | 3 → 2 | Strong. Saved details remove avoidable typing on desktop. A mobile layout change now requires dismissing the keyboard before Continue is visible. Retest with the keyboard open. |
+| Continuity | 3 → 3 | 3 → 3 | Strong. Entries survive Back, validation and a safe retry. Keep the same protections. |
+| Total | 8 → 9 / 12, Solid | 9 → 8 / 12, Solid | No further cap. The common band masks opposing changes. |
+
+**P2 · Mobile only · Strong.** Member details · application → review · keyboard open · repeat submission. Continue is obscured on the phone. The matched desktop path remains reachable. Keep the action accessible during editing and verify that no field is covered. Measured conversion impact remains unknown.
+
 <!-- END GENERATED SOURCE: compass/reference/examples.md -->
 
 
@@ -575,6 +658,11 @@ Return the following template in this order. Number screens the user passes thro
 - States: <only the applicable default, loading, validation/error, partial completion/failure, retry, permission, saved, expired, review, success, or other states>
 - Transitions: <forward/back, branch change, task order, save/return, interruption/re entry, deep link, final review/submit, and recovery as applicable>
 
+## Effort and recovery
+- Compare: <current and proposed effort on the same task, including input switching, attention, waiting and rework>
+- Input paths: <keyboard entry to exit with focus destinations, pointer and touch constraints where applicable>
+- Uncertain result: <how to check status and avoid duplicating an action after interruption, or reason this cannot arise>
+
 ## Cut
 - Merged: <the steps you collapsed> → <the one step they became>
 - Removed: <steps cut as waste>—<why they were not protection>
@@ -592,7 +680,8 @@ Return the following template in this order. Number screens the user passes thro
 
 ## Gates
 - [ ] Finite: one outcome with no independent second outcome · open-ended: one organizing intent and a stable home anchor
-- [ ] Every step earns its place; nothing protective cut
+- [ ] Every step earns its place and protective work remains
+- [ ] The complete input path works through correction and recovery, including safe handling of uncertain results
 - [ ] Where-am-I + journey-appropriate progress or location + retreat/home + exit throughout
 - [ ] No memory bridge; safe state handling; deep links land in context
 - [ ] Inferred defaults are visible and correctable; consequential values are confirmed

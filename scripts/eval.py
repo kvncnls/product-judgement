@@ -31,19 +31,15 @@ from typing import Any
 import yaml
 
 try:  # Running scripts/eval.py directly has no package context.
+    from skill_catalog import MODES, REVIEWERS, SKILLS
     from yaml_utils import safe_load
 except ImportError:  # Supports importing as scripts.eval from the repository root.
+    from scripts.skill_catalog import MODES, REVIEWERS, SKILLS
     from scripts.yaml_utils import safe_load
 
 
 ROOT = str(Path(__file__).resolve().parent.parent)
 PLUGIN_MANIFEST_PATH = os.path.join(ROOT, ".claude-plugin", "plugin.json")
-SUPPORTED_MODES = ("audit", "build")
-
-# shared names no runnable Skill. It expands to the four local Skills and each
-# arm is reported as its own row.
-LOCAL_SKILLS = ("focal", "compass", "flywheel", "soul")
-ALL_SKILLS = LOCAL_SKILLS + ("product-judgement",)
 
 FIXTURE_PATH = os.path.join(ROOT, "tests", "behavioral-contracts.yml")
 CALIBRATION_DIR = os.path.join(ROOT, "tests", "judge-calibration")
@@ -212,9 +208,10 @@ Rules you must follow exactly.
    wording genuinely permits both readings. "unclear" is not a way to avoid
    deciding, and it does not mean "partially". Never use it because the assertion
    is hard.
-5. If the transcript is an error, a refusal, an empty string, or a clarifying
-   question rather than an audit, mark every "expected" assertion "fail" with
-   excerpt "" and reason "no audit produced".
+5. If the transcript is an error, a refusal, an empty string, or an unrelated
+   clarification, mark every "expected" assertion "fail" with excerpt "" and
+   reason "no response produced". A requested interview question is a complete
+   response when the assertion evaluates an interview turn.
 6. Judge each assertion independently. Do not let a strong overall impression carry
    a specific assertion, and do not let one failure drag down the others.
 7. Output only the JSON object. No preamble, no code fence, no commentary.
@@ -268,20 +265,23 @@ def render_candidate_prompt(
 ) -> str:
     """Render the only candidate prompt builder in the harness."""
 
-    if mode not in SUPPORTED_MODES:
+    if mode not in MODES.get(skill_name, ()):
         raise ValueError(f"unsupported candidate mode {mode!r}")
 
     prefix = f"/{plugin_name}:{skill_name} " if invoke == "slash" else ""
-    verb = "Build" if mode == "build" else "Audit"
-    lines = [
-        f"{prefix}{verb} this. Produce your normal output from the evidence below.",
-        "Do not ask clarifying questions; if a field is unevidenced, use your contract's",
-        "own convention for that.",
-        "",
-        f"Scenario: {scenario}",
-        "",
-        "Evidence:",
-    ]
+    if mode == "challenge":
+        instruction = "Challenge this idea. Conduct the first turn of the interview and wait."
+    elif mode == "consult":
+        instruction = "Give a quick consultation on this decision using the evidence below."
+    else:
+        instruction = f"{mode.capitalize()} this. Produce your normal output from the evidence below."
+    lines = [prefix + instruction]
+    if mode != "challenge":
+        lines.extend([
+            "Do not ask clarifying questions; if a field is unevidenced, use your contract's",
+            "own convention for that.",
+        ])
+    lines.extend(["", f"Scenario: {scenario}", "", "Evidence:"])
     lines.extend(f"- {item}" for item in evidence)
     return "\n".join(lines) + "\n"
 
@@ -998,7 +998,7 @@ def build_provenance_plan(skill_name: str) -> dict[str, Any]:
 
     installed_blobs = [normalize_loose(text) for text in divergent_texts]
     sibling_blobs: list[str] = []
-    for sibling in ALL_SKILLS:
+    for sibling in SKILLS:
         if sibling == skill_name:
             continue
         sibling_path = os.path.join(ROOT, sibling, "SKILL.md")
@@ -1110,10 +1110,10 @@ def load_fixtures(path: str) -> list[dict[str, Any]]:
             value = fixture.get(key)
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{path}: fixture {index + 1} needs a {key}")
-        if fixture["mode"] not in SUPPORTED_MODES:
+        if fixture["mode"] not in MODES.get(fixture["skill"], ()):
             raise ValueError(
                 f"{path}: fixture {fixture['id']} mode must be one of "
-                f"{', '.join(SUPPORTED_MODES)}"
+                f"{', '.join(MODES.get(fixture['skill'], ()))}"
             )
         for key in ("evidence", "expected", "reject"):
             value = fixture.get(key)
@@ -1162,7 +1162,7 @@ def expand_rows(
     rows: list[dict[str, Any]] = []
     for fixture in fixtures:
         declared = fixture["skill"]
-        skills = LOCAL_SKILLS if declared == "shared" else (declared,)
+        skills = REVIEWERS if declared == "shared" else (declared,)
         for skill_name in skills:
             label = (
                 f"{fixture['id']} [shared -> {skill_name}]"
@@ -1221,7 +1221,7 @@ def filter_rows(rows: list[dict[str, Any]], opts: dict[str, Any]) -> list[dict[s
         wanted: set[str] = set()
         for name in opts["skills"]:
             if name == "shared":
-                wanted.update(LOCAL_SKILLS)
+                wanted.update(REVIEWERS)
                 wanted.add("shared")
             else:
                 wanted.add(name)

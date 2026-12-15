@@ -19,13 +19,14 @@ from pathlib import Path
 from typing import Any
 
 try:  # Direct script execution puts scripts/ on sys.path.
+    from skill_catalog import SKILLS
     from yaml_utils import safe_load
 except ImportError:  # pragma: no cover - supports package-style execution.
+    from scripts.skill_catalog import SKILLS
     from scripts.yaml_utils import safe_load
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ["focal", "compass", "flywheel", "soul", "product-judgement"]
 SPEC_KEYS = ["name", "description", "license", "compatibility", "metadata", "allowed-tools"]
 
 _FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)

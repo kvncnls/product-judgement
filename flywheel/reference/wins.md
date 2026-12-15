@@ -1,4 +1,4 @@
-# Wins—the power stroke
+# Value Realization — recognizing the result
 
 Energy enters the system here. The user's situation actually improved, and this play decides whether they notice, whether it accumulates, and what they are invited to do next.
 

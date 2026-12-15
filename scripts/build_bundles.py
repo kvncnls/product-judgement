@@ -16,6 +16,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 BUNDLES: dict[str, dict[str, object]] = {
+    "crux": {
+        "title": "Crux",
+        "summary": "Decide what to build, challenge assumptions and test the next decision.",
+        "files": ["crux/SKILL.md", "crux/reference/challenge.md", "crux/reference/decisions.md"],
+    },
     "focal": {
         "title": "Focal",
         "summary": "The complete Focal Skill, including its `/12` audit rubric, patterns, and worked examples.",
@@ -62,19 +67,18 @@ BUNDLES: dict[str, dict[str, object]] = {
     },
     "product-judgement": {
         "title": "Product Judgement",
-        "summary": "The Product Judgement orchestration Skill. For a holistic audit, load it with the four foundational bundles so their native methodologies remain available.",
+        "summary": "Coordinate a product decision, compare alternatives or audit an existing experience.",
         "files": ["product-judgement/SKILL.md"],
     },
 }
 
 # The complete collection as one file, for environments that accept a single
-# upload. Product Judgement leads because it routes to the four local
-# methodologies that follow it.
+# upload. Product Judgement leads because it routes to the other skills.
 COMBINED = {
     "name": "all",
     "title": "Product Judgement—complete collection",
-    "summary": "All five Skills in one file: Product Judgement plus the four foundational methodologies it calls—Focal, Compass, Flywheel, and Soul.",
-    "order": ["product-judgement", "focal", "compass", "flywheel", "soul"],
+    "summary": "All six Skills in one file. Crux examines the premise. Product Judgement coordinates design and four UX reviews.",
+    "order": ["product-judgement", "crux", "focal", "compass", "flywheel", "soul"],
 }
 
 
@@ -135,7 +139,7 @@ def combined_header() -> str:
         "\n"
         f"{COMBINED['summary']}\n"
         "\n"
-        "Load this single file when your environment accepts only one Markdown instruction or knowledge file and you want the holistic `/product-judgement` audit, which needs all four local methodologies present. Common uses include a ChatGPT Project or custom GPT knowledge file, a Claude Project, or a single rules file. If your agent supports multi-file Skills, install the Skill folders instead so references load on demand.\n"
+        "Use just the relevant sections for a consultation, idea challenge, design or comparison. A holistic audit uses all four reviewers. Common uses include a ChatGPT Project or custom GPT knowledge file, a Claude Project, or a single rules file. If your agent supports multi-file Skills, install the Skill folders instead so references load on demand.\n"
         "\n"
         "---\n"
     )
@@ -144,7 +148,7 @@ def combined_header() -> str:
 def header(name: str, config: dict[str, object]) -> str:
     if name == "product-judgement":
         holistic_note = (
-            "Product Judgement calls Focal, Compass, Flywheel, and Soul. In a single-file "
+            "For discovery include the optional `crux.md` bundle. For audits in a single-file "
             "environment, load this file together with `focal.md`, `compass.md`, `flywheel.md`, and `soul.md`."
         )
     else:

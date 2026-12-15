@@ -51,6 +51,13 @@ class ToolingTests(unittest.TestCase):
         result = self.run_tool("verify.py")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_crux_is_required_in_the_package(self):
+        self.check_rejected_edit(
+            "package.json",
+            lambda text: text.replace('    "crux/",\n', ""),
+            "omits crux/",
+        )
+
     def test_frontmatter_description_limit(self):
         # A Unicode character counts as one character, not its UTF-8 byte length.
         self.check_rejected_edit(

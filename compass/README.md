@@ -1,5 +1,9 @@
 # Compass
 
+Evaluate desktop and mobile independently. Compare typing, switching, waits, recovery and accessibility. A supported audience unable to finish by keyboard or touch has a P0 blocker even if another path works. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
+
+Compare effort across typing, reaching, waiting, input switching and recovery. Include uncertain outcomes such as a lost response after submission. For quick advice, request a consultation without a scorecard.
+
 > **Never lost.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)

@@ -41,6 +41,32 @@ class EvaluationHelperTests(unittest.TestCase):
         actual = hashlib.sha256(EVAL.canonical_fixture_yaml(fixture).encode()).hexdigest()
         self.assertEqual(actual, "40320e8ddcab6741c29b0f83db052cde5a7289a461aa4be26e8a3c393b330004")
 
+    def test_interview_and_consult_are_distinct(self):
+        for invoke in ("slash", "auto"):
+            def prompt(mode):
+                return EVAL.render_candidate_prompt(
+                    "crux", mode, "Should we build this?", [], invoke, "product-judgement"
+                )
+
+            self.assertIn("first turn", prompt("challenge"))
+            self.assertNotIn("Do not ask", prompt("challenge"))
+            self.assertIn("quick consultation", prompt("consult"))
+            self.assertNotIn("interview", prompt("consult"))
+            with self.assertRaises(ValueError):
+                prompt("audit")
+
+    def test_shared_scenarios_only_expand_to_scored_reviewers(self):
+        fixtures = EVAL.load_fixtures(EVAL.FIXTURE_PATH)
+        rows = EVAL.expand_rows(fixtures, EVAL.default_options(), "product-judgement")
+        self.assertEqual(
+            {row["skill"] for row in rows if row["declared_skill"] == "shared"},
+            {"focal", "compass", "flywheel", "soul"},
+        )
+        self.assertEqual(
+            {row["mode"] for row in rows if row["skill"] == "crux"},
+            {"consult", "challenge", "explore"},
+        )
+
     def test_prompt_and_excerpt_self_checks_pass(self):
         self.assertTrue(all(ok for _label, ok in EVAL.excerpt_selftest()))
         rows = EVAL.expand_rows(
