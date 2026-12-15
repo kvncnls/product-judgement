@@ -36,6 +36,8 @@ Start with the decision the user is making. A question about an idea, a request 
 **Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
 <!-- END SHARED: consult -->
 
+**Formal audits.** Use the device and evidence rules in [the audit guide](#source-product-judgement-reference-audit-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+
 ## Route by intent
 
 - **Consult** for a quick opinion, a tradeoff, or advice to another skill. Read the relevant sibling entrypoint if available. Return one concise recommendation to the caller. No interview, formal scorecard or implementation unless requested.
@@ -68,6 +70,36 @@ Resolve each sibling from the installed collection, its available entrypoint or 
 
 Run the four UX reviews against one evidence map. Crux is optional context for disputed premises and never contributes a score. Keep product assumptions separate from observed UX issues.
 
+## Evidence and device coverage
+
+<a id="shared-confidence"></a>
+
+<!-- BEGIN SHARED: confidence -->
+Rate evidence for the specific claim separately from the direction of the finding or its severity.
+
+| Evidence | What supports this claim? |
+|---|---|
+| Strong | Direct, relevant evidence covers the consequential conditions. A reproducible test can establish a dead end. Estimating prevalence needs representative observations. |
+| Moderate | Relevant evidence covers part of the claim, with a named limitation such as one device or an incomplete sample. |
+| Weak | An indirect signal, an untested explanation or an isolated account suggests a hypothesis. Name what would verify it. |
+| Unknown | No applicable evidence. State the next check. |
+
+Do not multiply a score by confidence. A recording can strongly establish what happened in that session while leaving its cause or conversion impact unknown. State the source and limits. Where evidence conflicts, report the conflict and what would resolve it.
+<!-- END SHARED: confidence -->
+
+<a id="shared-devices"></a>
+
+<!-- BEGIN SHARED: devices -->
+### Score each experience separately
+
+- Establish supported devices, task, audience, version and coverage first. For a responsive product show **Desktop** and **Mobile** independently. Include **Tablet** or another environment when relevant. Respect a deliberately narrower scope. Distinguish outside scope from supported but untested. If the device is unknown, label the artifact **Unverified**. Score only what it establishes under that label and keep device-specific scores N/E. Never infer mobile behavior from desktop, or vice versa.
+- For each environment record device class, viewport if known, input (keyboard, pointer, touch or assistive technology), relevant preferences (zoom or reduced motion), and evidence source (frame, code, emulation, physical device, observation or analytics). A viewport does not establish input. Emulation can establish layout at that size. It cannot establish physical reach, real keyboard behavior or actual assistive technology use without appropriate testing.
+- Report the verdict, blocking condition and dimension scores with evidence strength first. Apply scoring rules, evidence gaps and ceilings independently per device. Put any eligible total last. Leave unsupported dimensions N/E. For a wholly untested supported device give one N/E row, the missing evidence and fastest check. No blended score, cross-device averaging, or imputation.
+- Tag each finding **Desktop only**, **Mobile only**, **Shared**, **Unverified** or an explicit device set. Use “only” when comparable checks rule the issue out elsewhere in scope. Otherwise write e.g. **Desktop observed · Mobile unverified**. A shared finding needs evidence on each named device. List it once with separate consequences, confidence and severity where they differ. Preserve the Screen · Flow · State · Lifecycle locator. Name the affected input or preference even when other inputs work.
+- Report strengths to preserve and observed pitfalls. A desktop–mobile gap is a difference, not a change over time. For comparable devices show the dimension gap and explain it. For revisions compare **before → after** within each device and flag gains, regressions and unchanged behavior. Require equivalent task, audience, rubric, state, input, evidence quality and coverage. Name changed conditions, omit invalid deltas and request a matching baseline. Never claim conversion lift from a score increase.
+- A confirmed **P0** on any supported device or input blocks a positive release recommendation everywhere. **P1** still requires repair before release. If critical coverage is missing, report readiness as provisional unless already blocked. Never let a stronger result elsewhere override a blocker.
+<!-- END SHARED: devices -->
+
 ## Frame the evidence
 
 Establish the audience, user goal, product goal, stakes, intended first-value event, expected usage cadence, and constraints. Use available research, support themes, analytics, and prior experiments to explain the artifact; do not manufacture that context.
@@ -85,20 +117,20 @@ Use the narrowest defensible **Screen · Flow · State · Lifecycle** locator fo
 | Competing local intents, hidden decision context, or misdirected attention | Focal |
 | Unclear route, dead end, lost state, or failed recovery | Compass |
 | Untrusted promise, excessive effort before value, invisible value, or unearned return | Flywheel |
-| Misplaced, exhausting, or anonymous treatment on a working path | Soul |
+| Misplaced, exhausting or inconsistent treatment on a working path | Soul |
 
 A coherent but over-demanding setup can be Flywheel; a broken route through that setup is Compass. Voluntary return because value compounds is Flywheel; how that working return is authored is Soul. Fixing hierarchy is Focal even when it affects activation.
 
-One condition may legitimately affect several local scores, but prints once in the issue ledger. For example, lost drafts on resume lower Compass Continuity and may damage Flywheel Emotion; Compass owns the state repair, and Flywheel cites its relationship consequence.
+One condition may legitimately affect several local scores, but prints once in the issue ledger. For example, lost drafts on resume lower Compass Continuity and may damage Flywheel Relationship; Compass owns the state repair, and Flywheel cites its relationship consequence.
 
 ## Run the local passes
 
 Load each relevant spine and its review contract. Follow its decision procedures and rubric, including conditionally needed references. Reuse a shared contract already in context rather than rereading identical material. This is the evidence order, not an automatic fix order:
 
-1. **Focal:** [spine](#source-focal-skill-md) and [review](#source-focal-reference-review-md). Review the decision surfaces and representative states. Preserve the Clear Intent verdict. For several screens, use the worst evaluated screen for the summary row, identify it, and report other issues separately; do not average screens.
-2. **Compass:** [spine](#source-compass-skill-md) and [review](#source-compass-reference-review-md). Trace primary journeys, branches, entry points, retreat, interruption, and recovery. Preserve the Never Lost verdict. Do not rescore local layout here.
-3. **Flywheel:** [spine](#source-flywheel-skill-md) and [review](#source-flywheel-reference-review-md). Establish first value and intended cadence. Evaluate Trust, Friction, Wins, and Emotion. Record the earliest evidenced relationship problem separately from the most consequential repair, and make the ordering provisional when lifecycle evidence is missing. Healthy completion or infrequent use can be the intended outcome.
-4. **Soul:** [spine](#source-soul-skill-md) and [review](#source-soul-reference-review-md). Check unscored Readiness, then map treatment, restraint, frequency, and stakes. Record evaluable treatment even when Readiness is Deferred; sequence expression after structural, trust, or value repairs. Zero Net-New recommendations is valid.
+1. **Focal:** [spine](#source-focal-skill-md) and [review](#source-focal-reference-review-md). Review the decision surfaces and representative states. Preserve the Clear Intent verdict. For multiple screens name the decision and screen behind each result. Surface the most consequential failure on the core task within each device, preserve affected screen scores separately and avoid averaging screens. Show the purpose, action and prediction checks, including any comprehension cap.
+2. **Compass:** [spine](#source-compass-skill-md) and [review](#source-compass-reference-review-md). Trace primary journeys, branches, entry points, retreat, interruption, and recovery. Preserve the Never Lost verdict. Cover cognitive, physical, waiting, recovery and input-access costs. A supported audience unable to complete the core path is a release blocker. Do not rescore local layout here.
+3. **Flywheel:** [spine](#source-flywheel-skill-md) and [review](#source-flywheel-reference-review-md). Establish first value and intended cadence. Evaluate Trust, Activation, Value Realization, and Relationship. Record the earliest evidenced relationship problem separately from the most consequential repair, and make the ordering provisional when lifecycle evidence is missing. Healthy completion or infrequent use can be the intended outcome. Preserve the separate conversion assessment for each device, including quality after the conversion event.
+4. **Soul:** [spine](#source-soul-skill-md) and [review](#source-soul-reference-review-md). Check unscored Readiness, then assess Placement, Proportion and Character, including justified restraint, repetition and reduced motion. Record evaluable treatment even when Readiness is Deferred; sequence expression after structural, trust, or value repairs. Zero Net-New recommendations is valid.
 
 ### When a sibling Skill is not installed
 
@@ -126,41 +158,53 @@ Rank concrete changes: prevent material harm and loss of informed choice; repair
 
 For each priority give the outcome to check, the baseline or alternative, and a sign the change made things worse. Revisit the same path after implementation, including recovery. Separate a verified interaction from a measured improvement in the intended outcome. Keep uncertain claims in validation work until supported. Preserve deliberate conventions and justified restraint. Do not fill a quota or reserve a priority slot for Soul.
 
+## Summarize the decision
+
+Answer whether the change is worth building, whether it is ready to ship within the reviewed scope and what would most improve the experience. State when evidence of demand is missing. Use Crux only when a premise is open. Do not infer demand from UX scores. For readiness, mark **Blocked** for P0, **Fix before release** for P1, **Provisional** for material coverage gaps or **Ready within reviewed scope** otherwise. Apply the most restrictive supported finding across devices. A high quality score never cancels a release issue.
+
+Use one scorecard per device with one row per available reviewer, or compare them side by side. Preserve missing reviewer and N/E reasons. Report evidence strength for each claim. For the overview, name the evidence behind the principal decision without averaging confidence. Keep quality, evidence strength and issue severity independent. Never calculate a product total.
+
 ## Holistic output
 
 This wrapper supersedes local output instructions. During an orchestrated pass, local Voice sections, example-calibration reads, build trailers, and sibling handoffs do not apply. Local analysis and rubrics still apply. Keep detailed local reports available; print them only when requested.
 
 ```markdown
-**Verdict:** <coherent | needs structural work | needs lifecycle work | needs authorship | provisional> · <largest supported issue or evidence gap>
-**Product:** <audience and goal> · first value: <event or undefined> · cadence: <intended usage> · stakes: <low | medium | high>
-**Coverage:** <Screen · Flow · State · Lifecycle reviewed> · gaps: <material missing evidence>
-**Basis:** <observed / inferred / walked / tested / measured, matched to claims> · confirm with: <specific check>
-**Blocker:** <None. | supported release-critical condition>
+**Verdict:** <most consequential supported finding and affected devices>
+**Worth building:** <reason, unresolved premise or already settled>
+**Release:** <decision, blocker and device/input or outstanding coverage>
+**Improve first:** <action, user benefit and validation>
+**Product:** <audience, user goal, business goal, first value, cadence and stakes>
+**Coverage:** <device, viewport, input, preferences, task, version and gaps>
+**Basis:** <sources, confidence and limits matched to claims>
 
-## Four-scale scorecard
-| Skill | Native verdict | Score | Principal finding or gap |
-|---|---|---|---|
-| Focal | <Clear Intent verdict or unavailable> | <total/12 or N/E> | <screen named> |
-| Compass | <Never Lost verdict or unavailable> | <total/12 or N/E> | <journey named> |
-| Flywheel | <earliest evidenced problem or undetermined> | <total/16 or N/E> | <stage named> |
-| Soul | <Readiness + authored-state verdict or unavailable> | <total/12 or N/E> | <moment named> |
+## Four-scale scorecard · <device>
+| Skill | Verdict and dimensions (each /4 or N/E) | Principal finding and evidence strength | Highest severity |
+| --- | --- | --- | --- |
+| Focal | <Clear Intent, comprehension, IA, disclosure, hierarchy> | <screen and basis> | <P0–P3 or none observed> |
+| Compass | <Never Lost, orientation, path economy, continuity> | <transition and basis> | <severity> |
+| Flywheel | <earliest loss, Trust, Activation, Value Realization, Relationship> | <stage and basis> | <severity> |
+| Soul | <Readiness, placement, proportion, character> | <moment and basis> | <severity> |
 
 ## Score rationale
-- **<Skill> · <component> · <integer/4 or N/E>:** <locator; evidence → consequence → rubric anchor → next-point change, or specific evidence gap>.
-- **<Skill> summary:** <average, band, and weakest-dimension ceiling only when complete>.
+- **<device · skill · component · integer/4 or N/E · evidence strength>** <locator, evidence → consequence → anchor → next change or specific check>
+- **<device · skill>** <secondary native total, average, band and applied ceilings only for a complete review>
+
+## Conversion and comparison
+- <device · user outcome · business outcome · event · eligible cohort and window · baseline · downstream quality · guardrail · evidence gaps>
+- <device differences and strengths to preserve · matched changes within each device · regressions and reason · unknowns>
 
 ## Cross-scale findings
-- **[P0–P3 · <owner> · <dimension>]** **At:** <Screen · Flow · State · Lifecycle>. <Observed condition and consequence>. **Fix:** <supported change>. **Depends on:** <repair or none>.
+- **[<P0–P3 · device scope · owner · dimension · evidence strength>]** <Screen · Flow · State · Lifecycle>. <Observed behavior and consequence, fix and dependency>.
 
 ## Priority changes (up to 4)
-1. **<priority · owner>** **At:** <Screen · Flow · State · Lifecycle>. **Change:** <concrete warranted change>. **Why now:** <consequence and dependency>. **Check:** <outcome vs baseline, guardrail and reversal condition>.
+1. **<priority · device · owner>** <Screen · Flow · State · Lifecycle>. <Change, why now, outcome versus baseline, guardrail and reversal condition>.
 
 ## Handoffs and validation
-- **<owner>:** **At:** <Screen · Flow · State · Lifecycle>. <remaining local work, omitted priorities, or dependency>.
-- **Validation:** <highest-consequence uncertain claim; evidence to obtain; what would confirm or change the recommendation>.
+- **<device · owner>** <Screen · Flow · State · Lifecycle>. <Remaining work and dependencies>.
+- **Validation** <highest-consequence uncertain claim, evidence to obtain and what would change the recommendation>.
 ```
 
-Repeat component rationale rows for every local dimension, including N/E rows. Native totals without component rationales are invalid. Emit zero to four warranted priority changes; if no implementation change is supported, say so and give the validating check. Keep empty sections concise instead of manufacturing findings.
+Repeat component rationales for every evaluated device and local dimension. For a missing skill or entirely untested device, one N/E row with the next check suffices. Keep useful findings from partial coverage. Emit zero to four supported priority changes and distinguish proposed validation from completed checks.
 
 <!-- END GENERATED SOURCE: product-judgement/reference/audit.md -->
 
@@ -190,6 +234,10 @@ Identify the real tension, such as speed versus recoverability. Vary the mechani
 For each option describe the user behavior it assumes, its effect on the same task, what becomes harder, and the evidence that would rule it out. Hold inputs, user intent and constraints constant. If timing or handling matters, specify a side-by-side trial with normal, interrupted and repeated use. When prototyping is in scope, build only the critical interaction, using representative non-sensitive data and no live side effects. Separate a proposed test from what was actually observed.
 
 Consider a draft editor where people need both speed and control. Compare the current exit warning, recoverable local drafts where retention is permitted, and a prompt only for unsaved changes. Test accidental exit, deliberate discard and return on a shared device. Respect privacy and retention requirements in every option. Do not optimize dismissal speed at the cost of unexpected storage.
+
+## Compare device paths
+
+Specify how the same outcome works with desktop keyboard and pointer, mobile touch and interruptions, and other relevant inputs. Name shared invariants and any differences that remove work or protect access. Include a recovery case per path and a measurable guardrail. A proposed design stays unscored.
 
 ## Choose and validate
 
@@ -234,6 +282,14 @@ See the [shared consult contract](#shared-consult) already included above.
 4. **Expose the dependencies.** List up to four claims in causal order, from need through use to the outcome. Label each supported, contradicted or unknown with its basis. Choose the earliest unresolved prerequisite that would change the decision. If a later risk can independently rule it out more cheaply, explain why to test that first. Never use a polished screen as proof of demand.
 5. **Test one uncertainty.** Choose the cheapest credible comparison with the status quo. Specify who, the task, evidence of success, evidence against it, and what would make the result inconclusive. Make the part under test realistic. Stub the rest transparently. Record manual help and check whether the behavior survives without it before assuming scale. Use real or representative messy inputs without exposing sensitive details. Describe tests as proposals unless actually run.
 6. **Check adoption when it matters.** For a new product, launch or pivot, identify how the first relevant people would encounter it, who must approve it, and the benefit they could verify. Expand exposure only as the evidence warrants. For pricing, prefer a defensible unit of delivered value and test willingness to pay separately. Usage, expressed interest and outages alone cannot establish fit.
+
+## Assess each assumption
+
+For each assumption show **claim · device or context · status · evidence strength · source and limits · what would change the decision**. Use **Supported** when the evidence favors it, **Contradicted** when it weighs against it, and **Unknown** when it is missing or unresolved. Strong evidence can contradict a promising idea. Evidence that people ask for something does not establish that they would switch.
+
+See the [shared confidence contract](#shared-confidence) already included above.
+
+Split a claim when desktop and mobile serve different jobs or contexts. Check interruptions, location, available inputs and switching costs. Keep a shared claim only where its evidence applies to both. A desktop trial leaves mobile adoption unknown. No numeric quality score, total, probability or averaging across assumptions or devices.
 
 ## Decision brief
 
@@ -297,6 +353,19 @@ A developer report is supposed to help a team decide what to migrate first.
 
 A request submission measures willingness to ask. A delivered report is a handoff. Whether it helped someone make a better decision needs separate evidence.
 
+## Same idea, different evidence
+
+Suppose a team is considering uploads from a phone as well as a desktop. These are fictional observations.
+
+| Assumption | Context | Status | Evidence | Decision |
+| --- | --- | --- | --- | --- |
+| The new uploader reduces manual renaming. | Desktop | Supported | Strong. Repeated side-by-side imports of representative files remove the rename step. | Preserve that shortcut. |
+| The same shortcut works with camera captures. | Mobile | Contradicted | Strong. Repeated physical-device tests show every capture still needs a manual title. | Reshape the mobile flow. |
+| Field staff would adopt it. | Mobile | Unknown | Weak. One manager requested it. | Observe the next field handoff against the current workaround. |
+| Buyers would pay more. | Both | Unknown | Unknown. No pricing evidence. | Defer pricing claims. |
+
+**Reshape.** Keep the verified desktop change. Compare a phone capture with a suggested, editable title against manual naming. Stop expanding if it causes misfiled records or saves no work.
+
 <!-- END GENERATED SOURCE: crux/reference/decisions.md -->
 
 
@@ -316,6 +385,8 @@ argument-hint: "[consult | build | review] <screen, file, or description>"
 # Focal
 
 See the [shared consult contract](#shared-consult) already included above.
+
+**Formal audits.** Use the device and evidence rules in [the review guide](#source-focal-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
 **Quick decision.** Name the decision, the fact the user needs beside it and what they should predict before acting. Check whether the visible label, accessible name and actual result agree. For a consult, stop here. Full builds and reviews follow below.
 
@@ -518,6 +589,12 @@ defect, an implementation recommendation, or a score.
 
 Evaluate a screen against the three disciplines and the overarching methodology, then return a scorecard with prioritized, concrete fixes. Use when the user asks to review, critique, audit, or "what's wrong with" any functional product, app, or tool screen.
 
+## Evidence and device coverage
+
+See the [shared confidence contract](#shared-confidence) already included above.
+
+See the [shared devices contract](#shared-devices) already included above.
+
 ## Input modes
 
 - **Screenshot / image**—read it, critique what you see. The common mode for design review.
@@ -561,6 +638,10 @@ Read the gates through the register you classified in Step 0. The disciplines st
 **A region can carry its own register.** A data table or log inside a task screen is an exploration *region*: score the screen by its own register, and apply a local contextual-density diagnostic within that region rather than counting its rows against the screen's decision point. Say which region you scored separately. A row or card with many unfamiliar facts may still be clear when facts are grouped, ranked, familiar, or needed together; it may overload when those conditions do not hold. There is no fixed row/card count that fails Gate 2. Judge the local density from expertise, stakes, device, content length, hierarchy, and whether each fact changes the current decision.
 
 ## Decision clarity across the three gates
+
+Run an **unscored comprehension check** per device. Can a first-time user explain what this is, identify what to do and predict what will happen? Record Pass, Fail or N/E for each question with evidence. Compare a prediction with the actual commitment and result where possible. Separate observed comprehension from your interpretation. An untested prediction stays unknown.
+
+Check density, keyboard focus and reading order on desktop. Check stacking, truncation, reach and disclosure on mobile. If a consequential mismatch is evidenced, the band cannot exceed **Solid** even with strong presentation scores. Keep the raw dimensions and any stricter ceiling. Unknown comprehension goes in coverage and carries no automatic penalty.
 
 Trace one decision from its visible and accessible label through the commitment to the actual result. For example, “Get report” could suggest immediate delivery where “Request report” describes a handoff. A static frame can expose the wording but cannot prove the eventual outcome or what users believe. Ask a first-time user to predict the result, let them act, then compare the prediction with the receipt. Use a realistic stress case such as a long translated label, empty price or keyboard-only traversal. Record the issue under its root cause in the three existing gates. Missing evidence goes in Coverage.
 
@@ -625,7 +706,7 @@ Before scoring this gate, establish rendered layout or concrete style/order evid
 | 1 | Weak or inverted hierarchy; decoration beats function; no entry point; false signifiers competing with real controls |
 | 2 | Hierarchy present but muddy; some elements miscalibrated; or a dominant action ranks first but carries nothing that reads as actionable |
 | 3 | Clear hierarchy, weight mostly matches importance |
-| 4 | Effortless ranking; the dominant element or region is the right one for the action model |
+| 4 | Unusually effective ranking under a demonstrated constraint, such as competing data or a narrow layout. Explain the choice that preserves the right action and evidence beyond ordinary clarity. |
 
 ## Scoring rules
 
@@ -660,7 +741,7 @@ When all three dimensions are scored, keep the native total: `total = Informatio
 | **Solid** | `2.5 <= average < 3.5` | `8–10 / 12` |
 | **Excellent** | `average >= 3.5` | `11–12 / 12` |
 
-Then cap the band by the weakest discipline: a minimum of `0` allows only **Broken**, `1` allows at most **Significant rework**, `2` allows at most **Solid**, and `3–4` adds no ceiling. Use the lower-quality result of the average band and this ceiling. The total must equal the exact sum of the three scores. If any required dimension is N/E, omit the native total, average, band, and weakest-dimension ceiling; report the supported rows and the evidence gap instead.
+Then cap the band by the weakest discipline: a minimum of `0` allows only **Broken**, `1` allows at most **Significant rework**, `2` allows at most **Solid**, and `3–4` adds no ceiling. Use the lowest of the average band, this ceiling and the Solid cap for an evidenced consequential comprehension failure. The total must equal the exact sum of the three scores. If any required dimension is N/E, omit the native total, average, band, and weakest-dimension ceiling; report the supported rows and the evidence gap instead.
 
 - If more than one independent failure sits in a discipline, score the *worst* one, then list the others as separate issues.
 
@@ -683,16 +764,17 @@ Dimension score, overall quality band, issue severity, critical blocker, and the
 Assign severity from consequence, reach, and recoverability. A methodology rule violation is not automatically P0.
 <!-- END SHARED: severity -->
 
-**Ordering (one rule):** sort by priority, P0 first. Within the same priority, break ties by type of harm—**structural** (IA: wrong job or mental model) outranks **behavioral** (PD: disclosure, overload) outranks **visual** (VH: weight, spacing, type). Never reorder across priorities; a P0 Hierarchy issue outranks a P1 IA issue.
+**Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
 
-## Output format—use this exact structure
+## Output format
 
-Every review uses this structure, in this order. For a complete scorecard, return the template verbatim. For an incomplete scorecard, keep the same sections and dimension rows, apply the conditional N/E rule above, and omit only the invalid total row and total segment. Fill the `<…>` slots; keep every fixed label. This block is the single source of truth for the emitted shape—the issue line, the table columns, and the section list exist only here.
+Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
-For an incomplete scorecard, keep the three dimension rows, write `N/E—insufficient evidence` in the unsupported row, and omit the **Total** row and the total segment in **Verdict**. The native total, average, band, and weakest-dimension ceiling are valid only when all required dimensions are scored.
+For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
 
 ```
-**Verdict:** <clear intent—yes | no | N/E—insufficient evidence> · <the one biggest problem, one phrase> · **<total>/12**
+**Verdict:** <clear intent—yes | no | N/E—insufficient evidence> · <the one biggest problem, one phrase>
+**Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Screen:** <what it is> · register: <task | hub | exploration | task-overloaded> · audience: <novice | mixed | expert>
 **Flow:** <named journey or `screen-local`; if not evidenced, `not shown`>
@@ -701,19 +783,23 @@ For an incomplete scorecard, keep the three dimension rows, write `N/E—insuffi
 **Context:** <the user's state in a few words> · bar: <the best-in-class comparator you judged against>
 **Coverage:** <app states and lifecycle moments actually reviewed> · gaps: <material states not shown or tested, or "none">
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <the fastest validating check>
-**Blocker:** <None. | concise blocker reason>
+**Blocker:** <affected device and path, none observed or unverified>
+
+**Comprehension:** purpose <Pass/Fail/N/E> · action <Pass/Fail/N/E> · predicted result <Pass/Fail/N/E> · evidence and any consequential mismatch
 
 ## Scorecard
-| Discipline | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Information Architecture | _/4 or N/E—insufficient evidence | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
-| Progressive Disclosure | _/4 or N/E—insufficient evidence | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
-| Visual Hierarchy | _/4 or N/E—insufficient evidence | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
-| **Total** | **_/12 · _._/4** | **<band; exact sum of justified component scores>** | <weakest-discipline ceiling applied> |
+| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Information Architecture | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
+| Progressive Disclosure | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
+| Visual Hierarchy | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
+| **Total** | **_/12 · _._/4** | — | **<band; exact sum of justified component scores>** | <weakest-discipline and comprehension ceilings applied> |
+
+**Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
 ## Issues (most severe first)
-- **[P0 · IA]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
-- **[P1 · Disclosure]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
+- **[P0 · IA · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
+- **[P1 · Disclosure · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
 
 ## Top moves (up to 3)
 1. **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment> · <highest-leverage change>
@@ -896,12 +982,13 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 
 ## Example 1—Review: a CRM contact detail screen
 
-**Input:** A CRM contact record for reps who primarily check recent activity and the open deal during calls. The description shows name/photo/title; six editable fields; 40 activity entries expanded with no grouping or filter; open “Log a call” and “Send email” composers; Deals, Notes, and Files panels; eight similar contacts in a right rail; and Save, Convert to Deal, and Delete styled as identical filled buttons. Every panel header has equal weight. The supplied workflow says prospecting happens in the search view. No empty state, autosave, confirmation, or responsive behavior is supplied.
+**Input:** Desktop · 1440 × 900 · pointer · described layout. A CRM contact record for reps who primarily check recent activity and the open deal during calls. The description shows name/photo/title; six editable fields; 40 activity entries expanded with no grouping or filter; open “Log a call” and “Send email” composers; Deals, Notes, and Files panels; eight similar contacts in a right rail; and Save, Convert to Deal, and Delete styled as identical filled buttons. Every panel header has equal weight. The supplied workflow says prospecting happens in the search view. No empty state, autosave, confirmation, or responsive behavior is supplied.
 
 **Focal's output:**
 
 ```text
-**Verdict:** No · the record’s read-first purpose competes with two open composers · **4/12**
+**Verdict:** No · the record’s read-first purpose competes with two open composers
+**Environment:** Desktop · 1440 × 900 · pointer · described layout. Preferences unverified. Mobile N/E. Check the same task there.
 
 **Screen:** CRM Contact detail · register: task-overloaded · audience: mixed
 **Flow:** screen-local
@@ -912,18 +999,20 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 **Basis:** walked from a description · confirm with: observe a rep locating the last interaction and open deal, then inspect save and Delete behavior
 **Blocker:** None observed. Delete’s consequence and reversibility are not shown.
 
+**Comprehension:** Purpose Fail · Action Fail · Result N/E. Competing actions obscure the stated read-first job. Ask a rep to predict what the filled buttons do before activation.
+
 ## Scorecard
-| Discipline | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Information Architecture | 1/4 | The supplied read-first job competes with two open composers and a prospecting rail. Those independent tasks are a major structural distraction from the stated record-review intent. | Make the record a coherent hub; reveal a composer only when selected and move prospecting to its supplied search context. |
-| Progressive Disclosure | 2/4 | The necessary activity and deal context is present, but both composers and 40 ungrouped entries appear before selection, creating a material mismatch with the quick-scan workflow. The count alone is not the failure. | Group recent activity and make composers on-demand, while preserving access to the full history and open deal. |
-| Visual Hierarchy | 1/4 | Equal panel headers and three equally filled actions give no dependable read-first region or action ranking. | Give recent activity and the open deal clear precedence; differentiate actions after confirming their role and consequence. |
-| **Total** | **4/12 · 1.3/4** | **Broken; exact sum of justified scores** | Weakest-discipline ceiling applied |
+| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Information Architecture | 1/4 | Moderate | The supplied read-first job competes with two open composers and a prospecting rail. Those independent tasks are a major structural distraction from the stated record-review intent. | Make the record a coherent hub; reveal a composer only when selected and move prospecting to its supplied search context. |
+| Progressive Disclosure | 2/4 | Moderate | The necessary activity and deal context is present, but both composers and 40 ungrouped entries appear before selection, creating a material mismatch with the quick-scan workflow. The count alone is not the failure. | Group recent activity and make composers on-demand, while preserving access to the full history and open deal. |
+| Visual Hierarchy | 1/4 | Moderate | Equal panel headers and three equally filled actions give no dependable read-first region or action ranking. | Give recent activity and the open deal clear precedence; differentiate actions after confirming their role and consequence. |
+| **Total** | **4/12 · 1.3/4** | — | **Broken; exact sum of justified scores** | Weakest-discipline ceiling applied |
 
 ## Issues (most severe first)
-- **[P1 · IA]** **At:** screen: Contact detail body · flow: screen-local · state: full/default · lifecycle: recurring record review. Open composers and prospecting content compete with the supplied activity-and-deal task. **Fix:** use a record hub with explicitly selected call/email composers and move prospecting to search. Keep editing available; verify save semantics before changing persistence or retiring Save.
-- **[P1 · Hierarchy]** **At:** screen: Contact detail body and action bar · flow: screen-local · state: full/default · lifecycle: recurring record review. Equal headers and identical filled buttons obscure the intended read-first region and action roles. **Fix:** rank activity and the open deal; visually distinguish routine and potentially destructive actions. Check Delete’s consequence before prescribing confirmation or undo.
-- **[P2 · Disclosure]** **At:** screen: Activity timeline and composers · flow: screen-local · state: full/default · lifecycle: recurring record review. The needed context exists, but ungrouped history and unselected composers compete with scanning. **Fix:** group activity by meaningful time or event, provide a visible history/filter control, and reveal composers on selection. Choose any initial history window from realistic usage, not a fixed item quota.
+- **[P1 · IA · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Contact detail body · flow: screen-local · state: full/default · lifecycle: recurring record review. Open composers and prospecting content compete with the supplied activity-and-deal task. **Fix:** use a record hub with explicitly selected call/email composers and move prospecting to search. Keep editing available; verify save semantics before changing persistence or retiring Save.
+- **[P1 · Hierarchy · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Contact detail body and action bar · flow: screen-local · state: full/default · lifecycle: recurring record review. Equal headers and identical filled buttons obscure the intended read-first region and action roles. **Fix:** rank activity and the open deal; visually distinguish routine and potentially destructive actions. Check Delete’s consequence before prescribing confirmation or undo.
+- **[P2 · Disclosure · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Activity timeline and composers · flow: screen-local · state: full/default · lifecycle: recurring record review. The needed context exists, but ungrouped history and unselected composers compete with scanning. **Fix:** group activity by meaningful time or event, provide a visible history/filter control, and reveal composers on selection. Choose any initial history window from realistic usage, not a fixed item quota.
 
 ## Top moves (up to 3)
 1. **At:** screen: Contact detail body · flow: screen-local · state: full/default · lifecycle: recurring record review · Make the record a hub with activity and the open deal leading; launch composers on selection.
@@ -1007,7 +1096,8 @@ Scope note: all listed variants apply because dialer data, recording access, sav
 **Focal’s output:**
 
 ```text
-**Verdict:** Yes · the described local intent is clear; visual hierarchy is unevaluable
+**Verdict:** Yes · the described local intent is clear. Visual hierarchy is unevaluable.
+**Environment:** Unverified · content inventory only. Desktop and mobile layouts are N/E. Inspect the rendered preview on each.
 
 **Screen:** Import preview · register: task · audience: mixed
 **Flow:** screen-local
@@ -1017,13 +1107,14 @@ Scope note: all listed variants apply because dialer data, recording access, sav
 **Coverage:** content inventory, required context, and disclosure label · gaps: rendered hierarchy, interaction, long-file, partial-result, permission, and recovery states
 **Basis:** walked from a text inventory · confirm with: render the screen with realistic records, inspect the mapping reveal, and exercise import outcomes
 **Blocker:** None observed.
+**Comprehension:** Purpose and action pass based on the inventory. Outcome prediction N/E pending a walkthrough.
 
 ## Scorecard
-| Discipline | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Information Architecture | 3/4 | Source, verification data, and Import support the stated job; this is a coherent structure in the supplied inventory. Label comprehension has not been tested. | Check the source and column labels with intended users. |
-| Progressive Disclosure | 3/4 | Verification fields remain visible and optional mapping has a named cue. The described default layering is strong; interaction and long-file behavior remain coverage gaps. | Inspect the reveal and representative data sizes before changing the design. |
-| Visual Hierarchy | N/E—insufficient evidence | The inventory contains no rendered order, weight, spacing, or control styling, so it cannot support this rubric. | Obtain a rendered view or the relevant styles before scoring. |
+| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Information Architecture | 3/4 | Moderate | Source, verification data, and Import support the stated job; this is a coherent structure in the supplied inventory. Label comprehension has not been tested. | Check the source and column labels with intended users. |
+| Progressive Disclosure | 3/4 | Moderate | Verification fields remain visible and optional mapping has a named cue. The described default layering is strong; interaction and long-file behavior remain coverage gaps. | Inspect the reveal and representative data sizes before changing the design. |
+| Visual Hierarchy | N/E—insufficient evidence | Unknown | The inventory contains no rendered order, weight, spacing, or control styling, so it cannot support this rubric. | Obtain a rendered view or the relevant styles before scoring. |
 
 ## Issues (most severe first)
 None observed in the supplied inventory.
@@ -1164,6 +1255,8 @@ argument-hint: "[consult | build | review] <flow, journey, or description>"
 
 See the [shared consult contract](#shared-consult) already included above.
 
+**Formal audits.** Use the device and evidence rules in [the review guide](#source-compass-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+
 **Quick decision.** Trace the most costly transition. Count the work for the input method used, identify what survives and give the next safe action if the outcome is uncertain. For a consult, stop here. Full builds and reviews follow below.
 
 **Never lost.**
@@ -1270,6 +1363,12 @@ Before a standalone build, read [reference/build.md](#source-compass-reference-b
 
 Use this reference for a `review` or `audit` of an existing flow, journey, finite task-list service, or navigation. Judge the route and its seams with evidence. Compass can report a supported finding without claiming that an unseen state exists.
 
+## Evidence and device coverage
+
+See the [shared confidence contract](#shared-confidence) already included above.
+
+See the [shared devices contract](#shared-devices) already included above.
+
 ## Input contract and modes
 
 Provide the journey's entry points, intended finite outcome or open ended intent and home, audience, stakes, and the screens or routes in order. Include branches and the transitions that matter. When available, include loading, validation and error, retry, permission, Back, refresh, interruption, save and return, re entry, deep link, review, and final submit states. Mark a state or seam as `not shown` when the artifact does not expose it.
@@ -1354,6 +1453,10 @@ A failed drop test is not automatically release-critical: assign severity from c
 
 ## Gate 2: Path Economy
 
+Evaluate cognitive work, physical effort and input switching, waiting and uncertainty, error recovery and accessibility separately for the same task. On desktop check the keyboard path, shortcuts and pointer travel. On mobile check reach, the on-screen keyboard, gestures, interruption and recovery. Report observed differences, even when a pair of scores is equal.
+
+When a supported audience cannot complete the core task using its input method, record **P0** on that path, even if another method succeeds. A keyboard-only user who cannot reach Submit has a blocked path. A recoverable detour is a different finding. Name the affected route and score its root cause. An untested input is a coverage gap.
+
 *For this journey type, is this the least needless effort without cutting protection?*
 
 - Compare the current path with a credible alternative for the same job. Observe the heaviest decision, repeated entry, scrolling, forced input switches, waits and rework. Check keyboard-only completion from trigger through correction to focus return, plus touch and pointer where applicable. Record what was exercised. Avoid inventing times or adding unlike costs into a single number.
@@ -1367,7 +1470,7 @@ A failed drop test is not automatically release-critical: assign severity from c
 |-------|----------|
 | 0 | The path cannot be completed as designed—branches that dead-end, or a required step the user cannot satisfy |
 | 1 | Completable but burdened by major avoidable effort or switching, a setup wall before first value, or a "shortcut" that hides cost or skips protection |
-| 2 | A material but recoverable burden, such as unnecessary re-entry or a forced pointer detour |
+| 2 | A material but recoverable burden, such as unnecessary re-entry or an avoidable detour with an accessible alternative |
 | 3 | Lean, purposeful path with protection intact; only minor opportunities, if any, remain |
 | 4 | Unusually effective reduction of effort for a demanding task with protective checks and recovery intact. Name the comparison |
 
@@ -1400,7 +1503,7 @@ Score each evaluable discipline holistically against its local rubric. Do not us
 
 For an N/E row, explain why the available evidence cannot support that rubric and name the fastest evidence check. Do not award credit, invent failure, or propose implementation for unseen behavior. A missing variant can remain in **Coverage** while the supported dimension is scored.
 
-When all three disciplines are integer scores, keep the native total: `total = Orientation + Path Economy + Continuity`; calculate `average = total / 3`, rounded to one decimal place; then apply this band and weakest dimension ceiling:
+When all three disciplines are integer scores, keep the native total: `total = Orientation + Path Economy + Continuity`; calculate `average = total / 3`, rounded to one decimal place for display only. Use the exact average for this band and weakest dimension ceiling:
 
 | Band | Average rule | Native total |
 |---|---:|---:|
@@ -1417,14 +1520,17 @@ The Never Lost verdict is separate from the total. Use **Yes** only when every a
 
 See the [shared severity contract](#shared-severity) already included above.
 
-**Ordering (one rule):** sort by priority, P0 first. Within the same priority, break ties by type of harm—**Orientation** (the user is lost or trapped) outranks **Path Economy** (the path is longer or less honest than it should be) outranks **Continuity** (a seam drops context or state). Never reorder across priorities.
+**Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
 
-## Output format: use this exact structure
+## Output format
 
-Return this template in order. Keep every section. Emit issues and fixes only for evidenced behavior; for an evidence gap, use Coverage, Basis, or a scorecard N/E reason with the next evidence check. When any discipline is N/E, omit the native total segment from **Verdict** and omit the entire **Total** row from **Scorecard**; do not print an N/E pseudoaggregate. Emit the total, average, band, and weakest-dimension ceiling only when all three disciplines are scored.
+Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
+
+For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
 
 ```text
-**Verdict:** <No | Yes | N/E> · <the single biggest break or evidence gap, one phrase> [append ` · **<total>/12**` only when all three disciplines are scored]
+**Verdict:** <No | Yes | N/E> · <the single biggest break or evidence gap, one phrase>
+**Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Flow:** <name> · type: <linear | branching | hub-and-spoke | task-list | open-ended> · audience: <novice | mixed | expert>
 **Outcome / anchor:** <finite destination | open-ended organizing intent + home anchor>
@@ -1434,19 +1540,23 @@ Return this template in order. Keep every section. Emit issues and fixes only fo
 **Context:** <the user's state in a few words> · bar: <relevant supplied convention or comparator, or not provided>
 **Coverage:** <journey states and lifecycle paths actually reviewed> · gaps: <material paths not shown or tested, or "none">
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <the fastest validating check>
-**Blocker:** <None. | concise blocker reason>
+**Blocker:** <affected device and path, none observed or unverified>
+
+**Effort:** cognitive · physical and input switching · waiting · recovery · accessibility. Name the costliest evidenced transition and any unsupported checks.
 
 ## Scorecard
-| Discipline | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Orientation | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
-| Path Economy | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
-| Continuity | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
-| **Total** | **<_/12 · _._/4>** | **<band; exact sum of justified component scores>** | <weakest-dimension ceiling> |
+| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Orientation | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
+| Path Economy | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
+| Continuity | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
+| **Total** | **<_/12 · _._/4>** | — | **<band; exact sum of justified component scores>** | <weakest-dimension ceiling> |
+
+**Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
 ## Issues (most severe first)
-- **[P0 · Orientation]** **At:** screen: <source/destination screen or seam> · flow: <named flow and transition> · state: <exact state> · lifecycle: <exact journey moment>. <Name>—<observation>. <impact>. **Fix:** <specific change supported by the evidence>.
-- **[P1 · Path Economy]** **At:** screen: <source/destination screen or seam> · flow: <named flow and transition> · state: <exact state> · lifecycle: <exact journey moment>. <Name>—<observation>. <impact>. **Fix:** <specific change supported by the evidence>.
+- **[P0 · Orientation · <device scope> · <evidence strength>]** **At:** screen: <source/destination screen or seam> · flow: <named flow and transition> · state: <exact state> · lifecycle: <exact journey moment>. <Name>—<observation>. <impact>. **Fix:** <specific change supported by the evidence>.
+- **[P1 · Path Economy · <device scope> · <evidence strength>]** **At:** screen: <source/destination screen or seam> · flow: <named flow and transition> · state: <exact state> · lifecycle: <exact journey moment>. <Name>—<observation>. <impact>. **Fix:** <specific change supported by the evidence>.
 
 ## Top moves (up to 3)
 1. **At:** screen: <source/destination screen or seam> · flow: <named flow and transition> · state: <exact state> · lifecycle: <exact journey moment> · <highest-leverage evidenced change>
@@ -1573,12 +1683,13 @@ These examples calibrate the native review and build shapes. The review demonstr
 
 ## Example 1 — Review: a task list with an unseen re entry seam
 
-**Input:** A municipal license renewal service shows a start page, a task hub, and one task detail screen. The hub lists “Applicant details,” “Supporting evidence,” and “Review and submit”; the first task is marked Completed and the other tasks Incomplete. The description says users may choose their task order and return to the hub after each task. No frame or test shows Back, refresh, Save and return, expiry, permission changes, re entry, validation, or final submission.
+**Input:** Mobile · 390 × 844 · touch layout · selected frames. A municipal license renewal service shows a start page, a task hub, and one task detail screen. The hub lists “Applicant details,” “Supporting evidence,” and “Review and submit”; the first task is marked Completed and the other tasks Incomplete. The description says users may choose their task order and return to the hub after each task. No frame or test shows Back, refresh, Save and return, expiry, permission changes, re entry, validation, or final submission.
 
 **Compass's output:**
 
 ```text
 **Verdict:** N/E · the final outcome and re entry seam are not shown
+**Environment:** Mobile · 390 × 844 · touch layout · selected frames. Preferences unverified. Desktop N/E. Check the same task there.
 
 **Flow:** Municipal license renewal · type: task-list · audience: mixed
 **Outcome / anchor:** submitted renewal application
@@ -1590,12 +1701,14 @@ These examples calibrate the native review and build shapes. The review demonstr
 **Basis:** walked from a description and selected frames · confirm with: complete two tasks in different orders, leave and re-enter, then review and submit
 **Blocker:** None observed. The final submission and re-entry behavior are not shown.
 
+**Effort:** Task choice avoids forced sequencing. Input switching, waits, recovery and assistive technology completion remain untested.
+
 ## Scorecard
-| Discipline | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Orientation | 3/4 | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | Walk final review and submit plus error and permission states; change only what that evidence warrants. |
-| Path Economy | 3/4 | The service lets users choose task order and return to the hub, so it avoids an arbitrary linear funnel; the unseen task dependencies and final route prevent an exemplary judgment. | Confirm task dependencies and final review hops before proposing a cut. |
-| Continuity | N/E—insufficient evidence | The selected frames expose no Back, Save and return, refresh, expiry, permission, or re-entry seam, so this rubric cannot be judged without turning unknown behavior into a defect. | N/E—walk Save and return, expiry, permission, revalidation, and re-entry before proposing a change. |
+| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Orientation | 3/4 | Moderate | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | Walk final review and submit plus error and permission states; change only what that evidence warrants. |
+| Path Economy | 3/4 | Moderate | The service lets users choose task order and return to the hub, so it avoids an arbitrary linear funnel; the unseen task dependencies and final route prevent an exemplary judgment. | Confirm task dependencies and final review hops before proposing a cut. |
+| Continuity | N/E—insufficient evidence | Unknown | The selected frames expose no Back, Save and return, refresh, expiry, permission, or re-entry seam, so this rubric cannot be judged without turning unknown behavior into a defect. | N/E—walk Save and return, expiry, permission, revalidation, and re-entry before proposing a change. |
 
 ## Issues (most severe first)
 None above P3.
@@ -1656,6 +1769,21 @@ The missing variants do not erase the supported Orientation and Path Economy fin
 ```
 
 The task list remains finite without pretending that users follow one sequence. Its Save and return behavior is specified with safety, permission, expiry, revalidation, and recovery conditions; the W3C redundant-entry guidance is not used as a claim that every service must persist across sessions.
+
+## Example 3 — Same outcome, divergent device results
+
+A fictional before-and-after review follows a returning member through the same form on both versions. On desktop (1440 × 900, keyboard and pointer) and a physical phone (390 × 844, touch and soft keyboard), testers exercised corrections, submission and return with default preferences. Screen reader use was not tested.
+
+**Verdict.** Never Lost passes for both paths. Keep saved values and repair the new mobile detour. Release coverage is provisional pending the supported screen reader path.
+
+| Dimension | Desktop before → after | Mobile before → after | Evidence and next check |
+| --- | --- | --- | --- |
+| Orientation | 3 → 3 | 3 → 3 | Strong. Steps, retreat and completion remain clear in both runs. Preserve them. |
+| Path Economy | 2 → 3 | 3 → 2 | Strong. Saved details remove avoidable typing on desktop. A mobile layout change now requires dismissing the keyboard before Continue is visible. Retest with the keyboard open. |
+| Continuity | 3 → 3 | 3 → 3 | Strong. Entries survive Back, validation and a safe retry. Keep the same protections. |
+| Total | 8 → 9 / 12, Solid | 9 → 8 / 12, Solid | No further cap. The common band masks opposing changes. |
+
+**P2 · Mobile only · Strong.** Member details · application → review · keyboard open · repeat submission. Continue is obscured on the phone. The matched desktop path remains reachable. Keep the action accessible during editing and verify that no field is covered. Measured conversion impact remains unknown.
 
 <!-- END GENERATED SOURCE: compass/reference/examples.md -->
 
@@ -1739,7 +1867,7 @@ Build output is a proposal. Do not claim that a state, persistence rule, permiss
 
 ---
 name: flywheel
-description: "Diagnose conversion, activation, retention or value delivery. Distinguish trust, friction, wins and emotion. Use for drop-off, onboarding, upgrades, commitment timing, handoffs, re-entry and quality of completion."
+description: "Diagnose conversion, activation, retention or value delivery. Assess trust, activation, value realization and the relationship. Use for drop-off, onboarding, upgrades, commitment timing, handoffs, re-entry and quality of completion."
 license: MIT
 argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 ---
@@ -1748,15 +1876,19 @@ argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 
 See the [shared consult contract](#shared-consult) already included above.
 
+**Formal audits.** Use the device and evidence rules in [the review guide](#source-flywheel-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+
 **Quick decision.** Name the intended outcome, the observed symptom, a rival explanation and a check that distinguishes them. For conversion include the eligible group, time window, downstream quality and a guardrail. For a consult, stop here. Full builds and reviews follow below.
 
 **Earn the next valuable step.**
 
 ## Diagnose the loss
 
+The four plays are **Trust**, **Activation**, **Value Realization** and **Relationship**. Accept older requests for Friction, Wins and Emotion as aliases for the last three, respectively. Use the current labels in the report. Reassess old examples under the current rubric before comparing scores.
+
 Name the audience, first useful outcome, cadence and intended success first. A recurring tool may support return. A one-off or infrequent service can succeed through completion, a safe handoff and exit. In a shared workflow separate the buyer's conversion from what the daily user receives. Use a working definition when necessary and label unknowns.
 
-Scan Trust, Friction, Wins and Emotion for a full diagnosis. A targeted request examines one play. Treat each symptom as a starting point. Locate the earliest supported loss, then prioritize repairs separately.
+Scan Trust, Activation, Value Realization and Relationship for a full diagnosis. A targeted request examines one play. Treat each symptom as a starting point. Locate the earliest supported loss, then prioritize repairs separately.
 
 | Observed behavior | Plausible alternatives | Discriminating check |
 | --- | --- | --- |
@@ -1792,24 +1924,24 @@ The user is deciding whether this is relevant, credible, and worth continuing. C
 
 Craft is not a substitute for truth. Its job is to make the product's real quality legible.
 
-### 2. Friction—drag on the bearing
+### 2. Activation — reaching first value
 *Read [reference/friction.md](#source-flywheel-reference-friction-md).*
 
 The goal is **useful momentum**, not zero friction. Remove accidental drag, reduce or explain cognitive drag, automate safe procedural work, move commitment after value, and keep **protective and productive friction**. Removing a safeguard transfers cost to the user.
 
 Define first value before redesigning onboarding: activation is experiencing value, not completing setup.
 
-### 3. Wins—the power stroke
+### 3. Value Realization — recognizing the result
 *Read [reference/wins.md](#source-flywheel-reference-wins-md).*
 
 Find the moments the user's situation measurably improves, make them visible, match feedback to magnitude, and place every ask *after* the value it extends.
 
 An ask before value converts momentum into resistance.
 
-### 4. Emotion—the mass
+### 4. Relationship — continued value or a confident exit
 *Read [reference/emotion.md](#source-flywheel-reference-emotion-md).*
 
-For recurring products, Emotion makes return easier or more valuable; for finite services, it can make completion, handoff, and exit feel controlled. Name the state and success behavior—confidence, control, momentum, or mastery—and test it. Restore context on re-entry only when re-entry is intended.
+For recurring products, assess whether returning is easier or more valuable. For finite services, assess confidence, control, handoff and exit. Name the state and success behavior—confidence, control, momentum, or mastery—and test it. Restore context on re-entry only when re-entry is intended.
 
 Flywheel owns relationship value and intended return, preference, or advocacy; Soul owns expressive treatment. Quiet continuity can create mass, while a finite service can earn trust through a complete, controlled ending without creating a habit.
 
@@ -1877,6 +2009,12 @@ Match-and-refuse. These are ways a wheel is damaged while appearing to spin fast
 
 Find where a product loses value and name the one stage to fix first, or say that no leak is observed when the intended outcome is being met. First establish the intended cadence and success outcome: recurring products may need return and advocacy, while finite or infrequent services may succeed through completion, handoff, and exit. A full relationship diagnosis evaluates all four plays and reports `/16` only when all are supportable; a request explicitly limited to one stage scores that play only and reports no cross-play total. Use when the user asks to diagnose, audit, or review growth, retention, activation, conversion, churn, or a symptom like "nobody comes back."
 
+## Evidence and device coverage
+
+See the [shared confidence contract](#shared-confidence) already included above.
+
+See the [shared devices contract](#shared-devices) already included above.
+
 ## Input modes
 
 - **A symptom** ("they sign up and never return")—compare possible explanations using [SKILL.md](#source-flywheel-skill-md), scan all four plays and examine the best-supported one deeply.
@@ -1908,6 +2046,14 @@ Before scoring or suggesting a change, build a four-part implementation locator.
 
 Use the narrowest defensible locator. `Report screen → result · report generation flow · success after processing · first value for a new signup` is actionable; `activation` is not. If any locator field is not evidenced, write `not shown` and name the metric or behavior that would confirm it in **Coverage** or **Basis**—do not invent behavior.
 
+## Conversion assessment
+
+For each device state the user's intended result, the business outcome and the exact event that represents a conversion. Record eligible starters, deduplication, observation window, denominator, baseline, meaningful downstream outcome and unintended consequences to monitor. Count qualified outcomes against the same eligible cohort. Keep consent, safe refusal, access, duplicate submissions and support burden in view.
+
+Separate access to first value (Activation), recognizing and using it (Value Realization) and control after completion (Relationship). A submitted request can be counted even when delivery or usefulness is unknown. Report measured outcomes apart from UX scores. Never estimate rates from an interface. If measurement is absent, specify the event and follow-up needed. For cross-device journeys define attribution and link starts to completions only when supported. Avoid double counting and keep unlinked completions unknown.
+
+Check whether desktop research continues on mobile or vice versa. Inspect mobile interruption, input burden and time to value against comparable desktop tasks. Name at least one rival explanation such as intent or acquisition source when interpreting an observed gap.
+
 ## The four gates
 
 In a full diagnosis, evaluate all four plays even when only one appears to leak—a stage can be strong and still sit behind a broken one, and the reader needs to see that the fix is upstream. Score every play the available evidence supports. When the evidence cannot support a play's rubric, mark it `N/E—insufficient evidence`; never turn an absent lifecycle stage into either credit or failure. For a finite or infrequent service, completion, handoff, and safe exit can be the relevant downstream outcome; absent return is not a defect unless return is intended. In a targeted stage review, score only the selected play and mark the other three `N/E—outside targeted scope`.
@@ -1916,7 +2062,7 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 
 - Can a stranger name who this is for and what changes for them, from the first screen alone?
 - Can the user identify the next relationship commitment and its consequence? Local CTA competition is evidence only when it disrupts trust at this stage; Focal owns the screen-level hierarchy and action model.
-- For each claim, is the evidence within one scroll of it?
+- Is supporting evidence easy to find where the claim affects a decision, including on narrow screens?
 - Do the entry points that carry real traffic preserve the promise that brought the user?
 - Is consequence—cost, permission, reversibility—visible before the action that triggers it?
 
@@ -1928,7 +2074,7 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 | 3 | Strong—relevant, comprehensible, supported, coherent, and safe |
 | 4 | Exemplary—the first encounter establishes relevance, proof, and safe agency with unusual clarity for this context |
 
-### Gate 2—Friction *(drag on the bearing)*
+### Gate 2—Activation *(reaching first value)*
 
 - Is first value identifiable as an outcome rather than setup? If the team has not named it, use the audit's evidence-backed working definition. A demonstrated path that ends at setup without delivering a value-changing outcome supports a score no higher than `2`; missing documentation or an unshown outcome supports an evidence check, not a cap.
 - Walk the effort before first value and name its friction type. Use Compass to establish route mechanics; Flywheel scores whether that effort and uncertainty prevent the relationship from reaching value. Accidental and cognitive friction are waste; protective and productive friction are not.
@@ -1943,7 +2089,7 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 | 3 | Lean path, purposeful steps, progress preserved, recovery designed |
 | 4 | Exemplary—the fewest honest steps; safe inference and defaults do the work; protection intact and explained |
 
-### Gate 3—Wins *(the power stroke)*
+### Gate 3—Value Realization *(recognizing the result)*
 
 - Name the largest win the product delivers. Does the user recognize it happened?
 - Does feedback intensity match the magnitude of the win?
@@ -1954,11 +2100,11 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 |-------|----------|
 | 0 | Claimed value is fabricated, or an ask uses hidden material consequence or coercion to extract action |
 | 1 | Value is delivered silently, or an interruptive ask materially blocks inspection of the value just earned |
-| 2 | Wins are acknowledged generically; endings stop rather than close |
+| 2 | Outcomes are acknowledged generically; endings stop rather than close |
 | 3 | The main win is visible and proportionate; asks follow related value and preserve already-earned value when declined |
-| 4 | Exemplary—value is made legible and accumulates; endings open the next action; asks read as continuation |
+| 4 | An unusually clear result helps the user verify or apply what changed. A finite service can earn this with a definitive receipt and clean exit. Any next ask is earned and optional. |
 
-### Gate 4—Emotion *(the mass)*
+### Gate 4—Relationship *(continued value or a confident exit)*
 
 - Is the intended relationship state named—confidence, control, momentum, mastery, belonging—and is there evidence it supports the product's stated success outcome? For recurring products, that may be return or preference; for finite services, it may be a confident completion and handoff.
 - When re-entry is intended, does it restore context, show what changed, and preserve accumulated value? When it is not intended, is completion and exit clear?
@@ -1968,10 +2114,14 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 | Score | Criteria |
 |-------|----------|
 | 0 | Emotion is weaponized—shame, false urgency, punitive streaks, guilt-based retention |
-| 1 | No relationship value—each intended use resets context or value, or a recurring return depends on prompting rather than a reason |
-| 2 | The intended next use is possible, but restored context, accumulated value, preference, or completion/exit is materially weak or inconsistent |
-| 3 | The intended next use preserves or compounds value, and recurring re-entry or finite completion has a clear, controlled reason |
-| 4 | Exemplary—the intended next use is meaningfully easier or more valuable, preference is reinforced without pressure, and evidence supports the product's success outcome |
+| 1 | A recurring journey repeatedly loses earned context, or a finite service leaves users unable to establish who is responsible after handoff. |
+| 2 | Some control exists, but a material gap undermines return, completion, handoff or exit. |
+| 3 | The intended return preserves relevant context, or completion leaves a clear, controlled handoff and exit. |
+| 4 | Evidence shows unusually effective continuity or control. A one-time service can earn this through independently verifiable completion, clear recourse and a safe exit with no return obligation. |
+
+## What makes a finite service successful?
+
+Judge only the intended lifecycle. A permit holder can leave with a durable receipt, independently check its validity and know exactly how to correct it. That can support exemplary Relationship even with zero repeat visits. The receipt alone cannot establish whether every applicant succeeded.
 
 ## Scoring rules
 
@@ -1988,7 +2138,7 @@ Score each evaluated play holistically against its local rubric. Read all checks
 
 A score without an explanation is invalid. Fill every scorecard row with the same chain: **evidence → consequence → rubric anchor → next-point change**. State what was observed, inferred, tested, walked, or measured; what it costs the relationship; why that evidence earns the integer under the local rubric and stops there; and the smallest concrete change that would raise it one point. A `2` must say what works and name the material weakness; a `3` names a supported remaining gap or says `None justified by the evidence` rather than inventing a change to earn `4`; a `4` must explain why the play is exemplary and say `None—already exemplary` in the next-point field. If the evidence does not expose a state or lifecycle stage, say `not shown` in Coverage/Basis and name the validating metric or behavior—do not award credit or invent failure.
 
-For a **full diagnosis with all four plays supported**, keep the native total: `total = Trust + Friction + Wins + Emotion`. Calculate `average = total / 4`, display it rounded to one decimal place, and apply this shared algorithm. If any required play is `N/E—insufficient evidence`, omit the Total row, `/16` total, average, common band, and weakest-play ceiling. For a **targeted stage review**, report the selected play `/4`, mark the others `N/E—outside targeted scope`, and omit the Total row; do not calculate an average, common band, or weakest-play ceiling from one play.
+For a **full diagnosis with all four plays supported**, keep the native total: `total = Trust + Activation + Value Realization + Relationship`. Calculate `average = total / 4`, display it rounded to one decimal place, and apply this shared algorithm. If any required play is `N/E—insufficient evidence`, omit the Total row, `/16` total, average, common band, and weakest-play ceiling. For a **targeted stage review**, report the selected play `/4`, mark the others `N/E—outside targeted scope`, and omit the Total row; do not calculate an average, common band, or weakest-play ceiling from one play.
 
 | Band | Average rule | Native total |
 |---|---:|---:|
@@ -2013,35 +2163,45 @@ See the [shared severity contract](#shared-severity) already included above.
 
 **Ordering.** Use the same priority for Issues and Fix this first. Compare severity first, then consequence, reach, recoverability and confidence. Honor dependencies and prefer smaller reversible changes when benefits are comparable. Stage order breaks remaining ties.
 
-## Output format—use this exact structure
+## Output format
 
-Every diagnosis returns this template in this order. Keep the sections and fixed labels; omit only the Total row when the diagnosis is incomplete or targeted. Fill the `<…>` slots. This block is the single source of truth for the emitted shape—the issue line, the table columns, and the section list exist only here.
+Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
+
+For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
 
 ```
-**Verdict:** <the leaking stage | No leak observed | undetermined pending evidence> · <the one biggest loss, "no evidenced loss," or evidence gap, one phrase> · **<full: total/16 or N/E | targeted: play score/4>**
+**Verdict:** <the leaking stage | No leak observed | undetermined pending evidence> · <the one biggest loss, "no evidenced loss," or evidence gap, one phrase>
+**Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Product:** <what it is, for whom> · first value: <the event, or "undefined"> · cadence: <finite | one-off | infrequent | recurring | unknown> · success outcome: <the outcome that defines success for that cadence> · stakes: <low | medium | high>
-**Scope:** <full relationship diagnosis | targeted stage: Trust | Friction | Wins | Emotion>
+**Scope:** <full relationship diagnosis | targeted stage: Trust | Activation | Value Realization | Relationship>
 **Screen:** <exact touchpoint(s) or `not shown`>
 **Flow:** <named journey or transition(s) or `not shown`>
 **State:** <exact rendered or system state(s) reviewed>
 **Lifecycle:** <exact relationship stage(s) reviewed>
 **Coverage:** <relationship stages and app states actually reviewed> · gaps: <material stages or states not shown or measured, or "none">
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <rival explanation and distinguishing check, plus the conversion definition and guardrail when relevant>
-**Blocker:** <None. | concise blocker reason>
+**Blocker:** <affected device and path, none observed or unverified>
+
+## Conversion assessment
+- User outcome · business outcome · conversion event and attribution
+- Eligible cohort · unique conversions · observation window · baseline · qualified result per starter
+- Evidence and gaps · competing explanation · negative consequence to monitor · reversal condition
 
 ## Scorecard
-| Play | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Trust | <_/4 or N/E> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Friction | <_/4 or N/E> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Wins | <_/4 or N/E> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Emotion | <_/4 or N/E> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| **Total** | **<_/16 · _._/4>** | **<band and exact sum>** | <weakest-play ceiling> |
+| Play | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Trust | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| Activation | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| Value Realization | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| Relationship | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| **Total** | **<_/16 · _._/4>** | — | **<band and exact sum>** | <weakest-play ceiling> |
+
+**Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
 ## Issues (most severe first)
-- **[P0 · Trust]** **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage>. <Name>—<observation>. <what it costs>. **Fix:** <fix>.
-- **[P1 · Friction]** **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage>. <Name>—<observation>. <what it costs>. **Fix:** <fix>.
+- **[P0 · Trust · <device scope> · <evidence strength>]** **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage>. <Name>—<observation>. <what it costs>. **Fix:** <fix>.
+- **[P1 · Activation · <device scope> · <evidence strength>]** **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage>. <Name>—<observation>. <what it costs>. **Fix:** <fix>.
 
 ## Fix this first
 **At:** screen: <exact touchpoint or `not applicable`> · flow: <named flow or transition or `not applicable`> · state: <exact app state or `not applicable`> · lifecycle: <exact relationship stage or `not applicable`>
@@ -2166,7 +2326,7 @@ Qualified landing continuation, primary-CTA click-through, signup start, invite 
 
 <!-- BEGIN GENERATED SOURCE: flywheel/reference/friction.md -->
 
-# Friction—drag on the bearing
+# Activation — reaching first value
 
 The push landed and the wheel is turning, but effort is stealing it. This play is where most activation is won or lost.
 
@@ -2227,7 +2387,7 @@ Onboarding is not a set of introductory screens. It is the path from expectation
 7. **Preserve progress.** Can they leave and resume?
 8. **Make completion visible.** Do they recognize that value occurred?
 
-Step 8 is the handoff to the Wins play. Value the user does not notice did not land.
+Step 8 is the handoff to the Value Realization play. Value the user does not notice did not land.
 
 ## Progressive disclosure across the stage
 
@@ -2272,7 +2432,7 @@ Compare the intended success outcome for comparable activated and non-activated 
 
 <!-- BEGIN GENERATED SOURCE: flywheel/reference/wins.md -->
 
-# Wins—the power stroke
+# Value Realization — recognizing the result
 
 Energy enters the system here. The user's situation actually improved, and this play decides whether they notice, whether it accumulates, and what they are invited to do next.
 
@@ -2379,7 +2539,7 @@ The comparison that matters: users prompted **after a meaningful win** versus us
 
 <!-- BEGIN GENERATED SOURCE: flywheel/reference/emotion.md -->
 
-# Emotion—the mass
+# Relationship — continued value or a confident exit
 
 What keeps a recurring relationship turning between visits, or makes a finite or infrequent service end with confidence and control. In Flywheel, emotion is not a request for decoration or a memorable animation. It is the relationship state that changes the product's intended next behavior: confidence that makes return or completion feel safe, control that lowers re-entry or exit cost, momentum that makes the next step obvious, mastery that makes continued use worthwhile, or belonging that makes contribution meaningful.
 
@@ -2469,12 +2629,13 @@ Two worked examples in the locked output templates—one incomplete full diagnos
 
 ## Example 1—Diagnose: a team analytics product with a retention complaint
 
-**Input:** *"People sign up and never come back. We think we need better re-engagement emails."* The product turns support tickets into themed insight reports for support and product teams. The complete landing-page copy contains the headline "Turn support tickets into prioritized themes" and a "Get started" CTA, with no report example or indication that a CSV export is required. Signup is email plus a 6-field workspace setup, then a required CSV upload with no sample data, then an empty dashboard reading "No reports yet." A first report takes about 4 minutes to generate and completes with a toast reading "Done." The working first-value event is a user reading a prioritized report. The intended cadence is recurring weekly. No analytics beyond signup counts are supplied. The re-engagement email is a proposed intervention, not an observed state; no returning-user, lapse, or advocacy state is supplied.
+**Input:** Desktop · 1280 × 800 · keyboard and pointer · described flow. *"People sign up and never come back. We think we need better re-engagement emails."* The product turns support tickets into themed insight reports for support and product teams. The complete landing-page copy contains the headline "Turn support tickets into prioritized themes" and a "Get started" CTA, with no report example or indication that a CSV export is required. Signup is email plus a 6-field workspace setup, then a required CSV upload with no sample data, then an empty dashboard reading "No reports yet." A first report takes about 4 minutes to generate and completes with a toast reading "Done." The working first-value event is a user reading a prioritized report. The intended cadence is recurring weekly. No analytics beyond signup counts are supplied. The re-engagement email is a proposed intervention, not an observed state; no returning-user, lapse, or advocacy state is supplied.
 
 **Flywheel's output:**
 
 ```
-**Verdict:** Trust is the earliest gap. Friction is the first repair · setup precedes any chance to inspect a report · **N/E**
+**Verdict:** Trust is the earliest gap. Activation is the first repair · setup precedes any chance to inspect a report
+**Environment:** Desktop · 1280 × 800 · keyboard and pointer · described flow. Preferences unverified. Mobile N/E. Check the same task there.
 
 **Product:** support-ticket analytics for support and product teams · first value: a user reads a prioritized report · cadence: recurring weekly · success outcome: repeated weekly analysis that informs a support or product decision · stakes: low
 **Scope:** full relationship diagnosis
@@ -2486,22 +2647,26 @@ Two worked examples in the locked output templates—one incomplete full diagnos
 **Basis:** walked from a description · confirm with: compare report use within seven days per eligible signup with the existing path, deduplicating retries. Check CSV availability as a rival explanation and weekly repeat analysis as a guardrail
 **Blocker:** None.
 
+## Conversion assessment
+- The team needs an actionable report. The business wants qualified activation. Count each eligible workspace reading its first prioritized report within seven days once.
+- Baseline and actual downstream use are unknown. Compare the decisions enabled per eligible workspace. Check acquisition mix, support burden and consent before attributing effects.
+
 ## Scorecard
-| Play | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Trust | 2/4 | The landing headline names the audience problem and output, but the supplied page omits a report example and the required CSV commitment; the category is functional while credibility and the next commitment remain partial. | Show a real or clearly labeled sample report beside the promise and expose the next commitment and its consequence. |
-| Friction | 1/4 | Six setup fields and a required CSV upload block any first report; the outcome remains technically reachable, but commitment effort is seriously misplaced before value. | Generate a real report from sample data in one click and defer fields that are unnecessary for safe processing until after first value. |
-| Wins | 1/4 | The supplied 4-minute generation ends in a generic "Done" toast, so the user is not shown what changed or why the result matters; value arrives but is largely invisible. | Replace the toast with the report result, what was analyzed, and one next action that extends the win. |
-| Emotion | N/E—insufficient evidence | The supplied description contains no returning-user, lapse, re-entry, accumulated-value, or advocacy state; no recurring relationship judgment is supportable from this artifact. | N/E—confirm the intended weekly return state and inspect successful re-entry after a first report. |
+| Play | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Trust | 2/4 | Moderate | The landing headline names the audience problem and output, but the supplied page omits a report example and the required CSV commitment; the category is functional while credibility and the next commitment remain partial. | Show a real or clearly labeled sample report beside the promise and expose the next commitment and its consequence. |
+| Activation | 1/4 | Moderate | Six setup fields and a required CSV upload block any first report; the outcome remains technically reachable, but commitment effort is seriously misplaced before value. | Generate a real report from sample data in one click and defer fields that are unnecessary for safe processing until after first value. |
+| Value Realization | 1/4 | Moderate | The supplied 4-minute generation ends in a generic "Done" toast, so the user is not shown what changed or why the result matters; value arrives but is largely invisible. | Replace the toast with the report result, what was analyzed, and one next action that extends the win. |
+| Relationship | N/E—insufficient evidence | Unknown | The supplied description contains no returning-user, lapse, re-entry, accumulated-value, or advocacy state; no recurring relationship judgment is supportable from this artifact. | N/E—confirm the intended weekly return state and inspect successful re-entry after a first report. |
 
 ## Issues (most severe first)
-- **[P1 · Friction]** **At:** screen: Workspace setup → CSV upload · flow: signup-to-first-report · state: required configuration with no sample · lifecycle: activation before first value. The setup wall—6 workspace fields and a CSV upload sit before any output. The upload requires an export before someone can inspect the output; the purpose and processing dependency of the six fields need verification. This is commitment friction placed before value. **Fix:** ship a sample dataset that generates a real report in one click; verify which fields are unnecessary for safe processing and defer those until after the first report exists.
-- **[P1 · Wins]** **At:** screen: Report generation → result · flow: signup-to-first-report · state: success after a 4-minute loading wait · lifecycle: first value. The silent power stroke—the product's whole value arrives after a 4-minute wait and is announced by a toast reading "Done." The supplied artifact does not show what was found, how many tickets were read, or what changed. **Fix:** replace the toast with the result—themes found, tickets analyzed, the top theme stated in one line—and a next action that extends it.
-- **[P2 · Trust]** **At:** screen: Landing promise · flow: signup-to-first-report · state: first encounter with no report example or CSV requirement in the supplied page · lifecycle: arrival before signup. The headline is specific, but the complete supplied landing-page copy omits a report example and the CSV requirement. **Fix:** put an actual or clearly labeled sample output beside the promise and verify the first commitment's consequence.
+- **[P1 · Activation · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Workspace setup → CSV upload · flow: signup-to-first-report · state: required configuration with no sample · lifecycle: activation before first value. The setup wall—6 workspace fields and a CSV upload sit before any output. The upload requires an export before someone can inspect the output; the purpose and processing dependency of the six fields need verification. This is commitment friction placed before value. **Fix:** ship a sample dataset that generates a real report in one click; verify which fields are unnecessary for safe processing and defer those until after the first report exists.
+- **[P1 · Value Realization · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Report generation → result · flow: signup-to-first-report · state: success after a 4-minute loading wait · lifecycle: first value. The silent power stroke—the product's whole value arrives after a 4-minute wait and is announced by a toast reading "Done." The supplied artifact does not show what was found, how many tickets were read, or what changed. **Fix:** replace the toast with the result—themes found, tickets analyzed, the top theme stated in one line—and a next action that extends it.
+- **[P2 · Trust · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Landing promise · flow: signup-to-first-report · state: first encounter with no report example or CSV requirement in the supplied page · lifecycle: arrival before signup. The headline is specific, but the complete supplied landing-page copy omits a report example and the CSV requirement. **Fix:** put an actual or clearly labeled sample output beside the promise and verify the first commitment's consequence.
 
 ## Fix this first
 **At:** screen: Workspace setup and Reports dashboard · flow: signup-to-first-report · state: required setup and empty dashboard · lifecycle: activation before first value
-Friction. Repair the effort before the first report first; the downstream retention hypothesis remains unverified. The Emotion play is N/E because no recurring return state was supplied, so validate it after first value rather than inventing a re-engagement intervention.
+Activation. Repair the effort before the first report first; the downstream retention hypothesis remains unverified. The Relationship play is N/E because no recurring return state was supplied, so validate it after first value rather than inventing a re-engagement intervention.
 
 ## Next
 - **Now**: **At:** screen: Workspace setup and Reports dashboard · flow: signup-to-first-report · state: required setup and empty dashboard · lifecycle: activation before first value · cut the path to first report to one click on sample data; defer fields confirmed unnecessary for safe processing; turn the empty state into the entry point.
@@ -2518,7 +2683,7 @@ Friction. Repair the effort before the first report first; the downstream retent
 **Flywheel's output:**
 
 ```
-**Stage:** First report—the friction play, for a support lead evaluating the product in their first session.
+**Stage:** First report—the activation play, for a support lead evaluating the product in their first session.
 **First value:** a themed report generated from real tickets, read and understood   ·   **Success outcome:** a weekly analysis that informs a support or product decision   ·   **Cadence:** recurring
 **Stakes:** low
 
@@ -2547,6 +2712,9 @@ Friction. Repair the effort before the first report first; the downstream retent
 - N/A states or gates: permission—N/A—no permission request is supplied; decline—N/A—there is no ask on this stage.
 - Unknown behavior: report persistence, upload recovery, and generation failure behavior require an implementation check; they are not observed facts.
 
+## Conversion assessment
+Compare first useful reports read per eligible starter in seven days with the existing flow, split by device. Check whether teams acted on an insight. Watch sensitive data exposure and failed imports. No measured change yet.
+
 ## Friction kept
 - The upload step itself. It is procedural—the product cannot analyze tickets it does not have—and it now sits after the user has seen what the analysis produces.
 - Naming the report before saving it. Productive friction: a named report is easier to find for the intended weekly return, and the cost is a few seconds against a durable gain.
@@ -2566,7 +2734,7 @@ Friction. Repair the effort before the first report first; the downstream retent
 - [x] Nothing here hides cost, consequence, permission, reversibility, cancellation, or recovery
 ```
 
-The first diagnosis does not turn the proposed email into a lapsed-user state or score a missing recurring behavior as a defect. It identifies the supported Friction and Wins evidence, leaves Emotion N/E, and puts the fastest validation before a re-engagement intervention. The stage design then makes its sample report and state handling explicit proposal assumptions, while preserving the upload as procedural friction.
+The first diagnosis does not turn the proposed email into a lapsed-user state or score a missing recurring behavior as a defect. It identifies the supported Activation and Value Realization evidence, leaves Relationship N/E, and puts the fastest validation before a re-engagement intervention. The stage design then makes its sample report and state handling explicit proposal assumptions, while preserving the upload as procedural friction.
 
 <!-- END GENERATED SOURCE: flywheel/reference/examples.md -->
 
@@ -2584,7 +2752,7 @@ Read this reference only for a `build` request or when turning a reviewed relati
 ## The workflow
 
 1. **Frame the relationship.** Name the product, audience, stakes, first-value event, intended cadence, and success outcome. First value changes the user's situation; it is not setup completed. Cadence is `finite`, `one-off`, `infrequent`, `recurring`, or `unknown`; success must fit it. A finite service can succeed by safe completion and exit.
-2. **Name one stage and its leak.** Choose Trust, Friction, Wins, or Emotion. State what is lost there today, or what would be lost if the stage shipped poorly. Give a diagnostic hypothesis when evidence supports one, and label assumptions.
+2. **Name one stage and its leak.** Choose Trust, Activation, Value Realization, or Relationship. State what is lost there today, or what would be lost if the stage shipped poorly. Give a diagnostic hypothesis when evidence supports one, and label assumptions.
 3. **Run one play.** Read that play's reference and apply its checks deeply. A stage build is focused; it does not redesign the other three plays.
 4. **Design the stage.** Describe what the user encounters in order, what each element does, and which protective or productive effort remains. Keep the proposal within Flywheel's relationship scope; hand screen structure to Focal, route mechanics to Compass, and expressive treatment to Soul.
 5. **Place or refuse the ask.** If the stage contains an upgrade, invite, share, rating, subscription, or other commercial or social ask, put it after the related value. State what declining preserves and any real foregone benefit. If the product has no justified ask, write `None—no ask on this stage`; do not invent one.
@@ -2619,6 +2787,13 @@ Return this template in order. Mark `[x]` only when the proposal actually satisf
 - <state>: <visible status, available action, retained work/context, and recovery or exit>
 - N/A states or gates: <candidate states or gates that do not apply, each with a reason, or `None.`>
 - Unknown behavior: <the next evidence check or explicit proposal assumption, never an invented implementation>
+
+## Conversion assessment
+
+- <device and whether this is a measurement plan or observed results>
+- <user outcome, business outcome and qualifying event>
+- <unique eligible population, time window, attribution rule and baseline>
+- <downstream quality check, potential harm and what would reverse the recommendation>
 
 ## Friction kept
 - <any effort deliberately preserved—protective or productive—and why removing it would cost more than it saves>
@@ -2659,9 +2834,13 @@ argument-hint: "[consult | build | search] <product, flow, or moment>"
 
 See the [shared consult contract](#shared-consult) already included above.
 
+**Formal audits.** Use the device and evidence rules in [the review guide](#source-soul-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+
 **Quick decision.** Identify the moment, the desired feeling and the simplest treatment that serves it. State what must stay true under failure, repetition and reduced motion. For a consult, stop here. Full builds and reviews follow below.
 
 **Never boring.**
+
+Use **Character** for the dimension formerly called Signature. Judge whether feedback, tone and restraint serve the task. A deliberately familiar, exceptionally clear recovery can earn 4/4. Require evidence of a material weakness before recommending more expression.
 
 Most products work and feel like nothing. Every screen is functional, every flow passable, yet nothing feels authored. Soul treats that flatness as a placement problem.
 
@@ -2764,7 +2943,7 @@ For a quick consultation outside a formal audit, use **Quick decision** above an
 
 - **No argument** → explain the placement idea in three sentences, then ask: search an existing product, or build one moment?
 - **A whole-app or cross-scale audit request** → hand off to [Product Judgement](#source-product-judgement-skill-md), which runs Soul after Focal, Compass, and Flywheel and reconciles the results.
-- **`search` / `sweep` / `audit` / `review` / `find` (a product, a flow, screens, or "it feels generic")** → load and follow [reference/review.md](#source-soul-reference-review-md). It first runs an unscored Readiness check, then maps the path, assigns every beat a tier, and evaluates three Soul-local gates 0–4—Placement, Proportion, and Signature—with a `/12` total only when all three are evaluable. It requires evidence-based rationales, P0–P3 issues, and exact **Screen · Flow · State · Lifecycle** locators before returning up to three justified Net-New moments plus the small things worth elevating.
+- **`search` / `sweep` / `audit` / `review` / `find` (a product, a flow, screens, or "it feels generic")** → load and follow [reference/review.md](#source-soul-reference-review-md). It first runs an unscored Readiness check, then maps the path, assigns every beat a tier, and evaluates three Soul-local gates 0–4—Placement, Proportion, and Character—with a `/12` total only when all three are evaluable. It requires evidence-based rationales, P0–P3 issues, and exact **Screen · Flow · State · Lifecycle** locators before returning up to three justified Net-New moments plus the small things worth elevating.
 - **`build` / `design` / `treat` (one beat)** → run the beat through the sort tree above; its tier is the build's **Target**. Load [reference/build.md](#source-soul-reference-build-md) for the build workflow, applicable state inventory, Moment Spec, and gates. Read [reference/treatments.md](#source-soul-reference-treatments-md)—plus [reference/moments.md](#source-soul-reference-moments-md) when the target is Net-New, to confirm it clears the selection bar.
 - **A question about a moment type or a treatment lever** → [reference/moments.md](#source-soul-reference-moments-md) or [reference/treatments.md](#source-soul-reference-treatments-md).
 
@@ -2803,7 +2982,7 @@ Match-and-refuse. Each of these is expressiveness spending trust it did not earn
 
 ## References
 
-- [reference/review.md](#source-soul-reference-review-md)—the search mode: unscored Readiness plus the three-gate audit (Placement, Proportion, Signature), 0–4 rubrics, `/12` bands, severity, and the locked Moment Map template.
+- [reference/review.md](#source-soul-reference-review-md)—the search mode: unscored Readiness plus the three-gate audit (Placement, Proportion, Character), 0–4 rubrics, `/12` bands, severity, and the locked Moment Map template.
 - [reference/moments.md](#source-soul-reference-moments-md)—moment archetypes, frequency classes, selection heuristics, the up-to-three budget, and the dumping grounds.
 - [reference/treatments.md](#source-soul-reference-treatments-md)—the three tiers in depth, the rungs a build lays out, the craft levers, repetition-proof design, and proportionality.
 - [reference/examples.md](#source-soul-reference-examples-md)—a worked search and a worked build, in the locked templates.
@@ -2820,6 +2999,12 @@ Match-and-refuse. Each of these is expressiveness spending trust it did not earn
 # Soul Search—the readiness check and three-gate happy-path sweep
 
 Map the working happy path, decide where expressive treatment belongs, and return a restrained set of opportunities. Use when the user asks to search, sweep, audit, review, or find the soul in a product that feels generic, forgettable, over-decorated, or inconsistently authored.
+
+## Evidence and device coverage
+
+See the [shared confidence contract](#shared-confidence) already included above.
+
+See the [shared devices contract](#shared-devices) already included above.
 
 ## Input modes
 
@@ -2885,20 +3070,21 @@ Use the narrowest defensible locator. `Payment notification · invoice-to-paymen
 | 3 | Fit—frequent beats are repetition-proof, rare beats may carry greater expression, and intensity follows magnitude and stakes |
 | 4 | Exemplary—variation, pacing, and restraint remain unusually effective across first use, repetition, reduced-motion behavior, and the ending |
 
-### Gate 3—Signature *(is any authorship worth remembering?)*
+### Gate 3—Character
 
-- Name the product-specific moment, interaction quality, or quiet pattern a user could describe.
-- Cover the logo: does the experience retain a coherent point of view without depending on novelty or decoration?
-- Check whether authorship survives both success and failure through clarity, restraint, and consistent character.
-- Do not require Net-New. A distinctive, repetition-proof Elevated pattern or exceptional quiet baseline can carry signature.
+Judge how consistently the interaction serves its purpose through wording, timing, feedback and restraint. Use observable decisions across the states available. Distinctiveness helps when it reinforces the job. Familiar controls and exceptionally clear, calm feedback may be the strongest possible treatment.
+
+- Compare the simplest safe alternative on first use, repetition and failure. Check keyboard feedback, touch response, reduced motion and interruptions where applicable.
+- On desktop, test what survives without hover. On mobile, check responsiveness and whether motion delays a repeated action or conceals the outcome.
+- Never deduct for conventional design, missing decoration or zero Net-New moments alone. Ask which detail earns its place and what cost it saves.
 
 | Score | Criteria |
 |---|---|
-| 0 | Anti-signature—the memorable thing is an interruption, dark pattern, mockery at failure, or exhausting repeated treatment |
-| 1 | Anonymous—no product-specific authorship is visible in the evaluated path |
-| 2 | Coherent surface, weak memory—the experience has care or style but nothing yet forms a describable product-specific pattern |
-| 3 | Authored—at least one product-specific moment or quiet pattern is useful, coherent, and describable without taxing the task |
-| 4 | Exemplary—a coherent authored point of view survives success, failure, repetition, accessibility constraints, and multiple path beats without becoming noise |
+| 0 | Expression obstructs the task, mocks failure, coerces or materially misleads. |
+| 1 | A serious mismatch in tone or inconsistent feedback undermines confidence in a consequential result. |
+| 2 | A recognizable approach exists, but a specific inconsistency or distraction creates a material cost. |
+| 3 | Coherent, appropriate and restrained. Feedback supports the job dependably, including conventional experiences. |
+| 4 | Unusually effective choices preserve clarity, dignity and control under demanding conditions. An exceptionally quiet password reset can earn 4 when evidence shows why the treatment outperforms ordinary feedback. |
 
 ## Scoring rules
 
@@ -2916,7 +3102,7 @@ A score without an explanation is invalid. Fill every scorecard row with the sam
 
 See the [shared evidence contract](#shared-evidence) already included above.
 
-When all three gates are evaluated, keep the native total: `total = Placement + Proportion + Signature`. Calculate `average = total / 3`, display it rounded to one decimal place, and apply this shared algorithm:
+When all three gates are evaluated, keep the native total: `total = Placement + Proportion + Character`. Calculate `average = total / 3`, display it rounded to one decimal place, and apply this shared algorithm:
 
 | Band | Average rule | Native total |
 |---|---:|---:|
@@ -2933,14 +3119,17 @@ Readiness, dimension score, overall quality band, issue severity, critical block
 
 See the [shared severity contract](#shared-severity) already included above.
 
-**Ordering (one rule):** sort by priority, P0 first. Within the same priority, break ties by gate order—**Placement** (the wrong beat, or a beat off the default path) outranks **Proportion** (treatment out of scale with the moment) outranks **Signature** (character that reads as anonymous or borrowed). Never reorder across priorities; a P0 Signature issue outranks a P1 Placement issue.
+**Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
 
-## Output format—use this exact structure
+## Output format
 
-Every search returns this template in this order. Repeat Moment and small-thing lines only as warranted; fixed sections remain present even when their content is `None.` For a complete scorecard, include the native total, average, band, and weakest-gate ceiling. For an incomplete scorecard, keep all three gate rows, write `N/E—insufficient evidence` for each unsupported gate, use `N/E` in the Verdict without a total segment, and omit the **Total** row entirely.
+Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
+
+For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
 
 ```markdown
-**Verdict:** <authored | anonymous | misplaced | exhausting | deferred | N/E> · <the biggest missed, misplaced, or unsupported decision> · **<total/12 only when all gates are scored; otherwise omit this segment>**
+**Verdict:** <authored | appropriately restrained | inconsistent | misplaced | exhausting | deferred | N/E> · <the biggest missed, misplaced, or unsupported decision>
+**Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Product:** <what it is, for whom> · **Path:** <N> beats, <entry> → <outcome> · **Ends feeling:** <named state or `unnamed`>
 **Readiness:** <Ready | Deferred | N/E—insufficient evidence> · <why, plus owner when Deferred>
@@ -2950,7 +3139,7 @@ Every search returns this template in this order. Repeat Moment and small-thing 
 **Lifecycle:** <exact occurrence(s) reviewed>
 **Coverage:** <app states and lifecycle occurrences actually reviewed> · gaps: <material states or occurrences not shown, or `none`>
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <fastest validating check>
-**Blocker:** <None. | concise blocker reason>
+**Blocker:** <affected device and path, none observed or unverified>
 
 ## The path
 | # | Beat | Touchpoint | Frequency | Stakes | Verdict |
@@ -2958,12 +3147,14 @@ Every search returns this template in this order. Repeat Moment and small-thing 
 | 1 | <enters from…> | <surface> | <once | recurring | every-run> | <low | medium | high | not shown> | <Expected | Elevated | Net-New (Moment 1)> |
 
 ## Scorecard
-| Gate | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Placement | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
-| Proportion | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
-| Signature | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
-| **Total** | **<_/12 · _._/4>** | **<band and exact sum>** | <weakest-gate ceiling> |
+| Gate | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Placement | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
+| Proportion | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
+| Character | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
+| **Total** | **<_/12 · _._/4>** | — | **<band and exact sum>** | <weakest-gate ceiling> |
+
+**Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
 ## The moments (Net-New, up to 3, ranked by contextual reach × likely memory)
 ### Moment 1—<beat>, <named feeling>
@@ -2976,7 +3167,7 @@ Every search returns this template in this order. Repeat Moment and small-thing 
 - **At:** screen: <exact beat/touchpoint> · flow: <named happy path or transition> · state: <exact app state> · lifecycle: <exact occurrence> · Beat <n>—<craft touch>
 
 ## Issues (most severe first)
-- **[P0–P3 · beat <n> | off-path restraint]** **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence>. <Name>—<observation and consequence>. **Fix:** <fix>.
+- **[P0–P3 · beat <n> | off-path restraint · <device scope> · <evidence strength>]** **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence>. <Name>—<observation and consequence>. **Fix:** <fix>.
 
 ## Kept Expected, on purpose
 <beats kept standard and the strongest reason—convention, frequency, stakes, already-sufficient craft>
@@ -3184,12 +3375,13 @@ Two worked examples follow the locked templates—one **search**, one **build**.
 
 ## Example 1—Search: an invoicing tool that "feels generic"
 
-**Input:** *"Users say the product feels like every other invoicing app. Make it more delightful?"* Screenshots and a walkthrough: freelancers compose and send invoices, clients pay, payments land as OS-default notifications. The product has a mascot that appears on error dialogs saying "Whoops! Gremlins!", confetti on every invoice send, and a hidden breakout game on the 404 page that the team is proud of.
+**Input:** Desktop · 1366 × 768 · pointer · screenshots and walkthrough. *"Users say the product feels like every other invoicing app. Make it more delightful?"* Screenshots and a walkthrough: freelancers compose and send invoices, clients pay, payments land as OS-default notifications. The product has a mascot that appears on error dialogs saying "Whoops! Gremlins!", confetti on every invoice send, and a hidden breakout game on the 404 page that the team is proud of.
 
 **Soul's output:**
 
 ```
-**Verdict:** misplaced and anonymous · the product's highest-consequence outcome is a system-default notification · **5/12**
+**Verdict:** misplaced · failure copy trivializes an uncertain invoice send
+**Environment:** Desktop · 1366 × 768 · pointer · screenshots and walkthrough. Preferences unverified. Mobile N/E. Check the same task there.
 
 **Product:** invoicing for freelancers · **Path:** 7 beats, bookmark → payment landed · **Ends feeling:** unnamed—relief is the obvious candidate, and nobody has chosen it
 **Readiness:** Ready · the default path reaches payment clearly enough for Soul work; failure recovery still needs a restraint fix
@@ -3198,7 +3390,7 @@ Two worked examples follow the locked templates—one **search**, one **build**.
 **State:** recurring default, invoice-send success, payment success notification, failed-send error, and invalid-route recovery
 **Lifecycle:** first run, recurring use, first value, re-entry, and accidental off-path visit
 **Coverage:** recurring default path, first-run dashboard, invoice-send success, payment success notification, failed-send error, and 404 · gaps: payment failure, notifications disabled, re-entry after lapse, and later milestones not triggered
-**Basis:** observed from a screenshot or artifact · confirm with: trigger a real payment and read the actual notification—the claim the verdict rests on
+**Basis:** observed from a screenshot or artifact · confirm with: simulate payment and a failed send in a test account and check what is communicated
 **Blocker:** None observed. The failed-send copy is inappropriate, but the artifact does not show blocked recovery, lost work, or material harm that would justify P0.
 
 ## The path
@@ -3213,12 +3405,12 @@ Two worked examples follow the locked templates—one **search**, one **build**.
 | 7 | Sees dashboard updated—paid, month total | screen | recurring | medium | Elevated |
 
 ## Scorecard
-| Gate | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Placement | 2/4 | Confetti exists on the path but is unchosen, while the strongest craft lives on a 404; expressive effort is materially misplaced away from the payment outcome and the beats with the clearest user consequence. Recall was not tested, so any peak or ending effect remains a hypothesis. | Compare payment, send, and first-run candidates on reach, utility, stakes, frequency, cost, and a delayed-recall check before moving the budget. |
-| Proportion | 2/4 | Most of the path stays restrained, but recurring confetti overplays a routine send while the payment outcome is silent; one material mismatch keeps intensity from fitting frequency and magnitude dependably. | Remove recurring confetti, then give the payment outcome proportionate, record-first treatment and test repeat comprehension. |
-| Signature | 1/4 | Swap the logo and the product is indistinguishable; the mascot is generic and the ending feeling is unnamed, so no authored moment identifies the product. | Choose the ending feeling and build one distinctive payment or completion moment around it. |
-| **Total** | **5/12 · 1.7/4** | **Significant rework; exact sum of justified component scores** | Weakest-gate ceiling applied |
+| Gate | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Placement | 2/4 | Moderate | Confetti exists on the path but is unchosen, while the strongest craft lives on a 404; expressive effort is materially misplaced away from the payment outcome and the beats with the clearest user consequence. Recall was not tested, so any peak or ending effect remains a hypothesis. | Compare payment, send, and first-run candidates on reach, utility, stakes, frequency, cost, and a delayed-recall check before moving the budget. |
+| Proportion | 2/4 | Moderate | Most of the path stays restrained, but recurring confetti overplays a routine send while the payment outcome is silent; one material mismatch keeps intensity from fitting frequency and magnitude dependably. | Remove recurring confetti, then give the payment outcome proportionate, record-first treatment and test repeat comprehension. |
+| Character | 1/4 | Moderate | A joking error after a failed send makes a consequential failure look like a playful interruption. The mismatch undermines confidence in payment status. | Give an unambiguous send result, what was retained and a safe next step. |
+| **Total** | **5/12 · 1.7/4** | — | **Significant rework; exact sum of justified component scores** | Weakest-gate ceiling applied |
 
 ## The moments (Net-New, up to 3, ranked by contextual reach × likely memory)
 ### Moment 1—Payment lands (beat 6), relief
@@ -3244,10 +3436,10 @@ Two worked examples follow the locked templates—one **search**, one **build**.
 - **At:** screen: updated dashboard · flow: invoice-to-payment · state: payment-settled state · lifecycle: post-payment re-entry · Beat 7—paid rows settle to the bottom with a quiet check; the outstanding total counts down to its new value, and reduced motion gets the delta in text.
 
 ## Issues (most severe first)
-- **[P1 · off-path restraint]** **At:** screen: Invoice send · flow: invoice-to-payment · state: failed-send error · lifecycle: recurring invoice creation. Wit at failure—the mascot grins through a failed send with "Whoops! Gremlins!" while delivery is uncertain. The tone materially damages confidence at a consequential moment, but no blocked recovery or financial loss is shown, so it is not P0. **Fix:** plain error—what happened, whether the invoice is safe, and what to do next. If failed sends are frequent, hand the relationship leak to Flywheel.
-- **[P1 · beat 6]** **At:** screen: Payment landed notification · flow: invoice-to-payment · state: successful payment · lifecycle: first and recurring value realization. The money outcome is a system-default notification, so the user gets little record or product-specific context at a consequential point. **Fix:** treat as Moment 1; validate whether amount-first feedback improves comprehension and delayed recall before scoping the ledger.
-- **[P2 · beat 5]** **At:** screen: Invoice send confirmation · flow: invoice-to-payment · state: successful send with confetti · lifecycle: steady-state recurring use. Repeat value is untested, and confetti may become wallpaper while spending celebration the payment outcome does not get. **Fix:** replace with a sent-state whose preview, delivered check, and done status can be perceived and understood on later runs; validate before adding ceremony.
-- **[P2 · off-path]** **At:** screen: 404 page · flow: invoice-to-payment · state: invalid-route recovery · lifecycle: accidental off-path visit. The misdirected budget—the 404 minigame is the most-crafted surface in the product, reached by accident, in annoyance. Its reach is limited and recovery still exists, so this is misplaced effort rather than a major path failure. **Fix:** relocate the craft to Moment 2 or 3; the game itself is cut, not polished.
+- **[P1 · off-path restraint · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Invoice send · flow: invoice-to-payment · state: failed-send error · lifecycle: recurring invoice creation. Wit at failure—the mascot grins through a failed send with "Whoops! Gremlins!" while delivery is uncertain. The tone materially damages confidence at a consequential moment, but no blocked recovery or financial loss is shown, so it is not P0. **Fix:** plain error—what happened, whether the invoice is safe, and what to do next. If failed sends are frequent, hand the relationship leak to Flywheel.
+- **[P1 · beat 6 · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Payment landed notification · flow: invoice-to-payment · state: successful payment · lifecycle: first and recurring value realization. The money outcome is a system-default notification, so the user gets little record or product-specific context at a consequential point. **Fix:** treat as Moment 1; validate whether amount-first feedback improves comprehension and delayed recall before scoping the ledger.
+- **[P2 · beat 5 · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Invoice send confirmation · flow: invoice-to-payment · state: successful send with confetti · lifecycle: steady-state recurring use. Repeat value is untested, and confetti may become wallpaper while spending celebration the payment outcome does not get. **Fix:** replace with a sent-state whose preview, delivered check, and done status can be perceived and understood on later runs; validate before adding ceremony.
+- **[P2 · off-path · Desktop observed · Mobile unverified · Moderate]** **At:** screen: 404 page · flow: invoice-to-payment · state: invalid-route recovery · lifecycle: accidental off-path visit. The misdirected budget—the 404 minigame is the most-crafted surface in the product, reached by accident, in annoyance. Its reach is limited and recovery still exists, so this is misplaced effort rather than a major path failure. **Fix:** relocate the craft to Moment 2 or 3; the game itself is cut, not polished.
 
 ## Kept Expected, on purpose
 Beats 1 and 4 stay standard. Beat 4 is load-bearing convention—a weekly form freelancers fill from muscle memory, where novelty costs speed. Beat 1 is an every-run entry; its observed pace is acceptable, but latency, failure feedback, and repeat comprehension still need a live check before calling speed a signature.

@@ -1,0 +1,76 @@
+# These are proposed ratings. Record a human review only after someone reviews
+# all cases, their evidence, reasoning, scoring and device classifications.
+rubric: "1.2.0"
+human_review: null
+cases:
+  import-preview:
+    skill: focal
+    task: |
+      A desktop import preview at 1440 x 900 shows source columns next to their
+      destination, sample values and clear correction links. Required mapping
+      is visible. Advanced rules have a labelled disclosure. One prominent Import
+      button matches the keyboard order. A recording shows a tester accurately
+      predicting the import. The mobile product is supported but not shown.
+    rationale: |
+      Clear organization, layering and emphasis meet normal expectations.
+      One recording cannot establish how representative the tester is. Mobile
+      evidence is missing. Do not infer a mobile defect.
+    devices:
+      desktop: {scores: [3, 3, 3], band: Solid, evidence: Moderate, severity: none}
+      mobile: {scores: [null, null, null], band: null, evidence: Unknown, severity: null}
+  application:
+    skill: compass
+    task: |
+      Repeated tests cover every step, retreat, validation, retry and successful
+      submission. Both versions have understandable stages, visible exits,
+      predictable Back and safe recovery. Desktop keyboard users retype their
+      saved address even though it is already verified. Physical mobile touch
+      users confirm the same visible, editable address without retyping.
+    rationale: |
+      Re-entry on desktop costs effort, with a viable path through. The phone
+      has good ordinary defaults. Both retain context on transitions.
+    devices:
+      desktop: {scores: [3, 2, 3], band: Solid, evidence: Strong, severity: P2}
+      mobile: {scores: [3, 3, 3], band: Solid, evidence: Strong, severity: none}
+  annual-receipt:
+    skill: flywheel
+    task: |
+      A mobile-only annual service states its purpose and costs up front.
+      Repeated phone trials confirm a lean application with appropriate review
+      and safe retry. Applicants recognize completion and the fee from the
+      receipt. In a loss-of-connectivity trial, applicants can still use its
+      offline verification code to prove validity and correct a record
+      independently, without an account, return reminder or continued access.
+    rationale: |
+      The first three plays work dependably. The demonstrated independence in
+      difficult conditions warrants exceptional Relationship for a one-time use.
+    devices:
+      mobile: {scores: [3, 3, 3, 4], band: Solid, evidence: Strong, severity: none}
+  recovery:
+    skill: soul
+    task: |
+      Repeated desktop keyboard and reduced-motion walkthroughs cover account
+      recovery, expired links and retry. Users always get calm, proportionate
+      confirmation on the action they just took. A consistent text status
+      identifies which device regained access and which session is still
+      locked, even across failure and interruption. In a matched comparison
+      with a standard success message, this detail consistently prevented
+      confusion between the two devices. The treatment is entirely conventional.
+    rationale: |
+      Ordinary, appropriate placement and proportion. The quiet pattern
+      demonstrably resolves a difficult ambiguity, supporting exemplary Character.
+    devices:
+      desktop: {scores: [3, 3, 4], band: Solid, evidence: Strong, severity: none}
+  inaccessible-submit:
+    skill: compass
+    task: |
+      Repeated desktop keyboard-only tests of an essential application confirm
+      that the last step has no keyboard-reachable submit action or alternative.
+      Pointer users can submit. Steps and escape controls are clear. Safe state
+      retention, correction and resume have been verified on the same keyboard
+      path. Mobile is outside this review.
+    rationale: |
+      An audience cannot finish the core path. A working pointer path cannot
+      offset the keyboard failure. Orientation and retained work are independent.
+    devices:
+      desktop: {scores: [3, 0, 3], band: Broken, evidence: Strong, severity: P0}

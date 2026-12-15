@@ -25,6 +25,10 @@ uv run scripts/build_bundles.py
 
 Build instructions live in mode-specific references so an audit does not need to load a build template. Bundles are generated artifacts; regenerate them in the same commit as any source edit.
 
+## Score calibration
+
+Use the [offline score cases](tests/README.md#score-calibration) for a rubric change. Compare desktop and mobile separately. Preserve the proposed status of the ratings until a human has reviewed them. Record the rubric version in the fixture independently of installer-only changes.
+
 ## Verification
 
 Run the repository checks before committing:
@@ -34,6 +38,7 @@ uv run scripts/verify.py
 uv run scripts/test_install.py
 uv run scripts/test_packages.py
 uv run scripts/test_tooling.py
+uv run scripts/test_calibration.py
 uv run scripts/test_eval.py
 uv run scripts/test_eval_cli.py
 ```

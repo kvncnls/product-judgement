@@ -2,6 +2,32 @@
 
 Evaluate a screen against the three disciplines and the overarching methodology, then return a scorecard with prioritized, concrete fixes. Use when the user asks to review, critique, audit, or "what's wrong with" any functional product, app, or tool screen.
 
+## Evidence and device coverage
+
+<!-- BEGIN SHARED: confidence -->
+Rate evidence for the specific claim separately from the direction of the finding or its severity.
+
+| Evidence | What supports this claim? |
+|---|---|
+| Strong | Direct, relevant evidence covers the consequential conditions. A reproducible test can establish a dead end. Estimating prevalence needs representative observations. |
+| Moderate | Relevant evidence covers part of the claim, with a named limitation such as one device or an incomplete sample. |
+| Weak | An indirect signal, an untested explanation or an isolated account suggests a hypothesis. Name what would verify it. |
+| Unknown | No applicable evidence. State the next check. |
+
+Do not multiply a score by confidence. A recording can strongly establish what happened in that session while leaving its cause or conversion impact unknown. State the source and limits. Where evidence conflicts, report the conflict and what would resolve it.
+<!-- END SHARED: confidence -->
+
+<!-- BEGIN SHARED: devices -->
+### Score each experience separately
+
+- Establish supported devices, task, audience, version and coverage first. For a responsive product show **Desktop** and **Mobile** independently. Include **Tablet** or another environment when relevant. Respect a deliberately narrower scope. Distinguish outside scope from supported but untested. If the device is unknown, label the artifact **Unverified**. Score only what it establishes under that label and keep device-specific scores N/E. Never infer mobile behavior from desktop, or vice versa.
+- For each environment record device class, viewport if known, input (keyboard, pointer, touch or assistive technology), relevant preferences (zoom or reduced motion), and evidence source (frame, code, emulation, physical device, observation or analytics). A viewport does not establish input. Emulation can establish layout at that size. It cannot establish physical reach, real keyboard behavior or actual assistive technology use without appropriate testing.
+- Report the verdict, blocking condition and dimension scores with evidence strength first. Apply scoring rules, evidence gaps and ceilings independently per device. Put any eligible total last. Leave unsupported dimensions N/E. For a wholly untested supported device give one N/E row, the missing evidence and fastest check. No blended score, cross-device averaging, or imputation.
+- Tag each finding **Desktop only**, **Mobile only**, **Shared**, **Unverified** or an explicit device set. Use “only” when comparable checks rule the issue out elsewhere in scope. Otherwise write e.g. **Desktop observed · Mobile unverified**. A shared finding needs evidence on each named device. List it once with separate consequences, confidence and severity where they differ. Preserve the Screen · Flow · State · Lifecycle locator. Name the affected input or preference even when other inputs work.
+- Report strengths to preserve and observed pitfalls. A desktop–mobile gap is a difference, not a change over time. For comparable devices show the dimension gap and explain it. For revisions compare **before → after** within each device and flag gains, regressions and unchanged behavior. Require equivalent task, audience, rubric, state, input, evidence quality and coverage. Name changed conditions, omit invalid deltas and request a matching baseline. Never claim conversion lift from a score increase.
+- A confirmed **P0** on any supported device or input blocks a positive release recommendation everywhere. **P1** still requires repair before release. If critical coverage is missing, report readiness as provisional unless already blocked. Never let a stronger result elsewhere override a blocker.
+<!-- END SHARED: devices -->
+
 ## Input modes
 
 - **Screenshot / image**—read it, critique what you see. The common mode for design review.
@@ -45,6 +71,10 @@ Read the gates through the register you classified in Step 0. The disciplines st
 **A region can carry its own register.** A data table or log inside a task screen is an exploration *region*: score the screen by its own register, and apply a local contextual-density diagnostic within that region rather than counting its rows against the screen's decision point. Say which region you scored separately. A row or card with many unfamiliar facts may still be clear when facts are grouped, ranked, familiar, or needed together; it may overload when those conditions do not hold. There is no fixed row/card count that fails Gate 2. Judge the local density from expertise, stakes, device, content length, hierarchy, and whether each fact changes the current decision.
 
 ## Decision clarity across the three gates
+
+Run an **unscored comprehension check** per device. Can a first-time user explain what this is, identify what to do and predict what will happen? Record Pass, Fail or N/E for each question with evidence. Compare a prediction with the actual commitment and result where possible. Separate observed comprehension from your interpretation. An untested prediction stays unknown.
+
+Check density, keyboard focus and reading order on desktop. Check stacking, truncation, reach and disclosure on mobile. If a consequential mismatch is evidenced, the band cannot exceed **Solid** even with strong presentation scores. Keep the raw dimensions and any stricter ceiling. Unknown comprehension goes in coverage and carries no automatic penalty.
 
 Trace one decision from its visible and accessible label through the commitment to the actual result. For example, “Get report” could suggest immediate delivery where “Request report” describes a handoff. A static frame can expose the wording but cannot prove the eventual outcome or what users believe. Ask a first-time user to predict the result, let them act, then compare the prediction with the receipt. Use a realistic stress case such as a long translated label, empty price or keyboard-only traversal. Record the issue under its root cause in the three existing gates. Missing evidence goes in Coverage.
 
@@ -109,7 +139,7 @@ Before scoring this gate, establish rendered layout or concrete style/order evid
 | 1 | Weak or inverted hierarchy; decoration beats function; no entry point; false signifiers competing with real controls |
 | 2 | Hierarchy present but muddy; some elements miscalibrated; or a dominant action ranks first but carries nothing that reads as actionable |
 | 3 | Clear hierarchy, weight mostly matches importance |
-| 4 | Effortless ranking; the dominant element or region is the right one for the action model |
+| 4 | Unusually effective ranking under a demonstrated constraint, such as competing data or a narrow layout. Explain the choice that preserves the right action and evidence beyond ordinary clarity. |
 
 ## Scoring rules
 
@@ -142,7 +172,7 @@ When all three dimensions are scored, keep the native total: `total = Informatio
 | **Solid** | `2.5 <= average < 3.5` | `8–10 / 12` |
 | **Excellent** | `average >= 3.5` | `11–12 / 12` |
 
-Then cap the band by the weakest discipline: a minimum of `0` allows only **Broken**, `1` allows at most **Significant rework**, `2` allows at most **Solid**, and `3–4` adds no ceiling. Use the lower-quality result of the average band and this ceiling. The total must equal the exact sum of the three scores. If any required dimension is N/E, omit the native total, average, band, and weakest-dimension ceiling; report the supported rows and the evidence gap instead.
+Then cap the band by the weakest discipline: a minimum of `0` allows only **Broken**, `1` allows at most **Significant rework**, `2` allows at most **Solid**, and `3–4` adds no ceiling. Use the lowest of the average band, this ceiling and the Solid cap for an evidenced consequential comprehension failure. The total must equal the exact sum of the three scores. If any required dimension is N/E, omit the native total, average, band, and weakest-dimension ceiling; report the supported rows and the evidence gap instead.
 
 - If more than one independent failure sits in a discipline, score the *worst* one, then list the others as separate issues.
 
@@ -167,16 +197,17 @@ Dimension score, overall quality band, issue severity, critical blocker, and the
 Assign severity from consequence, reach, and recoverability. A methodology rule violation is not automatically P0.
 <!-- END SHARED: severity -->
 
-**Ordering (one rule):** sort by priority, P0 first. Within the same priority, break ties by type of harm—**structural** (IA: wrong job or mental model) outranks **behavioral** (PD: disclosure, overload) outranks **visual** (VH: weight, spacing, type). Never reorder across priorities; a P0 Hierarchy issue outranks a P1 IA issue.
+**Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
 
-## Output format—use this exact structure
+## Output format
 
-Every review uses this structure, in this order. For a complete scorecard, return the template verbatim. For an incomplete scorecard, keep the same sections and dimension rows, apply the conditional N/E rule above, and omit only the invalid total row and total segment. Fill the `<…>` slots; keep every fixed label. This block is the single source of truth for the emitted shape—the issue line, the table columns, and the section list exist only here.
+Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
-For an incomplete scorecard, keep the three dimension rows, write `N/E—insufficient evidence` in the unsupported row, and omit the **Total** row and the total segment in **Verdict**. The native total, average, band, and weakest-dimension ceiling are valid only when all required dimensions are scored.
+For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
 
 ```
-**Verdict:** <clear intent—yes | no | N/E—insufficient evidence> · <the one biggest problem, one phrase> · **<total>/12**
+**Verdict:** <clear intent—yes | no | N/E—insufficient evidence> · <the one biggest problem, one phrase>
+**Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Screen:** <what it is> · register: <task | hub | exploration | task-overloaded> · audience: <novice | mixed | expert>
 **Flow:** <named journey or `screen-local`; if not evidenced, `not shown`>
@@ -185,19 +216,23 @@ For an incomplete scorecard, keep the three dimension rows, write `N/E—insuffi
 **Context:** <the user's state in a few words> · bar: <the best-in-class comparator you judged against>
 **Coverage:** <app states and lifecycle moments actually reviewed> · gaps: <material states not shown or tested, or "none">
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <the fastest validating check>
-**Blocker:** <None. | concise blocker reason>
+**Blocker:** <affected device and path, none observed or unverified>
+
+**Comprehension:** purpose <Pass/Fail/N/E> · action <Pass/Fail/N/E> · predicted result <Pass/Fail/N/E> · evidence and any consequential mismatch
 
 ## Scorecard
-| Discipline | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Information Architecture | _/4 or N/E—insufficient evidence | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
-| Progressive Disclosure | _/4 or N/E—insufficient evidence | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
-| Visual Hierarchy | _/4 or N/E—insufficient evidence | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
-| **Total** | **_/12 · _._/4** | **<band; exact sum of justified component scores>** | <weakest-discipline ceiling applied> |
+| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Information Architecture | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
+| Progressive Disclosure | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
+| Visual Hierarchy | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
+| **Total** | **_/12 · _._/4** | — | **<band; exact sum of justified component scores>** | <weakest-discipline and comprehension ceilings applied> |
+
+**Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
 ## Issues (most severe first)
-- **[P0 · IA]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
-- **[P1 · Disclosure]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
+- **[P0 · IA · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
+- **[P1 · Disclosure · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
 
 ## Top moves (up to 3)
 1. **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment> · <highest-leverage change>

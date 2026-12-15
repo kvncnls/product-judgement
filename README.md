@@ -10,7 +10,7 @@ Six skills for deciding what to build, exploring alternatives and improving exis
 | Explore | “Compare the current flow, a direct link and an export. What would change the decision?” |
 | Audit | “Review the experience from first visit through a failed submission and retry.” |
 
-Use a quick consultation during implementation. Formal audits retain four scorecards. An interview starts only on explicit request.
+Use a quick consultation during implementation. Formal audits use four scorecards per evaluated device. An interview starts only on explicit request.
 
 ## Quick install
 
@@ -86,7 +86,7 @@ These skills propose product decisions and validation steps. They distinguish as
 | [**crux**](./crux) | Identifies the user, alternative, reason to switch, riskiest assumption and smallest credible test. | A feature request, new product or pivot needs a decision before investment. |
 | [**focal**](./focal) | One screen, one clear intent. Declutters and structures app/dashboard screens through three disciplines—Information Architecture, Progressive Disclosure, and Visual Hierarchy. Its action model adapts to task, hub, and exploration screens. | A screen feels crowded, unclear, or unable to make its organizing intent and action model legible. Use it to decide what belongs, what waits, and what wins attention. |
 | [**compass**](./compass) | Never lost. Guides multi-screen flows and navigation through three disciplines—Orientation, Path Economy, and Continuity. Build new flows or review existing ones. Pairs with Focal (single screens). | A task spans screens and users may be lost, facing too many steps, dead ends, retreat that resets or loses context, missing progress in a bounded flow, or lost state. |
-| [**flywheel**](./flywheel) | Earn the next valuable step. Establishes the product's intended cadence and success outcome, then examines Trust, Friction, Wins, and Emotion. Diagnose where value is leaking, or design the stage that supports the relationship. | People struggle to trust, reach value, recognize value, or take the intended next step. Success can mean return or advocacy, or safe completion, handoff, and exit for a finite service. |
+| [**flywheel**](./flywheel) | Earn the next valuable step. Establishes the product's intended cadence and success outcome, then examines Trust, Activation, Value Realization, and Relationship. Diagnose where value is leaking, or design the stage that supports the relationship. | People struggle to trust, reach value, recognize value, or take the intended next step. Success can mean return or advocacy, or safe completion, handoff, and exit for a finite service. |
 | [**soul**](./soul) | Never boring. Delight, placed: sorts every beat of the happy path into three tiers—Expected stays functional, Elevated adds craft to the small things, and up to three Net-New moments may be rebuilt entirely. Zero Net-New moments is valid when restraint is the better decision. | The happy path works but feels generic, forgettable, or over-designed. Use it to decide which moments stay conventional, gain craft, or become memorable—including where motion earns its place. |
 
 ## What each Skill returns
@@ -105,6 +105,25 @@ Use **Consult** for a short recommendation. Each of the four UX reviewers also s
 For Flywheel, a **leak** is an evidenced loss of progress toward the intended outcome: people may leave before reaching value, fail to recognize value, or stop returning when recurring use serves their goal. Judge this against the product's cadence. A finite or infrequent service can succeed through safe completion, handoff, and exit; lack of return alone is not a leak.
 
 ## Shared audit contract
+
+### Desktop and mobile are separate assessments
+
+Lead with the decision and its evidence. Show one set of dimensions per device, then any valid totals. Never blend devices or add the four skills together. Include tablet when relevant. Respect a single-device brief. A desktop screenshot can establish layout at the shown size while mobile remains unverified.
+
+Report **quality** (0–4 or N/E), **evidence strength** (Strong, Moderate, Weak or Unknown) and **severity** (P0–P3 for issues) independently. A serious, repeatable keyboard trap has strong evidence even when the number of people affected is unknown. Record viewport, input, preferences, source and gaps. A physically tested phone, an emulated viewport and a static frame support different claims.
+
+Label findings Desktop only, Mobile only, Shared or Unverified. Use “Desktop observed · Mobile unverified” until equivalent testing establishes exclusivity. Document shared causes once with consequences per device. A P0 on any supported path blocks release. A P1 also requires repair before release. Missing critical coverage makes a positive decision provisional.
+
+#### Example of a matched Compass review
+
+These are hypothetical checks of the same form before and after one revision. Orientation and Continuity remain at 3 on both devices. The revisions differ in Path Economy.
+
+| Environment | Path Economy | Observation | Evidence | Priority | Secondary total |
+| --- | --- | --- | --- | --- | --- |
+| Desktop, keyboard, 1440 × 900 | 2 → 3 | Saved values remove repeated entry. | Strong | Resolved | 8 → 9 / 12 |
+| Mobile, touch, 390 × 844 | 3 → 2 | The keyboard covers Continue until manually dismissed. | Strong | P2 | 9 → 8 / 12 |
+
+Keep the desktop gain and repair the mobile regression. The next mobile check is completion with the keyboard open. A gap between devices alone cannot establish change over time. Compare matching tasks, cohorts, versions of the rubric and evidence conditions within each device. Measure actual conversion separately.
 
 Build outputs are proposals, so their gates remain unscored. Mark a gate pass, fail, or N/A with a reason; identify the states that apply to the proposed interaction. Audit-style outputs evaluate something that already exists, so every evaluated local dimension receives an integer score from `0–4`:
 
@@ -129,7 +148,7 @@ When all required dimensions are evaluable, the scorecard keeps each foundationa
 | **Solid** | `≥ 2.5` and `< 3.5` | `8–10` | `10–13` |
 | **Excellent** | `≥ 3.5` | `11–12` | `14–16` |
 
-For complete scorecards, the weakest dimension then caps the overall quality band: a lowest score of `0` caps it at **Broken**, `1` at **Significant rework**, `2` at **Solid**, and `3–4` adds no ceiling. This prevents a high total from hiding one failed dimension.
+For complete scorecards, the weakest dimension then caps the overall quality band: a lowest score of `0` caps it at **Broken**, `1` at **Significant rework**, `2` at **Solid**, and `3–4` adds no ceiling. A consequential comprehension failure also caps Focal at Solid. For example, a total of 8/12 from (4, 4, 0) is Broken, (4, 3, 1) requires Significant rework and (3, 3, 2) is Solid. Calculate bands before rounding the displayed average.
 
 `N/E` means **not evaluated**, not zero. Any dimension whose rubric cannot be supported by the available evidence uses `N/E—insufficient evidence`. A missing variant does not automatically invalidate an otherwise supported dimension. Targeted reviews may mark other plays `N/E—outside targeted scope`; a scale whose Skill is not installed alongside Product Judgement uses `N/E—Skill not installed`. When any required dimension is unevaluable, report supported findings and the evidence check, but no native total, average, common band, or weakest-dimension ceiling. Do not turn unknown behavior into a defect or an implementation recommendation.
 
@@ -146,7 +165,9 @@ Do not award credit for behavior the artifact does not expose, and do not turn a
 
 `Focal 7/12` is therefore incomplete. A valid result must show something like: `Information Architecture 2/4`—the screen groups the core content but leaves two independent jobs resident, so the user still sorts competing outcomes; split or demote one job to reach 3. `Progressive Disclosure 2/4`—the primary facts are visible but secondary history loads at full depth; cap the default and defer the rest to reach 3. `Visual Hierarchy 3/4`—the rendered screen gives the primary action clear emphasis and keeps supporting content legible, so the next action is easy to identify; this is dependable hierarchy, with no unusually effective quality evidenced to justify 4; next-point change: `None justified by the evidence`. Then report **7/12 · 2.3/4 · Significant rework**.
 
-Five concepts remain separate in every audit:
+Six concepts remain separate in every audit.
+
+- **Evidence strength** describes how directly the source supports the specific claim. Weak or missing support for an essential criterion calls for a check before assigning points.
 
 - **Dimension score**—quality within one Skill-specific discipline, play, or gate.
 - **Overall quality band**—the lower of the average-derived band and weakest-dimension ceiling.
@@ -360,6 +381,10 @@ pnpm dlx skills update -g product-judgement focal compass flywheel soul crux
 ```
 
 Rerun the full `skills add` command when an update reports a failure, when a new Skill is added to the repository, when an agent link is missing, or when an installation predates the CLI lock record. Use `pnpm dlx skills list -g` to inspect what is installed.
+
+## Calibrating scores
+
+The [offline calibration guide](tests/README.md#score-calibration) explains how to compare the same cases across tools and model versions using separate device scores. The example ratings are proposed anchors until a human reviewer validates them.
 
 ## Contributing
 

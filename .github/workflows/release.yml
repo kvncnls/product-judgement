@@ -37,6 +37,7 @@ jobs:
           uv run --locked scripts/test_install.py
           uv run --locked scripts/test_packages.py
           uv run --locked scripts/test_tooling.py
+          uv run --locked scripts/test_calibration.py
           uv run --locked scripts/test_eval.py
           uv run --locked scripts/test_eval_cli.py
 

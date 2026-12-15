@@ -33,6 +33,25 @@ argument-hint: "[consult | challenge | explore] <idea, observation, or decision>
 5. **Test one uncertainty.** Choose the cheapest credible comparison with the status quo. Specify who, the task, evidence of success, evidence against it, and what would make the result inconclusive. Make the part under test realistic. Stub the rest transparently. Record manual help and check whether the behavior survives without it before assuming scale. Use real or representative messy inputs without exposing sensitive details. Describe tests as proposals unless actually run.
 6. **Check adoption when it matters.** For a new product, launch or pivot, identify how the first relevant people would encounter it, who must approve it, and the benefit they could verify. Expand exposure only as the evidence warrants. For pricing, prefer a defensible unit of delivered value and test willingness to pay separately. Usage, expressed interest and outages alone cannot establish fit.
 
+## Assess each assumption
+
+For each assumption show **claim · device or context · status · evidence strength · source and limits · what would change the decision**. Use **Supported** when the evidence favors it, **Contradicted** when it weighs against it, and **Unknown** when it is missing or unresolved. Strong evidence can contradict a promising idea. Evidence that people ask for something does not establish that they would switch.
+
+<!-- BEGIN SHARED: confidence -->
+Rate evidence for the specific claim separately from the direction of the finding or its severity.
+
+| Evidence | What supports this claim? |
+|---|---|
+| Strong | Direct, relevant evidence covers the consequential conditions. A reproducible test can establish a dead end. Estimating prevalence needs representative observations. |
+| Moderate | Relevant evidence covers part of the claim, with a named limitation such as one device or an incomplete sample. |
+| Weak | An indirect signal, an untested explanation or an isolated account suggests a hypothesis. Name what would verify it. |
+| Unknown | No applicable evidence. State the next check. |
+
+Do not multiply a score by confidence. A recording can strongly establish what happened in that session while leaving its cause or conversion impact unknown. State the source and limits. Where evidence conflicts, report the conflict and what would resolve it.
+<!-- END SHARED: confidence -->
+
+Split a claim when desktop and mobile serve different jobs or contexts. Check interruptions, location, available inputs and switching costs. Keep a shared claim only where its evidence applies to both. A desktop trial leaves mobile adoption unknown. No numeric quality score, total, probability or averaging across assumptions or devices.
+
 ## Decision brief
 
 Lead with **proceed, test first, reshape, hold, or stop** and why. Name the user, current alternative and one promise. Show the short chain of claims and mark the one under test. Give the smallest test, its comparison, decision rule, guardrail and unresolved risk. End with what to do well now, what to simulate and what to leave out.

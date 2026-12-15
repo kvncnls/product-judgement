@@ -2,6 +2,32 @@
 
 Run the four UX reviews against one evidence map. Crux is optional context for disputed premises and never contributes a score. Keep product assumptions separate from observed UX issues.
 
+## Evidence and device coverage
+
+<!-- BEGIN SHARED: confidence -->
+Rate evidence for the specific claim separately from the direction of the finding or its severity.
+
+| Evidence | What supports this claim? |
+|---|---|
+| Strong | Direct, relevant evidence covers the consequential conditions. A reproducible test can establish a dead end. Estimating prevalence needs representative observations. |
+| Moderate | Relevant evidence covers part of the claim, with a named limitation such as one device or an incomplete sample. |
+| Weak | An indirect signal, an untested explanation or an isolated account suggests a hypothesis. Name what would verify it. |
+| Unknown | No applicable evidence. State the next check. |
+
+Do not multiply a score by confidence. A recording can strongly establish what happened in that session while leaving its cause or conversion impact unknown. State the source and limits. Where evidence conflicts, report the conflict and what would resolve it.
+<!-- END SHARED: confidence -->
+
+<!-- BEGIN SHARED: devices -->
+### Score each experience separately
+
+- Establish supported devices, task, audience, version and coverage first. For a responsive product show **Desktop** and **Mobile** independently. Include **Tablet** or another environment when relevant. Respect a deliberately narrower scope. Distinguish outside scope from supported but untested. If the device is unknown, label the artifact **Unverified**. Score only what it establishes under that label and keep device-specific scores N/E. Never infer mobile behavior from desktop, or vice versa.
+- For each environment record device class, viewport if known, input (keyboard, pointer, touch or assistive technology), relevant preferences (zoom or reduced motion), and evidence source (frame, code, emulation, physical device, observation or analytics). A viewport does not establish input. Emulation can establish layout at that size. It cannot establish physical reach, real keyboard behavior or actual assistive technology use without appropriate testing.
+- Report the verdict, blocking condition and dimension scores with evidence strength first. Apply scoring rules, evidence gaps and ceilings independently per device. Put any eligible total last. Leave unsupported dimensions N/E. For a wholly untested supported device give one N/E row, the missing evidence and fastest check. No blended score, cross-device averaging, or imputation.
+- Tag each finding **Desktop only**, **Mobile only**, **Shared**, **Unverified** or an explicit device set. Use “only” when comparable checks rule the issue out elsewhere in scope. Otherwise write e.g. **Desktop observed · Mobile unverified**. A shared finding needs evidence on each named device. List it once with separate consequences, confidence and severity where they differ. Preserve the Screen · Flow · State · Lifecycle locator. Name the affected input or preference even when other inputs work.
+- Report strengths to preserve and observed pitfalls. A desktop–mobile gap is a difference, not a change over time. For comparable devices show the dimension gap and explain it. For revisions compare **before → after** within each device and flag gains, regressions and unchanged behavior. Require equivalent task, audience, rubric, state, input, evidence quality and coverage. Name changed conditions, omit invalid deltas and request a matching baseline. Never claim conversion lift from a score increase.
+- A confirmed **P0** on any supported device or input blocks a positive release recommendation everywhere. **P1** still requires repair before release. If critical coverage is missing, report readiness as provisional unless already blocked. Never let a stronger result elsewhere override a blocker.
+<!-- END SHARED: devices -->
+
 ## Frame the evidence
 
 Establish the audience, user goal, product goal, stakes, intended first-value event, expected usage cadence, and constraints. Use available research, support themes, analytics, and prior experiments to explain the artifact; do not manufacture that context.
@@ -19,20 +45,20 @@ Use the narrowest defensible **Screen · Flow · State · Lifecycle** locator fo
 | Competing local intents, hidden decision context, or misdirected attention | Focal |
 | Unclear route, dead end, lost state, or failed recovery | Compass |
 | Untrusted promise, excessive effort before value, invisible value, or unearned return | Flywheel |
-| Misplaced, exhausting, or anonymous treatment on a working path | Soul |
+| Misplaced, exhausting or inconsistent treatment on a working path | Soul |
 
 A coherent but over-demanding setup can be Flywheel; a broken route through that setup is Compass. Voluntary return because value compounds is Flywheel; how that working return is authored is Soul. Fixing hierarchy is Focal even when it affects activation.
 
-One condition may legitimately affect several local scores, but prints once in the issue ledger. For example, lost drafts on resume lower Compass Continuity and may damage Flywheel Emotion; Compass owns the state repair, and Flywheel cites its relationship consequence.
+One condition may legitimately affect several local scores, but prints once in the issue ledger. For example, lost drafts on resume lower Compass Continuity and may damage Flywheel Relationship; Compass owns the state repair, and Flywheel cites its relationship consequence.
 
 ## Run the local passes
 
 Load each relevant spine and its review contract. Follow its decision procedures and rubric, including conditionally needed references. Reuse a shared contract already in context rather than rereading identical material. This is the evidence order, not an automatic fix order:
 
-1. **Focal:** [spine](../../focal/SKILL.md) and [review](../../focal/reference/review.md). Review the decision surfaces and representative states. Preserve the Clear Intent verdict. For several screens, use the worst evaluated screen for the summary row, identify it, and report other issues separately; do not average screens.
-2. **Compass:** [spine](../../compass/SKILL.md) and [review](../../compass/reference/review.md). Trace primary journeys, branches, entry points, retreat, interruption, and recovery. Preserve the Never Lost verdict. Do not rescore local layout here.
-3. **Flywheel:** [spine](../../flywheel/SKILL.md) and [review](../../flywheel/reference/review.md). Establish first value and intended cadence. Evaluate Trust, Friction, Wins, and Emotion. Record the earliest evidenced relationship problem separately from the most consequential repair, and make the ordering provisional when lifecycle evidence is missing. Healthy completion or infrequent use can be the intended outcome.
-4. **Soul:** [spine](../../soul/SKILL.md) and [review](../../soul/reference/review.md). Check unscored Readiness, then map treatment, restraint, frequency, and stakes. Record evaluable treatment even when Readiness is Deferred; sequence expression after structural, trust, or value repairs. Zero Net-New recommendations is valid.
+1. **Focal:** [spine](../../focal/SKILL.md) and [review](../../focal/reference/review.md). Review the decision surfaces and representative states. Preserve the Clear Intent verdict. For multiple screens name the decision and screen behind each result. Surface the most consequential failure on the core task within each device, preserve affected screen scores separately and avoid averaging screens. Show the purpose, action and prediction checks, including any comprehension cap.
+2. **Compass:** [spine](../../compass/SKILL.md) and [review](../../compass/reference/review.md). Trace primary journeys, branches, entry points, retreat, interruption, and recovery. Preserve the Never Lost verdict. Cover cognitive, physical, waiting, recovery and input-access costs. A supported audience unable to complete the core path is a release blocker. Do not rescore local layout here.
+3. **Flywheel:** [spine](../../flywheel/SKILL.md) and [review](../../flywheel/reference/review.md). Establish first value and intended cadence. Evaluate Trust, Activation, Value Realization, and Relationship. Record the earliest evidenced relationship problem separately from the most consequential repair, and make the ordering provisional when lifecycle evidence is missing. Healthy completion or infrequent use can be the intended outcome. Preserve the separate conversion assessment for each device, including quality after the conversion event.
+4. **Soul:** [spine](../../soul/SKILL.md) and [review](../../soul/reference/review.md). Check unscored Readiness, then assess Placement, Proportion and Character, including justified restraint, repetition and reduced motion. Record evaluable treatment even when Readiness is Deferred; sequence expression after structural, trust, or value repairs. Zero Net-New recommendations is valid.
 
 ### When a sibling Skill is not installed
 
@@ -58,38 +84,50 @@ Rank concrete changes: prevent material harm and loss of informed choice; repair
 
 For each priority give the outcome to check, the baseline or alternative, and a sign the change made things worse. Revisit the same path after implementation, including recovery. Separate a verified interaction from a measured improvement in the intended outcome. Keep uncertain claims in validation work until supported. Preserve deliberate conventions and justified restraint. Do not fill a quota or reserve a priority slot for Soul.
 
+## Summarize the decision
+
+Answer whether the change is worth building, whether it is ready to ship within the reviewed scope and what would most improve the experience. State when evidence of demand is missing. Use Crux only when a premise is open. Do not infer demand from UX scores. For readiness, mark **Blocked** for P0, **Fix before release** for P1, **Provisional** for material coverage gaps or **Ready within reviewed scope** otherwise. Apply the most restrictive supported finding across devices. A high quality score never cancels a release issue.
+
+Use one scorecard per device with one row per available reviewer, or compare them side by side. Preserve missing reviewer and N/E reasons. Report evidence strength for each claim. For the overview, name the evidence behind the principal decision without averaging confidence. Keep quality, evidence strength and issue severity independent. Never calculate a product total.
+
 ## Holistic output
 
 This wrapper supersedes local output instructions. During an orchestrated pass, local Voice sections, example-calibration reads, build trailers, and sibling handoffs do not apply. Local analysis and rubrics still apply. Keep detailed local reports available; print them only when requested.
 
 ```markdown
-**Verdict:** <coherent | needs structural work | needs lifecycle work | needs authorship | provisional> · <largest supported issue or evidence gap>
-**Product:** <audience and goal> · first value: <event or undefined> · cadence: <intended usage> · stakes: <low | medium | high>
-**Coverage:** <Screen · Flow · State · Lifecycle reviewed> · gaps: <material missing evidence>
-**Basis:** <observed / inferred / walked / tested / measured, matched to claims> · confirm with: <specific check>
-**Blocker:** <None. | supported release-critical condition>
+**Verdict:** <most consequential supported finding and affected devices>
+**Worth building:** <reason, unresolved premise or already settled>
+**Release:** <decision, blocker and device/input or outstanding coverage>
+**Improve first:** <action, user benefit and validation>
+**Product:** <audience, user goal, business goal, first value, cadence and stakes>
+**Coverage:** <device, viewport, input, preferences, task, version and gaps>
+**Basis:** <sources, confidence and limits matched to claims>
 
-## Four-scale scorecard
-| Skill | Native verdict | Score | Principal finding or gap |
-|---|---|---|---|
-| Focal | <Clear Intent verdict or unavailable> | <total/12 or N/E> | <screen named> |
-| Compass | <Never Lost verdict or unavailable> | <total/12 or N/E> | <journey named> |
-| Flywheel | <earliest evidenced problem or undetermined> | <total/16 or N/E> | <stage named> |
-| Soul | <Readiness + authored-state verdict or unavailable> | <total/12 or N/E> | <moment named> |
+## Four-scale scorecard · <device>
+| Skill | Verdict and dimensions (each /4 or N/E) | Principal finding and evidence strength | Highest severity |
+| --- | --- | --- | --- |
+| Focal | <Clear Intent, comprehension, IA, disclosure, hierarchy> | <screen and basis> | <P0–P3 or none observed> |
+| Compass | <Never Lost, orientation, path economy, continuity> | <transition and basis> | <severity> |
+| Flywheel | <earliest loss, Trust, Activation, Value Realization, Relationship> | <stage and basis> | <severity> |
+| Soul | <Readiness, placement, proportion, character> | <moment and basis> | <severity> |
 
 ## Score rationale
-- **<Skill> · <component> · <integer/4 or N/E>:** <locator; evidence → consequence → rubric anchor → next-point change, or specific evidence gap>.
-- **<Skill> summary:** <average, band, and weakest-dimension ceiling only when complete>.
+- **<device · skill · component · integer/4 or N/E · evidence strength>** <locator, evidence → consequence → anchor → next change or specific check>
+- **<device · skill>** <secondary native total, average, band and applied ceilings only for a complete review>
+
+## Conversion and comparison
+- <device · user outcome · business outcome · event · eligible cohort and window · baseline · downstream quality · guardrail · evidence gaps>
+- <device differences and strengths to preserve · matched changes within each device · regressions and reason · unknowns>
 
 ## Cross-scale findings
-- **[P0–P3 · <owner> · <dimension>]** **At:** <Screen · Flow · State · Lifecycle>. <Observed condition and consequence>. **Fix:** <supported change>. **Depends on:** <repair or none>.
+- **[<P0–P3 · device scope · owner · dimension · evidence strength>]** <Screen · Flow · State · Lifecycle>. <Observed behavior and consequence, fix and dependency>.
 
 ## Priority changes (up to 4)
-1. **<priority · owner>** **At:** <Screen · Flow · State · Lifecycle>. **Change:** <concrete warranted change>. **Why now:** <consequence and dependency>. **Check:** <outcome vs baseline, guardrail and reversal condition>.
+1. **<priority · device · owner>** <Screen · Flow · State · Lifecycle>. <Change, why now, outcome versus baseline, guardrail and reversal condition>.
 
 ## Handoffs and validation
-- **<owner>:** **At:** <Screen · Flow · State · Lifecycle>. <remaining local work, omitted priorities, or dependency>.
-- **Validation:** <highest-consequence uncertain claim; evidence to obtain; what would confirm or change the recommendation>.
+- **<device · owner>** <Screen · Flow · State · Lifecycle>. <Remaining work and dependencies>.
+- **Validation** <highest-consequence uncertain claim, evidence to obtain and what would change the recommendation>.
 ```
 
-Repeat component rationale rows for every local dimension, including N/E rows. Native totals without component rationales are invalid. Emit zero to four warranted priority changes; if no implementation change is supported, say so and give the validating check. Keep empty sections concise instead of manufacturing findings.
+Repeat component rationales for every evaluated device and local dimension. For a missing skill or entirely untested device, one N/E row with the next check suffices. Keep useful findings from partial coverage. Emit zero to four supported priority changes and distinguish proposed validation from completed checks.

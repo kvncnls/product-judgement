@@ -1,5 +1,7 @@
 # Soul
 
+Assess Placement, Proportion and Character separately for desktop and mobile. Character rewards deliberate, consistent feedback and restraint. A quiet conventional experience can earn 4/4. Compare hover and keyboard feedback with touch, repeated use and reduced motion. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
+
 Compare quiet craft with distinct alternatives at the same moment. Hold the task constant and check meaning under repetition, delays and reduced motion. For quick advice, request a consultation without a scorecard.
 
 > **Never boring.**
@@ -30,7 +32,7 @@ Soul uses three placement principles:
 
 Error, recovery, and interruption states are still reviewed for restraint and appropriateness, but they are not promoted into Net-New candidates merely because expressive treatment is safer there.
 
-## Soul versus Flywheel Emotion
+## Soul versus Flywheel Relationship
 
 [Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel) asks whether returning preserves or compounds substantive value and whether the relationship earns preference, return, or advocacy. Soul asks how a working moment is authored and remembered. A quiet continuity feature can strengthen Flywheel without becoming a Soul moment; a memorable completion can be strong Soul work without creating a durable reason to return.
 
@@ -66,13 +68,13 @@ Soul returns a fixed **happy-path sweep**:
 - **Readiness**—an unscored `Ready`, `Deferred`, or `N/E—insufficient evidence` verdict stating whether the path is sound enough for expressive investment and which upstream condition matters.
 - **Coverage and Basis**—the exact Screen · Flow · State · Lifecycle reviewed, evidence gaps, and a confirming check.
 - **Path map**—the beats, touchpoints, frequency, stakes, and Expected/Elevated/Net-New assignments.
-- **Scorecard**—Placement, Proportion, and Signature scored `0–4` when each gate is supported, for a native total of `/12` only when all three are evaluable. Unsupported gates are `N/E—insufficient evidence`; supported findings remain reported.
+- **Scorecard**—Placement, Proportion, and Character scored `0–4` when each gate is supported, for a native total of `/12` only when all three are evaluable. Unsupported gates are `N/E—insufficient evidence`; supported findings remain reported.
 - **Moments**—up to three ranked Net-New opportunities, which may be `None`, plus Elevated small things.
 - **Issues and restraint receipt**—P0–P3 findings, what remains Expected on purpose, and any Focal, Compass, or Flywheel handoff.
 
 Readiness is not a fourth scored gate. Any unsupported Soul-local gate may be `N/E—insufficient evidence`, whether readiness is Ready or Deferred. Keep supported rows, report the next evidence check, and omit the native total, average, band, and weakest-gate ceiling whenever a required gate is N/E. `N/E` is not zero.
 
-Every evaluated score must explain **evidence → consequence → rubric anchor → smallest next-point change**. A `3/4` is the normal target for strong professional work and may say `None justified by the evidence` when no supported change is warranted. A `4/4` means above-and-beyond, unusually effective execution and is intentionally uncommon. Signature does not require a Net-New moment: a distinctive, repeatable Elevated pattern can earn it.
+Every evaluated score must explain **evidence → consequence → rubric anchor → smallest next-point change**. A `3/4` is the normal target for strong professional work and may say `None justified by the evidence` when no supported change is warranted. A `4/4` means above-and-beyond, unusually effective execution and is intentionally uncommon. Character does not require a Net-New moment: a distinctive, repeatable Elevated pattern can earn it.
 
 See the [locked sweep output](./reference/review.md#output-formatuse-this-exact-structure) and the collection’s [shared audit contract](https://github.com/kvncnls/product-judgement#shared-audit-contract).
 

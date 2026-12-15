@@ -2,7 +2,26 @@
 
 [`behavioral-contracts.yml`](./behavioral-contracts.yml) contains representative prompts and evidence conditions that guard the collection’s decision boundaries. Each fixture states behavior an agent should produce and behavior it must reject.
 
-Two harnesses cover this repository, and the boundary between them matters. [`scripts/verify.py`](../scripts/verify.py) guards **text**: frontmatter, links, the cross-file identity of the shared audit contract, the plugin manifests, and exact bundle synchronization. It is free, runs on every push, and catches deletion and drift. [`scripts/eval.py`](../scripts/eval.py) guards **behavior**: it runs each fixture against a model and grades the result. It costs real tokens, so it is opt-in and never runs in CI. Do not move an assertion a string match can hold into the expensive harness.
+Use separate checks for source integrity, behavior and score calibration. [`scripts/verify.py`](../scripts/verify.py) guards **text**: frontmatter, links, the cross-file identity of the shared audit contract, the plugin manifests, and exact bundle synchronization. It is free, runs on every push, and catches deletion and drift. [`scripts/eval.py`](../scripts/eval.py) guards **behavior**: it runs each fixture against a model and grades the result. It costs real tokens, so it is opt-in and never runs in CI. [`scripts/calibrate_scores.py`](../scripts/calibrate_scores.py) compares recorded ratings against the reference cases below without calling a model.
+
+## Score calibration
+
+[Five reference cases](score-calibration.yml) exercise the four scored skills. Their proposed ratings are examples for review. A human reviewer should first assess the prompts without the proposed answers, reconcile the differences with the rationale and record their name, date and rubric revision in `human_review` only after accepting or correcting all cases. Leave it null until then. Reset it when a case, criterion or interpretation changes.
+
+Run these checks from the repository root. They make no model calls.
+
+```sh
+uv run scripts/test_calibration.py
+uv run scripts/calibrate_scores.py > review.json
+```
+
+For each tool or model being compared, provide only the blank JSON and the corresponding installed skills in a fresh context. Ask for a formal review of each task. Keep the full reasoning for human comparison. Copy each final dimension score into the indicated order in a separate copy of the JSON. Record the tool and model version. Keep the task, device set and rubric unchanged. Use JSON null for N/E scores, omitted bands and unassessed severity. Use "none" for no observed issue after review. For the main finding on each device record the evidence strength and highest supported severity. Keep unverified platforms Unknown.
+
+```sh
+uv run scripts/calibrate_scores.py review-a.json review-b.json
+```
+
+The report lists discrepancies separately per run, case, device and field. Exit 0 means agreement with the current anchors, 1 indicates differences and 2 indicates invalid inputs. A disagreement is a review prompt. Inspect cause, scope and remediation even when the numbers agree. Run several fresh sessions to check variability. Reassess the same evidence under a changed rubric before comparing versions. Never treat a change in test coverage as a product improvement.
 
 ## Running the fixtures
 
