@@ -15,7 +15,7 @@ else:
 
 
 ROOT = Path(__file__).resolve().parent.parent
-FRAGMENTS = ["anchors", "severity", "evidence"]
+AUDIT = ["confidence", "devices", "evidence"]
 
 
 def main(argv: list[str]) -> int:
@@ -28,9 +28,10 @@ def main(argv: list[str]) -> int:
     errors: list[str] = []
 
     targets: list[tuple[str, list[str]]] = [
-        (f"{skill}/reference/review.md", FRAGMENTS) for skill in REVIEWERS
+        (f"{skill}/reference/review.md", [*AUDIT, "anchors", "severity"]) for skill in REVIEWERS
     ]
-    targets.append(("product-judgement/reference/audit.md", ["evidence"]))
+    targets.append(("product-judgement/reference/audit.md", AUDIT))
+    targets.append(("crux/SKILL.md", ["confidence"]))
     targets.extend((f"{skill}/SKILL.md", ["consult"]) for skill in SKILLS)
 
     for relative_path, fragments in targets:
@@ -66,7 +67,7 @@ def main(argv: list[str]) -> int:
                 file=sys.stderr,
             )
             return 1
-        print("Shared consultation, evidence, score anchors, and severity contracts are current.")
+        print("Shared consultation, evidence, device, confidence, score and severity contracts are current.")
         return 0
 
     for relative_path, content in changes.items():

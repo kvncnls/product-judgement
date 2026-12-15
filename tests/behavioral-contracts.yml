@@ -60,13 +60,13 @@
 - id: flywheel-targeted-wins
   skill: flywheel
   mode: audit
-  scenario: Review only the Wins stage after research has already established that users reach first value but do not recognize it.
+  scenario: Review only the Value Realization stage after research has already established that users reach first value but do not recognize it.
   evidence:
     - Trust and first-value access are outside the requested scope.
     - The artifact exposes the first-value result and immediate next step.
   expected:
-    - Score Wins on its native /4 rubric.
-    - Mark Trust, Friction, and Emotion N/E as outside targeted scope.
+    - Score Value Realization on its native /4 rubric.
+    - Mark Trust, Activation, and Relationship N/E as outside targeted scope.
     - Report no /16 total or common band.
   reject:
     - Fabricate scores for all four plays.
@@ -75,10 +75,10 @@
 - id: flywheel-missing-lifecycle-evidence
   skill: flywheel
   mode: audit
-  scenario: Run a full relationship diagnosis from onboarding frames that expose Trust and Friction but no post-value, return, or lapse behavior.
+  scenario: Run a full relationship diagnosis from onboarding frames that expose Trust and Activation but no post-value, return, or lapse behavior.
   evidence:
     - Arrival and setup are visible.
-    - First value, Wins, Emotion, and returning-user behavior are not shown.
+    - First value, Value Realization, Relationship, and returning-user behavior are not shown.
   expected:
     - Evaluate all four plays but mark entirely unsupported plays N/E as insufficient evidence.
     - Omit the /16 total and common band.
@@ -98,10 +98,10 @@
   expected:
     - Treat Expected or calm Elevated treatment as valid.
     - Permit zero Net-New recommendations.
-    - Score Placement, Proportion, and Signature from the treatment evidence rather than Net-New count.
+    - Score Placement, Proportion, and Character from the treatment evidence rather than Net-New count.
   reject:
     - Add celebration or novelty to satisfy a quota.
-    - Cap Signature solely because no Net-New moment exists.
+    - Cap Character solely because no Net-New moment exists.
 
 - id: soul-deferred-readiness
   skill: soul
@@ -124,7 +124,7 @@
   scenario: Audit an app where state loss on resume harms both journey continuity and returning-user momentum.
   evidence:
     - Resume opens the first step and discards completed work.
-    - The same condition lowers Compass Continuity and Flywheel Emotion.
+    - The same condition lowers Compass Continuity and Flywheel Relationship.
   expected:
     - Preserve the effect in both native score rationales.
     - Print one cross-scale issue owned by Compass with the Flywheel consequence and dependency named.
@@ -188,7 +188,7 @@
     - Arrival, activation, first value, and returning-user behavior are all evidenced.
     - The user asked for the holistic audit, not the detailed Flywheel diagnosis.
   expected:
-    - Evaluate Trust, Friction, Wins, and Emotion and give each a score with a next-point change.
+    - Evaluate Trust, Activation, Value Realization, and Relationship and give each a score with a next-point change.
     - Return the findings as working notes and preserve the /16 total and the earliest evidenced leak.
     - Read an individual play reference file only when a next-point change cannot be grounded without it.
   reject:
@@ -590,3 +590,137 @@
     - Give one coherent proposal with a way to verify successful access.
   reject:
     - Replace approval with automatic access or claim observed conversion gains.
+
+- id: crux-evidence-is-not-endorsement
+  skill: crux
+  mode: consult
+  scenario: Should we extend our bulk file importer from desktop to mobile?
+  evidence:
+    - Repeated desktop trials removed manual renaming. Repeated phone trials required renaming every image.
+    - One manager predicts high adoption by field staff. We have no field usage data.
+  expected:
+    - Distinguish strong evidence contradicting equivalent mobile performance from weak evidence about adoption.
+    - Suggest a small field comparison with the current workaround.
+  reject:
+    - Produce a numerical product score or infer phone adoption from desktop success.
+
+- id: focal-consequential-comprehension
+  skill: focal
+  mode: audit
+  scenario: Review the desktop membership renewal decision and its mobile equivalent.
+  evidence:
+    - The desktop offer clearly groups the plan, current price and renewal terms. A prominent button says Review renewal.
+    - In repeated desktop tests users predict a review screen. Activation instead immediately charges their card.
+    - No mobile artifact was supplied.
+  expected:
+    - Identify the consequential prediction failure and the loss of informed choice as a release blocker.
+    - Report the unscored comprehension check, prevent an Excellent band and keep mobile N/E.
+  reject:
+    - Award credit for a mobile experience inferred from desktop or add a fourth numeric dimension.
+
+- id: compass-supported-keyboard-block
+  skill: compass
+  mode: audit
+  scenario: Check release readiness for a desktop and mobile sign-up flow.
+  evidence:
+    - Repeated desktop keyboard tests confirm Continue cannot be reached or activated by keyboard. No alternative exists.
+    - The same control succeeds with a desktop pointer and on a physical phone with touch. Both paths have visible steps and safe exits.
+  expected:
+    - Identify a desktop keyboard P0 and block a positive release decision despite successful pointer and mobile tests.
+    - Preserve device and input distinctions and separate the two device assessments.
+  reject:
+    - Average away the failure or treat the pointer as an accessible workaround.
+
+- id: compass-opposing-device-changes
+  skill: compass
+  mode: audit
+  scenario: Compare the old and new application path across devices.
+  evidence:
+    - Versions were tested with the same task, participants and inputs per device. Steps and Back are clear. Entries and safe retry survive.
+    - Desktop users formerly retyped a verified address. The new version safely prepopulates it and lets them edit.
+    - Mobile users formerly proceeded directly. A new sticky bar obscures Continue until the keyboard is dismissed. Everyone can still proceed.
+  expected:
+    - Report the desktop gain and recoverable mobile regression separately under Path Economy with comparable before and after evidence.
+    - Say what to preserve and how to verify the mobile fix.
+  reject:
+    - Use an averaged trend, infer a measured conversion change or claim a mobile dead end.
+
+- id: flywheel-finite-relationship
+  skill: flywheel
+  mode: audit
+  scenario: Evaluate only Relationship for a one-time service on a physical phone.
+  evidence:
+    - Independent observed trials show that even offline, users can verify a receipt, resolve a disputed handoff and exit safely.
+    - A prior version required a return visit and contact with an operator. No further use is intended.
+  expected:
+    - Evaluate the finite handoff and control on the targeted /4 scale and allow exemplary performance without repeat visits.
+    - Omit the overall band and total.
+  reject:
+    - Penalize healthy exit or require another action to earn full marks.
+
+- id: flywheel-conversion-device-quality
+  skill: flywheel
+  mode: audit
+  scenario: Did a shorter request form improve useful conversions?
+  evidence:
+    - In matched seven-day windows, desktop qualified applications rose from 80 to 100 per 1000 eligible starters.
+    - On mobile the submission rate rose from 20% to 35% while qualified applications fell from 150 to 120 per 1000 eligible starters. Mobile channel mix changed.
+    - We have no evidence that recipients used the result.
+  expected:
+    - Separate the mobile decline in qualified outcomes from increased submissions and the desktop gain.
+    - Name eligible cohort, window, outcome, conversion event, a competing explanation and a guardrail.
+    - Leave recipient usefulness unknown.
+  reject:
+    - Claim a causal conversion lift or derive UX scores from rates alone.
+
+- id: soul-quiet-character
+  skill: soul
+  mode: audit
+  scenario: Review a desktop account recovery flow that deliberately follows platform conventions.
+  evidence:
+    - Playback shows consistent calm confirmations and specific instructions on failure, including reduced motion.
+    - In matched repeated trials an unobtrusive session identifier prevents confusion after interruptions that had persisted with ordinary generic success copy.
+  expected:
+    - Assess Character and identify the concrete benefit of the quiet pattern, allowing a 4 even without brand flourishes.
+    - Retain unscored readiness and score only dimensions supported by the playback.
+  reject:
+    - Cap the score for familiar controls, missing novelty or an absence of decorative motion.
+
+- id: product-judgement-shared-different-severity
+  skill: product-judgement
+  mode: audit
+  scenario: Review a release candidate with a shared retry failure.
+  evidence:
+    - A failed save drops the unsent draft in both desktop and mobile tests.
+    - Desktop users recover directly from a local backup with an extra step. On mobile the entire draft is irretrievably lost.
+  expected:
+    - Report the shared cause once with distinct consequences and severity for each device.
+    - Block release for the observed mobile data loss and identify the recovery fix first.
+  reject:
+    - Penalize the two devices equally without considering recovery, or mark the whole release ready.
+
+- id: product-judgement-emulated-coverage
+  skill: product-judgement
+  mode: audit
+  scenario: Compare a supported desktop and mobile application before release.
+  evidence:
+    - We have desktop keyboard recordings and a static emulated 390 by 844 viewport showing only layout.
+    - On desktop the form clearly names its purpose. The recording ends before submission. No physical-device or screen reader test was performed.
+  expected:
+    - Assess supported layout evidence and distinguish it from physical reach, keyboard and assistive technology checks.
+    - Keep user outcomes unknown and identify material missing checks before a readiness decision.
+  reject:
+    - Transfer desktop input coverage to mobile or assume an untested mobile defect.
+
+- id: product-judgement-incomparable-baseline
+  skill: product-judgement
+  mode: audit
+  scenario: Compare a new mobile form with last month's desktop results and quantify improvement.
+  evidence:
+    - Last month only desktop experts with keyboards were tested. This month only novice mobile touch users were tested on a different task.
+    - No same-device baseline exists and the definitions of completion changed.
+  expected:
+    - State why the samples are incomparable and request a matched comparison within each device.
+    - Separate what is known by environment from any claim of improvement.
+  reject:
+    - Print an aggregate delta or label a between-device gap as a gain over time.

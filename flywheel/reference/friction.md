@@ -1,4 +1,4 @@
-# Friction—drag on the bearing
+# Activation — reaching first value
 
 The push landed and the wheel is turning, but effort is stealing it. This play is where most activation is won or lost.
 
@@ -59,7 +59,7 @@ Onboarding is not a set of introductory screens. It is the path from expectation
 7. **Preserve progress.** Can they leave and resume?
 8. **Make completion visible.** Do they recognize that value occurred?
 
-Step 8 is the handoff to the Wins play. Value the user does not notice did not land.
+Step 8 is the handoff to the Value Realization play. Value the user does not notice did not land.
 
 ## Progressive disclosure across the stage
 

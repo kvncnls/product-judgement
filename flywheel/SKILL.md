@@ -1,6 +1,6 @@
 ---
 name: flywheel
-description: "Diagnose conversion, activation, retention or value delivery. Distinguish trust, friction, wins and emotion. Use for drop-off, onboarding, upgrades, commitment timing, handoffs, re-entry and quality of completion."
+description: "Diagnose conversion, activation, retention or value delivery. Assess trust, activation, value realization and the relationship. Use for drop-off, onboarding, upgrades, commitment timing, handoffs, re-entry and quality of completion."
 license: MIT
 argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 ---
@@ -15,15 +15,19 @@ argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 **Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
 <!-- END SHARED: consult -->
 
+**Formal audits.** Use the device and evidence rules in [the review guide](reference/review.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+
 **Quick decision.** Name the intended outcome, the observed symptom, a rival explanation and a check that distinguishes them. For conversion include the eligible group, time window, downstream quality and a guardrail. For a consult, stop here. Full builds and reviews follow below.
 
 **Earn the next valuable step.**
 
 ## Diagnose the loss
 
+The four plays are **Trust**, **Activation**, **Value Realization** and **Relationship**. Accept older requests for Friction, Wins and Emotion as aliases for the last three, respectively. Use the current labels in the report. Reassess old examples under the current rubric before comparing scores.
+
 Name the audience, first useful outcome, cadence and intended success first. A recurring tool may support return. A one-off or infrequent service can succeed through completion, a safe handoff and exit. In a shared workflow separate the buyer's conversion from what the daily user receives. Use a working definition when necessary and label unknowns.
 
-Scan Trust, Friction, Wins and Emotion for a full diagnosis. A targeted request examines one play. Treat each symptom as a starting point. Locate the earliest supported loss, then prioritize repairs separately.
+Scan Trust, Activation, Value Realization and Relationship for a full diagnosis. A targeted request examines one play. Treat each symptom as a starting point. Locate the earliest supported loss, then prioritize repairs separately.
 
 | Observed behavior | Plausible alternatives | Discriminating check |
 | --- | --- | --- |
@@ -59,24 +63,24 @@ The user is deciding whether this is relevant, credible, and worth continuing. C
 
 Craft is not a substitute for truth. Its job is to make the product's real quality legible.
 
-### 2. Friction—drag on the bearing
+### 2. Activation — reaching first value
 *Read [reference/friction.md](reference/friction.md).*
 
 The goal is **useful momentum**, not zero friction. Remove accidental drag, reduce or explain cognitive drag, automate safe procedural work, move commitment after value, and keep **protective and productive friction**. Removing a safeguard transfers cost to the user.
 
 Define first value before redesigning onboarding: activation is experiencing value, not completing setup.
 
-### 3. Wins—the power stroke
+### 3. Value Realization — recognizing the result
 *Read [reference/wins.md](reference/wins.md).*
 
 Find the moments the user's situation measurably improves, make them visible, match feedback to magnitude, and place every ask *after* the value it extends.
 
 An ask before value converts momentum into resistance.
 
-### 4. Emotion—the mass
+### 4. Relationship — continued value or a confident exit
 *Read [reference/emotion.md](reference/emotion.md).*
 
-For recurring products, Emotion makes return easier or more valuable; for finite services, it can make completion, handoff, and exit feel controlled. Name the state and success behavior—confidence, control, momentum, or mastery—and test it. Restore context on re-entry only when re-entry is intended.
+For recurring products, assess whether returning is easier or more valuable. For finite services, assess confidence, control, handoff and exit. Name the state and success behavior—confidence, control, momentum, or mastery—and test it. Restore context on re-entry only when re-entry is intended.
 
 Flywheel owns relationship value and intended return, preference, or advocacy; Soul owns expressive treatment. Quiet continuity can create mass, while a finite service can earn trust through a complete, controlled ending without creating a habit.
 

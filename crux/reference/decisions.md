@@ -20,3 +20,16 @@ A developer report is supposed to help a team decide what to migrate first.
 **Test first.** With permission, compare decisions made from the guide alone with decisions made using a manually prepared example for an equivalent task. Keep the material accurate and use comparable teams and tasks. Look for a correct next action and reasoning the guide alone did not enable. If both groups succeed equally, try improving the guide or stop. If the tailored answer helps only with live coaching, isolate that dependency. Record preparation effort. Defer a full intake wizard and automation until the extra value is credible.
 
 A request submission measures willingness to ask. A delivered report is a handoff. Whether it helped someone make a better decision needs separate evidence.
+
+## Same idea, different evidence
+
+Suppose a team is considering uploads from a phone as well as a desktop. These are fictional observations.
+
+| Assumption | Context | Status | Evidence | Decision |
+| --- | --- | --- | --- | --- |
+| The new uploader reduces manual renaming. | Desktop | Supported | Strong. Repeated side-by-side imports of representative files remove the rename step. | Preserve that shortcut. |
+| The same shortcut works with camera captures. | Mobile | Contradicted | Strong. Repeated physical-device tests show every capture still needs a manual title. | Reshape the mobile flow. |
+| Field staff would adopt it. | Mobile | Unknown | Weak. One manager requested it. | Observe the next field handoff against the current workaround. |
+| Buyers would pay more. | Both | Unknown | Unknown. No pricing evidence. | Defer pricing claims. |
+
+**Reshape.** Keep the verified desktop change. Compare a phone capture with a suggested, editable title against manual naming. Stop expanding if it causes misfiled records or saves no work.

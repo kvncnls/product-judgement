@@ -1,5 +1,7 @@
 # Focal
 
+Evaluate desktop and mobile independently. Test purpose, action and predicted result. A consequential comprehension failure caps the band at Solid. Look at reading order and keyboard focus on desktop, and stacking, truncation and reach on mobile. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
+
 Decision clarity connects the existing three dimensions. Check what the user predicts before acting against what actually happens, including realistic content and keyboard order. For quick advice, request a consultation without a scorecard.
 
 > **One screen, one clear intent.**

@@ -17,6 +17,8 @@ Start with the decision the user is making. A question about an idea, a request 
 **Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
 <!-- END SHARED: consult -->
 
+**Formal audits.** Use the device and evidence rules in [the audit guide](reference/audit.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+
 ## Route by intent
 
 - **Consult** for a quick opinion, a tradeoff, or advice to another skill. Read the relevant sibling entrypoint if available. Return one concise recommendation to the caller. No interview, formal scorecard or implementation unless requested.

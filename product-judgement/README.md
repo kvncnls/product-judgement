@@ -1,5 +1,7 @@
 # Product Judgement
 
+Lead with whether to build, readiness to ship and what to improve first. Show separate desktop and mobile scorecards, tagging device-specific and shared findings. Keep totals secondary. A critical failure for any supported input blocks a positive release recommendation. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
+
 > **Choose what to build, compare alternatives and audit the result.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
@@ -50,7 +52,7 @@ A formal audit returns:
 
 - **Verdict**—the largest cross-scale issue and the kind of work the product needs.
 - **Coverage and Basis**—the exact Screen · Flow · State · Lifecycle reviewed, material gaps, evidence type, and a confirming check.
-- **Four native scorecards**—Focal `/12`, Compass `/12`, Flywheel `/16`, and Soul `/12` only when every required dimension is evaluable, each with component rationales.
+- **Four native scorecards per evaluated device**—Focal `/12`, Compass `/12`, Flywheel `/16`, and Soul `/12` only when every required dimension is evaluable, each with component rationales.
 - **Cross-scale issue ledger**—deduplicated P0–P3 findings with one primary owner and exact implementation locators.
 - **Priority changes**—zero to four concrete, warranted changes ordered by consequence and dependency; no filler and no reserved slot for any Skill.
 - **Handoffs and validation**—local work that belongs to a foundational Skill and the fastest check for the most consequential uncertain claim.

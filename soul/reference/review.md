@@ -2,6 +2,32 @@
 
 Map the working happy path, decide where expressive treatment belongs, and return a restrained set of opportunities. Use when the user asks to search, sweep, audit, review, or find the soul in a product that feels generic, forgettable, over-decorated, or inconsistently authored.
 
+## Evidence and device coverage
+
+<!-- BEGIN SHARED: confidence -->
+Rate evidence for the specific claim separately from the direction of the finding or its severity.
+
+| Evidence | What supports this claim? |
+|---|---|
+| Strong | Direct, relevant evidence covers the consequential conditions. A reproducible test can establish a dead end. Estimating prevalence needs representative observations. |
+| Moderate | Relevant evidence covers part of the claim, with a named limitation such as one device or an incomplete sample. |
+| Weak | An indirect signal, an untested explanation or an isolated account suggests a hypothesis. Name what would verify it. |
+| Unknown | No applicable evidence. State the next check. |
+
+Do not multiply a score by confidence. A recording can strongly establish what happened in that session while leaving its cause or conversion impact unknown. State the source and limits. Where evidence conflicts, report the conflict and what would resolve it.
+<!-- END SHARED: confidence -->
+
+<!-- BEGIN SHARED: devices -->
+### Score each experience separately
+
+- Establish supported devices, task, audience, version and coverage first. For a responsive product show **Desktop** and **Mobile** independently. Include **Tablet** or another environment when relevant. Respect a deliberately narrower scope. Distinguish outside scope from supported but untested. If the device is unknown, label the artifact **Unverified**. Score only what it establishes under that label and keep device-specific scores N/E. Never infer mobile behavior from desktop, or vice versa.
+- For each environment record device class, viewport if known, input (keyboard, pointer, touch or assistive technology), relevant preferences (zoom or reduced motion), and evidence source (frame, code, emulation, physical device, observation or analytics). A viewport does not establish input. Emulation can establish layout at that size. It cannot establish physical reach, real keyboard behavior or actual assistive technology use without appropriate testing.
+- Report the verdict, blocking condition and dimension scores with evidence strength first. Apply scoring rules, evidence gaps and ceilings independently per device. Put any eligible total last. Leave unsupported dimensions N/E. For a wholly untested supported device give one N/E row, the missing evidence and fastest check. No blended score, cross-device averaging, or imputation.
+- Tag each finding **Desktop only**, **Mobile only**, **Shared**, **Unverified** or an explicit device set. Use “only” when comparable checks rule the issue out elsewhere in scope. Otherwise write e.g. **Desktop observed · Mobile unverified**. A shared finding needs evidence on each named device. List it once with separate consequences, confidence and severity where they differ. Preserve the Screen · Flow · State · Lifecycle locator. Name the affected input or preference even when other inputs work.
+- Report strengths to preserve and observed pitfalls. A desktop–mobile gap is a difference, not a change over time. For comparable devices show the dimension gap and explain it. For revisions compare **before → after** within each device and flag gains, regressions and unchanged behavior. Require equivalent task, audience, rubric, state, input, evidence quality and coverage. Name changed conditions, omit invalid deltas and request a matching baseline. Never claim conversion lift from a score increase.
+- A confirmed **P0** on any supported device or input blocks a positive release recommendation everywhere. **P1** still requires repair before release. If critical coverage is missing, report readiness as provisional unless already blocked. Never let a stronger result elsewhere override a blocker.
+<!-- END SHARED: devices -->
+
 ## Input modes
 
 - **A product or flow description**—reconstruct the default path and label every assumed beat. Walked evidence is valid when it is named as such; borrowed confidence is not.
@@ -66,20 +92,21 @@ Use the narrowest defensible locator. `Payment notification · invoice-to-paymen
 | 3 | Fit—frequent beats are repetition-proof, rare beats may carry greater expression, and intensity follows magnitude and stakes |
 | 4 | Exemplary—variation, pacing, and restraint remain unusually effective across first use, repetition, reduced-motion behavior, and the ending |
 
-### Gate 3—Signature *(is any authorship worth remembering?)*
+### Gate 3—Character
 
-- Name the product-specific moment, interaction quality, or quiet pattern a user could describe.
-- Cover the logo: does the experience retain a coherent point of view without depending on novelty or decoration?
-- Check whether authorship survives both success and failure through clarity, restraint, and consistent character.
-- Do not require Net-New. A distinctive, repetition-proof Elevated pattern or exceptional quiet baseline can carry signature.
+Judge how consistently the interaction serves its purpose through wording, timing, feedback and restraint. Use observable decisions across the states available. Distinctiveness helps when it reinforces the job. Familiar controls and exceptionally clear, calm feedback may be the strongest possible treatment.
+
+- Compare the simplest safe alternative on first use, repetition and failure. Check keyboard feedback, touch response, reduced motion and interruptions where applicable.
+- On desktop, test what survives without hover. On mobile, check responsiveness and whether motion delays a repeated action or conceals the outcome.
+- Never deduct for conventional design, missing decoration or zero Net-New moments alone. Ask which detail earns its place and what cost it saves.
 
 | Score | Criteria |
 |---|---|
-| 0 | Anti-signature—the memorable thing is an interruption, dark pattern, mockery at failure, or exhausting repeated treatment |
-| 1 | Anonymous—no product-specific authorship is visible in the evaluated path |
-| 2 | Coherent surface, weak memory—the experience has care or style but nothing yet forms a describable product-specific pattern |
-| 3 | Authored—at least one product-specific moment or quiet pattern is useful, coherent, and describable without taxing the task |
-| 4 | Exemplary—a coherent authored point of view survives success, failure, repetition, accessibility constraints, and multiple path beats without becoming noise |
+| 0 | Expression obstructs the task, mocks failure, coerces or materially misleads. |
+| 1 | A serious mismatch in tone or inconsistent feedback undermines confidence in a consequential result. |
+| 2 | A recognizable approach exists, but a specific inconsistency or distraction creates a material cost. |
+| 3 | Coherent, appropriate and restrained. Feedback supports the job dependably, including conventional experiences. |
+| 4 | Unusually effective choices preserve clarity, dignity and control under demanding conditions. An exceptionally quiet password reset can earn 4 when evidence shows why the treatment outperforms ordinary feedback. |
 
 ## Scoring rules
 
@@ -111,7 +138,7 @@ Use `N/E—insufficient evidence` when the available artifact cannot support a d
 Before assigning `0`, `1`, or `2`, identify the observed condition that meets the negative rubric anchor. “Not shown,” “untested,” and “unknown” cannot supply that condition. If an essential part of the dimension is unsupported, use N/E rather than a lower score as a substitute for uncertainty. Supported strengths can still be described without a number.
 <!-- END SHARED: evidence -->
 
-When all three gates are evaluated, keep the native total: `total = Placement + Proportion + Signature`. Calculate `average = total / 3`, display it rounded to one decimal place, and apply this shared algorithm:
+When all three gates are evaluated, keep the native total: `total = Placement + Proportion + Character`. Calculate `average = total / 3`, display it rounded to one decimal place, and apply this shared algorithm:
 
 | Band | Average rule | Native total |
 |---|---:|---:|
@@ -137,14 +164,17 @@ Readiness, dimension score, overall quality band, issue severity, critical block
 Assign severity from consequence, reach, and recoverability. A methodology rule violation is not automatically P0.
 <!-- END SHARED: severity -->
 
-**Ordering (one rule):** sort by priority, P0 first. Within the same priority, break ties by gate order—**Placement** (the wrong beat, or a beat off the default path) outranks **Proportion** (treatment out of scale with the moment) outranks **Signature** (character that reads as anonymous or borrowed). Never reorder across priorities; a P0 Signature issue outranks a P1 Placement issue.
+**Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
 
-## Output format—use this exact structure
+## Output format
 
-Every search returns this template in this order. Repeat Moment and small-thing lines only as warranted; fixed sections remain present even when their content is `None.` For a complete scorecard, include the native total, average, band, and weakest-gate ceiling. For an incomplete scorecard, keep all three gate rows, write `N/E—insufficient evidence` for each unsupported gate, use `N/E` in the Verdict without a total segment, and omit the **Total** row entirely.
+Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
+
+For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
 
 ```markdown
-**Verdict:** <authored | anonymous | misplaced | exhausting | deferred | N/E> · <the biggest missed, misplaced, or unsupported decision> · **<total/12 only when all gates are scored; otherwise omit this segment>**
+**Verdict:** <authored | appropriately restrained | inconsistent | misplaced | exhausting | deferred | N/E> · <the biggest missed, misplaced, or unsupported decision>
+**Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Product:** <what it is, for whom> · **Path:** <N> beats, <entry> → <outcome> · **Ends feeling:** <named state or `unnamed`>
 **Readiness:** <Ready | Deferred | N/E—insufficient evidence> · <why, plus owner when Deferred>
@@ -154,7 +184,7 @@ Every search returns this template in this order. Repeat Moment and small-thing 
 **Lifecycle:** <exact occurrence(s) reviewed>
 **Coverage:** <app states and lifecycle occurrences actually reviewed> · gaps: <material states or occurrences not shown, or `none`>
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <fastest validating check>
-**Blocker:** <None. | concise blocker reason>
+**Blocker:** <affected device and path, none observed or unverified>
 
 ## The path
 | # | Beat | Touchpoint | Frequency | Stakes | Verdict |
@@ -162,12 +192,14 @@ Every search returns this template in this order. Repeat Moment and small-thing 
 | 1 | <enters from…> | <surface> | <once | recurring | every-run> | <low | medium | high | not shown> | <Expected | Elevated | Net-New (Moment 1)> |
 
 ## Scorecard
-| Gate | Score | Why this score | What raises it one point |
-|---|---:|---|---|
-| Placement | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
-| Proportion | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
-| Signature | <_/4 or N/E—insufficient evidence> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
-| **Total** | **<_/12 · _._/4>** | **<band and exact sum>** | <weakest-gate ceiling> |
+| Gate | Quality | Evidence strength | Why this score | What raises it one point |
+|---|---:|---|---|---|
+| Placement | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
+| Proportion | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
+| Character | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
+| **Total** | **<_/12 · _._/4>** | — | **<band and exact sum>** | <weakest-gate ceiling> |
+
+**Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
 ## The moments (Net-New, up to 3, ranked by contextual reach × likely memory)
 ### Moment 1—<beat>, <named feeling>
@@ -180,7 +212,7 @@ Every search returns this template in this order. Repeat Moment and small-thing 
 - **At:** screen: <exact beat/touchpoint> · flow: <named happy path or transition> · state: <exact app state> · lifecycle: <exact occurrence> · Beat <n>—<craft touch>
 
 ## Issues (most severe first)
-- **[P0–P3 · beat <n> | off-path restraint]** **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence>. <Name>—<observation and consequence>. **Fix:** <fix>.
+- **[P0–P3 · beat <n> | off-path restraint · <device scope> · <evidence strength>]** **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence>. <Name>—<observation and consequence>. **Fix:** <fix>.
 
 ## Kept Expected, on purpose
 <beats kept standard and the strongest reason—convention, frequency, stakes, already-sufficient craft>

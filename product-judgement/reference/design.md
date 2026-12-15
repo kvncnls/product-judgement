@@ -18,6 +18,10 @@ For each option describe the user behavior it assumes, its effect on the same ta
 
 Consider a draft editor where people need both speed and control. Compare the current exit warning, recoverable local drafts where retention is permitted, and a prompt only for unsaved changes. Test accidental exit, deliberate discard and return on a shared device. Respect privacy and retention requirements in every option. Do not optimize dismissal speed at the cost of unexpected storage.
 
+## Compare device paths
+
+Specify how the same outcome works with desktop keyboard and pointer, mobile touch and interruptions, and other relevant inputs. Name shared invariants and any differences that remove work or protect access. Include a recovery case per path and a measurable guardrail. A proposed design stays unscored.
+
 ## Choose and validate
 
 Lead with the recommendation or the unresolved choice. Explain what it improves, what it costs users and maintainers, and why the next best option loses. Identify what to keep, cut and test. State which finding would reverse the decision. Give the implementer a small acceptance check, an outcome to compare with the baseline, and a safeguard to watch. For a conversion claim specify who qualifies, what counts, over what interval and which downstream result must hold. If the evidence is thin, recommend the cheapest informative test.
