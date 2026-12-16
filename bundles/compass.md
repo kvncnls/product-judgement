@@ -52,7 +52,7 @@ Orientation is the load bearing promise for the Never Lost verdict, but it does 
 
 Use Compass for onboarding, signup, checkout, setup, wizards, finite task-list services, hub-and-spoke work, drill downs, search and discovery, and any experience where people move between screens to complete or pursue something.
 
-Do not use it for screen-local hierarchy or composition ([Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md)), relationship momentum ([Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md)), expressive treatment ([Soul](https://github.com/kvncnls/product-judgement/blob/main/soul/SKILL.md)), visual styling, backend behavior, or a speculative whole-app sitemap. Use [Weave](https://github.com/kvncnls/product-judgement/blob/main/weave/SKILL.md) when the decision crosses several scales.
+Do not use it for screen-local hierarchy or composition ([Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md)), relationship momentum ([Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md)), expressive treatment ([Soul](https://github.com/kvncnls/product-judgement/blob/main/soul/SKILL.md)), visual styling, backend behavior, or a speculative whole-app sitemap. Use [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) when the decision crosses several scales.
 
 ## Methodology: Never Lost
 
@@ -115,14 +115,14 @@ A wizard with optional steps remains linear when it rejoins the same path. A dri
 
 For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Weave](https://github.com/kvncnls/product-judgement/blob/main/weave/SKILL.md) orchestrates a cross-scale audit, treat Compass as a `review` over the evidence supplied. Do not ask a framing question, invent a state, or emit Compass's standalone template; return Compass findings through Weave's wrapper and its Handoffs section. Never hand a cross-scale request back to Weave; do not read [reference/examples.md](#source-compass-reference-examples-md) during this pass. Use [reference/review.md](#source-compass-reference-review-md) for the native contract and score only what the evidence supports.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) orchestrates a cross-scale audit, treat Compass as a `review` over the evidence supplied. Do not ask a framing question, invent a state, or emit Compass's standalone template; return Compass findings through Shape's wrapper and its Handoffs section. Never hand a cross-scale request back to Shape; do not read [reference/examples.md](#source-compass-reference-examples-md) during this pass. Use [reference/review.md](#source-compass-reference-review-md) for the native contract and score only what the evidence supports.
 
 - **No argument:** explain Never Lost and ask whether the user is building or reviewing a journey.
 - **`build` or a flow description:** read [reference/build.md](#source-compass-reference-build-md), then return its Flow Spec. Use [reference/patterns.md](#source-compass-reference-patterns-md) for techniques.
 - **`review` or `audit`:** read [reference/review.md](#source-compass-reference-review-md). It defines the native scorecard, N/E handling, severity, locators, and output.
 - **A technique or anti pattern question:** read [reference/patterns.md](#source-compass-reference-patterns-md).
 
-Before a standalone build, read [reference/build.md](#source-compass-reference-build-md) and the relevant patterns. Before a standalone review, read [reference/review.md](#source-compass-reference-review-md) and [reference/examples.md](#source-compass-reference-examples-md) for calibration. The orchestrated Weave pass follows its own evidence and output rules.
+Before a standalone build, read [reference/build.md](#source-compass-reference-build-md) and the relevant patterns. Before a standalone review, read [reference/review.md](#source-compass-reference-review-md) and [reference/examples.md](#source-compass-reference-examples-md) for calibration. The orchestrated Shape pass follows its own evidence and output rules.
 
 ## References
 

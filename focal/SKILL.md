@@ -1,6 +1,6 @@
 ---
 name: focal
-description: "Improve a functional screen, form or dashboard. Assess decision clarity, information architecture, disclosure and attention for task, hub and exploration surfaces. Use for confusing controls, dense content and unclear next actions."
+description: "Design or review a functional screen, form or dashboard. Check section intent, information architecture, disclosure, visual hierarchy, affordances and signifiers. Use for confusing controls, dense content and unclear next steps."
 license: MIT
 argument-hint: "[consult | build | review] <screen, file, or description>"
 ---
@@ -17,7 +17,7 @@ argument-hint: "[consult | build | review] <screen, file, or description>"
 
 **Formal audits.** Use the device and evidence rules in [the review guide](reference/review.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
-**Quick decision.** Name the decision, the fact the user needs beside it and what they should predict before acting. Check whether the visible label, accessible name and actual result agree. For a consult, stop here. Full builds and reviews follow below.
+**Quick decision.** Focus on the section or control in question. What is the person trying to do? What fact or cue do they need here? Compare the visible label, accessible name and result where known. A screenshot shows cues only. If behavior is unverified, give the quickest check. For a consult, stop here. No inventory or scorecard.
 
 **One screen, one clear intent.**
 
@@ -58,7 +58,7 @@ typography, color or spacing systems, motion implementation, research,
 marketing pages, backend work, or the path across screens. Hand cross-screen
 navigation to [Compass](../compass), activation/value/return leaks to
 [Flywheel](../flywheel), memorable treatment to [Soul](../soul), and
-cross-scale audits to [Weave](../weave).
+cross-scale audits to [Shape](../shape).
 
 Classify before judging. Walk this tree top to bottom and answer what the user
 came to do, not what the current layout happens to resemble:
@@ -101,6 +101,14 @@ invoice can remain one intent when review is necessary to approval. Name the
 action model after the sentence: one primary action, an inherent co-equal set,
 ranked routes, or a content field that leads.
 
+**Section intent.** For each meaningful section in scope, connect the person's
+local goal, the information and actions they need, and how these serve the
+screen's purpose. A task can include a browsable history. Group equivalent
+rows or cards, keeping meaningful exceptions. Skip decorative or irrelevant
+regions. Use the supplied context and evidence. Label inferred intent and
+give the fastest way to confirm it before scoring anything that depends on it.
+No brief or section-by-section interview is required.
+
 ### 2. Architect the information
 
 Inventory the elements and keep each one that supports the intent. Group what
@@ -140,11 +148,20 @@ thing is an action, name the control convention that makes it actionable; a
 heading can rank first and still be inert. Show a relationship or tradeoff
 with a useful summary or comparison while retaining exact values as evidence.
 
-### 5. Check decision clarity
+### 5. Check decision clarity and controls
 
 Before an action, can someone say what changes, for whom, what they get and whether they can undo it? Afterward, can they tell what actually happened? Compare the promise in the label with the result, especially for request versus fulfillment, preview versus publish and save versus submit. A more prominent button cannot repair a misleading promise.
 
-Test the busiest decision with a novice and the repeat path with an expert where possible. Use realistic data, missing values, long labels, narrow layouts, keyboard focus order and the accessible name. In a review distinguish a proposed test from evidence of actual comprehension. Score the underlying cause once under IA for meaning, Disclosure for missing context or Hierarchy for misplaced emphasis. Keep three dimensions.
+**Affordances and signifiers.** An affordance is what someone can do. A
+signifier is the cue that tells them how. Compare the two for relevant
+controls, including secondary actions. Can people recognize the control,
+operate it, predict the result, tell its current state and see whether it
+worked? Check similar elements for inconsistent, missing or misleading cues.
+For drag, resize or scroll interactions, check how people discover and use
+them with each supported input. See [patterns](reference/patterns.md) for
+examples when needed.
+
+Test the busiest decision with a novice and the repeat path with an expert where possible. Use realistic data, missing values, long labels, narrow layouts, keyboard focus order and the accessible name. In a review distinguish a proposed test from evidence of actual comprehension. Count each cause in one score row. A second row needs an independent problem that survives the first fix.
 
 ### 6. Route state and evidence
 
@@ -179,9 +196,11 @@ wants to build a new screen or review an existing one.
 - **Multi-screen flow or navigation:** hand off to Compass. If the issue is
   activation, first value, value recognition, or return, also hand off to
   Flywheel. Do not turn a path problem into a screen-local fix.
-- **Whole-app or cross-scale audit:** hand off to Weave.
+- **Whole-app or cross-scale audit:** hand off to Shape.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Weave](../weave/SKILL.md) loads Focal for a cross-scale audit, treat the pass as review over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Weave during this pass. Do not read [reference/examples.md](reference/examples.md) in this mode.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](../shape/SKILL.md) loads Focal for a cross-scale audit, treat the pass as review over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Shape during this pass. Do not read [reference/examples.md](reference/examples.md) in this mode.
+
+Pass section and control findings to Shape within its existing evidence, issues and coverage notes. Only a full standalone review prints Focal's Affordances section.
 
 Before a direct build or review, read [reference/examples.md](reference/examples.md)
 for calibration. This calibration read is skipped in the orchestrated pass.

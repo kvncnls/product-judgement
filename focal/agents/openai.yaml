@@ -1,4 +1,4 @@
 interface:
   display_name: "Focal"
-  short_description: "Sharpen one screen's intent and attention"
-  default_prompt: "Audit this screen with Focal: what belongs, what waits, and what wins attention."
+  short_description: "Clarify screen intent, hierarchy and control cues"
+  default_prompt: "Use $focal to review how each section supports the task and whether the controls make the next action and result clear."

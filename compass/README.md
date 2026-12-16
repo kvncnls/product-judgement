@@ -46,7 +46,7 @@ The shape determines the cue; no progress widget is mandatory by type. A task li
 
 Use the collection’s [installation and update guide](https://github.com/kvncnls/product-judgement#install) for native plugins, protected folder installs, verified uploads, and the Skills CLI with the project’s release-age policy.
 
-The examples below use `/compass build <journey>` or `/compass review <journey>` for a Claude Code folder install. With the Claude Code plugin, use `/product-judgement:compass`. In other agents, use their own Skill picker or invocation syntax, or ask for Compass by name. When the decisions span multiple scales, use [Weave](https://github.com/kvncnls/product-judgement/tree/main/weave).
+The examples below use `/compass build <journey>` or `/compass review <journey>` for a Claude Code folder install. With the Claude Code plugin, use `/product-judgement:compass`. In other agents, use their own Skill picker or invocation syntax, or ask for Compass by name. When the decisions span multiple scales, use [Shape](https://github.com/kvncnls/product-judgement/tree/main/shape).
 
 ## Build a journey
 
