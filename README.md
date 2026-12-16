@@ -1,16 +1,27 @@
 # Product Judgement
 
-Six skills for deciding what to build, exploring alternatives and improving existing products. Use [Signal](./signal) to decide what's worth building and [Shape](./shape) to design or review the whole experience. For a narrower question, choose a focused reviewer below. Each folder works with no runtime build step. The combined bundle includes all six.
+Product Judgement is a collection of six skills for deciding what to build and improving how it works. Each gives you a recommendation, the reasoning behind it and a way to check it. You can use any skill on its own. Each folder works with no runtime build step.
 
-| Ask | Example |
-| --- | --- |
-| Consult | “Should the receipt show another action? Keep this brief.” |
-| Challenge | “Use Signal to interview me about demand for a new dashboard.” |
-| Design | “Design the smallest flow that lets a teammate check a shared report.” |
-| Explore | “Compare the current flow, a direct link and an export. What would change the decision?” |
-| Audit | “Review the experience from first visit through a failed submission and retry.” |
+[Quick install](#quick-install) · [What each skill returns](#what-each-skill-returns) · [How to use](#how-to-use) · [Scoring and evidence](#shared-audit-contract)
 
-Use a quick consultation during implementation. A full Shape audit combines four scorecards per evaluated device. For one screen, ask Focal for a focused review. Signal starts an interview only when you ask for one.
+## Skills
+
+Imagine someone proposes personalized recommendations for an app directory. Ask visitors to **find a game they can play with a friend**. Which question do you need to answer first?
+
+| Skill | When to use it | What it might recommend |
+| --- | --- | --- |
+| [**Signal**](./signal) | You're deciding whether a feature is worth building. | Test a Multiplayer filter against the current directory. If people still struggle, find out why before investing in personalization. |
+| [**Shape**](./shape) | You're designing a whole experience, comparing approaches or prioritizing fixes. | Let visitors browse right away. Offer “Help me choose” when they want guidance and let them return to the same results. |
+| [**Focal**](./focal) | One screen feels crowded or people miss an action. | Show player count on cards so visitors can compare games. Keep technical details on the game page and make selected filters obvious. |
+| [**Compass**](./compass) | People get lost, repeat steps or struggle to recover. | When someone returns from a game page, restore the search, filters and scroll position. |
+| [**Flywheel**](./flywheel) | People leave early or you need to decide what success means. | Check whether visitors who left after 20 seconds went on to play together. A short visit alone tells you little. |
+| [**Soul**](./soul) | A working flow needs polish or a recurring interaction feels overdone. | On the first save, show where the saved games live. On subsequent saves, keep the feedback quick and quiet. |
+
+**Signal** separates observations from assumptions, suggests the smallest useful test and recommends whether to proceed, test first, reshape the idea, hold or stop. You can also ask for an interview.
+
+> Use Signal to challenge our idea for personalized recommendations. Ask me one question at a time.
+
+**Shape** brings together **Focal, Compass, Flywheel and Soul**. It resolves tradeoffs and explains which changes to make first. A full audit combines four scorecards per evaluated device. For a quick opinion, ask about just the decision in front of you.
 
 ## Quick install
 
@@ -70,28 +81,18 @@ Using Claude Desktop, Claude.ai, ChatGPT, or another agent? See [Install](#insta
 
 ## Why this collection exists
 
-Vibe coding made implementation fast and easy and made product judgement even easier to skip. Features accumulate, screens grow crowded, flows become mazes, value gets buried, and working products become generic and forgettable. The 'Ship fast, iterate later' mantra has produced AI product slop en masse.
+It's easy to build a recommendation engine before finding out why people struggle to choose a game. Maybe they can find multiplayer games but can't tell which ones let them invite a friend. A clearer description might solve the problem.
 
-These Skills put product judgement back in the loop. They encode principles, decision trees, failure modes, audit rubrics, exceptions, and fixed outputs for recurring UX problems—helping an AI reason about the experience as a connected system instead of generating one plausible screen at a time.
-
-They complement design systems: design systems standardize how decisions are rendered; these Skills help decide which decisions should be made.
-
-Signal asks whether a change is warranted. Focal sharpens decisions, Compass checks effort and recovery, Flywheel assesses real outcomes, and Soul examines craft. Shape can combine those perspectives into a proposal, compare alternatives or reconcile a formal audit.
+The skills help you identify that uncertainty, compare options and decide what to test. A design system can tell you how a button should look. Product Judgement helps you decide which action belongs there and what the person needs to know before using it.
 
 ## Scope
 
-These skills propose product decisions and validation steps. They distinguish assumptions from observation and measured outcomes. Bring real examples, constraints and evidence when available. An implementation workflow can consume the recommendations, and a later review can compare results with the original goal. A score alone cannot establish demand, accessibility compliance or conversion lift.
+Bring the task, constraints and any evidence you have. The skills distinguish observations from assumptions and suggest how to verify uncertain claims. A score alone cannot establish demand, accessibility compliance or conversion lift.
 
-## Skills
-
-| Skill | What it does | Reach for it when |
-|-------|--------------|------------------|
-| [**shape**](./shape) | Design and improve the whole product experience. Shape brings together Focal, Compass, Flywheel and Soul to compare alternatives and prioritize changes. | You need a design proposal or a review of the full experience. |
-| [**signal**](./signal) | Decide what’s worth building. Signal identifies who would switch, why, and which assumption to test first. | A feature request, new product or pivot needs a decision before investment. |
-| [**focal**](./focal) | One screen, one clear intent. Focal checks how each section supports the task and whether controls communicate what people can do and what happens next. | A screen feels crowded, a section has an unclear purpose or people miss an action. |
-| [**compass**](./compass) | Never lost. Guides multi-screen flows and navigation through three disciplines—Orientation, Path Economy, and Continuity. Build new flows or review existing ones. Pairs with Focal (single screens). | A task spans screens and users may be lost, facing too many steps, dead ends, retreat that resets or loses context, missing progress in a bounded flow, or lost state. |
-| [**flywheel**](./flywheel) | Earn the next valuable step. Establishes the product's intended cadence and success outcome, then examines Trust, Activation, Value Realization, and Relationship. Diagnose where value is leaking, or design the stage that supports the relationship. | People struggle to trust, reach value, recognize value, or take the intended next step. Success can mean return or advocacy, or safe completion, handoff, and exit for a finite service. |
-| [**soul**](./soul) | Never boring. Delight, placed: sorts every beat of the happy path into three tiers—Expected stays functional, Elevated adds craft to the small things, and up to three Net-New moments may be rebuilt entirely. Zero Net-New moments is valid when restraint is the better decision. | The happy path works but feels generic, forgettable, or over-designed. Use it to decide which moments stay conventional, gain craft, or become memorable—including where motion earns its place. |
+- **Focal** checks the purpose of each section and compares **affordances** (what people can do) with **signifiers** (the cues that tell them how). A button labeled “Play now” promises to start a game. If it opens a description, “View details” sets the right expectation.
+- **Compass** checks where people are, how much effort the journey takes and what carries over between steps. Reapplying a filter wastes effort. A confirmation before permanently deleting a saved list adds useful friction by giving someone a chance to catch a mistake.
+- **Flywheel** checks whether people can trust the experience, reach their goal and recognize the result. For a directory, a successful handoff to a game can be the goal.
+- **Soul** helps you decide where to invest in craft. Keep familiar controls predictable and check whether a distinctive touch still feels useful after repeated use.
 
 ## What each Skill returns
 
@@ -196,63 +197,53 @@ Every audit also states its evidence **Basis** and the fastest test, behavior, o
 
 ## How to use
 
-Designers and developers can use these Skills from a codebase, Figma, Paper, a clickable prototype, screenshots, or a product description. Point the LLM at the artifact and name the scale you want it to inspect.
+Give the agent a goal and a product description, a design, a prototype or a codebase. Ask one focused question or request a formal audit.
 
 The slash-command examples below use **Claude Code folder installs**. With the Claude Code plugin, prefix the Skill name with `product-judgement:`, for example `/product-judgement:focal` or `/product-judgement:shape`. In other agents, ask for the Skill by name or use the agent's own picker or invocation syntax.
 
 ### Before there is a design
 
 ```text
-/signal Should we build a dashboard for these support requests?
-/signal challenge me about the reasons teams would switch
-/shape explore three ways to reduce the wait before first value
-/shape design the smallest credible trial, preserving consent and recovery
-/shape consult on the tradeoff between steps and typing
+/signal Should we personalize game recommendations? What could we test first?
+/signal Interview me one question at a time about how visitors choose a game.
+/shape Explore a filter, a curated list and a guided picker for finding a game to play with a friend.
+/shape Design a flow that lets people skip the picker and browse immediately.
+/shape Give me a quick opinion on whether to ask for player count before showing results.
 ```
 
 ### From Figma or Paper
 
-Point at one frame when using Focal:
+Give Focal one screen. For Compass, provide the screens in order and include any branches or recovery states. Flywheel can identify gaps in the path to a useful outcome. Soul can help you decide where a detail deserves more care.
 
 ```text
-/focal audit this dashboard
+/focal Audit the game cards. Can visitors spot multiplayer games and tell what each button does?
+/compass Review this path from filtered results to a game page and back. Where could I lose my place?
+/flywheel What evidence would tell us if people leave to play a game or give up looking?
+/soul Compare the first save and the tenth. Which feedback should stay each time?
 ```
 
-For Compass, select the screens in order—including branches and important variants—and say which frames form the flow:
-
-```text
-/compass audit this flow
-```
-
-You can also ask Flywheel to inspect the relationship represented by the frames, or Soul to sweep the happy path:
-
-```text
-/flywheel audit this onboarding flow
-/soul audit the happy path
-```
-
-Frames show visible structure and selected transitions well, but they do not prove persistence, validation, timing, or lifecycle behavior. Include loading, empty, error, success, permission, interruption, and re-entry states when they exist; otherwise the audit will mark them `not shown`.
+A frame can show a button's label and selected state. Use a working version to check activation, persistence, timing and recovery. Supply loading, empty, error, success and permission states when relevant. The audit marks missing evidence as `not shown`.
 
 ### From the codebase (recommended)
 
-The codebase usually contains more context than Figma or Paper: routes, state transitions, persistence, validation, copy, error handling, and the actual lifecycle of the product. Run the Skills from the project so the LLM can inspect that context:
+Point to the routes and components for the task. Ask the agent to trace what the code does and flag behavior that still needs a live check.
 
 ```text
-/focal audit the dashboard
-/compass audit the onboarding flow
-/flywheel audit the onboarding flow
-/soul audit the happy path
+/focal Check whether “Play now” starts a game or opens another page.
+/compass Check Back navigation after opening a game from filtered results.
+/flywheel Which events show an outbound click? Can we verify that anyone started a game?
+/soul Review the feedback after a game is saved, including repeat saves and reduced motion.
 ```
 
-When the decisions span two or more scales, even within one flow, use the holistic Skill:
+For a review across the whole experience, give Shape the task and the devices in scope.
 
 ```text
-/shape audit the app
+/shape Audit finding a multiplayer game, checking its details and starting it. Compare desktop and mobile.
 ```
 
-A full Shape audit runs all four foundational Skills, keeps their ownership distinct, and returns the native scorecards plus a deduplicated issue ledger, a prioritized list of changes with dependencies, and a validation plan. A partial audit can proceed with at least two available scales, marking missing Skill rows `N/E—Skill not installed` and reconciliation provisional. With fewer than two, it offers the available local review. Focal owns the screen, Compass the path, Flywheel the relationship, and Soul the memory.
+A full Shape audit keeps each reviewer's scores and combines overlapping findings. It recommends what to change first, explains dependencies and gives you a validation plan. With two or three reviewers installed, Shape marks the missing ones `N/E—Skill not installed` and treats its priorities as provisional. With only one, it offers that focused review.
 
-Give the Skills the surrounding product context as well. Attach or point the LLM at the PRD (Product Requirements Document), product brief, strategy or goal documents, user research, personas, journey maps, analytics or funnel data, support themes, experiment history, and technical, accessibility, legal, or safety constraints. The more relevant context you provide, the better the Skills can judge whether a design serves a real user, goal, and constraint instead of only reacting to what is visible. When context is missing, the Skills state their assumptions instead of presenting them as facts.
+Share the context that could change the recommendation. A product brief, support requests, usability observations, analytics or a technical constraint can explain why a design works the way it does. The skills flag assumptions when evidence is missing.
 
 ## Install
 
