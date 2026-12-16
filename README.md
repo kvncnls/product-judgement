@@ -6,22 +6,17 @@ Product Judgement is a collection of six skills for deciding what to build and i
 
 ## Skills
 
-Imagine someone proposes personalized recommendations for an app directory. Ask visitors to **find a game they can play with a friend**. Which question do you need to answer first?
+[**Signal**](./signal) helps you decide whether an idea is worth building. When demand is uncertain, it separates evidence from assumptions and identifies what to test first.
 
-| Skill | When to use it | What it might recommend |
-| --- | --- | --- |
-| [**Signal**](./signal) | You're deciding whether a feature is worth building. | Test a Multiplayer filter against the current directory. If people still struggle, find out why before investing in personalization. |
-| [**Shape**](./shape) | You're designing a whole experience, comparing approaches or prioritizing fixes. | Let visitors browse right away. Offer “Help me choose” when they want guidance and let them return to the same results. |
-| [**Focal**](./focal) | One screen feels crowded or people miss an action. | Show player count on cards so visitors can compare games. Keep technical details on the game page and make selected filters obvious. |
-| [**Compass**](./compass) | People get lost, repeat steps or struggle to recover. | When someone returns from a game page, restore the search, filters and scroll position. |
-| [**Flywheel**](./flywheel) | People leave early or you need to decide what success means. | Check whether visitors who left after 20 seconds went on to play together. A short visit alone tells you little. |
-| [**Soul**](./soul) | A working flow needs polish or a recurring interaction feels overdone. | On the first save, show where the saved games live. On subsequent saves, keep the feedback quick and quiet. |
+[**Shape**](./shape) combines Focal, Compass, Flywheel and Soul into one design or UX review. Use it to plan a new experience, compare approaches or decide what to fix first.
 
-**Signal** separates observations from assumptions, suggests the smallest useful test and recommends whether to proceed, test first, reshape the idea, hold or stop. You can also ask for an interview.
+[**Focal**](./focal) checks what belongs on a screen, what to reveal later and whether controls make their purpose clear. Use it when a screen feels crowded or people miss the next step.
 
-> Use Signal to challenge our idea for personalized recommendations. Ask me one question at a time.
+[**Compass**](./compass) traces how people move between screens and recover from mistakes. Use it when they get lost, repeat steps or lose their work.
 
-**Shape** brings together **Focal, Compass, Flywheel and Soul**. It resolves tradeoffs and explains which changes to make first. A full audit combines four scorecards per evaluated device. For a quick opinion, ask about just the decision in front of you.
+[**Flywheel**](./flywheel) identifies where people struggle to get value from a product and what to measure. Use it when people hesitate to start, drop off or stop coming back.
+
+[**Soul**](./soul) identifies where feedback, motion and polish make an interaction more memorable. Use it when a flow works but feels generic or overdesigned.
 
 ## Quick install
 
