@@ -19,7 +19,7 @@ Common uses include an instruction file, a rules file, or an uploaded knowledge 
 
 ---
 name: focal
-description: "Improve a functional screen, form or dashboard. Assess decision clarity, information architecture, disclosure and attention for task, hub and exploration surfaces. Use for confusing controls, dense content and unclear next actions."
+description: "Design or review a functional screen, form or dashboard. Check section intent, information architecture, disclosure, visual hierarchy, affordances and signifiers. Use for confusing controls, dense content and unclear next steps."
 license: MIT
 argument-hint: "[consult | build | review] <screen, file, or description>"
 ---
@@ -38,7 +38,7 @@ argument-hint: "[consult | build | review] <screen, file, or description>"
 
 **Formal audits.** Use the device and evidence rules in [the review guide](#source-focal-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
-**Quick decision.** Name the decision, the fact the user needs beside it and what they should predict before acting. Check whether the visible label, accessible name and actual result agree. For a consult, stop here. Full builds and reviews follow below.
+**Quick decision.** Focus on the section or control in question. What is the person trying to do? What fact or cue do they need here? Compare the visible label, accessible name and result where known. A screenshot shows cues only. If behavior is unverified, give the quickest check. For a consult, stop here. No inventory or scorecard.
 
 **One screen, one clear intent.**
 
@@ -79,7 +79,7 @@ typography, color or spacing systems, motion implementation, research,
 marketing pages, backend work, or the path across screens. Hand cross-screen
 navigation to [Compass](https://github.com/kvncnls/product-judgement/blob/main/compass/SKILL.md), activation/value/return leaks to
 [Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md), memorable treatment to [Soul](https://github.com/kvncnls/product-judgement/blob/main/soul/SKILL.md), and
-cross-scale audits to [Weave](https://github.com/kvncnls/product-judgement/blob/main/weave/SKILL.md).
+cross-scale audits to [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md).
 
 Classify before judging. Walk this tree top to bottom and answer what the user
 came to do, not what the current layout happens to resemble:
@@ -122,6 +122,14 @@ invoice can remain one intent when review is necessary to approval. Name the
 action model after the sentence: one primary action, an inherent co-equal set,
 ranked routes, or a content field that leads.
 
+**Section intent.** For each meaningful section in scope, connect the person's
+local goal, the information and actions they need, and how these serve the
+screen's purpose. A task can include a browsable history. Group equivalent
+rows or cards, keeping meaningful exceptions. Skip decorative or irrelevant
+regions. Use the supplied context and evidence. Label inferred intent and
+give the fastest way to confirm it before scoring anything that depends on it.
+No brief or section-by-section interview is required.
+
 ### 2. Architect the information
 
 Inventory the elements and keep each one that supports the intent. Group what
@@ -161,11 +169,20 @@ thing is an action, name the control convention that makes it actionable; a
 heading can rank first and still be inert. Show a relationship or tradeoff
 with a useful summary or comparison while retaining exact values as evidence.
 
-### 5. Check decision clarity
+### 5. Check decision clarity and controls
 
 Before an action, can someone say what changes, for whom, what they get and whether they can undo it? Afterward, can they tell what actually happened? Compare the promise in the label with the result, especially for request versus fulfillment, preview versus publish and save versus submit. A more prominent button cannot repair a misleading promise.
 
-Test the busiest decision with a novice and the repeat path with an expert where possible. Use realistic data, missing values, long labels, narrow layouts, keyboard focus order and the accessible name. In a review distinguish a proposed test from evidence of actual comprehension. Score the underlying cause once under IA for meaning, Disclosure for missing context or Hierarchy for misplaced emphasis. Keep three dimensions.
+**Affordances and signifiers.** An affordance is what someone can do. A
+signifier is the cue that tells them how. Compare the two for relevant
+controls, including secondary actions. Can people recognize the control,
+operate it, predict the result, tell its current state and see whether it
+worked? Check similar elements for inconsistent, missing or misleading cues.
+For drag, resize or scroll interactions, check how people discover and use
+them with each supported input. See [patterns](#source-focal-reference-patterns-md) for
+examples when needed.
+
+Test the busiest decision with a novice and the repeat path with an expert where possible. Use realistic data, missing values, long labels, narrow layouts, keyboard focus order and the accessible name. In a review distinguish a proposed test from evidence of actual comprehension. Count each cause in one score row. A second row needs an independent problem that survives the first fix.
 
 ### 6. Route state and evidence
 
@@ -200,9 +217,11 @@ wants to build a new screen or review an existing one.
 - **Multi-screen flow or navigation:** hand off to Compass. If the issue is
   activation, first value, value recognition, or return, also hand off to
   Flywheel. Do not turn a path problem into a screen-local fix.
-- **Whole-app or cross-scale audit:** hand off to Weave.
+- **Whole-app or cross-scale audit:** hand off to Shape.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Weave](https://github.com/kvncnls/product-judgement/blob/main/weave/SKILL.md) loads Focal for a cross-scale audit, treat the pass as review over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Weave during this pass. Do not read [reference/examples.md](#source-focal-reference-examples-md) in this mode.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) loads Focal for a cross-scale audit, treat the pass as review over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Shape during this pass. Do not read [reference/examples.md](#source-focal-reference-examples-md) in this mode.
+
+Pass section and control findings to Shape within its existing evidence, issues and coverage notes. Only a full standalone review prints Focal's Affordances section.
 
 Before a direct build or review, read [reference/examples.md](#source-focal-reference-examples-md)
 for calibration. This calibration read is skipped in the orchestrated pass.
@@ -274,11 +293,11 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 - **Screenshot / image**—read it, critique what you see. The common mode for design review.
 - **File path (JSX/TSX/HTML/Vue/Svelte)**—read it, mentally render the layout, critique structure and prescribed styles. You can't see pixels, so qualify visual claims.
 - **Live URL**—if browser automation is available, open the page; otherwise fetch markup. If the request names several screens, return one complete scorecard per screen, and say plainly that the path between them is Compass's.
-- **A description**—walk the stated screen and its states, label findings as walked from a description, and name the fastest interaction or artifact check that would confirm the consequential claims.
+- **A description**—walk the stated screen and its states. Label the source and name the fastest check for consequential claims. Treat details omitted from a partial account as unknown. Only claim an element is missing if the evidence covers where and when it should appear.
 
 ## Step 0—Notice, frame, and name the intent
 
-Before judging, *notice*. Most people glance; a reviewer sees. Count the elements. Name the colors and type sizes only where observable. Avoid guessing exact values from an image. Read the labels verbatim. The specificity of your observation is the ceiling on the quality of your critique.
+Start with the parts of the screen that affect the requested decision. Read labels verbatim and describe only observable presentation. Skip decorative regions unless they interfere with the task.
 
 Then frame, in one or two sentences each:
 - **What is this?** App type, screen purpose, target user.
@@ -309,7 +328,7 @@ Read the gates through the register you classified in Step 0. The disciplines st
 - **Task-overloaded**: score by task rules and flag the overload as the leading Gate 1 issue.
 - **Audience:** weigh expertise. The working-memory budget is ~4 *chunks*, and experts read dense displays as a few learned groups. Don't score a pro tool's dense panel as overload if its users chunk it; do score a novice or first-run screen strictly. Density is a function of who's reading it.
 
-**A region can carry its own register.** A data table or log inside a task screen is an exploration *region*: score the screen by its own register, and apply a local contextual-density diagnostic within that region rather than counting its rows against the screen's decision point. Say which region you scored separately. A row or card with many unfamiliar facts may still be clear when facts are grouped, ranked, familiar, or needed together; it may overload when those conditions do not hold. There is no fixed row/card count that fails Gate 2. Judge the local density from expertise, stakes, device, content length, hierarchy, and whether each fact changes the current decision.
+**Section intent.** Use the screen's audience and job to interpret each meaningful section in scope. Identify the local goal, facts and actions needed, and how they support the page. An activity log can support exploration inside an approval task. Judge its density locally by the facts needed together, never by row count. Group equivalent rows and separate exceptions. Keep one screen scorecard per device. Label inferred intent. If another plausible intent would change a judgment, name the fastest check and withhold only the unsupported judgment. Continue with the rest.
 
 ## Decision clarity across the three gates
 
@@ -318,6 +337,16 @@ Run an **unscored comprehension check** per device. Can a first-time user explai
 Check density, keyboard focus and reading order on desktop. Check stacking, truncation, reach and disclosure on mobile. If a consequential mismatch is evidenced, the band cannot exceed **Solid** even with strong presentation scores. Keep the raw dimensions and any stricter ceiling. Unknown comprehension goes in coverage and carries no automatic penalty.
 
 Trace one decision from its visible and accessible label through the commitment to the actual result. For example, “Get report” could suggest immediate delivery where “Request report” describes a handoff. A static frame can expose the wording but cannot prove the eventual outcome or what users believe. Ask a first-time user to predict the result, let them act, then compare the prediction with the receipt. Use a realistic stress case such as a long translated label, empty price or keyboard-only traversal. Record the issue under its root cause in the three existing gates. Missing evidence goes in Coverage.
+
+## Compare affordances with signifiers
+
+Follow each relevant action from cue to result, including secondary actions. Check what looks interactive, how to operate it, the expected effect, enabled, disabled or selected state, and feedback after acting. Before grouping repeated controls, compare their labels, styling, icons and state cues side by side. Call out exceptions by location. Check for static elements that look actionable. For drag, resize or scroll, check discoverability and operation with each relevant input. A hover cue alone says nothing about keyboard or touch access.
+
+Separate **visible** cues from **verified** behavior. A screenshot can show inconsistent styling or a missing visible cue. It cannot prove activation, focus, scrolling, persistence, success, failure or what people understood. Mark unknown behavior `unverified` or `not shown`, name the quickest check in the affected state and input, and keep it out of defect counts and scores. Report actual gaps in coverage even if the visible cues look clear.
+
+Attribute each supported issue to one score row by cause. Use **Information Architecture** for misleading meaning or grouping, **Progressive Disclosure** for a hidden option or missing decision context, and **Visual Hierarchy** for misleading emphasis or control styling. Use the existing anchors. No section scores, affordance points or checklist deductions.
+
+**Check for double counting.** A mislabeled action belongs under IA. Before lowering another score, cite a separate observation that would still be a problem after fixing the label. For instance, a misleading delivery promise does not establish that timing information is hidden. If the account is silent on timing, verify that in Coverage. The same finding can still inform comprehension, severity and the existing band cap.
 
 ## The three gates
 
@@ -372,7 +401,7 @@ Before scoring this gate, establish rendered layout or concrete style/order evid
 - Run the **quick-orientation probe**: on a task screen, can a first-timer identify the read-first region or next action within the first few seconds? Three seconds can be a useful test prompt, but it is not a stopwatch threshold or an automatic scoring failure. For hubs and exploration surfaces, look for a leading group or content field rather than one CTA.
 - Check **weight vs. importance**: does anything decorative outweigh the action model's dominant element or region? Is there a clear visual entry point (the focusing mechanism)? Count distinct type sizes/weights—deliberate scale, or noise?
 - Check whether the **consequence is visible** when a decision depends on a relationship, tradeoff, or process state. A summary, comparison, preview, or visualization should clarify raw values without replacing the supporting evidence.
-- Check **rank vs. actionability** separately. Ranking first is not the same as reading as actionable: when the dominant element is an action, name what says it can be acted on. Then count **false signifiers** (patterns.md, The false signifier).
+- Check **rank and actionability** separately. Identify what makes the main and supporting actions recognizable. Compare apparently interactive elements with available behavior evidence before calling a cue false.
 
 | Score | Criteria |
 |-------|----------|
@@ -457,6 +486,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Screen:** <what it is> · register: <task | hub | exploration | task-overloaded> · audience: <novice | mixed | expert>
+**Sections:** <meaningful groups, local jobs, required facts and actions, and connection to screen intent. Label material inferences and checks. Omit when the screen line suffices.>
 **Flow:** <named journey or `screen-local`; if not evidenced, `not shown`>
 **State:** <exact rendered or system state(s) reviewed>
 **Lifecycle:** <exact user/product moment(s) reviewed>
@@ -477,6 +507,9 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
+## Affordances
+- <device · element or family> · <observed cue and verified or unverified behavior> → <specific fix, issue reference or quickest check for this finding>
+
 ## Issues (most severe first)
 - **[P0 · IA · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
 - **[P1 · Disclosure · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
@@ -493,6 +526,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ```
 
 Filling it:
+- **Affordances** belongs only in a full standalone audit. Group equivalent controls and call out exceptions. A short all-clear is enough for verified scope. Name material untested controls, inputs or states and the quickest check. Reference a ranked issue by name or ID for its full locator and fix instead of repeating it. Verification gaps stay out of Issues. Under Shape, send these observations through its existing findings and coverage format.
 - **Coverage**—name only states and lifecycle moments the evidence actually exposes. Use `gaps` for consequential variants such as loading, error, first-run, re-entry, worst-case data, success, partial failure, permission, or recovery that were not shown or tested. If a dimension has no support for its rubric, mark that row `N/E—insufficient evidence`; a missing variant by itself does not make the dimension N/E.
 - **Issues and suggestions**—repeat the issue line once per issue, and give every issue, Top move, Next item, and handoff a complete **Screen · Flow · State · Lifecycle** locator. Emit one to three Top moves, only when each names a real change; never invent filler to reach three. If no move is warranted, write `None.` Keep each locator specific enough that a designer or engineer can reproduce the state without rereading the diagnosis. `<observation>` may run two or three sentences when specificity requires it. If behavior is unknown, the next step is an evidence check; do not prescribe an implementation for the unknown condition. If nothing ranks above P3, write "None above P3." under the Issues header and keep the header.
 - **Next**—structural before executional, always: polishing a screen with an unresolved organizing intent only organizes the clutter. Resolve structural items with the five-move build workflow in [build.md](#source-focal-reference-build-md). Single-screen work is Focal's; if the real problem is the path between screens, hand off to Compass; if it is a lifecycle leak in activation, value recognition, or return, hand off to Flywheel.
@@ -558,6 +592,12 @@ Match the technique to *why* the content is deferred.
 
 ---
 
+## Control cues in context
+
+- **Disclosure.** A row can show a summary while a named control reveals its history. Show whether the history is open. Check the same label and state with keyboard focus, pointer and touch when supported.
+- **Reordering or resizing.** A handle suggests where to start. Specify how to move or resize without dragging, how the new order or size is conveyed and what happens if the change fails.
+- **Scrolling.** An edge cut off mid-item may suggest more content. Check that people can reach the remainder by the supported inputs, especially in nested regions. A crop in a screenshot alone cannot establish overflow.
+
 ## Focus mechanisms (Discipline 3)
 
 How to give a screen a clear visual entry point so the eye knows where to start—the visual expression of its organizing intent and action model.
@@ -622,7 +662,7 @@ Each entry: the tell, the discipline it breaks, the fix. Severity is assigned in
 - **The rainbow screen**—color used decoratively everywhere, so it can't signal hierarchy. *(VH)* Reserve the strongest accent for the dominant task action or use one consistent interaction color across comparable hub/exploration controls; mute the rest.
 - **The flat list pretending to be a hierarchy**—every row identical weight. *(VH)* Differentiate the lead item, or add grouping by space.
 - **The invisible reveal**—content deferred behind nothing the user can perceive. *(PD)* Name the cue, or bring the content back. A gesture-only function is this at its worst.
-- **The false signifier**—an element that looks interactive and isn't: a shadowed card that doesn't open, underlined text that isn't a link, a chevron that leads nowhere. *(VH)* Give it a control's shape or take the shape away; the ambiguous middle costs a tap and some trust.
+- **The false signifier.** A static heading styled like neighboring links can invite an unintended click. *(VH)* Verify the heading is inert before recommending a different treatment. With only a frame, record the resemblance and check the target in a working version.
 - **Nothing reads as actionable**—the primary action carries no control signifier at all, regardless of where it ranks, so the user can see what matters and still not know they may act on it. *(VH)* Give it a traced boundary, a platform-native control convention, or an icon-plus-label tap target.
 - **The modal reflex**—interrupting the screen's organizing intent with a dialog for something that could be inline. *(VH)* Exhaust inline and progressive alternatives first.
 - **The icon-only mystery nav**—unlabeled icons forcing recall. *(IA)* Add labels; recognition beats recall.
@@ -671,6 +711,7 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 **Environment:** Desktop · 1440 × 900 · pointer · described layout. Preferences unverified. Mobile N/E. Check the same task there.
 
 **Screen:** CRM Contact detail · register: task-overloaded · audience: mixed
+**Sections:** Reps scan activity entries for the last interaction and check the open deal before responding. The call and email composers support follow-up. The supplied workflow puts prospecting in search.
 **Flow:** screen-local
 **State:** full/default only
 **Lifecycle:** recurring record review during calls
@@ -679,20 +720,23 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 **Basis:** walked from a description · confirm with: observe a rep locating the last interaction and open deal, then inspect save and Delete behavior
 **Blocker:** None observed. Delete’s consequence and reversibility are not shown.
 
-**Comprehension:** Purpose Fail · Action Fail · Result N/E. Competing actions obscure the stated read-first job. Ask a rep to predict what the filled buttons do before activation.
+**Comprehension:** Purpose N/E · Action N/E · Result N/E. The description shows competing actions. Ask a rep to name the task, choose a control and predict its result before activation.
 
 ## Scorecard
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
-| Information Architecture | 1/4 | Moderate | The supplied read-first job competes with two open composers and a prospecting rail. Those independent tasks are a major structural distraction from the stated record-review intent. | Make the record a coherent hub; reveal a composer only when selected and move prospecting to its supplied search context. |
-| Progressive Disclosure | 2/4 | Moderate | The necessary activity and deal context is present, but both composers and 40 ungrouped entries appear before selection, creating a material mismatch with the quick-scan workflow. The count alone is not the failure. | Group recent activity and make composers on-demand, while preserving access to the full history and open deal. |
+| Information Architecture | 1/4 | Moderate | The supplied read-first job competes with two open composers and a prospecting rail. Those independent tasks distract from reviewing the record. | Make the record a hub for follow-up actions and move prospecting to search. |
+| Progressive Disclosure | 2/4 | Moderate | Even after moving the unrelated work, the full activity history appears as one undifferentiated list. Finding the last relevant interaction during a call requires scanning unrelated events. | Group recent activity by date or event and give the full history a visible link. Keep the open deal in view. |
 | Visual Hierarchy | 1/4 | Moderate | Equal panel headers and three equally filled actions give no dependable read-first region or action ranking. | Give recent activity and the open deal clear precedence; differentiate actions after confirming their role and consequence. |
-| **Total** | **4/12 · 1.3/4** | — | **Broken; exact sum of justified scores** | Weakest-discipline ceiling applied |
+| **Total** | **4/12 · 1.3/4** | — | **Broken** | The average sets the band. The weakest-discipline ceiling does not lower it. |
+
+## Affordances
+- Desktop · Save, Convert to Deal and Delete · Identical styling suggests equal priority. See the action bar issue below. The effect of Delete is unverified. Check it on a disposable test record.
 
 ## Issues (most severe first)
 - **[P1 · IA · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Contact detail body · flow: screen-local · state: full/default · lifecycle: recurring record review. Open composers and prospecting content compete with the supplied activity-and-deal task. **Fix:** use a record hub with explicitly selected call/email composers and move prospecting to search. Keep editing available; verify save semantics before changing persistence or retiring Save.
 - **[P1 · Hierarchy · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Contact detail body and action bar · flow: screen-local · state: full/default · lifecycle: recurring record review. Equal headers and identical filled buttons obscure the intended read-first region and action roles. **Fix:** rank activity and the open deal; visually distinguish routine and potentially destructive actions. Check Delete’s consequence before prescribing confirmation or undo.
-- **[P2 · Disclosure · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Activity timeline and composers · flow: screen-local · state: full/default · lifecycle: recurring record review. The needed context exists, but ungrouped history and unselected composers compete with scanning. **Fix:** group activity by meaningful time or event, provide a visible history/filter control, and reveal composers on selection. Choose any initial history window from realistic usage, not a fixed item quota.
+- **[P2 · Disclosure · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Activity timeline · flow: screen-local · state: full/default · lifecycle: recurring record review. The expanded history makes the last relevant interaction hard to find. **Fix:** group activity by time or event and provide a visible history or filter control. Use actual call tasks to choose what to show first.
 
 ## Top moves (up to 3)
 1. **At:** screen: Contact detail body · flow: screen-local · state: full/default · lifecycle: recurring record review · Make the record a hub with activity and the open deal leading; launch composers on selection.
@@ -719,11 +763,12 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 **Register:** task   ·   **Audience:** mixed
 
 ## Information
+- The call context identifies the right record. The rep records the outcome and notes, then uses the optional follow-up section to schedule a task tied to this call.
 - Call context strip (contact name, photo, number dialed, timestamp, prefilled)—co-locates the decision with its inputs so the rep never has to remember who they called or when; read-only, no fields to re-enter.
 - Outcome selector: Connected / Voicemail / No answer / Wrong number—the one fact every logged call must carry. The four supplied outcomes form one recognizable decision; verify labels and selection behavior with reps.
 - Duration—prefilled from the dialer, editable. Sits beside Outcome because the two are read together as one "what happened" chunk.
 - Notes—the reason the rep is on this screen thirty seconds after hanging up. Given the most vertical space of anything on the screen.
-- "Schedule follow-up" toggle—a proposed optional next step after a connected call, kept local when the workflow supports it; validate its frequency with reps.
+- “Schedule follow-up” checkbox. After a connected call, a rep may want to plan the next contact. Check how often this happens with reps.
 - "Add to deal (3)"—one quiet control, with the count, because a call that moves a deal must be attributable to it.
 - Last call line ("Last call: Jul 2, voicemail")—one ambient line, so the rep knows whether this is a first attempt or a fifth without leaving for the timeline.
 - Moved off: the six editable contact fields → Contact detail hub, edited using the record’s verified save model.
@@ -734,12 +779,18 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 
 ## Disclosure
 - Now: call context strip, Outcome (4 options), Duration, Notes, last-call line, "Log call". Busiest decision point holds 4 chunks—context, outcome, duration, notes.
-- On-demand: follow-up date and task title → behind the "Schedule follow-up" toggle (contextual reveal—the fields only matter after the rep says yes).
+- On-demand: follow-up date and task title → shown when the rep checks “Schedule follow-up”.
 - On-demand: deal association picker → behind "Add to deal (3)", with the count shown so the deferral reads as depth, not absence.
 - On-demand: call recording and transcript → behind a "Recording" link in the context strip, present for the rare dispute, absent from the fast path.
 - Cut: lifecycle stage and lead source editors—a call log is not where a rep re-classifies a contact, and offering it invites a wrong edit under time pressure.
 - Cut: the similar-contacts rail. Nobody logging a call needs eight other people.
 - Exit: Discard names that unsaved notes will be lost; offer the safe draft option when supported. No extra confirmation is needed when there is no unsaved work.
+
+## Decision
+- Controls: a labeled “Schedule follow-up” checkbox exposes its checked state and reveals the date and title when selected. Support Space, click and tap. Use a visible focus indicator.
+- Before acting: show who the call belongs to and whether logging it will also create a follow-up.
+- After acting: report the saved call and the follow-up result separately. If scheduling fails, retry only that task.
+- Stress case: tab through an expanded follow-up with a long title at a narrow width. Keep its date and validation message readable.
 
 ## Hierarchy
 - Primary: "Log call"—the only filled button on the screen, at the form’s completion point, with placement tested against the viewport, keyboard, and product conventions.
@@ -753,7 +804,7 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 - Permission denied: if access to an existing recording is denied, explain that it is unavailable while keeping call logging available. Do not request microphone access merely to play a stored recording.
 - Error: a save failure states the verified result and retains the current input while the screen is open. Say “Saved locally” only if that storage succeeded and the service permits it.
 - Recovery: retry preserves the entered notes and avoids duplicate call logs. Specify draft storage, expiry, appropriate access control, and revalidation only if the service safely supports return; otherwise explain the loss before exit.
-- Success: after "Log call," confirm the call was saved, show the new last-call line, and offer the local next action, "Schedule follow-up."
+- Success: after "Log call," show the new last-call line. Confirm a scheduled follow-up separately or offer "Schedule follow-up" if none was requested.
 - Full (worst case): 900-character notes scroll inside the field without pushing "Log call" off-screen; a 40-character company name truncates in the strip rather than wrapping to three lines.
 
 Scope note: all listed variants apply because dialer data, recording access, save completion, and interruption are part of this task’s possible states.
@@ -764,6 +815,7 @@ Scope note: all listed variants apply because dialer data, recording access, sav
 - [x] Grouped + labeled; no orphans; no memory bridge
 - [x] Decision load fits the audience and stakes; nothing essential deferred
 - [x] One element or region is materially heaviest and expresses the action model; any primary action reads as actionable
+- [x] The visible “Log call” label and accessible name match the proposed saved record. A separate status confirms the optional follow-up.
 - [x] Every applicable state is specified, including success, partial, permission, and recovery modes when relevant; irrelevant modes have a reason
 ```
 
@@ -780,6 +832,7 @@ Scope note: all listed variants apply because dialer data, recording access, sav
 **Environment:** Unverified · content inventory only. Desktop and mobile layouts are N/E. Inspect the rendered preview on each.
 
 **Screen:** Import preview · register: task · audience: mixed
+**Sections:** Choose the source, then compare rows against the three required fields to decide whether to import. Optional mapping lets the user correct a mismatch.
 **Flow:** screen-local
 **State:** described default contents only
 **Lifecycle:** before import
@@ -787,7 +840,7 @@ Scope note: all listed variants apply because dialer data, recording access, sav
 **Coverage:** content inventory, required context, and disclosure label · gaps: rendered hierarchy, interaction, long-file, partial-result, permission, and recovery states
 **Basis:** walked from a text inventory · confirm with: render the screen with realistic records, inspect the mapping reveal, and exercise import outcomes
 **Blocker:** None observed.
-**Comprehension:** Purpose and action pass based on the inventory. Outcome prediction N/E pending a walkthrough.
+**Comprehension:** Purpose N/E · Action N/E · Result N/E. The inventory describes the intended task. Check a first-time user's prediction against the result.
 
 ## Scorecard
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
@@ -795,6 +848,10 @@ Scope note: all listed variants apply because dialer data, recording access, sav
 | Information Architecture | 3/4 | Moderate | Source, verification data, and Import support the stated job; this is a coherent structure in the supplied inventory. Label comprehension has not been tested. | Check the source and column labels with intended users. |
 | Progressive Disclosure | 3/4 | Moderate | Verification fields remain visible and optional mapping has a named cue. The described default layering is strong; interaction and long-file behavior remain coverage gaps. | Inspect the reveal and representative data sizes before changing the design. |
 | Visual Hierarchy | N/E—insufficient evidence | Unknown | The inventory contains no rendered order, weight, spacing, or control styling, so it cannot support this rubric. | Obtain a rendered view or the relevant styles before scoring. |
+
+## Affordances
+- Unverified device · Edit mapping · The inventory names the control. Reveal behavior is unverified. Activate it in a preview and check that the mapping fields open with a clear expanded state.
+- Unverified device · Import · Completion feedback is not shown. Try a sample file and check which records the receipt says were imported.
 
 ## Issues (most severe first)
 None observed in the supplied inventory.
@@ -828,7 +885,7 @@ functional screen. The output is a proposal, not a score. Read
 [SKILL.md](#source-focal-skill-md) first for the intent test, register tree, action
 models, and decision procedures. Read [patterns.md](#source-focal-reference-patterns-md) only when a
 technique or anti-pattern is relevant. Before a direct build, calibrate from
-[examples.md](#source-focal-reference-examples-md); an orchestrated Weave pass skips that
+[examples.md](#source-focal-reference-examples-md); an orchestrated Shape pass skips that
 calibration read.
 
 ## The five moves
@@ -839,6 +896,10 @@ Write the answers in the Screen Spec below, in order.
    user can ___.”* Reject an “and” only when it joins independently
    completable outcomes. Classify the register, then name one primary action,
    an inherent co-equal set, ranked routes, or the content field that leads.
+   For each meaningful section, connect the local job to that purpose in
+   Information. Name the facts and actions it needs. Group repeated items.
+   Flag material assumptions and how to check them. For one simple decision,
+   the screen intent can do this work.
 2. **Architect the information.** Keep elements that support the intent,
    group related items, label them in the user’s words, infer recognizable
    input before asking for classification, and keep decision-critical context
@@ -855,14 +916,20 @@ Write the answers in the Screen Spec below, in order.
    ratios, and mobile placement are contextual starting points: follow the
    product’s design system and verify against content, viewport, input method,
    reachability, and task frequency. When the dominant element is an action,
-   name its control signifier. Make relationships and consequences legible
-   with a summary, comparison, or preview when useful.
+   name its control signifier. For each relevant control family, including
+   secondary actions, pair the intended action with a consistent cue.
+   Show how someone would discover and operate it by keyboard, pointer or
+   touch as applicable. Give hidden gestures and draggable, resizable or
+   scrollable areas a discoverable route to the same result. Use a summary,
+   comparison or preview when it makes a consequence easier to understand.
 5. **Map applicable states and run the gates.** Enumerate the states this
    screen can actually enter. Include success/completion, partial data or
    failure, permission denial, and interruption/recovery when the screen has
    those modes. For each applicable state, specify visible status, action
-   availability, retained work or context, and recovery. Mark an impossible
-   mode `N/A—<reason>` only when that reason matters. Do not add irrelevant
+   availability, retained work or context, and recovery. Distinguish enabled,
+   disabled and selected states where relevant. Show how someone knows the
+   action succeeded or failed. Describe proposed behavior as a design.
+   Mark an impossible mode `N/A—<reason>` only when that reason matters. Do not add irrelevant
    variants to satisfy a universal checklist.
 
 ## Screen Spec
@@ -876,7 +943,7 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 **Register:** <task | hub | exploration | task-overloaded>   ·   **Audience:** <novice | mixed | expert>
 
 ## Information
-- <element or group>—<why it belongs / how it is grouped>
+- <section or group> · <local goal, necessary facts and actions, connection to screen intent, any material assumption and check>
 - Moved off: <element> → <where it goes instead>
 
 ## Disclosure
@@ -885,6 +952,7 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 - Cut: <removed, or unsafe affordance replaced with what>
 
 ## Decision
+- Controls: <action or family, cue, supported ways to operate it, current state and result feedback>
 - Before acting: <what is promised, the decisive fact and how the user can check it>
 - After acting: <the actual outcome and how it is conveyed>
 - Stress case: <long or incomplete real content, narrow layout or keyboard sequence that could break understanding>

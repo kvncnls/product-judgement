@@ -1,4 +1,0 @@
-interface:
-  display_name: "Crux"
-  short_description: "Decide what to build and what to test first"
-  default_prompt: "Use $crux to identify who needs this idea, why they would switch and the smallest test that could change our decision."

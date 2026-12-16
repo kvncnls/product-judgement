@@ -45,7 +45,7 @@ class EvaluationHelperTests(unittest.TestCase):
         for invoke in ("slash", "auto"):
             def prompt(mode):
                 return EVAL.render_candidate_prompt(
-                    "crux", mode, "Should we build this?", [], invoke, "product-judgement"
+                    "signal", mode, "Should we build this?", [], invoke, "product-judgement"
                 )
 
             self.assertIn("first turn", prompt("challenge"))
@@ -63,18 +63,18 @@ class EvaluationHelperTests(unittest.TestCase):
             {"focal", "compass", "flywheel", "soul"},
         )
         self.assertEqual(
-            {row["mode"] for row in rows if row["skill"] == "crux"},
+            {row["mode"] for row in rows if row["skill"] == "signal"},
             {"consult", "challenge", "explore"},
         )
 
-    def test_weave_uses_the_collection_plugin_namespace(self):
+    def test_shape_uses_the_collection_plugin_namespace(self):
         rows = EVAL.expand_rows(
             EVAL.load_fixtures(EVAL.FIXTURE_PATH), EVAL.default_options(), EVAL.load_plugin_name()
         )
-        weave = [row for row in rows if row["skill"] == "weave"]
-        self.assertTrue(weave)
-        for row in weave:
-            self.assertEqual(row["prompt"], "/product-judgement:weave " + row["ablation_prompt"])
+        shape = [row for row in rows if row["skill"] == "shape"]
+        self.assertTrue(shape)
+        for row in shape:
+            self.assertEqual(row["prompt"], "/product-judgement:shape " + row["ablation_prompt"])
 
     def test_prompt_and_excerpt_self_checks_pass(self):
         self.assertTrue(all(ok for _label, ok in EVAL.excerpt_selftest()))

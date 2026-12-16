@@ -1,6 +1,6 @@
 # Holistic audit
 
-Run the four UX reviews against one evidence map. Crux is optional context for disputed premises and never contributes a score. Keep product assumptions separate from observed UX issues.
+Run the four UX reviews against one evidence map. Signal is optional context for disputed premises and never contributes a score. Keep product assumptions separate from observed UX issues.
 
 ## Evidence and device coverage
 
@@ -86,7 +86,7 @@ For each priority give the outcome to check, the baseline or alternative, and a 
 
 ## Summarize the decision
 
-Answer whether the change is worth building, whether it is ready to ship within the reviewed scope and what would most improve the experience. State when evidence of demand is missing. Use Crux only when a premise is open. Do not infer demand from UX scores. For readiness, mark **Blocked** for P0, **Fix before release** for P1, **Provisional** for material coverage gaps or **Ready within reviewed scope** otherwise. Apply the most restrictive supported finding across devices. A high quality score never cancels a release issue.
+Answer whether the change is worth building, whether it is ready to ship within the reviewed scope and what would most improve the experience. State when evidence of demand is missing. Use Signal only when a premise is open. Do not infer demand from UX scores. For readiness, mark **Blocked** for P0, **Fix before release** for P1, **Provisional** for material coverage gaps or **Ready within reviewed scope** otherwise. Apply the most restrictive supported finding across devices. A high quality score never cancels a release issue.
 
 Use one scorecard per device with one row per available reviewer, or compare them side by side. Preserve missing reviewer and N/E reasons. Report evidence strength for each claim. For the overview, name the evidence behind the principal decision without averaging confidence. Keep quality, evidence strength and issue severity independent. Never calculate a product total.
 

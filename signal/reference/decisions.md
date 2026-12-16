@@ -2,6 +2,16 @@
 
 These are hypothetical examples. The evidence and choice change together.
 
+## Should a shared list change after I send it?
+
+A directory team already has a list editor. When a sender corrects an app recommendation, the team proposes editable collections. The sender may want to avoid resending links. The recipient may need a record of exactly what was recommended. Neither motive is confirmed.
+
+**Test first.** Start with senders and recipients who recently exchanged recommendations. Compare a dated message with a shared document that always shows the latest list. Use the same three apps and change one after sharing. Watch what recipients open, which version they expect and when they need clarification.
+
+Keep the message if recipients need the original. If updates help and a shared document suffices, stop there. If checking app availability still takes work, offer a community lead a list and explain that you check it by hand. Expand the pilot if the lead chooses to share it again and recipients use the updates without help. Track the upkeep before promising it at scale.
+
+The lead might send the list to new members to save time checking links. If their document editor also flagged unavailable apps, that reason would disappear. Hold the standalone product unless another benefit survives the comparison.
+
 ## Several requests, one job
 
 A team asks for project bookmarks, document sharing and export to an assistant. Two observed sessions show developers copying a guide into a review ticket, then adding the source version by hand. The shared problem could be preserving verifiable context. Another possibility is that the next reader needs a live collaborative workspace.

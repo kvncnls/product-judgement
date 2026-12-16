@@ -51,11 +51,11 @@ class ToolingTests(unittest.TestCase):
         result = self.run_tool("verify.py")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_crux_is_required_in_the_package(self):
+    def test_signal_is_required_in_the_package(self):
         self.check_rejected_edit(
             "package.json",
-            lambda text: text.replace('    "crux/",\n', ""),
-            "omits crux/",
+            lambda text: text.replace('    "signal/",\n', ""),
+            "omits signal/",
         )
 
     def test_frontmatter_description_limit(self):

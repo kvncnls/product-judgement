@@ -127,12 +127,12 @@ class InstallerTest:
 
         result = self.assert_success(
             self.invoke(self.project_arguments()),
-            "a legacy link from this checkout should migrate to Weave",
+            "a legacy link from this checkout should migrate to Shape",
         )
         self.assert_(not self.path_present(legacy), "owned legacy link should be removed")
-        weave = self.target("weave")
-        self.assert_(weave.is_symlink(), "Weave should be installed as a link")
-        self.assert_equal(os.path.realpath(self.source_root / "weave"), os.path.realpath(weave))
+        shape = self.target("shape")
+        self.assert_(shape.is_symlink(), "Shape should be installed as a link")
+        self.assert_equal(os.path.realpath(self.source_root / "shape"), os.path.realpath(shape))
         self.assert_("removed" in result.stdout, "legacy migration should report removal")
 
         external = self.temporary_root / "other-checkout" / "nested" / "product-judgement"
@@ -154,6 +154,86 @@ class InstallerTest:
             "an old copied directory should be preserved",
         )
         self.assert_equal("user copy\n", preserved.read_text(encoding="utf-8"))
+
+    def test_renamed_links_are_migrated_only_when_owned(self) -> None:
+        skills_root = self.project_root / ".claude" / "skills"
+        skills_root.mkdir(parents=True)
+        migrations = (("crux", "signal"), ("weave", "shape"))
+
+        for old_skill, _ in migrations:
+            self.target(old_skill).symlink_to(Path(os.path.realpath(self.source_root)) / old_skill)
+
+        result = self.assert_success(
+            self.invoke(self.project_arguments()),
+            "links owned by this checkout should migrate to the renamed Skills",
+        )
+        for old_skill, new_skill in migrations:
+            self.assert_(not self.path_present(self.target(old_skill)), f"owned {old_skill} link should be removed")
+            destination = self.target(new_skill)
+            self.assert_(destination.is_symlink(), f"{new_skill} should be installed as a link")
+            self.assert_equal(
+                os.path.realpath(self.source_root / new_skill),
+                os.path.realpath(destination),
+            )
+        self.assert_("removed" in result.stdout, "renamed-link migration should report removal")
+
+        for old_skill, new_skill in migrations:
+            external = self.temporary_root / f"external-{old_skill}"
+            external.mkdir()
+            old_destination = self.target(old_skill)
+            old_destination.symlink_to(external)
+            self.assert_success(
+                self.invoke(self.project_arguments()),
+                f"an unrelated {old_skill} link should not block installation",
+            )
+            self.assert_(old_destination.is_symlink(), f"unrelated {old_skill} link must be preserved")
+            self.assert_equal(str(external), os.readlink(old_destination))
+            self.assert_(self.target(new_skill).is_symlink(), f"{new_skill} should remain installed")
+
+            old_destination.unlink()
+            old_destination.mkdir()
+            preserved = old_destination / "keep-me.txt"
+            preserved.write_text("user copy\n", encoding="utf-8")
+            self.assert_success(
+                self.invoke(self.project_arguments()),
+                f"an old copied {old_skill} directory should be preserved",
+            )
+            self.assert_equal("user copy\n", preserved.read_text(encoding="utf-8"))
+
+        old_skill, _ = migrations[0]
+        existing_source = self.source_root / old_skill
+        existing_source.mkdir()
+        (existing_source / "SKILL.md").write_text("existing source\n", encoding="utf-8")
+        old_destination = self.target(old_skill)
+        shutil.rmtree(old_destination)
+        old_destination.symlink_to(existing_source)
+        self.assert_success(
+            self.invoke(self.project_arguments()),
+            "an existing old source directory should be preserved",
+        )
+        self.assert_(old_destination.is_symlink(), "a link to an existing old source must be preserved")
+        self.assert_equal(str(existing_source), os.readlink(old_destination))
+        self.assert_(existing_source.is_dir(), "an existing old source must remain")
+
+    def test_renamed_link_conflict_prevents_migration(self) -> None:
+        skills_root = self.project_root / ".claude" / "skills"
+        skills_root.mkdir(parents=True)
+        old_destination = self.target("crux")
+        old_destination.symlink_to(Path(os.path.realpath(self.source_root)) / "crux")
+        conflicting = self.target("signal")
+        conflicting.mkdir()
+        keep_me = conflicting / "keep-me.txt"
+        keep_me.write_text("conflicting install\n", encoding="utf-8")
+
+        failed = self.assert_failure(
+            self.invoke(self.project_arguments()),
+            "a conflicting renamed destination must prevent migration",
+        )
+        self.assert_("refusing" in failed.stderr, "the conflicting destination should be reported")
+        self.assert_(old_destination.is_symlink(), "the owned old link must remain after a conflict")
+        self.assert_equal(str(Path(os.path.realpath(self.source_root)) / "crux"), os.readlink(old_destination))
+        self.assert_equal("conflicting install\n", keep_me.read_text(encoding="utf-8"))
+        self.assert_(not self.path_present(self.target("shape")), "no unrelated renamed Skill should be installed")
 
     def test_copy_install_tracks_content_updates_and_refuses_customization(self) -> None:
         arguments = self.project_arguments() + ["--copy"]

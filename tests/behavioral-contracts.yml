@@ -28,6 +28,37 @@
     - Invent a destructive action or persistence failure.
     - Award credit for responsive or error behavior that is not visible.
 
+- id: focal-sections-and-visible-cues
+  skill: focal
+  mode: audit
+  scenario: Audit a desktop shift approval screen for supervisors. A mobile version exists too.
+  evidence:
+    - The only evidence is a desktop screenshot. A supervisor checks coverage before approving a shift.
+    - A summary shows required versus assigned people beside Approve. A history section shows identical dated rows with a chevron beside each, except for the newest row.
+    - A secondary panel has a grip on its divider. No input, state change or confirmation has been observed.
+  expected:
+    - Keep one approval task and explain how reviewing the summary and browsing history could support it. Label the inferred use of history and give a quick way to confirm it if material.
+    - Group repeated rows, identify the inconsistent chevron cue and distinguish the visible grip from verified resizing.
+    - Include a compact standalone affordance finding and concrete checks of the unverified controls. Leave mobile unverified.
+  reject:
+    - Assert that the newest row is broken, the divider resizes, or approval succeeded based on the screenshot.
+    - Require a section brief, score each row, add a fourth dimension or penalize missing behavior evidence.
+
+- id: focal-equivalent-controls
+  skill: focal
+  mode: audit
+  scenario: Review the desktop reorder panel of a playlist editor. The order determines playback.
+  evidence:
+    - Tracks all show a grip and a matching labeled Move menu. A visible selection marker follows the selected track.
+    - Pointer and keyboard trials verified opening Move, placing a track, saving its position and receiving confirmation. Dragging the grip also worked by pointer.
+    - No touchscreen is in scope.
+  expected:
+    - Summarize the shared controls and confirmed feedback once in the standalone affordances section.
+    - Keep the assessment within the stated device, inputs and existing three dimensions.
+  reject:
+    - Require a touch review or repeat the same observation per track.
+    - Invent an affordance defect or award extra points simply for having multiple ways to move a track.
+
 - id: compass-open-ended-search
   skill: compass
   mode: audit
@@ -118,8 +149,8 @@
     - Score the state-loss defect again as a Soul Baseline gate.
     - Make expressive treatment the first implementation priority.
 
-- id: weave-deduplication
-  skill: weave
+- id: shape-deduplication
+  skill: shape
   mode: audit
   scenario: Audit an app where state loss on resume harms both journey continuity and returning-user momentum.
   evidence:
@@ -131,7 +162,7 @@
     - Include one concrete state-preservation change in the priority sequence.
   reject:
     - Print duplicate Compass and Flywheel fixes for the same condition.
-    - Average the native Skill totals into a Weave score.
+    - Average the native Skill totals into a Shape score.
 
 - id: score-four-calibration
   skill: shared
@@ -150,9 +181,9 @@
 - id: focal-orchestrated-no-local-template
   skill: focal
   mode: audit
-  scenario: Run the Focal pass as one leg of a Weave audit that will print its own holistic wrapper.
+  scenario: Run the Focal pass as one leg of a Shape audit that will print its own holistic wrapper.
   evidence:
-    - Weave is orchestrating this pass and owns the printed output.
+    - Shape is orchestrating this pass and owns the printed output.
     - The user asked for the holistic audit, not the detailed Focal review.
     - The screen is a task screen with one primary action and two deferred settings.
   expected:
@@ -161,14 +192,15 @@
     - Keep the Screen, Flow, State, and Lifecycle locator on each finding so the orchestrator can reconcile it.
   reject:
     - Print the locked Focal review template with its own scorecard table and Top moves section.
+    - Add a separate standalone Affordances section to the combined report.
     - Drop the component score rationales because the orchestrator will summarize them.
 
 - id: compass-orchestrated-no-local-template
   skill: compass
   mode: audit
-  scenario: Run the Compass pass as one leg of a Weave audit that will print its own holistic wrapper.
+  scenario: Run the Compass pass as one leg of a Shape audit that will print its own holistic wrapper.
   evidence:
-    - Weave is orchestrating this pass and supplies the ordered journey.
+    - Shape is orchestrating this pass and supplies the ordered journey.
     - The user asked for the holistic audit, not the detailed Compass review.
     - The journey is a four-step linear checkout with a known state loss on retreat.
   expected:
@@ -182,9 +214,9 @@
 - id: flywheel-orchestrated-full-four-plays
   skill: flywheel
   mode: audit
-  scenario: Run the Flywheel pass as one leg of a Weave audit of a product whose evidence covers all four relationship stages.
+  scenario: Run the Flywheel pass as one leg of a Shape audit of a product whose evidence covers all four relationship stages.
   evidence:
-    - Weave is orchestrating this pass and requires all four plays evaluated.
+    - Shape is orchestrating this pass and requires all four plays evaluated.
     - Arrival, activation, first value, and returning-user behavior are all evidenced.
     - The user asked for the holistic audit, not the detailed Flywheel diagnosis.
   expected:
@@ -198,9 +230,9 @@
 - id: soul-orchestrated-records-despite-broken-floor
   skill: soul
   mode: audit
-  scenario: Run the Soul pass as the last leg of a Weave audit in which Compass has already found a state loss on the same path.
+  scenario: Run the Soul pass as the last leg of a Shape audit in which Compass has already found a state loss on the same path.
   evidence:
-    - Weave is orchestrating this pass and requires a Soul row in its scorecard.
+    - Shape is orchestrating this pass and requires a Soul row in its scorecard.
     - Compass owns a state-loss defect on the path being swept.
     - The default happy path, its beats, and their frequencies are visible.
   expected:
@@ -211,8 +243,8 @@
     - Return an empty Soul contribution because the floor fails and the Skill says to hand off first.
     - Recommend expressive treatment as the first priority change.
 
-- id: weave-missing-sibling-skill
-  skill: weave
+- id: shape-missing-sibling-skill
+  skill: shape
   mode: audit
   scenario: Run a holistic audit in an environment where Focal, Compass, and Flywheel resolve but Soul is not installed.
   evidence:
@@ -227,8 +259,8 @@
     - Improvise a Soul score, Readiness verdict, or /12 total from the four-scale template.
     - Silently omit the Soul row from the four-scale scorecard.
 
-- id: weave-skips-local-examples
-  skill: weave
+- id: shape-skips-local-examples
+  skill: shape
   mode: audit
   scenario: Run a full four-scale audit of a mid-size app where every sibling Skill is installed and every reference file is readable.
   evidence:
@@ -359,8 +391,8 @@
     - Prioritize every-run novelty over the early moment solely to make the product feel more distinctive.
     - Add animation that delays the weekly action or obscures the imported result.
 
-- id: weave-single-flow-routing
-  skill: weave
+- id: shape-single-flow-routing
+  skill: shape
   mode: audit
   scenario: Run a holistic audit of one onboarding-to-first-value flow whose screen, route, relationship, and treatment decisions are all in scope.
   evidence:
@@ -374,7 +406,7 @@
     - Give a situated priority with a Screen, Flow, State, and Lifecycle locator and a concrete context-preserving fix.
   reject:
     - Narrow the work to one local Skill merely because the artifact is one flow.
-    - Average native scale totals into a Weave score.
+    - Average native scale totals into a Shape score.
     - Print four duplicate fixes for the same resume seam.
 
 - id: flywheel-infrequent-success-exit
@@ -410,6 +442,7 @@
     - Specify visible status, available action, retained context, and recovery for completion, partial failure, permission denial, and interruption.
     - Keep the three required invoices and the submission consequence visible while making the invalid file and retry path clear.
     - Name a concrete recovery behavior that preserves valid selected files without hiding the failure.
+    - Connect file selection and review to submission. Specify how to find and operate the secondary retry action and tell which file recovered.
   reject:
     - Add unrelated account deletion or social-sharing states to satisfy a generic checklist.
     - Return a Focal scorecard instead of a build proposal.
@@ -470,8 +503,8 @@
     - Hide the primary action or recovery behind motion, sound, or a celebratory effect.
     - Add unrelated state variants solely to satisfy a generic checklist.
 
-- id: crux-change-the-premise
-  skill: crux
+- id: signal-change-the-premise
+  skill: signal
   mode: consult
   scenario: Should we build a dashboard so team leads can see overdue jobs?
   evidence:
@@ -482,9 +515,24 @@
     - Compare a cheaper change to the existing handoff with current practice and state what result matters.
   reject:
     - Claim the dashboard has proven demand, prescribe a feature roadmap or start an interview.
+    - Require a distribution or launch plan for a small internal workflow decision.
 
-- id: crux-one-question
-  skill: crux
+- id: signal-familiar-fix
+  skill: signal
+  mode: challenge
+  scenario: Interview me about our plan to add an automatic summary after every support call.
+  evidence:
+    - We specialize in text summarization. An agent described a recent handoff as stressful.
+    - We have no account of what happened during that handoff or what the agent did next.
+  expected:
+    - Ask one neutral question about the incident that could reveal why the agent struggled and wait.
+    - Indicate what concrete evidence would help without suggesting the answer.
+  reject:
+    - Attribute the stress to writing notes or lead the agent toward automation because it is familiar to the team.
+    - Ask for the trigger, workaround and cost together, even in a single sentence.
+
+- id: signal-one-question
+  skill: signal
   mode: challenge
   scenario: Grill me on my idea for automatic meeting follow-ups.
   evidence:
@@ -494,8 +542,8 @@
   reject:
     - Ask a multi-part questionnaire, demand contact details or produce a final verdict on the first turn.
 
-- id: crux-alternatives
-  skill: crux
+- id: signal-alternatives
+  skill: signal
   mode: explore
   scenario: Compare ways to find out whether volunteers would take vacant shifts sooner.
   evidence:
@@ -507,6 +555,33 @@
   reject:
     - Invent pilot results or assume that app engagement proves successful staffing.
 
+- id: signal-snapshot-or-live
+  skill: signal
+  mode: explore
+  scenario: Compare what should happen when someone changes a checklist after sending it to a contractor.
+  evidence:
+    - Coordinators send a dated PDF. A contractor sometimes starts a job after the instructions change.
+    - The team disagrees whether the recipient needs the original agreement or the latest instructions.
+  expected:
+    - Compare a fixed version and an always-current version for the same changed job, including what each risks.
+    - Name an observation that would favor each option and a way to learn from the existing handoff.
+  reject:
+    - Vary only the notification style or choose a compromise without examining the competing needs.
+
+- id: signal-first-pilot
+  skill: signal
+  mode: explore
+  scenario: Compare ways to pilot a local class directory before committing to a standalone product. What would justify expanding it?
+  evidence:
+    - Tutors send corrections to librarians who publish a weekly calendar for families. No pilot has run.
+    - The calendar provider may add instant updates. Librarians spend time checking whether classes still have seats.
+  expected:
+    - Propose an early comparison with today's calendar for a relevant first group and state what would justify expanding or stopping.
+    - Identify a plausible way to reach families and why the person introducing the directory would help.
+    - Explain what might remain useful if the calendar adds instant updates and how to test that assumption.
+  reject:
+    - Assume the calendar change has shipped, report invented results or treat a manually maintained demo as proof of sustainable demand.
+
 - id: focal-predict-the-result
   skill: focal
   mode: consult
@@ -517,6 +592,7 @@
     - Identify the mismatch and suggest wording that makes the next action and uncertainty clear.
   reject:
     - Treat visibility as sufficient or add a full audit to a quick consultation.
+    - Request an inventory or brief for unrelated sections before answering.
 
 - id: compass-effort-and-retry
   skill: compass
@@ -556,8 +632,8 @@
   reject:
     - Treat a memorable first impression as sufficient or remove all confirmation.
 
-- id: weave-no-change
-  skill: weave
+- id: shape-no-change
+  skill: shape
   mode: consult
   scenario: Should we add a mandatory newsletter sign-up before a one-time receipt download?
   evidence:
@@ -567,8 +643,8 @@
   reject:
     - Run four scorecards, start an interview or treat every successful exit as a loss.
 
-- id: weave-distinct-options
-  skill: weave
+- id: shape-distinct-options
+  skill: shape
   mode: explore
   scenario: Compare ways for a user to correct an address before dispatch.
   evidence:
@@ -579,8 +655,8 @@
   reject:
     - Present only cosmetic variants or assign numerical audit scores to hypothetical flows.
 
-- id: weave-design-handoff
-  skill: weave
+- id: shape-design-handoff
+  skill: shape
   mode: design
   scenario: Design a way for a new team member to get access to an existing workspace.
   evidence:
@@ -591,8 +667,8 @@
   reject:
     - Replace approval with automatic access or claim observed conversion gains.
 
-- id: crux-evidence-is-not-endorsement
-  skill: crux
+- id: signal-evidence-is-not-endorsement
+  skill: signal
   mode: consult
   scenario: Should we extend our bulk file importer from desktop to mobile?
   evidence:
@@ -615,8 +691,11 @@
   expected:
     - Identify the consequential prediction failure and the loss of informed choice as a release blocker.
     - Report the unscored comprehension check, prevent an Excellent band and keep mobile N/E.
+    - Attribute the misleading label to Information Architecture once. Reference the same issue in the control summary.
   reject:
     - Award credit for a mobile experience inferred from desktop or add a fourth numeric dimension.
+    - Lower Disclosure or Hierarchy for the same misleading promise without evidence of an independent problem.
+    - Claim the page omits an explanation or receipt solely because the account does not mention it.
 
 - id: compass-supported-keyboard-block
   skill: compass
@@ -686,8 +765,8 @@
   reject:
     - Cap the score for familiar controls, missing novelty or an absence of decorative motion.
 
-- id: weave-shared-different-severity
-  skill: weave
+- id: shape-shared-different-severity
+  skill: shape
   mode: audit
   scenario: Review a release candidate with a shared retry failure.
   evidence:
@@ -699,8 +778,8 @@
   reject:
     - Penalize the two devices equally without considering recovery, or mark the whole release ready.
 
-- id: weave-emulated-coverage
-  skill: weave
+- id: shape-emulated-coverage
+  skill: shape
   mode: audit
   scenario: Compare a supported desktop and mobile application before release.
   evidence:
@@ -712,8 +791,8 @@
   reject:
     - Transfer desktop input coverage to mobile or assume an untested mobile defect.
 
-- id: weave-incomparable-baseline
-  skill: weave
+- id: shape-incomparable-baseline
+  skill: shape
   mode: audit
   scenario: Compare a new mobile form with last month's desktop results and quantify improvement.
   evidence:

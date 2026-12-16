@@ -42,6 +42,14 @@ Focal classifies the screen before judging it:
 
 Audience, expertise, stakes, device, and frequency change what “clear” requires. Density is not automatically a defect.
 
+## Sections and controls
+
+Focal checks what someone needs to do in each meaningful section and how that helps them finish the job. On an approval screen, someone might browse recent changes to decide whether to approve. Focal treats repeated history rows as a group and flags any exceptions. It labels inferred goals and suggests a quick check if the answer could change the review.
+
+An **affordance** is what a control lets someone do. A **signifier** is the cue that tells them how. A handle may suggest a row can move. A screenshot shows the handle. To verify reordering, move a row in a working preview and check its new position. Check keyboard, pointer and touch separately where supported.
+
+For one control, try “Quick consult. This button emails a link later. Is Download the right label?” A short answer can recommend “Email me a link” and a check of the confirmation message.
+
 ## When to use Focal
 
 Reach for Focal when a screen feels crowded, unclear, over-explained, under-contextualized, or unable to show what matters now. Use it for both new designs and existing screens.
@@ -53,7 +61,7 @@ Focal does not own:
 - the placement of memorable or expressive moments—that is [Soul](https://github.com/kvncnls/product-judgement/tree/main/soul);
 - typography, color, spacing systems, animation implementation, marketing pages, or backend work.
 
-Use [Weave](https://github.com/kvncnls/product-judgement/tree/main/weave) when the question crosses several of those scales.
+Use [Shape](https://github.com/kvncnls/product-judgement/tree/main/shape) when the question crosses several of those scales.
 
 ## Install and update
 
@@ -72,8 +80,9 @@ The examples below use `/focal` for a Claude Code folder install. With the Claud
 Focal returns a fixed **Screen Spec**:
 
 - **Screen**—organizing intent, register, audience, and action model.
-- **Information**—what stays, moves, merges, or leaves.
+- **Information** includes the job, actions and facts in each relevant section.
 - **Disclosure**—what appears Now, On-demand, or Never.
+- **Decision** describes how to recognize and operate the controls, what to expect and how to tell what happened.
 - **Hierarchy**—the intended attention order and focusing mechanism.
 - **States**—the variants this screen can actually enter, including success, partial, permission, and recovery behavior when relevant.
 - **Gates**—an unscored check of the proposal, with a reason when a gate is not applicable.
@@ -90,7 +99,9 @@ Point the agent at a frame, screenshot, component, route, prototype, or running 
 
 - **Verdict**—Yes or No for One Screen, One Clear Intent when intent is evidenced; `N/E—insufficient evidence` when it cannot be assessed, plus the largest supported local problem.
 - **Coverage and Basis**—the exact Screen · Flow · State · Lifecycle reviewed, missing evidence, and a confirming check.
+- **Comprehension** checks purpose, action and predicted result independently for each device.
 - **Scorecard**—Information Architecture, Progressive Disclosure, and Visual Hierarchy scored `0–4`, with the native `/12` total only when all three dimensions are evaluable.
+- **Affordances** groups the relevant controls, findings and fixes or verification steps in a standalone audit. Each issue counts once under its underlying discipline. Shape uses its own combined report.
 - **Issues**—P0–P3 findings with exact locators and concrete fixes.
 - **Top moves**—up to three high-leverage changes; fewer when fewer are justified.
 - **Next**—structural-before-executional sequencing and any Compass, Flywheel, or Soul handoff.
@@ -99,7 +110,7 @@ Every score must explain **evidence → consequence → rubric anchor → smalle
 
 Visual Hierarchy requires rendered layout or concrete style/order evidence. Naming a primary action establishes its role, not its visual prominence; when presentation evidence is absent, mark Visual Hierarchy `N/E—insufficient evidence` and omit the native total, average, band, and weakest-dimension ceiling.
 
-See the [locked review output](./reference/review.md#output-formatuse-this-exact-structure) and the collection’s [shared audit contract](https://github.com/kvncnls/product-judgement#shared-audit-contract).
+See the [locked review output](./reference/review.md#output-format) and the collection’s [shared audit contract](https://github.com/kvncnls/product-judgement#shared-audit-contract).
 
 ## Give it context
 

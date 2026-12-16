@@ -47,7 +47,7 @@ Soul does not own:
 - activation, value recognition, or durable relationship momentum—that is [Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel);
 - brand identity, illustration systems, typography systems, marketing pages, or production animation code.
 
-Use [Weave](https://github.com/kvncnls/product-judgement/tree/main/weave) when the question crosses several scales.
+Use [Shape](https://github.com/kvncnls/product-judgement/tree/main/shape) when the question crosses several scales.
 
 ## Install and update
 
@@ -55,7 +55,7 @@ Use the collection’s [installation and update guide](https://github.com/kvncnl
 
 ## Use
 
-The slash-command examples below use Claude Code folder installs. Invoke `/soul` explicitly, or ask an agent with the Skill installed. With the Claude Code plugin, use `/product-judgement:soul`; the coordinating Skill is `/product-judgement:weave`. Other agents use their own picker or invocation, or the Skill name.
+The slash-command examples below use Claude Code folder installs. Invoke `/soul` explicitly, or ask an agent with the Skill installed. With the Claude Code plugin, use `/product-judgement:soul`; the coordinating Skill is `/product-judgement:shape`. Other agents use their own picker or invocation, or the Skill name.
 
 ### Audit the default path
 

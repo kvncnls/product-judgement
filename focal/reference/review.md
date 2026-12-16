@@ -33,11 +33,11 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 - **Screenshot / image**—read it, critique what you see. The common mode for design review.
 - **File path (JSX/TSX/HTML/Vue/Svelte)**—read it, mentally render the layout, critique structure and prescribed styles. You can't see pixels, so qualify visual claims.
 - **Live URL**—if browser automation is available, open the page; otherwise fetch markup. If the request names several screens, return one complete scorecard per screen, and say plainly that the path between them is Compass's.
-- **A description**—walk the stated screen and its states, label findings as walked from a description, and name the fastest interaction or artifact check that would confirm the consequential claims.
+- **A description**—walk the stated screen and its states. Label the source and name the fastest check for consequential claims. Treat details omitted from a partial account as unknown. Only claim an element is missing if the evidence covers where and when it should appear.
 
 ## Step 0—Notice, frame, and name the intent
 
-Before judging, *notice*. Most people glance; a reviewer sees. Count the elements. Name the colors and type sizes only where observable. Avoid guessing exact values from an image. Read the labels verbatim. The specificity of your observation is the ceiling on the quality of your critique.
+Start with the parts of the screen that affect the requested decision. Read labels verbatim and describe only observable presentation. Skip decorative regions unless they interfere with the task.
 
 Then frame, in one or two sentences each:
 - **What is this?** App type, screen purpose, target user.
@@ -68,7 +68,7 @@ Read the gates through the register you classified in Step 0. The disciplines st
 - **Task-overloaded**: score by task rules and flag the overload as the leading Gate 1 issue.
 - **Audience:** weigh expertise. The working-memory budget is ~4 *chunks*, and experts read dense displays as a few learned groups. Don't score a pro tool's dense panel as overload if its users chunk it; do score a novice or first-run screen strictly. Density is a function of who's reading it.
 
-**A region can carry its own register.** A data table or log inside a task screen is an exploration *region*: score the screen by its own register, and apply a local contextual-density diagnostic within that region rather than counting its rows against the screen's decision point. Say which region you scored separately. A row or card with many unfamiliar facts may still be clear when facts are grouped, ranked, familiar, or needed together; it may overload when those conditions do not hold. There is no fixed row/card count that fails Gate 2. Judge the local density from expertise, stakes, device, content length, hierarchy, and whether each fact changes the current decision.
+**Section intent.** Use the screen's audience and job to interpret each meaningful section in scope. Identify the local goal, facts and actions needed, and how they support the page. An activity log can support exploration inside an approval task. Judge its density locally by the facts needed together, never by row count. Group equivalent rows and separate exceptions. Keep one screen scorecard per device. Label inferred intent. If another plausible intent would change a judgment, name the fastest check and withhold only the unsupported judgment. Continue with the rest.
 
 ## Decision clarity across the three gates
 
@@ -77,6 +77,16 @@ Run an **unscored comprehension check** per device. Can a first-time user explai
 Check density, keyboard focus and reading order on desktop. Check stacking, truncation, reach and disclosure on mobile. If a consequential mismatch is evidenced, the band cannot exceed **Solid** even with strong presentation scores. Keep the raw dimensions and any stricter ceiling. Unknown comprehension goes in coverage and carries no automatic penalty.
 
 Trace one decision from its visible and accessible label through the commitment to the actual result. For example, “Get report” could suggest immediate delivery where “Request report” describes a handoff. A static frame can expose the wording but cannot prove the eventual outcome or what users believe. Ask a first-time user to predict the result, let them act, then compare the prediction with the receipt. Use a realistic stress case such as a long translated label, empty price or keyboard-only traversal. Record the issue under its root cause in the three existing gates. Missing evidence goes in Coverage.
+
+## Compare affordances with signifiers
+
+Follow each relevant action from cue to result, including secondary actions. Check what looks interactive, how to operate it, the expected effect, enabled, disabled or selected state, and feedback after acting. Before grouping repeated controls, compare their labels, styling, icons and state cues side by side. Call out exceptions by location. Check for static elements that look actionable. For drag, resize or scroll, check discoverability and operation with each relevant input. A hover cue alone says nothing about keyboard or touch access.
+
+Separate **visible** cues from **verified** behavior. A screenshot can show inconsistent styling or a missing visible cue. It cannot prove activation, focus, scrolling, persistence, success, failure or what people understood. Mark unknown behavior `unverified` or `not shown`, name the quickest check in the affected state and input, and keep it out of defect counts and scores. Report actual gaps in coverage even if the visible cues look clear.
+
+Attribute each supported issue to one score row by cause. Use **Information Architecture** for misleading meaning or grouping, **Progressive Disclosure** for a hidden option or missing decision context, and **Visual Hierarchy** for misleading emphasis or control styling. Use the existing anchors. No section scores, affordance points or checklist deductions.
+
+**Check for double counting.** A mislabeled action belongs under IA. Before lowering another score, cite a separate observation that would still be a problem after fixing the label. For instance, a misleading delivery promise does not establish that timing information is hidden. If the account is silent on timing, verify that in Coverage. The same finding can still inform comprehension, severity and the existing band cap.
 
 ## The three gates
 
@@ -131,7 +141,7 @@ Before scoring this gate, establish rendered layout or concrete style/order evid
 - Run the **quick-orientation probe**: on a task screen, can a first-timer identify the read-first region or next action within the first few seconds? Three seconds can be a useful test prompt, but it is not a stopwatch threshold or an automatic scoring failure. For hubs and exploration surfaces, look for a leading group or content field rather than one CTA.
 - Check **weight vs. importance**: does anything decorative outweigh the action model's dominant element or region? Is there a clear visual entry point (the focusing mechanism)? Count distinct type sizes/weights—deliberate scale, or noise?
 - Check whether the **consequence is visible** when a decision depends on a relationship, tradeoff, or process state. A summary, comparison, preview, or visualization should clarify raw values without replacing the supporting evidence.
-- Check **rank vs. actionability** separately. Ranking first is not the same as reading as actionable: when the dominant element is an action, name what says it can be acted on. Then count **false signifiers** (patterns.md, The false signifier).
+- Check **rank and actionability** separately. Identify what makes the main and supporting actions recognizable. Compare apparently interactive elements with available behavior evidence before calling a cue false.
 
 | Score | Criteria |
 |-------|----------|
@@ -210,6 +220,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Screen:** <what it is> · register: <task | hub | exploration | task-overloaded> · audience: <novice | mixed | expert>
+**Sections:** <meaningful groups, local jobs, required facts and actions, and connection to screen intent. Label material inferences and checks. Omit when the screen line suffices.>
 **Flow:** <named journey or `screen-local`; if not evidenced, `not shown`>
 **State:** <exact rendered or system state(s) reviewed>
 **Lifecycle:** <exact user/product moment(s) reviewed>
@@ -230,6 +241,9 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
+## Affordances
+- <device · element or family> · <observed cue and verified or unverified behavior> → <specific fix, issue reference or quickest check for this finding>
+
 ## Issues (most severe first)
 - **[P0 · IA · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
 - **[P1 · Disclosure · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
@@ -246,6 +260,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ```
 
 Filling it:
+- **Affordances** belongs only in a full standalone audit. Group equivalent controls and call out exceptions. A short all-clear is enough for verified scope. Name material untested controls, inputs or states and the quickest check. Reference a ranked issue by name or ID for its full locator and fix instead of repeating it. Verification gaps stay out of Issues. Under Shape, send these observations through its existing findings and coverage format.
 - **Coverage**—name only states and lifecycle moments the evidence actually exposes. Use `gaps` for consequential variants such as loading, error, first-run, re-entry, worst-case data, success, partial failure, permission, or recovery that were not shown or tested. If a dimension has no support for its rubric, mark that row `N/E—insufficient evidence`; a missing variant by itself does not make the dimension N/E.
 - **Issues and suggestions**—repeat the issue line once per issue, and give every issue, Top move, Next item, and handoff a complete **Screen · Flow · State · Lifecycle** locator. Emit one to three Top moves, only when each names a real change; never invent filler to reach three. If no move is warranted, write `None.` Keep each locator specific enough that a designer or engineer can reproduce the state without rereading the diagnosis. `<observation>` may run two or three sentences when specificity requires it. If behavior is unknown, the next step is an evidence check; do not prescribe an implementation for the unknown condition. If nothing ranks above P3, write "None above P3." under the Issues header and keep the header.
 - **Next**—structural before executional, always: polishing a screen with an unresolved organizing intent only organizes the clutter. Resolve structural items with the five-move build workflow in [build.md](build.md). Single-screen work is Focal's; if the real problem is the path between screens, hand off to Compass; if it is a lifecycle leak in activation, value recognition, or return, hand off to Flywheel.

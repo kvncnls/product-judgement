@@ -28,12 +28,12 @@
     "bin/",
     "scripts/install.sh",
     "contracts/",
-    "crux/",
+    "signal/",
     "focal/",
     "compass/",
     "flywheel/",
     "soul/",
-    "weave/"
+    "shape/"
   ],
   "engines": {
     "node": ">=18"

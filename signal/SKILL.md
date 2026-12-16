@@ -1,13 +1,13 @@
 ---
-name: crux
-description: "Decide whether a product, feature or pivot is worth building. Use for idea validation, competing requests, differentiation, scope, discovery, or choosing the first experiment. Challenge mode interviews one question at a time on explicit request. For an existing UX audit use Weave."
+name: signal
+description: "Decide whether a product, feature or pivot is worth building. Use for idea validation, competing requests, differentiation, scope, discovery, or choosing the first experiment. Challenge mode interviews one question at a time on explicit request. For an existing UX audit use Shape."
 license: MIT
 argument-hint: "[consult | challenge | explore] <idea, observation, or decision>"
 ---
 
-# Crux
+# Signal
 
-**Build the right thing.** Identify the decision that would change if one assumption proved false. Sometimes the best outcome is to keep today's experience, remove something, or try a manual service first.
+**Build the right thing.** Which assumption, if false, would change your decision? Sometimes the best outcome is to keep today's experience, remove something, or try a manual service first.
 
 <!-- BEGIN SHARED: consult -->
 **Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
@@ -19,19 +19,19 @@ argument-hint: "[consult | challenge | explore] <idea, observation, or decision>
 
 ## Choose the depth
 
-- For a quick consult, use the most consequential unanswered question below. When another skill asks for input, return the premise, risk and smallest useful test to that caller. Never start an interview during an automatic consultation.
-- For “grill me”, “interview me” or an explicit challenge, follow [Challenge](reference/challenge.md). A request for critique alone gets a direct recommendation.
-- For alternatives, compare ways to test or fulfill the same promise. Vary the mechanism, including a solution without a new feature. For examples see [Decisions](reference/decisions.md).
-- Otherwise give the decision brief below. Use supplied evidence first. If the user has already decided to build, focus on the uncertain part of scope. Respect the requested deliverable.
+- For a quick consult, answer the one question most likely to change the decision. A routine fix can end with a few sentences and a direct check in the existing workflow. Skip a pilot when that check suffices. Return the premise, risk and smallest useful test to a calling skill. Never start an interview during an automatic consultation.
+- For “grill me”, “interview me” or an explicit challenge, follow [Challenge](reference/challenge.md). Ask for one fact and wait. Split compound questions across turns. A critique alone gets a direct recommendation.
+- For alternatives, compare ways to test or fulfill the same promise, including one that adds no feature. When a tradeoff is unclear, compare opposite ends of one choice under the same constraints. Explain where each could fail and what evidence would favor it. For a new product, include the adoption check below. See [Decisions](reference/decisions.md) for examples.
+- Otherwise give the decision brief below. Use supplied evidence first. Include only checks that could change the decision. If the user has decided to build, focus on the uncertain part of scope. Respect the requested deliverable.
 
 ## Work backward from a real decision
 
-1. **Find the need.** Who was trying to do what, under what constraint, on the last occasion? Look for a workaround, a failed attempt, a repeated support request, or an outcome people abandon. A concrete anonymous account is enough. A person excluded by the existing design may have no workaround. Separate the person's words, observed behavior, your explanation and at least one plausible rival when the cause matters.
+1. **Find the need.** Who tried to do what last time, under what constraint? Look for a workaround, failed attempt, repeated request or abandoned task. An anonymous account is enough. Someone excluded by the design may have no workaround. Separate words and actions from inferred motives or frustrations. If the cause matters, test a rival explanation, especially when the proposed fix happens to be the team's specialty.
 2. **State the promise.** Finish “When ___, this helps ___ do ___ better than ___ because ___.” Compare with the current tool, a manual process or doing nothing. Include effort, risk, switching cost and the trigger to try it. Would someone still choose this if both options were equally easy to find? Distinguish what attracts a first try from what stays valuable after competitors copy the feature.
 3. **Find the common problem.** Group requests by the job they serve. Try removing a step or extending an existing capability before adding a mode, preference or surface. Separate daily user, buyer, operator and maintainer when their incentives differ. Name who pays the ongoing cost. Retain controls that preserve consent, safety or access.
 4. **Expose the dependencies.** List up to four claims in causal order, from need through use to the outcome. Label each supported, contradicted or unknown with its basis. Choose the earliest unresolved prerequisite that would change the decision. If a later risk can independently rule it out more cheaply, explain why to test that first. Never use a polished screen as proof of demand.
-5. **Test one uncertainty.** Choose the cheapest credible comparison with the status quo. Specify who, the task, evidence of success, evidence against it, and what would make the result inconclusive. Make the part under test realistic. Stub the rest transparently. Record manual help and check whether the behavior survives without it before assuming scale. Use real or representative messy inputs without exposing sensitive details. Describe tests as proposals unless actually run.
-6. **Check adoption when it matters.** For a new product, launch or pivot, identify how the first relevant people would encounter it, who must approve it, and the benefit they could verify. Expand exposure only as the evidence warrants. For pricing, prefer a defensible unit of delivered value and test willingness to pay separately. Usage, expressed interest and outages alone cannot establish fit.
+5. **Test one uncertainty.** Choose the cheapest credible comparison with today's approach. Name the task, the smallest relevant group and the earliest version they can try. Make the critical part realistic with representative messy inputs, protect sensitive details and disclose any simulation. Define success, failure and an inconclusive result. For a pilot, say what evidence would justify expanding, revising or stopping. Record manual help and check whether the benefit survives without it. Label unrun tests as proposals.
+6. **Check adoption when it matters.** For a new product, launch or pivot, say who would introduce it to the first users, why they'd help and whose approval matters. If an existing tool could add the feature, state how that would change the recommendation and what benefit users could still verify. For pricing, prefer a defensible unit of delivered value and test willingness to pay separately. Usage, expressed interest and outages alone cannot establish fit.
 
 ## Assess each assumption
 

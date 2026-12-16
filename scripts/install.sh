@@ -7,9 +7,12 @@
 
 set -eu
 
-SKILLS="focal compass flywheel soul crux weave"
+SKILLS="focal compass flywheel soul signal shape"
 ALL_SKILLS="$SKILLS"
 LEGACY_SKILL="product-judgement"
+# These old source names are migration-only. A link is eligible only when its
+# exact source path in this checkout has disappeared.
+LEGACY_MIGRATIONS="$LEGACY_SKILL:shape crux:signal weave:shape"
 ROOT=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd -P)
 MARKER_NAME=".product-judgement-install"
 
@@ -177,7 +180,7 @@ known_agent() {
 
 known_skill() {
   case "$1" in
-    focal|compass|flywheel|soul|crux|weave) return 0 ;;
+    focal|compass|flywheel|soul|signal|shape) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -247,7 +250,7 @@ canonical_parent() {
 
 legacy_link_is_owned() {
   legacy_destination=$1
-  legacy_source="$ROOT/$LEGACY_SKILL"
+  legacy_source=$2
   # Previous versions wrote absolute links to the source directory. Only
   # recognize that exact spelling after the old source has disappeared.
   [ ! -e "$legacy_source" ] && [ ! -L "$legacy_source" ] || return 1
@@ -512,7 +515,7 @@ destination_kind() {
     return 0
   fi
   if [ "$skill" = "$LEGACY_SKILL" ]; then
-    if legacy_link_is_owned "$dest"; then
+    if legacy_link_is_owned "$dest" "$source"; then
       printf '%s\n' link
     else
       printf '%s\n' unowned
@@ -837,11 +840,25 @@ remove_owned() {
 
 migrate_legacy_link() (
   migration_target=$1
-  migration_destination="$migration_target/$LEGACY_SKILL"
-  migration_source="$ROOT/$LEGACY_SKILL"
+  migration_old_skill=$2
+  migration_destination="$migration_target/$migration_old_skill"
+  migration_source="$ROOT/$migration_old_skill"
+  # Use the legacy kind intentionally: destination_kind's exact-source check
+  # is what lets remove_owned validate a vanished old source safely.
   migration_kind=$(destination_kind "$migration_destination" "$LEGACY_SKILL" "$migration_source")
   [ "$migration_kind" = link ] || exit 0
   remove_owned "$migration_destination" "$migration_target" "$LEGACY_SKILL" "$migration_source" link
+)
+
+migrate_legacy_links() (
+  migration_target=$1
+  migration_skill=$2
+  for migration in $LEGACY_MIGRATIONS; do
+    migration_old_skill=${migration%%:*}
+    migration_new_skill=${migration#*:}
+    [ "$migration_new_skill" = "$migration_skill" ] || continue
+    migrate_legacy_link "$migration_target" "$migration_old_skill" || exit 1
+  done
 )
 
 while [ "$#" -gt 0 ]; do
@@ -855,7 +872,7 @@ while [ "$#" -gt 0 ]; do
       ;;
     --skill)
       require_value "$@"
-      known_skill "$2" || die "unknown Skill '$2'; use one of focal, compass, flywheel, soul, crux, or weave" 2
+      known_skill "$2" || die "unknown Skill '$2'; use one of focal, compass, flywheel, soul, signal, or shape" 2
       if ! list_contains "$selected" "$2"; then selected="$selected $2"; fi
       shift 2
       ;;
@@ -1003,7 +1020,7 @@ for agent in $agents; do
 
     if [ "$needs_install" -eq 0 ]; then
       echo "unchanged $dest"
-      if [ "$skill" = weave ] && ! migrate_legacy_link "$target"; then failures=1; fi
+      if ! migrate_legacy_links "$target" "$skill"; then failures=1; fi
       continue
     fi
 
@@ -1017,7 +1034,7 @@ for agent in $agents; do
       else
         echo "linked   $dest -> $source"
       fi
-      if [ "$skill" = weave ] && ! migrate_legacy_link "$target"; then failures=1; fi
+      if ! migrate_legacy_links "$target" "$skill"; then failures=1; fi
     else
       failures=1
       discard_stage

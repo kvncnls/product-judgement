@@ -1,6 +1,6 @@
 # Contributing
 
-Crux handles discovery. Focal, Compass, Flywheel and Soul own the four scored UX reviews. Weave routes by intent and reconciles decisions. Keep install and review membership distinct in `scripts/skill_catalog.py`. Changes should sharpen those boundaries.
+Signal handles discovery. Focal, Compass, Flywheel and Soul own the four scored UX reviews. Shape routes by intent and reconciles decisions. Keep install and review membership distinct in `scripts/skill_catalog.py`. Changes should sharpen those boundaries.
 
 ## Setup
 
