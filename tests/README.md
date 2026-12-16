@@ -70,5 +70,5 @@ No complete CLI ablation has finished. A bounded attempt on 2026-09-05 UTC stopp
 - applicable completion, partial-failure, permission, and interruption/recovery states in representative builds for Focal, Compass, Flywheel, and Soul;
 - candidate prompt isolation: the mode and evidence reach the candidate, while grading assertions stay with the judge;
 - the orchestrated pass: each local Skill suppressing its own locked template while preserving its scores;
-- Weave cross-scale routing and deduplication, a missing sibling Skill, and skipping the local calibration reads;
+- Shape cross-scale routing and deduplication, a missing sibling Skill, and skipping the local calibration reads;
 - the intentionally uncommon `4/4` threshold.

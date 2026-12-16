@@ -19,24 +19,24 @@
     "design-review"
   ],
   "skills": [
-    "./crux",
+    "./signal",
     "./focal",
     "./compass",
     "./flywheel",
     "./soul",
-    "./weave"
+    "./shape"
   ],
   "interface": {
     "displayName": "Product Judgement",
     "shortDescription": "Test an idea, explore designs and review the experience",
-    "longDescription": "Crux examines what to build. Focal clarifies decisions, Compass checks interaction and recovery, Flywheel tests conversion quality and Soul places distinctive craft. Weave brings their findings together.",
+    "longDescription": "Signal examines what to build. Focal clarifies decisions, Compass checks interaction and recovery, Flywheel tests conversion quality and Soul places distinctive craft. Shape brings their findings together.",
     "developerName": "Kevin Canlas",
     "category": "Design",
     "websiteURL": "https://github.com/kvncnls/product-judgement",
     "defaultPrompt": [
-      "Use Crux to identify the riskiest assumption in this feature",
+      "Use Signal to identify the riskiest assumption in this feature",
       "Audit the onboarding flow with Compass",
-      "Audit this app across all four scales with Weave"
+      "Audit this app across all four scales with Shape"
     ]
   }
 }

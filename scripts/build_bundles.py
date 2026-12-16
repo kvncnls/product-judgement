@@ -16,10 +16,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 BUNDLES: dict[str, dict[str, object]] = {
-    "crux": {
-        "title": "Crux",
+    "signal": {
+        "title": "Signal",
         "summary": "Decide what to build, challenge assumptions and test the next decision.",
-        "files": ["crux/SKILL.md", "crux/reference/challenge.md", "crux/reference/decisions.md"],
+        "files": ["signal/SKILL.md", "signal/reference/challenge.md", "signal/reference/decisions.md"],
     },
     "focal": {
         "title": "Focal",
@@ -65,20 +65,20 @@ BUNDLES: dict[str, dict[str, object]] = {
             "soul/reference/examples.md",
         ],
     },
-    "weave": {
-        "title": "Weave",
+    "shape": {
+        "title": "Shape",
         "summary": "Coordinate a product decision, compare alternatives or audit an existing experience.",
-        "files": ["weave/SKILL.md"],
+        "files": ["shape/SKILL.md"],
     },
 }
 
 # The complete collection as one file, for environments that accept a single
-# upload. Weave leads because it routes to the other skills.
+# upload. Shape leads because it routes to the other skills.
 COMBINED = {
     "name": "all",
     "title": "Product Judgement—complete collection",
-    "summary": "All six Skills in one file. Crux examines the premise. Weave coordinates design and four UX reviews.",
-    "order": ["weave", "crux", "focal", "compass", "flywheel", "soul"],
+    "summary": "All six Skills in one file. Signal examines the premise. Shape coordinates design and four UX reviews.",
+    "order": ["shape", "signal", "focal", "compass", "flywheel", "soul"],
 }
 
 
@@ -146,9 +146,9 @@ def combined_header() -> str:
 
 
 def header(name: str, config: dict[str, object]) -> str:
-    if name == "weave":
+    if name == "shape":
         holistic_note = (
-            "For discovery include the optional `crux.md` bundle. For audits in a single-file "
+            "For discovery include the optional `signal.md` bundle. For audits in a single-file "
             "environment, load this file together with `focal.md`, `compass.md`, `flywheel.md`, and `soul.md`."
         )
     else:

@@ -17,12 +17,12 @@ const AGENTS = [
 ]
 
 const SKILLS = [
-  { value: 'crux', label: 'crux', hint: 'Decide what deserves to be built' },
+  { value: 'signal', label: 'signal', hint: 'Decide what deserves to be built' },
   { value: 'focal', label: 'focal', hint: 'One screen, one clear intent' },
   { value: 'compass', label: 'compass', hint: 'Never lost across a journey' },
   { value: 'flywheel', label: 'flywheel', hint: 'Earn the next valuable step' },
   { value: 'soul', label: 'soul', hint: 'Never boring' },
-  { value: 'weave', label: 'weave', hint: 'Make it all work together' },
+  { value: 'shape', label: 'shape', hint: 'Design and improve the whole product experience' },
 ]
 
 function run(args) {

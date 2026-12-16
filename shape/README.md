@@ -1,14 +1,14 @@
-# Weave
+# Shape
 
-> **Make it all work together.**
+> **Design and improve the whole product experience.**
 
-Weave coordinates design decisions and UX reviews across the Product Judgement collection.
+Use Shape to design a new product experience or improve an existing one. It brings Focal, Compass, Flywheel and Soul together to resolve tradeoffs and recommend what to change first.
 
-Lead with whether to build, readiness to ship and what to improve first. Show separate desktop and mobile scorecards, tagging device-specific and shared findings. Keep totals secondary. A critical failure for any supported input blocks a positive release recommendation. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
+For a formal audit, lead with readiness to ship and what to improve first. Show separate desktop and mobile scorecards, tagging device-specific and shared findings. Keep totals secondary. A critical failure for any supported input blocks a positive release recommendation. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Use **consult** for a short recommendation, **design** for a joined proposal, **explore** for side-by-side alternatives, or **audit** for a formal cross-scale review. The optional [Crux](../crux/SKILL.md) skill examines the problem and the smallest test. Ask for **challenge** to start a one-question-at-a-time interview.
+Use **consult** for a short recommendation, **design** for a joined proposal, **explore** for side-by-side alternatives, or **audit** for a formal cross-scale review. The optional [Signal](../signal/SKILL.md) skill examines the problem and the smallest test. Ask for **challenge** to start a one-question-at-a-time interview.
 
 Four skills own the scored reviews:
 
@@ -21,18 +21,18 @@ A full audit runs all four against one evidence map, preserves their boundaries 
 
 ## When to use it
 
-Reach for Weave when:
+Reach for Shape when:
 
 - you want to audit a whole app, product area, or consequential flow across several scales;
 - the product feels incoherent but the source of the problem is unclear;
 - several local Skills identify related symptoms and you need one implementation order;
 - a screen, path, relationship stage, and memorable moment depend on one another.
 
-Scope follows the decisions involved, not the number of screens. One onboarding flow may warrant Weave if the question includes its screens, route, first value, intended completion or return, and authorship. A clearly local question should use the corresponding foundational Skill directly. A finite or infrequent service may define success through completion, handoff, and safe exit; carry that outcome into Flywheel instead of assuming return.
+Scope follows the decisions involved, not the number of screens. One onboarding flow may warrant Shape if the question includes its screens, route, first value, intended completion or return, and authorship. A clearly local question should use the corresponding foundational Skill directly. A finite or infrequent service may define success through completion, handoff, and safe exit; carry that outcome into Flywheel instead of assuming return.
 
 ## How the Skills work together
 
-Weave assigns every condition one primary owner while preserving legitimate downstream consequences:
+Shape assigns every condition one primary owner while preserving legitimate downstream consequences:
 
 | Question | Primary owner |
 |---|---|
@@ -63,15 +63,15 @@ Every component score must explain **evidence → consequence → rubric anchor 
 
 ## Use
 
-The slash-command examples below use Claude Code folder installs. With the Claude Code plugin, use `/product-judgement:weave`; other agents use their own picker or invocation, or the Skill name.
+The slash-command examples below use Claude Code folder installs. With the Claude Code plugin, use `/product-judgement:shape`; other agents use their own picker or invocation, or the Skill name.
 
 ```text
-/weave audit the app
+/shape audit the app
 ```
 
 You can point the agent at a codebase, live product, prototype, Figma or Paper frames, screenshots, or a product description. A codebase is recommended because it can expose routes, state transitions, persistence, validation, copy, failure behavior, and re-entry that static frames cannot prove.
 
-For Figma or Paper, select the relevant frames in sequence and include meaningful loading, empty, error, success, permission, interruption, and re-entry variants. Weave marks unsupported behavior `not shown` rather than inventing it.
+For Figma or Paper, select the relevant frames in sequence and include meaningful loading, empty, error, success, permission, interruption, and re-entry variants. Shape marks unsupported behavior `not shown` rather than inventing it.
 
 ## Give it context
 
@@ -81,18 +81,18 @@ Missing context does not stop the audit. It becomes an explicit assumption or ev
 
 ## Install and update
 
-A complete Weave audit requires all four foundational Skills. If two or three are available, run a partial audit, mark each missing scale `N/E—Skill not installed`, and make reconciliation provisional. With fewer than two available scales, stop the holistic pass and offer the available local review. Use the complete plugin or installer in the [installation and update guide](https://github.com/kvncnls/product-judgement#install), which includes native plugins, protected folder installation, upload packages, and generated single-file bundles.
+A complete Shape audit requires all four foundational Skills. If two or three are available, run a partial audit, mark each missing scale `N/E—Skill not installed`, and make reconciliation provisional. With fewer than two available scales, stop the holistic pass and offer the available local review. Use the complete plugin or installer in the [installation and update guide](https://github.com/kvncnls/product-judgement#install), which includes native plugins, protected folder installation, upload packages, and generated single-file bundles.
 
 ## Boundaries
 
-Weave does not implement the changes it recommends. It is not a design-system analyzer, component or token validator, visual-regression suite, animation library, user-research substitute, analytics platform, or production renderer. Soul may identify where motion earns its place; another tool implements it.
+Shape does not implement the changes it recommends. It is not a design-system analyzer, component or token validator, visual-regression suite, animation library, user-research substitute, analytics platform, or production renderer. Soul may identify where motion earns its place; another tool implements it.
 
 For detailed local design work, choose the relevant output: Focal’s Screen Spec, Compass’s Flow Spec, Flywheel’s Stage Spec, or Soul’s Moment Spec.
 
 ## What is inside
 
 ```text
-weave/
+shape/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE

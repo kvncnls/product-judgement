@@ -2,7 +2,7 @@
 
 ## Define success before proposing a surface
 
-Identify the actor, triggering moment, current alternative, user outcome and business outcome. State where they could diverge. What would an informed person be glad to have done, even if it meant declining the offer? Separate evidence, working assumptions and unknowns. Use Crux in consult mode for a contested premise or uncertain demand. Capture the one risk that could change the design. Respect a settled decision.
+Identify the actor, triggering moment, current alternative, user outcome and business outcome. State where they could diverge. What would an informed person be glad to have done, even if it meant declining the offer? Separate evidence, working assumptions and unknowns. Use Signal in consult mode for a contested premise or uncertain demand. Capture the one risk that could change the design. Respect a settled decision.
 
 ## Design
 

@@ -357,8 +357,8 @@ for path in markdown_files:
 for skill in SKILLS:
     spine = f"{skill}/SKILL.md"
     references = {
-        "crux": ["challenge", "decisions"],
-        "weave": ["design", "audit"],
+        "signal": ["challenge", "decisions"],
+        "shape": ["design", "audit"],
     }.get(skill, ["review", "build"])
     for mode in references:
         reference = f"reference/{mode}.md"
@@ -385,7 +385,7 @@ required_docs = ["README.md"] + [f"{skill}/README.md" for skill in SKILLS]
 for path in required_docs:
     if not (ROOT / path).is_file():
         errors.append(f"{path}: missing")
-require_text("README.md", "pnpm dlx skills update -g weave focal compass flywheel soul crux", "global update command")
+require_text("README.md", "pnpm dlx skills update -g shape focal compass flywheel soul signal", "global update command")
 require_text("README.md", "`/12` for Focal, Compass, and Soul", "native totals")
 require_text("README.md", "`N/E` means **not evaluated**, not zero", "N/E explanation")
 require_text("README.md", "no runtime build step", "runtime/build distinction")
@@ -480,12 +480,12 @@ for skill in REVIEWERS:
         errors.append(f"{rel}: missing the orchestrated-pass override")
     if "do not read [reference/examples.md](reference/examples.md)" not in content.lower():
         errors.append(f"{rel}: orchestrated pass must suppress the examples calibration read")
-    if "Never hand a cross-scale request back to Weave" not in content:
+    if "Never hand a cross-scale request back to Shape" not in content:
         errors.append(f"{rel}: orchestrated pass must forbid handing a cross-scale request back")
 
-require_text("weave/reference/audit.md", "N/E—Skill not installed", "uninstalled-scale verdict")
-require_text("weave/reference/audit.md", "This wrapper supersedes local output instructions", "local-output supersession")
-require_text("README.md", "a scale whose Skill is not installed alongside Weave", "third permitted N/E use")
+require_text("shape/reference/audit.md", "N/E—Skill not installed", "uninstalled-scale verdict")
+require_text("shape/reference/audit.md", "This wrapper supersedes local output instructions", "local-output supersession")
+require_text("README.md", "a scale whose Skill is not installed alongside Shape", "third permitted N/E use")
 
 
 # The behavioral fixtures have a runner. It spends real model tokens, so it must
