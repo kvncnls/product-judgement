@@ -6,17 +6,34 @@ Product Judgement is a collection of six skills for deciding what to build and i
 
 ## Skills
 
-[**Signal**](./signal) helps you decide whether an idea is worth building. When demand is uncertain, it separates evidence from assumptions and identifies what to test first.
+| Skill | What it does | When to use it |
+| --- | --- | --- |
+| [**Signal**](./signal) | Separates evidence from assumptions and identifies what to test first. | You're deciding whether an idea is worth building. |
+| [**Shape**](./shape) | Combines Focal, Compass, Flywheel and Soul into one design or UX review. | You're planning a new experience, comparing approaches, prioritizing fixes or reviewing designs. |
+| [**Focal**](./focal) | Checks what each section shows, what stands out and whether controls are clear. | A screen feels crowded or people miss the next step or don't know what to focus on. |
+| [**Compass**](./compass) | Traces how people navigate, keep their place and recover from errors. | People get lost in the user journey, repeat steps or lose work in apps due to improper navigation. |
+| [**Flywheel**](./flywheel) | Identifies where people struggle to get value from a product and what to measure. | People don't understand the value of the app/site, hesitate to start, drop off or stop coming back. |
+| [**Soul**](./soul) | Identifies where feedback, motion and polish can improve an interaction. | A flow works but feels generic or overdesigned. |
 
-[**Shape**](./shape) combines Focal, Compass, Flywheel and Soul into one design or UX review. Use it to plan a new experience, compare approaches or decide what to fix first.
+**What counts as a good experience?**
 
-[**Focal**](./focal) checks what belongs on a screen, what to reveal later and whether controls make their purpose clear. Use it when a screen feels crowded or people miss the next step.
+A full **Shape** audit reports four separate scorecards per device. **Focal**, **Compass** and **Soul** each award up to 12 points. **Flywheel** awards up to 16. You can also run each review independently. Signal, quick consultations and design proposals are unscored.
 
-[**Compass**](./compass) traces how people move between screens and recover from mistakes. Use it when they get lost, repeat steps or lose their work.
+**Aim for 3/4 (Strong) on every criterion.** On the 0–4 scale, a review earns **Solid** or better with an average of at least 2.5 and no score below 2. Fix critical (P0) and major (P1) issues before release, regardless of the total.
 
-[**Flywheel**](./flywheel) identifies where people struggle to get value from a product and what to measure. Use it when people hesitate to start, drop off or stop coming back.
+<details>
+<summary>See the criteria and compare two scores of 9/12</summary>
 
-[**Soul**](./soul) identifies where feedback, motion and polish make an interaction more memorable. Use it when a flow works but feels generic or overdesigned.
+- **Focal** scores information architecture, progressive disclosure and visual hierarchy. Can people find what matters and tell what to do next?
+- **Compass** scores orientation, path economy and continuity. Do people know where they are, avoid unnecessary steps and keep their place?
+- **Flywheel** scores trust, activation, value realization and relationship. Can people get started, recognize the benefit and return or finish when it makes sense?
+- **Soul** scores placement, proportion and character. Do distinctive details appear at the right moments and feel appropriate even after repeated use?
+
+Two screens can both earn **9/12** from Focal. With **3 + 3 + 3**, every criterion is Strong and the overall rating is **Solid**. With **4 + 4 + 1**, the weak criterion limits the rating to **Significant rework**.
+
+Each score needs supporting evidence. If a required criterion can't be evaluated, the review marks it **N/E** and omits the total. See the [full scoring rules](#shared-audit-contract).
+
+</details>
 
 ## Quick install
 
