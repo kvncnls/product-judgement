@@ -56,6 +56,16 @@ In the review, cite the implementation file or test and what it establishes. Use
 **Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
 <!-- END SHARED: context -->
 
+<a id="shared-score-key"></a>
+
+<!-- BEGIN SHARED: score-key -->
+**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Shape prints it once for all reviewers and devices. Omit it when nothing is scored.
+
+> **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
+Briefly explain the observed reason for the score. For any criterion below 3/4, name the first fix and what must work to reach 3. A higher score elsewhere cannot offset it. N/E is unscored. Keep release severity separate.
+<!-- END SHARED: score-key -->
+
 **Formal audits.** Use the device and evidence rules in [the audit guide](#source-shape-reference-audit-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
 ## Understand before judging
@@ -209,6 +219,21 @@ For a missing applicable reviewer use `N/E—Skill not installed`, name the gap 
 
 ### Shared evidence and scoring
 
+<a id="shared-bands"></a>
+
+<!-- BEGIN SHARED: bands -->
+For a complete scorecard, add the component scores and divide by the number of criteria. Use the exact average to select the **first matching** band. Round only the displayed average to one decimal place.
+
+| Band | Rule |
+|---|---|
+| **Broken** | Any score is 0 or the average is at most 1.5. |
+| **Significant rework** | Any score is 1 or 2. |
+| **Solid** | Every score is at least 3 and the average is below 3.5. |
+| **Excellent** | Every score is at least 3 and the average is at least 3.5. |
+
+Report only the final band. Never grade the average separately. Both `4 + 3 + 2` and `4 + 3 + 3 + 2` average 3/4 yet require **Significant rework** because one criterion scores 2/4. Apply any stricter local ceiling. For an incomplete scorecard or a single-play review, explain each supported score against the same 3/4 minimum and omit the total, average and band.
+<!-- END SHARED: bands -->
+
 <a id="shared-evidence"></a>
 
 <!-- BEGIN SHARED: evidence -->
@@ -245,6 +270,8 @@ Use a compact overview followed by the supporting assessments. For each device, 
 
 ## Holistic output
 
+Include the scoring line once before the first numeric score. Omit it if all criteria are unevaluated. Explain the result briefly in the scorecard itself.
+
 This wrapper supersedes local output instructions. During an orchestrated pass, local Voice sections, example-calibration reads, build trailers, and sibling handoffs do not apply. Local analysis and rubrics still apply. Keep detailed local reports available; print them only when requested.
 
 ```markdown
@@ -258,7 +285,10 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 **Coverage:** <device, viewport, input, preferences, task, version and gaps>
 **Basis:** <design source, matching handler, route or test inspected, then relevant context. State evidence strength, last verified event, simulations and gaps.>
 
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 ## Four-scale scorecard · <device>
+
 | Reviewer and scope | Unscored findings | Native dimensions (each /4 or N/E) | Principal finding and evidence strength | Highest severity |
 | --- | --- | --- | --- | --- |
 | Focal · <screen, noting material states> | <Clear Intent Yes/No/N/E, purpose, action and prediction each Pass/Fail/N/E> | <Information Architecture, Progressive Disclosure, Visual Hierarchy> | <decision and basis> | <P0–P3 or none observed> |
@@ -268,7 +298,7 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 
 ## Score rationale
 - **<device · skill · component · integer/4 or N/E · evidence strength>** <locator, evidence → consequence → anchor → next change or specific check>
-- **<device · skill · assessed unit>** <secondary native total, average, band and applied ceilings including any Focal comprehension cap only for a complete assessment of that unit>
+- **<device · skill · assessed unit>** <only for a complete assessment, give the native total, average and final band with the deciding criterion or cap in a short phrase>
 
 ## Outcomes and comparison
 - <device · role · first benefit · what was promised, demonstrated, delivered, understood and used · verified handoff or informed exit · gaps>
@@ -578,6 +608,8 @@ argument-hint: "[consult | build | review] <screen, file, or description>"
 See the [shared consult contract](#shared-consult) already included above.
 
 See the [shared context contract](#shared-context) already included above.
+
+See the [shared score-key contract](#shared-score-key) already included above.
 
 **Formal audits.** Use the device and evidence rules in [the review guide](#source-focal-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
@@ -980,10 +1012,10 @@ Every discipline uses the same integer anchors:
 | **0** | **Broken or harmful** | The dimension fails outright, blocks its core outcome, actively inverts the intended behavior, or creates material harm. |
 | **1** | **Major failure** | The outcome may remain technically possible, but the dimension is seriously compromised, unreliable, or largely absent. Substantial correction is required. |
 | **2** | **Partial or inconsistent** | The basic function exists, with a material weakness, missing decision, or inconsistency that prevents dependable quality. |
-| **3** | **Strong** | Deliberate, dependable, context-appropriate professional work with only minor gaps. This is the normal target for good execution. |
+| **3** | **Strong** | Dependable, context-appropriate work with only minor gaps. This is the minimum for every criterion. |
 | **4** | **Exemplary—above and beyond** | Fully realized and unusually effective for the relevant context, including realistic states and constraints. This is intentionally uncommon, not the normal target. |
 
-Meeting the ordinary requirements of the task supports `3`, not automatically `4`. A `4` rationale must identify a specific unusually effective quality visible in the evidence, beyond listing correct ingredients or repeating the rubric. It need not be novel or backed by analytics, but “no defect was shown” is not enough.
+Scores of 0–2 mean poor design for that criterion. For each proposed 4, identify what this criterion does unusually well compared with ordinary strong execution under the same constraints. A single exceptional detail needs separate evidence to justify a 4 in another dimension. Repeated success can strengthen confidence while quality stays at 3.
 <!-- END SHARED: anchors -->
 
 Score each discipline holistically against its local rubric. Read all checks and evidence, choose the anchor that best describes the dimension overall, apply explicit local caps or prerequisites, and let one severe material failure determine the score when the rubric warrants it. Do not use hidden sub-scores, checklist subtraction, averaging, or half-points. A 4 is exemplary for the dimension being scored; it does not universally require novelty. If the available artifact cannot support a dimension's rubric, mark that dimension `N/E—insufficient evidence` rather than treating the gap as zero.
@@ -992,16 +1024,11 @@ Score each discipline holistically against its local rubric. Read all checks and
 
 A score without an explanation is invalid. Fill every scored row with the same chain: **evidence → consequence → rubric anchor → next-point change**. State what was observed, inferred, tested, walked, or measured; what it costs the user; why that evidence earns the integer under the local rubric and stops there; and the smallest concrete change that would raise it one point. A `2` must say what works and name the material weakness; a `3` names a supported remaining gap or says `None justified by the evidence` rather than inventing a change to earn `4`; a `4` must explain why the discipline is exemplary and say `None—already exemplary` in the next-point field. A dimension with no evidence for its rubric is `N/E—insufficient evidence`; replace the next-point change with the fastest evidence check. A missing variant alone does not make the whole dimension N/E: score the supported behavior and record the gap in Coverage/Basis.
 
-When all three dimensions are scored, keep the native total: `total = Information Architecture + Progressive Disclosure + Visual Hierarchy`. Calculate `average = total / 3`, display it rounded to one decimal place, and apply this shared algorithm:
+The three scores for Information Architecture, Progressive Disclosure and Visual Hierarchy add up to a maximum of 12.
 
-| Band | Average rule | Native total |
-|---|---:|---:|
-| **Broken** | `average <= 1.5` | `0–4 / 12` |
-| **Significant rework** | `1.5 < average < 2.5` | `5–7 / 12` |
-| **Solid** | `2.5 <= average < 3.5` | `8–10 / 12` |
-| **Excellent** | `average >= 3.5` | `11–12 / 12` |
+See the [shared bands contract](#shared-bands) already included above.
 
-Then cap the band by the weakest discipline: a minimum of `0` allows only **Broken**, `1` allows at most **Significant rework**, `2` allows at most **Solid**, and `3–4` adds no ceiling. Use the lowest of the average band, this ceiling and the Solid cap for an evidenced consequential comprehension failure. The total must equal the exact sum of the three scores. If any required dimension is N/E, omit the native total, average, band, and weakest-dimension ceiling; report the supported rows and the evidence gap instead.
+A verified consequential comprehension failure caps the Focal band at **Solid**. Keep a lower band when the component scores require it.
 
 - If more than one independent failure sits in a discipline, score the *worst* one, then list the others as separate issues.
 
@@ -1028,6 +1055,8 @@ Assign severity from consequence, reach, and recoverability. A methodology rule 
 
 ## Output format
 
+Include the scoring line once before the first numeric score. Omit it if all criteria are unevaluated. Explain the result briefly in the scorecard itself.
+
 Lead with the highest-impact outcome and release implications across supported paths. Answer **One Screen, One Clear Intent** independently in Verdict. A screen can have a clear purpose and still be blocked. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
 For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
@@ -1050,12 +1079,15 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Comprehension:** purpose <Pass/Fail/N/E> · action <Pass/Fail/N/E> · predicted result <Pass/Fail/N/E> · evidence and any consequential mismatch
 
 ## Scorecard
+
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Information Architecture | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
 | Progressive Disclosure | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
 | Visual Hierarchy | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
-| **Total** | **_/12 · _._/4** | — | **<band; exact sum of justified component scores>** | <weakest-discipline and comprehension ceilings applied> |
+| **Total** | **<_/12 · _._/4>** | — | **<final band and exact sum>** | <deciding criterion or ceiling in one short phrase> |
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
@@ -1290,12 +1322,14 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 **Comprehension:** Purpose N/E · Action N/E · Predicted result N/E. One rep expected Delete to remove the deal. Its actual target is unverified.
 
 ## Scorecard
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Information Architecture | 1/4 | Moderate | The supplied read-first job competes with two open composers and a prospecting rail. Those independent tasks distract from reviewing the record. | Make the record a hub for follow-up actions and move prospecting to search. |
 | Progressive Disclosure | 2/4 | Moderate | Even after moving the unrelated work, the full activity history appears as one undifferentiated list. Finding the last relevant interaction during a call requires scanning unrelated events. | Group recent activity by date or event and give the full history a visible link. Keep the open deal in view. |
 | Visual Hierarchy | 1/4 | Moderate | Equal panel headers and three equally filled actions give no dependable read-first region or action ranking. | Give recent activity and the open deal clear precedence; differentiate actions after confirming their role and consequence. |
-| **Total** | **4/12 · 1.3/4** | — | **Broken** | The average sets the band. The weakest-discipline ceiling does not lower it. |
+| **Total** | **4/12 · 1.3/4** | — | **Broken** | All three scores fall below 3/4 and the average is below 1.5. |
 
 ## Affordances
 - Desktop · Find the latest interaction · All 40 entries are exposed. See Activity timeline below.
@@ -1415,6 +1449,8 @@ Scope note: all listed variants apply because dialer data, recording access, sav
 **Comprehension:** Purpose N/E · Action N/E · Result N/E. The inventory describes the intended task. Check a first-time user's prediction against the result.
 
 ## Scorecard
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Information Architecture | 3/4 | Moderate | Source, verification data, and Import support the stated job; this is a coherent structure in the supplied inventory. Label comprehension has not been tested. | Check the source and column labels with intended users. |
@@ -1594,6 +1630,8 @@ argument-hint: "[consult | build | review] <flow, journey, or description>"
 See the [shared consult contract](#shared-consult) already included above.
 
 See the [shared context contract](#shared-context) already included above.
+
+See the [shared score-key contract](#shared-score-key) already included above.
 
 **Formal audits.** Use the device and evidence rules in [the review guide](#source-compass-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
@@ -1868,16 +1906,9 @@ Score each evaluable discipline holistically against its local rubric. Do not us
 
 For an N/E row, explain why the available evidence cannot support that rubric and name the fastest evidence check. Do not award credit, invent failure, or propose implementation for unseen behavior. A missing variant can remain in **Coverage** while the supported dimension is scored.
 
-When all three disciplines are integer scores, keep the native total: `total = Orientation + Path Economy + Continuity`; calculate `average = total / 3`, rounded to one decimal place for display only. Use the exact average for this band and weakest dimension ceiling:
+The three scores for Orientation, Path Economy and Continuity add up to a maximum of 12.
 
-| Band | Average rule | Native total |
-|---|---:|---:|
-| **Broken** | `average <= 1.5` | `0–4 / 12` |
-| **Significant rework** | `1.5 < average < 2.5` | `5–7 / 12` |
-| **Solid** | `2.5 <= average < 3.5` | `8–10 / 12` |
-| **Excellent** | `average >= 3.5` | `11–12 / 12` |
-
-Then cap the band by the weakest discipline: a minimum of `0` allows only **Broken**, `1` allows at most **Significant rework**, `2` allows at most **Solid**, and `3–4` adds no ceiling. Use the lower-quality result of the average band and this ceiling. If any required dimension is N/E, report no native total, average, band, or weakest dimension ceiling.
+See the [shared bands contract](#shared-bands) already included above.
 
 The Never Lost verdict is separate from the total. Use **Yes** only when every applicable, evidenced step passes; use **No** for an observed break; use **N/E** when the outcome or the relevant drop test cannot be judged from the evidence. A true dead end on the core path is a blocker. The rule remains: a blocker does not automatically rewrite a score to 0; a score of 0 does not automatically imply P0. Non-critical methodology failures belong in the local verdict, score, sequencing, or handoff—not in **Blocker**.
 
@@ -1888,6 +1919,8 @@ See the [shared severity contract](#shared-severity) already included above.
 **Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
 
 ## Output format
+
+Include the scoring line once before the first numeric score. Omit it if all criteria are unevaluated. Explain the result briefly in the scorecard itself.
 
 Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
@@ -1912,12 +1945,15 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Effort:** cognitive · physical and input switching · waiting · recovery · accessibility. Name the costliest evidenced transition and any unsupported checks.
 
 ## Scorecard
+
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Orientation | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
 | Path Economy | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
 | Continuity | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or next evidence check; no implementation for unseen behavior> |
-| **Total** | **<_/12 · _._/4>** | — | **<band; exact sum of justified component scores>** | <weakest-dimension ceiling> |
+| **Total** | **<_/12 · _._/4>** | — | **<final band and exact sum>** | <deciding criterion or ceiling in one short phrase> |
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
@@ -2089,6 +2125,8 @@ These examples calibrate the native review and build shapes. The review demonstr
 **Effort:** Task choice avoids forced sequencing. Input switching, waits, recovery and assistive technology completion remain untested.
 
 ## Scorecard
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Orientation | 3/4 | Moderate | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | Walk final review and submit plus error and permission states; change only what that evidence warrants. |
@@ -2171,12 +2209,14 @@ A fictional before-and-after review follows a returning member through the same 
 
 **Verdict.** Never Lost passes for both paths. Keep saved values and repair the new mobile detour. Release coverage is provisional pending the supported screen reader path.
 
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Dimension | Desktop before → after | Mobile before → after | Evidence and next check |
 | --- | --- | --- | --- |
 | Orientation | 3 → 3 | 3 → 3 | Strong. Steps, retreat and completion remain clear in both runs. Preserve them. |
 | Path Economy | 2 → 3 | 3 → 2 | Strong. Saved details remove avoidable typing on desktop. A mobile layout change now requires dismissing the keyboard before Continue is visible. Retest with the keyboard open. |
 | Continuity | 3 → 3 | 3 → 3 | Strong. Entries survive Back, validation and a safe retry. Keep the same protections. |
-| Total | 8 → 9 / 12, Solid | 9 → 8 / 12, Solid | No further cap. The common band masks opposing changes. |
+| Total | 8 → 9 / 12 · Significant rework → Solid | 9 → 8 / 12 · Solid → Significant rework | Path Economy now meets the minimum on desktop and falls below it on mobile. |
 
 **P2 · Mobile only · Strong.** Member details · application → review · keyboard open · repeat submission. Continue is obscured on the phone. The matched desktop path remains reachable. Keep the action accessible during editing and verify that no field is covered. Measured conversion impact remains unknown.
 
@@ -2275,6 +2315,8 @@ argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 See the [shared consult contract](#shared-consult) already included above.
 
 See the [shared context contract](#shared-context) already included above.
+
+See the [shared score-key contract](#shared-score-key) already included above.
 
 **Formal audits.** Use the device and evidence rules in [the review guide](#source-flywheel-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
@@ -2581,16 +2623,9 @@ A working signup requirement before a public preview can cost people their first
 
 A score without an explanation is invalid. Fill every scorecard row with the same chain: **evidence → consequence → rubric anchor → next-point change**. State what was observed, inferred, tested, walked, or measured; what it costs the relationship; why that evidence earns the integer under the local rubric and stops there; and the smallest concrete change that would raise it one point. A `2` must say what works and name the material weakness; a `3` names a supported remaining gap or says `None justified by the evidence` rather than inventing a change to earn `4`; a `4` must explain why the play is exemplary and say `None—already exemplary` in the next-point field. If the evidence does not expose a state or lifecycle stage, say `not shown` in Coverage/Basis and name the validating metric or behavior—do not award credit or invent failure.
 
-For a **full diagnosis with all four plays supported**, keep the native total: `total = Trust + Activation + Value Realization + Relationship`. Calculate `average = total / 4`, display it rounded to one decimal place, and apply this shared algorithm. If any required play is `N/E—insufficient evidence`, omit the Total row, `/16` total, average, common band, and weakest-play ceiling. For a **targeted stage review**, report the selected play `/4`, mark the others `N/E—outside targeted scope`, and omit the Total row; do not calculate an average, common band, or weakest-play ceiling from one play.
+In a full diagnosis, Trust, Activation, Value Realization and Relationship add up to a maximum of 16. A targeted review scores only the selected play /4. Mark the other three rows `N/E—outside targeted scope` and omit the Total row.
 
-| Band | Average rule | Native total |
-|---|---:|---:|
-| **Broken** | `average <= 1.5` | `0–6 / 16` |
-| **Significant rework** | `1.5 < average < 2.5` | `7–9 / 16` |
-| **Solid** | `2.5 <= average < 3.5` | `10–13 / 16` |
-| **Excellent** | `average >= 3.5` | `14–16 / 16` |
-
-When all four plays are scored, cap the band by the weakest play: a minimum of `0` allows only **Broken**, `1` allows at most **Significant rework**, `2` allows at most **Solid**, and `3–4` adds no ceiling. Use the lower-quality result of the average band and this ceiling. The total must equal the exact sum of the four scores.
+See the [shared bands contract](#shared-bands) already included above.
 
 - If more than one independent failure sits in a play, score the *worst* one, then list the others as separate issues.
 
@@ -2607,6 +2642,8 @@ See the [shared severity contract](#shared-severity) already included above.
 **Ordering.** Use the same priority for Issues and Fix this first. Compare severity first, then consequence, reach, recoverability and confidence. Honor dependencies and prefer smaller reversible changes when benefits are comparable. Stage order breaks remaining ties.
 
 ## Output format
+
+Include the scoring line once before the first numeric score. Omit it if all criteria are unevaluated. Explain the result briefly in the scorecard itself.
 
 Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
@@ -2638,13 +2675,16 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 - Evidence and gaps · competing explanation · negative consequence to monitor · reversal condition
 
 ## Scorecard
+
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Play | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
-| Trust | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Activation | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Value Realization | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Relationship | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| **Total** | **<_/16 · _._/4>** | — | **<band and exact sum>** | <weakest-play ceiling> |
+| Trust | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| Activation | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| Value Realization | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| Relationship | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| **Total** | **<_/16 · _._/4>** | — | **<final band and exact sum>** | <deciding criterion or ceiling in one short phrase> |
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
@@ -3144,6 +3184,8 @@ The desktop session used a 1280 × 800 viewport, keyboard and pointer. Mobile is
 - Check decisions informed per eligible starter. Reconsider if faster setup increases unsafe uploads or fewer teams can act on the findings.
 
 ## Scorecard
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Play | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Trust | 2/4 | Moderate | The output is clear, but leads cannot assess it or anticipate the CSV requirement. | Show an example beside the promise and explain the import requirement. |
@@ -3348,6 +3390,8 @@ See the [shared consult contract](#shared-consult) already included above.
 
 See the [shared context contract](#shared-context) already included above.
 
+See the [shared score-key contract](#shared-score-key) already included above.
+
 **Formal audits.** Use the device and evidence rules in [the review guide](#source-soul-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
 **Quick decision.** What is the person trying to do, what led here and what changes for them now? Name the familiar behavior to protect. Weigh frequency per person against personal significance, then explain why the simplest sufficient treatment is Expected, Elevated or Net-New. Name the intended feeling and what must survive failure, repetition and reduced motion. For a consult, stop here.
@@ -3523,16 +3567,9 @@ A score without an explanation is invalid. Fill every scorecard row with the sam
 
 See the [shared evidence contract](#shared-evidence) already included above.
 
-When all three gates are evaluated, keep the native total: `total = Placement + Proportion + Character`. Calculate `average = total / 3`, display it rounded to one decimal place, and apply this shared algorithm:
+The three scores for Placement, Proportion and Character add up to a maximum of 12.
 
-| Band | Average rule | Native total |
-|---|---:|---:|
-| **Broken** | `average <= 1.5` | `0–4 / 12` |
-| **Significant rework** | `1.5 < average < 2.5` | `5–7 / 12` |
-| **Solid** | `2.5 <= average < 3.5` | `8–10 / 12` |
-| **Excellent** | `average >= 3.5` | `11–12 / 12` |
-
-Then cap the band by the weakest evaluated gate: a minimum of `0` allows only **Broken**, `1` allows at most **Significant rework**, `2` allows at most **Solid**, and `3–4` adds no ceiling. Use the lower-quality result of the average band and this ceiling. The total must equal the exact sum of the three scores. If any required gate is `N/E`, omit the native total, average, common band, and weakest-gate ceiling; report the supported rows and evidence gap instead.
+See the [shared bands contract](#shared-bands) already included above.
 
 Readiness, dimension score, overall quality band, issue severity, critical blocker, and the authored-state verdict are separate. A Deferred readiness result is not itself P0. Every P0 is a blocker, but a blocker does not automatically rewrite a score to 0; a score of 0 does not automatically imply P0. Non-critical methodology failures belong in the local verdict, score, sequencing, or handoff—not in **Blocker**.
 
@@ -3543,6 +3580,8 @@ See the [shared severity contract](#shared-severity) already included above.
 **Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
 
 ## Output format
+
+Include the scoring line once before the first numeric score. Omit it if all criteria are unevaluated. Explain the result briefly in the scorecard itself.
 
 Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
@@ -3568,12 +3607,15 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 | 1 | <action, location, occurrence> | <observed behavior or gap> | <actual cadence> | <low/moderate/high> | <low/medium/high> | <Expected/Elevated/Net-New and deciding factor> |
 
 ## Scorecard
+
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Gate | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Placement | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
 | Proportion | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
 | Character | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
-| **Total** | **<_/12 · _._/4>** | — | **<band and exact sum>** | <weakest-gate ceiling> |
+| **Total** | **<_/12 · _._/4>** | — | **<final band and exact sum>** | <deciding criterion or ceiling in one short phrase> |
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
@@ -3835,12 +3877,14 @@ These are fictional inputs and worked outputs for calibration. Each illustrates 
 | 3 | Confirm payment · record · recurring | Paid status, amount, date and invoice | Per settlement | High | High | Elevated, connect the payment to the freelancer's work |
 
 ## Scorecard
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Gate | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Placement | 2/4 | Strong | The record is useful, but expressive feedback competes with verifying the recipient at send time. | Keep the recipient visible from the first confirmed frame. |
 | Proportion | 2/4 | Strong | Settlement stays calm. The two-second effect obscures the same detail on every send even with reduced motion on. | Remove the takeover in both settings. |
 | Character | 2/4 | Strong | Plain retry and receipt feedback support confidence. The distracting send response interrupts that consistency. | Use the receipt's immediate factual wording at send time. |
-| **Total** | **6/12 · 2.0/4** | — | **Significant rework · 2 + 2 + 2** | Minimum 2 allows Solid at most. |
+| **Total** | **6/12 · 2.0/4** | — | **Significant rework · 2 + 2 + 2** | All three gates fall below the required 3/4. |
 
 **Comparison:** Preserve the payment record and clear retry. No matched prior version. Record the same sends after removing the effect.
 

@@ -23,6 +23,14 @@ argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 **Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
 <!-- END SHARED: context -->
 
+<!-- BEGIN SHARED: score-key -->
+**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Shape prints it once for all reviewers and devices. Omit it when nothing is scored.
+
+> **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
+Briefly explain the observed reason for the score. For any criterion below 3/4, name the first fix and what must work to reach 3. A higher score elsewhere cannot offset it. N/E is unscored. Keep release severity separate.
+<!-- END SHARED: score-key -->
+
 **Formal audits.** Use the device and evidence rules in [the review guide](reference/review.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
 **Quick decision.** What did this person come to do or learn? Compare the benefit and cost with their current alternative. Identify the observed symptom, a rival explanation and a check that distinguishes them. For arrival, compare the actual entry with what a newcomer can explain unprompted. For value, distinguish a demonstration from a result someone can use. An informed decision to leave can be success. For return, name the next need, why they would choose this product again and what counts as another useful result. For conversion include the eligible group, time window, downstream quality and a guardrail. For a consult, stop here. Full builds and reviews follow below.

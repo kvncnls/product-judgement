@@ -88,6 +88,19 @@ For a missing applicable reviewer use `N/E—Skill not installed`, name the gap 
 
 ### Shared evidence and scoring
 
+<!-- BEGIN SHARED: bands -->
+For a complete scorecard, add the component scores and divide by the number of criteria. Use the exact average to select the **first matching** band. Round only the displayed average to one decimal place.
+
+| Band | Rule |
+|---|---|
+| **Broken** | Any score is 0 or the average is at most 1.5. |
+| **Significant rework** | Any score is 1 or 2. |
+| **Solid** | Every score is at least 3 and the average is below 3.5. |
+| **Excellent** | Every score is at least 3 and the average is at least 3.5. |
+
+Report only the final band. Never grade the average separately. Both `4 + 3 + 2` and `4 + 3 + 3 + 2` average 3/4 yet require **Significant rework** because one criterion scores 2/4. Apply any stricter local ceiling. For an incomplete scorecard or a single-play review, explain each supported score against the same 3/4 minimum and omit the total, average and band.
+<!-- END SHARED: bands -->
+
 <!-- BEGIN SHARED: evidence -->
 Use `N/E—insufficient evidence` when the available artifact cannot support a dimension's rubric. A missing variant does not automatically make the whole dimension unevaluable. Report supported findings and the next evidence check; do not convert unknown behavior into a defect, an implementation recommendation, or a score. If any required dimension is N/E, omit the native total, average, band, and weakest-dimension ceiling.
 
@@ -122,6 +135,8 @@ Use a compact overview followed by the supporting assessments. For each device, 
 
 ## Holistic output
 
+Include the scoring line once before the first numeric score. Omit it if all criteria are unevaluated. Explain the result briefly in the scorecard itself.
+
 This wrapper supersedes local output instructions. During an orchestrated pass, local Voice sections, example-calibration reads, build trailers, and sibling handoffs do not apply. Local analysis and rubrics still apply. Keep detailed local reports available; print them only when requested.
 
 ```markdown
@@ -135,7 +150,10 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 **Coverage:** <device, viewport, input, preferences, task, version and gaps>
 **Basis:** <design source, matching handler, route or test inspected, then relevant context. State evidence strength, last verified event, simulations and gaps.>
 
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 ## Four-scale scorecard · <device>
+
 | Reviewer and scope | Unscored findings | Native dimensions (each /4 or N/E) | Principal finding and evidence strength | Highest severity |
 | --- | --- | --- | --- | --- |
 | Focal · <screen, noting material states> | <Clear Intent Yes/No/N/E, purpose, action and prediction each Pass/Fail/N/E> | <Information Architecture, Progressive Disclosure, Visual Hierarchy> | <decision and basis> | <P0–P3 or none observed> |
@@ -145,7 +163,7 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 
 ## Score rationale
 - **<device · skill · component · integer/4 or N/E · evidence strength>** <locator, evidence → consequence → anchor → next change or specific check>
-- **<device · skill · assessed unit>** <secondary native total, average, band and applied ceilings including any Focal comprehension cap only for a complete assessment of that unit>
+- **<device · skill · assessed unit>** <only for a complete assessment, give the native total, average and final band with the deciding criterion or cap in a short phrase>
 
 ## Outcomes and comparison
 - <device · role · first benefit · what was promised, demonstrated, delivered, understood and used · verified handoff or informed exit · gaps>

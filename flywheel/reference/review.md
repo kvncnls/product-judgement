@@ -170,10 +170,10 @@ Every evaluated play uses the same integer anchors:
 | **0** | **Broken or harmful** | The dimension fails outright, blocks its core outcome, actively inverts the intended behavior, or creates material harm. |
 | **1** | **Major failure** | The outcome may remain technically possible, but the dimension is seriously compromised, unreliable, or largely absent. Substantial correction is required. |
 | **2** | **Partial or inconsistent** | The basic function exists, with a material weakness, missing decision, or inconsistency that prevents dependable quality. |
-| **3** | **Strong** | Deliberate, dependable, context-appropriate professional work with only minor gaps. This is the normal target for good execution. |
+| **3** | **Strong** | Dependable, context-appropriate work with only minor gaps. This is the minimum for every criterion. |
 | **4** | **Exemplary—above and beyond** | Fully realized and unusually effective for the relevant context, including realistic states and constraints. This is intentionally uncommon, not the normal target. |
 
-Meeting the ordinary requirements of the task supports `3`, not automatically `4`. A `4` rationale must identify a specific unusually effective quality visible in the evidence, beyond listing correct ingredients or repeating the rubric. It need not be novel or backed by analytics, but “no defect was shown” is not enough.
+Scores of 0–2 mean poor design for that criterion. For each proposed 4, identify what this criterion does unusually well compared with ordinary strong execution under the same constraints. A single exceptional detail needs separate evidence to justify a 4 in another dimension. Repeated success can strengthen confidence while quality stays at 3.
 <!-- END SHARED: anchors -->
 
 <!-- BEGIN SHARED: evidence -->
@@ -191,16 +191,20 @@ A working signup requirement before a public preview can cost people their first
 
 A score without an explanation is invalid. Fill every scorecard row with the same chain: **evidence → consequence → rubric anchor → next-point change**. State what was observed, inferred, tested, walked, or measured; what it costs the relationship; why that evidence earns the integer under the local rubric and stops there; and the smallest concrete change that would raise it one point. A `2` must say what works and name the material weakness; a `3` names a supported remaining gap or says `None justified by the evidence` rather than inventing a change to earn `4`; a `4` must explain why the play is exemplary and say `None—already exemplary` in the next-point field. If the evidence does not expose a state or lifecycle stage, say `not shown` in Coverage/Basis and name the validating metric or behavior—do not award credit or invent failure.
 
-For a **full diagnosis with all four plays supported**, keep the native total: `total = Trust + Activation + Value Realization + Relationship`. Calculate `average = total / 4`, display it rounded to one decimal place, and apply this shared algorithm. If any required play is `N/E—insufficient evidence`, omit the Total row, `/16` total, average, common band, and weakest-play ceiling. For a **targeted stage review**, report the selected play `/4`, mark the others `N/E—outside targeted scope`, and omit the Total row; do not calculate an average, common band, or weakest-play ceiling from one play.
+In a full diagnosis, Trust, Activation, Value Realization and Relationship add up to a maximum of 16. A targeted review scores only the selected play /4. Mark the other three rows `N/E—outside targeted scope` and omit the Total row.
 
-| Band | Average rule | Native total |
-|---|---:|---:|
-| **Broken** | `average <= 1.5` | `0–6 / 16` |
-| **Significant rework** | `1.5 < average < 2.5` | `7–9 / 16` |
-| **Solid** | `2.5 <= average < 3.5` | `10–13 / 16` |
-| **Excellent** | `average >= 3.5` | `14–16 / 16` |
+<!-- BEGIN SHARED: bands -->
+For a complete scorecard, add the component scores and divide by the number of criteria. Use the exact average to select the **first matching** band. Round only the displayed average to one decimal place.
 
-When all four plays are scored, cap the band by the weakest play: a minimum of `0` allows only **Broken**, `1` allows at most **Significant rework**, `2` allows at most **Solid**, and `3–4` adds no ceiling. Use the lower-quality result of the average band and this ceiling. The total must equal the exact sum of the four scores.
+| Band | Rule |
+|---|---|
+| **Broken** | Any score is 0 or the average is at most 1.5. |
+| **Significant rework** | Any score is 1 or 2. |
+| **Solid** | Every score is at least 3 and the average is below 3.5. |
+| **Excellent** | Every score is at least 3 and the average is at least 3.5. |
+
+Report only the final band. Never grade the average separately. Both `4 + 3 + 2` and `4 + 3 + 3 + 2` average 3/4 yet require **Significant rework** because one criterion scores 2/4. Apply any stricter local ceiling. For an incomplete scorecard or a single-play review, explain each supported score against the same 3/4 minimum and omit the total, average and band.
+<!-- END SHARED: bands -->
 
 - If more than one independent failure sits in a play, score the *worst* one, then list the others as separate issues.
 
@@ -226,6 +230,8 @@ Assign severity from consequence, reach, and recoverability. A methodology rule 
 **Ordering.** Use the same priority for Issues and Fix this first. Compare severity first, then consequence, reach, recoverability and confidence. Honor dependencies and prefer smaller reversible changes when benefits are comparable. Stage order breaks remaining ties.
 
 ## Output format
+
+Include the scoring line once before the first numeric score. Omit it if all criteria are unevaluated. Explain the result briefly in the scorecard itself.
 
 Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
@@ -257,13 +263,16 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 - Evidence and gaps · competing explanation · negative consequence to monitor · reversal condition
 
 ## Scorecard
+
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Play | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
-| Trust | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Activation | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Value Realization | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Relationship | <_/4 or N/E> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| **Total** | **<_/16 · _._/4>** | — | **<band and exact sum>** | <weakest-play ceiling> |
+| Trust | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| Activation | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| Value Realization | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| Relationship | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| **Total** | **<_/16 · _._/4>** | — | **<final band and exact sum>** | <deciding criterion or ceiling in one short phrase> |
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 

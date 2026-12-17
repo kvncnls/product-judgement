@@ -37,6 +37,8 @@ Share the audience, user goal, journey, promise, actual behavior and constraints
 
 Search scores **Placement**, **Proportion** and **Character** at **0–4 each**, for **/12** when all three can be evaluated. Readiness, the eight considerations, tier selection and creative directions are unscored. A new idea can be worth trying even when the current experience earns full marks. Missing novelty costs no points.
 
+**3/4 is the minimum for each criterion.** A lower score means poor design in that area. A 4/4 is exemplary. A high total cannot offset a score below 3/4.
+
 Evaluate desktop and mobile separately. Keep evidence strength distinct from quality and severity. An unsupported discipline gets `N/E—insufficient evidence` and a next check. Omit totals, averages, bands and ceilings on incomplete scorecards. A familiar interaction can earn 4/4 when the evidence shows unusually effective judgment. See [scoring rules](./reference/review.md#scoring-rules).
 
 ### How Soul works with other skills

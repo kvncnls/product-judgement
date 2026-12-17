@@ -27,6 +27,8 @@ These examples calibrate the native review and build shapes. The review demonstr
 **Effort:** Task choice avoids forced sequencing. Input switching, waits, recovery and assistive technology completion remain untested.
 
 ## Scorecard
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Orientation | 3/4 | Moderate | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | Walk final review and submit plus error and permission states; change only what that evidence warrants. |
@@ -109,11 +111,13 @@ A fictional before-and-after review follows a returning member through the same 
 
 **Verdict.** Never Lost passes for both paths. Keep saved values and repair the new mobile detour. Release coverage is provisional pending the supported screen reader path.
 
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Dimension | Desktop before → after | Mobile before → after | Evidence and next check |
 | --- | --- | --- | --- |
 | Orientation | 3 → 3 | 3 → 3 | Strong. Steps, retreat and completion remain clear in both runs. Preserve them. |
 | Path Economy | 2 → 3 | 3 → 2 | Strong. Saved details remove avoidable typing on desktop. A mobile layout change now requires dismissing the keyboard before Continue is visible. Retest with the keyboard open. |
 | Continuity | 3 → 3 | 3 → 3 | Strong. Entries survive Back, validation and a safe retry. Keep the same protections. |
-| Total | 8 → 9 / 12, Solid | 9 → 8 / 12, Solid | No further cap. The common band masks opposing changes. |
+| Total | 8 → 9 / 12 · Significant rework → Solid | 9 → 8 / 12 · Solid → Significant rework | Path Economy now meets the minimum on desktop and falls below it on mobile. |
 
 **P2 · Mobile only · Strong.** Member details · application → review · keyboard open · repeat submission. Continue is obscured on the phone. The matched desktop path remains reachable. Keep the action accessible during editing and verify that no field is covered. Measured conversion impact remains unknown.

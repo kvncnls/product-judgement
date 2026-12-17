@@ -23,7 +23,7 @@ Product Judgement helps you decide what to build, review an existing experience 
 
 A holistic audit considers **Focal → Compass → Flywheel → Soul** in that order. Shape assesses the areas that apply, reports the findings separately for each device and ranks fixes by their consequences. **Signal and Shape are unscored.** Focal, Compass and Soul each score up to **12**. Flywheel scores up to **16**, or **4** for one targeted play. There’s no combined product score.
 
-**Aim for 3/4 (Strong) on every criterion.** On the 0–4 scale, a review earns **Solid** or better with an average of at least 2.5 and no score below 2. Fix critical (P0) and major (P1) issues before release, regardless of the total.
+**Every criterion must score at least 3/4 (Strong).** A lower score means poor design in that area. A 4/4 is exemplary. Fix critical (P0) and major (P1) issues before release regardless of the total.
 
 <details>
 <summary>See the criteria and compare two scores of 9/12</summary>
@@ -33,7 +33,7 @@ A holistic audit considers **Focal → Compass → Flywheel → Soul** in that o
 - **Flywheel** scores trust, activation, value realization and relationship. Can people get started, recognize the benefit and return or finish when it makes sense?
 - **Soul** scores placement, proportion and character. Do distinctive details appear at the right moments and feel appropriate even after repeated use?
 
-Two screens can both earn **9/12** from Focal. With **3 + 3 + 3**, every criterion is Strong and the overall rating is **Solid**. With **4 + 4 + 1**, the weak criterion limits the rating to **Significant rework**.
+Two screens can both earn **9/12** from Focal. With **3 + 3 + 3**, every criterion meets the minimum and the result is **Solid**. With **4 + 3 + 2**, one criterion falls short and the result is **Significant rework**.
 
 Each score needs supporting evidence. If a required criterion can't be evaluated, the review marks it **N/E** and omits the total. See the [full scoring rules](#shared-audit-contract).
 
@@ -160,7 +160,7 @@ These are hypothetical checks of the same form before and after one revision. Or
 | Desktop, keyboard, 1440 × 900 | 2 → 3 | Saved values remove repeated entry. | Strong | Resolved | 8 → 9 / 12 |
 | Mobile, touch, 390 × 844 | 3 → 2 | The keyboard covers Continue until manually dismissed. | Strong | P2 | 9 → 8 / 12 |
 
-Keep the desktop gain and repair the mobile regression. The next mobile check is completion with the keyboard open. A gap between devices alone cannot establish change over time. Compare matching tasks, cohorts, versions of the rubric and evidence conditions within each device. Measure actual conversion separately.
+Desktop now meets the minimum. Mobile drops to **Significant rework** because Path Economy is 2/4. Keep the desktop gain and retest Continue with the mobile keyboard open. Compare revisions within each device under equivalent conditions.
 
 Build outputs are proposals, so their gates remain unscored. Mark a gate pass, fail, or N/A with a reason; identify the states that apply to the proposed interaction. Audit-style outputs evaluate something that already exists, so every evaluated local dimension receives an integer score from `0–4`:
 
@@ -169,23 +169,25 @@ Build outputs are proposals, so their gates remain unscored. Mark a gate pass, f
 | **0** | **Broken or harmful** | The dimension fails outright, blocks its core outcome, actively inverts the intended behavior, or creates material harm. |
 | **1** | **Major failure** | The outcome may remain technically possible, but the dimension is seriously compromised, unreliable, or largely absent. Substantial correction is required. |
 | **2** | **Partial or inconsistent** | The basic function exists, with a material weakness, missing decision, or inconsistency that prevents dependable quality. |
-| **3** | **Strong** | Deliberate, dependable, context-appropriate professional work with only minor gaps. This is the normal target for good execution. |
+| **3** | **Strong** | Dependable, context-appropriate work with only minor gaps. This is the minimum for every criterion. |
 | **4** | **Exemplary—above and beyond** | Fully realized and unusually effective for the relevant context, including realistic states and constraints. This is intentionally uncommon, not the normal target. |
 
-These are ordinal quality levels, not percentages or school grades. A `3/4` is the intended bar for strong product work; it does **not** mean 75%. Scoring every dimension Strong produces `9/12` for Focal, Compass, or Soul, or `12/16` for a full Flywheel diagnosis. Those totals alone do not establish that profile: `4 + 4 + 1` also produces `9/12`, while exposing a major failure. Read the component scores and apply the weakest-dimension ceiling below. A `4/4` recognizes a specific, unusually effective quality supported by the evidence; meeting ordinary requirements does not automatically earn it.
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
 
-Do not optimize every audit toward a perfect total. Eliminate `0`s and `1`s, improve consequential `2`s, establish `3` as the dependable baseline, then pursue selected `4`s only where deeper investment supports the product's goals or creates meaningful differentiation. Scores describe the quality profile; they do not decide release readiness by themselves. A P0 or explicit blocker still requires action regardless of the total.
+A review briefly explains what earned each rating, the effect on the user and what would bring a weak criterion to 3. For example, **Path Economy 2/4** falls short because the keyboard hides Continue. Keep it visible while typing.
 
-When all required dimensions are evaluable, the scorecard keeps each foundational Skill's native total—`/12` for Focal, Compass, and Soul, and `/16` for a complete Flywheel diagnosis—and displays `total ÷ required dimensions` as a normalized `/4` average rounded to one decimal place. A targeted Flywheel stage review reports one `/4` score and marks the other plays `N/E—outside targeted scope`; a full diagnosis marks a play whose rubric is unsupported `N/E—insufficient evidence`. Neither case invents a `/16` total. Shape preserves native totals and does not average them into a misleading collection-wide score.
+Add the scores for each complete assessment. The total is `/12` for Focal, Compass, and Soul and `/16` for Flywheel. All 3s give **9/12** or **12/16** respectively. A targeted Flywheel review reports just the selected play **/4**, with no total, average or band. Shape preserves the separate results.
 
-| Common band | Average | `/12` total | `/16` total |
-|---|---:|---:|---:|
-| **Broken** | `≤ 1.5` | `0–4` | `0–6` |
-| **Significant rework** | `> 1.5` and `< 2.5` | `5–7` | `7–9` |
-| **Solid** | `≥ 2.5` and `< 3.5` | `8–10` | `10–13` |
-| **Excellent** | `≥ 3.5` | `11–12` | `14–16` |
+Divide a complete total by the number of criteria. Apply the first matching rule before rounding the displayed average to one decimal place.
 
-For complete scorecards, the weakest dimension then caps the overall quality band: a lowest score of `0` caps it at **Broken**, `1` at **Significant rework**, `2` at **Solid**, and `3–4` adds no ceiling. A consequential comprehension failure also caps Focal at Solid. For example, a total of 8/12 from (4, 4, 0) is Broken, (4, 3, 1) requires Significant rework and (3, 3, 2) is Solid. Calculate bands before rounding the displayed average.
+| Band | Rule |
+|---|---|
+| **Broken** | Any score is 0 or the average is at most 1.5. |
+| **Significant rework** | Any score is 1 or 2. |
+| **Solid** | Every score is at least 3 and the average is below 3.5. |
+| **Excellent** | Every score is at least 3 and the average is at least 3.5. |
+
+A consequential comprehension failure also caps Focal at **Solid**. A higher score elsewhere cannot cancel a weak criterion. Release readiness depends separately on severity and coverage.
 
 `N/E` means **not evaluated**, not zero. Use `Outside scope` for an unrelated area and `N/E—insufficient evidence` for an applicable judgment the evidence cannot support. A missing variant does not automatically invalidate a dimension. Targeted Flywheel reviews may mark other plays `N/E—outside targeted scope`. For an applicable review, a scale whose Skill is not installed alongside Shape uses `N/E—Skill not installed`. When a required dimension is unevaluable, report supported findings and the evidence check. Omit the native total, average, common band and weakest-dimension ceiling for that assessment. Keep unknown behavior in validation.
 
@@ -207,7 +209,7 @@ Six concepts remain separate in every audit.
 - **Evidence strength** describes how directly the source supports the specific claim. Weak or missing support for an essential criterion calls for a check before assigning points.
 
 - **Dimension score**—quality within one Skill-specific discipline, play, or gate.
-- **Overall quality band**—the lower of the average-derived band and weakest-dimension ceiling.
+- **Overall quality band** reflects the weakest criterion, the exact average and any applicable comprehension cap.
 - **Issue severity**—P0 Critical, P1 Major, P2 Moderate, or P3 Minor, assigned from consequence, reach, and recoverability.
 - **Blocker**—an explicit release-critical condition; every P0 is a blocker, but a blocker does not automatically rewrite a score to `0`, and a score of `0` does not automatically imply P0.
 - **Local verdict**—the Skill's own north-star conclusion, evaluated independently from the common band.

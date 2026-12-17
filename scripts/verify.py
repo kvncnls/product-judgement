@@ -446,28 +446,26 @@ else:
     errors.append("shared contracts: scripts/sync_contracts.py: missing")
 
 
-# The /12 band table is shared by the three three-dimension Skills; Flywheel's
-# /16 rows are correct local arithmetic for four plays, not drift.
-BAND_ROWS_12 = [
-    "| **Broken** | `average <= 1.5` | `0–4 / 12` |",
-    "| **Significant rework** | `1.5 < average < 2.5` | `5–7 / 12` |",
-    "| **Solid** | `2.5 <= average < 3.5` | `8–10 / 12` |",
-    "| **Excellent** | `average >= 3.5` | `11–12 / 12` |",
-]
-BAND_ROWS_16 = [
-    "| **Broken** | `average <= 1.5` | `0–6 / 16` |",
-    "| **Significant rework** | `1.5 < average < 2.5` | `7–9 / 16` |",
-    "| **Solid** | `2.5 <= average < 3.5` | `10–13 / 16` |",
-    "| **Excellent** | `average >= 3.5` | `14–16 / 16` |",
-]
-for skill in ["focal", "compass", "soul"]:
+# The same first-match rule governs all complete scorecards. The offline
+# calibration suite checks every combination of three and four scores.
+for rule in (
+    "| **Broken** | Any score is 0 or the average is at most 1.5. |",
+    "| **Significant rework** | Any score is 1 or 2. |",
+    "| **Solid** | Every score is at least 3 and the average is below 3.5. |",
+    "| **Excellent** | Every score is at least 3 and the average is at least 3.5. |",
+):
+    require_text("contracts/bands.md", rule, "required score band " + rule)
+
+# Check the actual output templates as well as the instructions. A reviewer
+# invoked directly and Shape's combined response both need a visible key.
+score_key = "**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary."
+require_text("contracts/score-key.md", score_key, "score key")
+require_text("shape/reference/audit.md", score_key, "holistic score key")
+for skill in REVIEWERS:
     rel = f"{skill}/reference/review.md"
-    for row in BAND_ROWS_12:
-        if row not in read(rel):
-            errors.append(f"{rel}: missing shared /12 band row {quoted(row)}")
-for row in BAND_ROWS_16:
-    if row not in read("flywheel/reference/review.md"):
-        errors.append(f"flywheel/reference/review.md: missing /16 band row {quoted(row)}")
+    require_text(rel, score_key, "standalone score key")
+    require_text(rel, "/16" if skill == "flywheel" else "/12", "native score denominator")
+    require_text(f"{skill}/reference/examples.md", score_key, "worked score key")
 
 
 # The orchestration override is what stops a local Skill printing its own locked

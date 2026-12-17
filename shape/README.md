@@ -47,6 +47,8 @@ A formal audit leads with a short overview of the opportunity when relevant, UX 
 - **Priority changes**—up to four supported changes ranked by severity, consequence and dependency. A review can recommend keeping the current design.
 - **Handoffs and validation**—who owns the remaining work, how to check the outcome against a baseline and what would reverse the recommendation.
 
+**3/4 is the minimum for each criterion.** A lower score means poor design in that area. A 4/4 is exemplary. Shape explains the scale once and keeps each reviewer’s scores separate.
+
 Every component score explains **evidence → consequence → rubric anchor → smallest next-point change**. A strong `3/4` may say `None justified by the evidence`. Shape keeps evidence strength, quality and severity separate. It never combines native totals into a product score.
 
 An unsupported dimension receives `N/E—insufficient evidence`. A missing variant need not invalidate an otherwise supported dimension. An incomplete scorecard receives no total, average, common band or weakest-dimension ceiling. Unknown behavior becomes a validation check. Soul Readiness remains unscored.

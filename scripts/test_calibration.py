@@ -21,19 +21,29 @@ class ScoreTests(unittest.TestCase):
     def test_all_score_combinations_match_published_intervals(self):
         for skill, dimensions in scoring.DIMENSIONS.items():
             n = len(dimensions)
-            thresholds = [5, 8, 11] if n == 3 else [7, 10, 14]
+            thresholds = [5, 9, 11] if n == 3 else [7, 12, 14]
             for row in product(range(5), repeat=n):
                 raw = sum(sum(row) >= threshold for threshold in thresholds)
-                expected = scoring.BANDS[min(raw, min(row))]
+                ceiling = (0, 1, 1, 3, 3)[min(row)]
+                expected = scoring.BANDS[min(raw, ceiling)]
                 self.assertEqual(scoring.band_for(skill, list(row)), expected, (skill, row))
             for index in range(n):
                 row = [4] * n
                 row[index] = None
                 self.assertIsNone(scoring.band_for(skill, row))
 
-    def test_equal_totals_can_mean_three_different_things(self):
-        for scores, band in [([4, 4, 0], "Broken"), ([4, 3, 1], "Significant rework"), ([3, 3, 2], "Solid")]:
+    def test_high_scores_cannot_offset_poor_design(self):
+        for scores, band in [
+            ([4, 4, 0], "Broken"),
+            ([3, 3, 2], "Significant rework"),
+            ([4, 4, 1], "Significant rework"),
+            ([4, 3, 2], "Significant rework"),
+            ([3, 3, 3], "Solid"),
+        ]:
             self.assertEqual(scoring.band_for("compass", scores), band)
+        self.assertEqual(scoring.band_for("flywheel", [4, 4, 4, 2]), "Significant rework")
+        self.assertEqual(scoring.band_for("flywheel", [4, 4, 3, 3]), "Excellent")
+        self.assertIsNone(scoring.band_for("flywheel", [None, 2, None, None]))
 
     def test_comprehension_caps_only_an_otherwise_excellent_focal_band(self):
         for scores, band in [([4, 4, 3], "Solid"), ([4, 4, 0], "Broken"), ([4, None, 4], None)]:
@@ -59,12 +69,14 @@ class ScoreTests(unittest.TestCase):
 
     def test_cross_device_regression_cannot_cancel_a_gain(self):
         devices = self.run["cases"]["application"]["devices"]
-        devices["desktop"]["scores"][1] = 3
-        devices["mobile"]["scores"][1] = 2
+        devices["desktop"].update(scores=[3, 3, 3], band="Solid")
+        devices["mobile"].update(scores=[3, 2, 3], band="Significant rework")
         differences = scoring.compare(self.data, self.run)
-        self.assertEqual(len(differences), 2)
+        self.assertEqual(len(differences), 4)
         self.assertIn("application/desktop Path Economy", differences[0])
-        self.assertIn("application/mobile Path Economy", differences[1])
+        self.assertIn("application/desktop band", differences[1])
+        self.assertIn("application/mobile Path Economy", differences[2])
+        self.assertIn("application/mobile band", differences[3])
 
     def test_evidence_and_severity_are_independent(self):
         self.run["cases"]["inaccessible-submit"]["devices"]["desktop"].update(
