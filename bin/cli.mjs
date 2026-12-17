@@ -21,7 +21,7 @@ const SKILLS = [
   { value: 'focal', label: 'focal', hint: 'One screen, one clear intent' },
   { value: 'compass', label: 'compass', hint: 'Never lost across a journey' },
   { value: 'flywheel', label: 'flywheel', hint: 'Earn the next valuable step' },
-  { value: 'soul', label: 'soul', hint: 'Never boring' },
+  { value: 'soul', label: 'soul', hint: 'Make the right moments unforgettable.' },
   { value: 'shape', label: 'shape', hint: 'Design and improve the whole product experience' },
 ]
 

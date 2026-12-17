@@ -1,4 +1,4 @@
 interface:
   display_name: "Flywheel"
-  short_description: "Find where a product loses value"
-  default_prompt: "Diagnose this product with Flywheel: establish cadence and success outcome, then find the first supported leak or report no leak observed."
+  short_description: "Check first impressions, useful outcomes and reasons to return"
+  default_prompt: "Use $flywheel to check what people can do or learn here, whether they get the promised benefit and what would earn another visit or a confident exit."

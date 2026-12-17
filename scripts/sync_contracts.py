@@ -15,7 +15,7 @@ else:
 
 
 ROOT = Path(__file__).resolve().parent.parent
-AUDIT = ["confidence", "devices", "evidence"]
+AUDIT = ["confidence", "devices", "reconciliation", "evidence"]
 
 
 def main(argv: list[str]) -> int:
@@ -32,11 +32,34 @@ def main(argv: list[str]) -> int:
     ]
     targets.append(("shape/reference/audit.md", AUDIT))
     targets.append(("signal/SKILL.md", ["confidence"]))
-    targets.extend((f"{skill}/SKILL.md", ["consult"]) for skill in SKILLS)
+    targets.extend((f"{skill}/SKILL.md", ["consult", "context"]) for skill in SKILLS)
+
+    canonical: dict[str, str] = {}
+    for name in sorted({fragment for _, fragments in targets for fragment in fragments}):
+        path = ROOT / "contracts" / f"{name}.md"
+        try:
+            canonical[name] = path.read_bytes().decode("utf-8").strip()
+            if not canonical[name]:
+                errors.append(f"contracts/{name}.md: must not be empty")
+        except FileNotFoundError:
+            errors.append(f"contracts/{name}.md: missing")
+        except UnicodeDecodeError as error:
+            errors.append(f"contracts/{name}.md: invalid UTF-8 ({error})")
+
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        return 1
 
     for relative_path, fragments in targets:
         path = ROOT / relative_path
-        content = path.read_bytes().decode("utf-8")
+        try:
+            content = path.read_bytes().decode("utf-8")
+        except FileNotFoundError:
+            errors.append(f"{relative_path}: missing")
+            continue
+        except UnicodeDecodeError as error:
+            errors.append(f"{relative_path}: invalid UTF-8 ({error})")
+            continue
         original = content
         for name in fragments:
             start = f"<!-- BEGIN SHARED: {name} -->"
@@ -46,12 +69,18 @@ def main(argv: list[str]) -> int:
             if len(matches) != 1:
                 errors.append(f"{relative_path}: expected exactly one {name} fragment, found {len(matches)}")
                 continue
-            canonical = (ROOT / "contracts" / f"{name}.md").read_bytes().decode("utf-8").strip()
             content = pattern.sub(
-                lambda _match: f"{start}\n{canonical}\n{finish}",
+                lambda _match: f"{start}\n{canonical[name]}\n{finish}",
                 content,
                 count=1,
             )
+
+        for earlier, later in (("consult", "context"), ("devices", "reconciliation")):
+            if later in fragments:
+                first = content.find(f"<!-- END SHARED: {earlier} -->")
+                second = content.find(f"<!-- BEGIN SHARED: {later} -->")
+                if 0 <= second < first:
+                    errors.append(f"{relative_path}: {later} fragment must follow {earlier}")
         if content != original:
             changes[relative_path] = content
 
@@ -67,7 +96,10 @@ def main(argv: list[str]) -> int:
                 file=sys.stderr,
             )
             return 1
-        print("Shared consultation, evidence, device, confidence, score and severity contracts are current.")
+        print(
+            "Shared consultation, context, evidence, device, reconciliation, confidence, "
+            "score and severity contracts are current."
+        )
         return 0
 
     for relative_path, content in changes.items():

@@ -28,6 +28,18 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 - A confirmed **P0** on any supported device or input blocks a positive release recommendation everywhere. **P1** still requires repair before release. If critical coverage is missing, report readiness as provisional unless already blocked. Never let a stronger result elsewhere override a blocker.
 <!-- END SHARED: devices -->
 
+<!-- BEGIN SHARED: reconciliation -->
+### Scope and ownership
+
+For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
+
+Ask what would remain if the underlying cause were fixed. Record one owner and one repair for that cause. A second reviewer may reflect an observed consequence in its own score if the evidence meets its rubric, even when one repair resolves both effects. Preserve each reviewer's rules against double counting within its own disciplines. Add a separate fix only for a problem that survives. Revisit or drop dependent advice when a step changes or disappears. Score the current experience throughout.
+
+Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
+
+Verify each handoff up to the last observed event. Distinguish a local message, service receipt, fulfillment and the recipient's use. Keep unverified effects in validation, without severity or score deductions.
+<!-- END SHARED: reconciliation -->
+
 ## Input modes
 
 - **Screenshot / image**—read it, critique what you see. The common mode for design review.
@@ -37,7 +49,9 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 
 ## Step 0—Notice, frame, and name the intent
 
-Start with the parts of the screen that affect the requested decision. Read labels verbatim and describe only observable presentation. Skip decorative regions unless they interfere with the task.
+Before taking cues from the layout, describe the outcome a person needs in this situation and the observable sign of success. Separate the user's job, the screen's contribution and any stated business goal. Identify what the brief requires, what people actually did and what you inferred. A supplied task sets scope. It cannot establish usage frequency, motivation or comprehension. If sources disagree, preserve the conflict and say what would resolve it.
+
+Derive the necessary information and actions, including consequential exceptions, from that goal. Then inspect what the interface offers. Read labels verbatim and describe only observable presentation. Skip decorative regions unless they interfere with the task.
 
 Then frame, in one or two sentences each:
 - **What is this?** App type, screen purpose, target user.
@@ -68,25 +82,37 @@ Read the gates through the register you classified in Step 0. The disciplines st
 - **Task-overloaded**: score by task rules and flag the overload as the leading Gate 1 issue.
 - **Audience:** weigh expertise. The working-memory budget is ~4 *chunks*, and experts read dense displays as a few learned groups. Don't score a pro tool's dense panel as overload if its users chunk it; do score a novice or first-run screen strictly. Density is a function of who's reading it.
 
-**Section intent.** Use the screen's audience and job to interpret each meaningful section in scope. Identify the local goal, facts and actions needed, and how they support the page. An activity log can support exploration inside an approval task. Judge its density locally by the facts needed together, never by row count. Group equivalent rows and separate exceptions. Keep one screen scorecard per device. Label inferred intent. If another plausible intent would change a judgment, name the fastest check and withhold only the unsupported judgment. Continue with the rest.
+**Section intent.** Connect each meaningful section's local job, facts and actions to the screen's purpose. An activity log can support exploration inside an approval task. Judge its density by the facts needed together. Label inferred intent. If a plausible alternative changes the judgment, state what would change, give the quickest check and withhold only the unsupported judgment.
+
+**Changes in role or state.** When the job, authority or affected scope changes, reassess what leads, which actions are available and how the change is conveyed. For instance, after a partial import, the goal may shift to retrying only the failed rows. Compare before and after where evidenced. Describe differences alongside the original finding, keeping one screen scorecard per device.
 
 ## Decision clarity across the three gates
 
-Run an **unscored comprehension check** per device. Can a first-time user explain what this is, identify what to do and predict what will happen? Record Pass, Fail or N/E for each question with evidence. Compare a prediction with the actual commitment and result where possible. Separate observed comprehension from your interpretation. An untested prediction stays unknown.
+Run an **unscored comprehension check** per device. Can a first-time user explain what this is, identify what to do and predict what will happen? Record Pass, Fail or N/E independently for each question with evidence. If only the person's prediction was tested, leave purpose and action N/E. With only design or implementation evidence, mark all three N/E. A contradiction between a label and its effect still supports a design finding.
 
 Check density, keyboard focus and reading order on desktop. Check stacking, truncation, reach and disclosure on mobile. If a consequential mismatch is evidenced, the band cannot exceed **Solid** even with strong presentation scores. Keep the raw dimensions and any stricter ceiling. Unknown comprehension goes in coverage and carries no automatic penalty.
 
-Trace one decision from its visible and accessible label through the commitment to the actual result. For example, “Get report” could suggest immediate delivery where “Request report” describes a handoff. A static frame can expose the wording but cannot prove the eventual outcome or what users believe. Ask a first-time user to predict the result, let them act, then compare the prediction with the receipt. Use a realistic stress case such as a long translated label, empty price or keyboard-only traversal. Record the issue under its root cause in the three existing gates. Missing evidence goes in Coverage.
+Trace a consequential decision in depth. When testing with a person, give them a realistic goal without naming the control. Observe what they try first, ask what they expect to change and for whom, then compare the prediction with the actual result and receipt in a safe test. Otherwise propose the check. For example, “Get report” could suggest immediate delivery where “Request report” describes a handoff. Distinguish one person's expectation from a pattern across users. Try a long translated label, missing value or keyboard-only path when relevant.
 
 ## Compare affordances with signifiers
 
-Follow each relevant action from cue to result, including secondary actions. Check what looks interactive, how to operate it, the expected effect, enabled, disabled or selected state, and feedback after acting. Before grouping repeated controls, compare their labels, styling, icons and state cues side by side. Call out exceptions by location. Check for static elements that look actionable. For drag, resize or scroll, check discoverability and operation with each relevant input. A hover cue alone says nothing about keyboard or touch access.
+**Start from the need.** For each required outcome, find a usable route for this role, state and input. Consider alternatives and automatic behavior. A missing button alone proves little. Report a missing capability only when the requirement and absence of a suitable route are both verified in scope. Distinguish a supported action with no perceptible cue, a route that fails on one input, and an intentional restriction. For a restriction, check whether the person understands the limit and can take any appropriate next step.
+
+**Work back from the interface.** Which goal does each relevant control serve? Include secondary actions and static elements that look actionable. Compare repeated controls' labels, styling, icons and state cues before grouping them. Locate exceptions. Keep three kinds of evidence distinct.
+
+- **Signifier.** What suggests an action, its availability and its target? Compare the visible label with the accessible name and state.
+- **Perceived affordance.** What did a person say or try? Label a likely interpretation as a hypothesis when untested. A failed attempt alone cannot establish why it failed.
+- **Actual affordance.** What could that person activate and complete? Compare the apparent hit area with the active area. Verify which item, account, selection or set changed, including offscreen items. Compare the resulting state and feedback with the intended outcome. A success message alone cannot verify persistence.
+
+**Check interaction where relevant.** For each supported input, test discovery and operation, including alternative ways to drag, resize or reach scrollable content. With pointer or touch, check adjacent targets, accidental activation, cancellation and recovery. Check keyboard order, visible focus, opening and dismissal, and focus after a reveal, error or return. Check states such as selected or disabled without relying on color alone. Inspect accessible role, name, value, state and relationships. Verify status and error announcements with the relevant assistive technology before claiming they work. A hover cue or accessible name alone cannot establish operability.
 
 Separate **visible** cues from **verified** behavior. A screenshot can show inconsistent styling or a missing visible cue. It cannot prove activation, focus, scrolling, persistence, success, failure or what people understood. Mark unknown behavior `unverified` or `not shown`, name the quickest check in the affected state and input, and keep it out of defect counts and scores. Report actual gaps in coverage even if the visible cues look clear.
 
-Attribute each supported issue to one score row by cause. Use **Information Architecture** for misleading meaning or grouping, **Progressive Disclosure** for a hidden option or missing decision context, and **Visual Hierarchy** for misleading emphasis or control styling. Use the existing anchors. No section scores, affordance points or checklist deductions.
+**Score only a supported rubric cause.** Use **Information Architecture** for misleading meaning, scope or grouping, **Progressive Disclosure** for a hidden option or missing decision context, and **Visual Hierarchy** for misleading emphasis or control styling. Apply at most one row per cause. No section scores, affordance points or checklist deductions.
 
-**Check for double counting.** A mislabeled action belongs under IA. Before lowering another score, cite a separate observation that would still be a problem after fixing the label. For instance, a misleading delivery promise does not establish that timing information is hidden. If the account is silent on timing, verify that in Coverage. The same finding can still inform comprehension, severity and the existing band cap.
+A verified failure can fall outside all three rubrics. For example, a clearly labeled, correctly ranked button may ignore keyboard activation. Record the issue and severity, identify any blocked path and apply the existing release rules. When no rubric anchor fits, omit the discipline tag on that issue and leave the three scores unchanged. A verified inability to complete the core job on a supported input is a P0 even with a strong scorecard.
+
+**Check for double counting.** Before lowering a second Focal score, identify a separate problem that survives the first fix. Give an issue at most one discipline tag. If a button promises to archive the selected rows and the handler archives every row, correcting the handler may resolve the entire mismatch. Treat that as an interaction failure. A label that misstates the intended scope belongs under IA. Lower Disclosure only with independent evidence of hidden context that remains material after the fix. A serious consequence can change severity, comprehension or release readiness without supplying another rubric cause.
 
 ## The three gates
 
@@ -96,7 +122,7 @@ Run each gate in turn, in the order the disciplines apply. Each produces a 0–4
 
 *What belongs on this screen, and how is it organized?*
 
-- Apply the **one-sentence test** to the actual content: write *"This screen exists so the user can ___."* If "and" joins independently completable outcomes, IA has put competing intents on one screen. A phrase such as *review and approve this invoice* can remain one coherent intent when the first action is necessary to the second.
+- Apply the **one-sentence test** to the actual content. Write *"This screen exists so the user can ___."* Look for independently completable outcomes competing on a task screen. Approving a valid invoice and returning a disputed one can serve the same decision.
 - Identify the **action model** and test it against the register. On a task screen, multiple primary-weight actions usually signal competing intents unless they form an inherent binary or dual-mode set. On a hub, ranked routes are expected; in exploration, the content field leads.
 - Check **grouping and labeling**: are related things together? Are labels in the user's words or in system jargon?
 - Check whether the screen **infers recognizable input before asking for classification**. Does it show the interpretation, allow correction, and retain a fallback when ambiguity remains?
@@ -211,21 +237,22 @@ Assign severity from consequence, reach, and recoverability. A methodology rule 
 
 ## Output format
 
-Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
+Lead with the highest-impact outcome and release implications across supported paths. Answer **One Screen, One Clear Intent** independently in Verdict. A screen can have a clear purpose and still be blocked. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
 For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
 
 ```
-**Verdict:** <clear intent—yes | no | N/E—insufficient evidence> · <the one biggest problem, one phrase>
+**Verdict:** <Yes | No | N/E—insufficient evidence> for One Screen, One Clear Intent · <biggest problem or strength>
 **Environment:** <device and viewport · input · preferences · source and limitations>
 
-**Screen:** <what it is> · register: <task | hub | exploration | task-overloaded> · audience: <novice | mixed | expert>
+**Screen:** <what it does and how actions are organized> · register: <task | hub | exploration | task-overloaded> · audience: <novice | mixed | expert>
+**Goal:** <role, situation, desired outcome, observable success and basis. Distinguish any conflicting business aim or material alternative and the quickest check.>
 **Sections:** <meaningful groups, local jobs, required facts and actions, and connection to screen intent. Label material inferences and checks. Omit when the screen line suffices.>
 **Flow:** <named journey or `screen-local`; if not evidenced, `not shown`>
 **State:** <exact rendered or system state(s) reviewed>
 **Lifecycle:** <exact user/product moment(s) reviewed>
 **Context:** <the user's state in a few words> · bar: <the best-in-class comparator you judged against>
-**Coverage:** <app states and lifecycle moments actually reviewed> · gaps: <material states not shown or tested, or "none">
+**Coverage:** <roles, inputs, states and lifecycle moments reviewed> · gaps: <material unknowns and checks, or "none">
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <the fastest validating check>
 **Blocker:** <affected device and path, none observed or unverified>
 
@@ -242,9 +269,10 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
 ## Affordances
-- <device · element or family> · <observed cue and verified or unverified behavior> → <specific fix, issue reference or quickest check for this finding>
+- <device · required action, even if no control exists> · <cue and scope, observed or inferred interpretation, verified result or gap for the affected role, state and input> → <fix, issue reference or quickest check>
 
 ## Issues (most severe first)
+- **[P0 · <device scope> · <evidence strength>]** **At:** screen: <region> · flow: <journey> · state: <state> · lifecycle: <moment>. <Verified failure outside the score rubrics and its impact>. **Fix:** <fix>.
 - **[P0 · IA · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
 - **[P1 · Disclosure · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
 
@@ -256,12 +284,12 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Structural** (do first): **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment> · <what changes what the screen *is*—split or merge, regroup, relabel, re-triage>
 - **Executional** (after): **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment> · <what changes how it *looks*—weight, color, type, spacing, motion>
-- **Hand off**: **At:** screen: <exact screen/region or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact moment or `not shown`> · <anything that is not this screen's problem—cross-screen path issues go to Compass; activation, value-recognition, or return leaks go to Flywheel; "None" if all of it is Focal's>
+- **Hand off**: **At:** screen: <exact screen/region or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact moment or `not shown`> · <isolated path issue → Compass; isolated value/return leak → Flywheel; isolated treatment → Soul; one cross-owner decision → Shape; "None" if all of it is Focal's>
 ```
 
 Filling it:
-- **Affordances** belongs only in a full standalone audit. Group equivalent controls and call out exceptions. A short all-clear is enough for verified scope. Name material untested controls, inputs or states and the quickest check. Reference a ranked issue by name or ID for its full locator and fix instead of repeating it. Verification gaps stay out of Issues. Under Shape, send these observations through its existing findings and coverage format.
+- **Affordances** belongs only in a full standalone audit. Report material differences and unmet needs. Group equivalent controls and call out exceptions. A short all-clear is enough for verified scope. Name consequential unknowns and the quickest check. Reference a ranked issue by name or ID for its full locator and fix. Verification gaps stay out of Issues. Under Shape, use its existing findings and coverage format.
 - **Coverage**—name only states and lifecycle moments the evidence actually exposes. Use `gaps` for consequential variants such as loading, error, first-run, re-entry, worst-case data, success, partial failure, permission, or recovery that were not shown or tested. If a dimension has no support for its rubric, mark that row `N/E—insufficient evidence`; a missing variant by itself does not make the dimension N/E.
 - **Issues and suggestions**—repeat the issue line once per issue, and give every issue, Top move, Next item, and handoff a complete **Screen · Flow · State · Lifecycle** locator. Emit one to three Top moves, only when each names a real change; never invent filler to reach three. If no move is warranted, write `None.` Keep each locator specific enough that a designer or engineer can reproduce the state without rereading the diagnosis. `<observation>` may run two or three sentences when specificity requires it. If behavior is unknown, the next step is an evidence check; do not prescribe an implementation for the unknown condition. If nothing ranks above P3, write "None above P3." under the Issues header and keep the header.
-- **Next**—structural before executional, always: polishing a screen with an unresolved organizing intent only organizes the clutter. Resolve structural items with the five-move build workflow in [build.md](build.md). Single-screen work is Focal's; if the real problem is the path between screens, hand off to Compass; if it is a lifecycle leak in activation, value recognition, or return, hand off to Flywheel.
+- **Next**—structural before executional, always: polishing a screen with an unresolved organizing intent only organizes the clutter. Resolve structural items with the five-move build workflow in [build.md](build.md). Single-screen work is Focal's; if the real problem is the path between screens, hand off to Compass; if it is a lifecycle leak in activation, value recognition, or return, hand off to Flywheel. If the decision spans owners, make one Shape handoff rather than several sibling calls.
 - Re-run the audit after fixes to watch the score climb.

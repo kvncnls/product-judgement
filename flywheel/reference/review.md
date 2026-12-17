@@ -28,19 +28,33 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 - A confirmed **P0** on any supported device or input blocks a positive release recommendation everywhere. **P1** still requires repair before release. If critical coverage is missing, report readiness as provisional unless already blocked. Never let a stronger result elsewhere override a blocker.
 <!-- END SHARED: devices -->
 
+<!-- BEGIN SHARED: reconciliation -->
+### Scope and ownership
+
+For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
+
+Ask what would remain if the underlying cause were fixed. Record one owner and one repair for that cause. A second reviewer may reflect an observed consequence in its own score if the evidence meets its rubric, even when one repair resolves both effects. Preserve each reviewer's rules against double counting within its own disciplines. Add a separate fix only for a problem that survives. Revisit or drop dependent advice when a step changes or disappears. Score the current experience throughout.
+
+Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
+
+Verify each handoff up to the last observed event. Distinguish a local message, service receipt, fulfillment and the recipient's use. Keep unverified effects in validation, without severity or score deductions.
+<!-- END SHARED: reconciliation -->
+
 ## Input modes
 
 - **A symptom** ("they sign up and never return")—compare possible explanations using [SKILL.md](../SKILL.md), scan all four plays and examine the best-supported one deeply.
 - **A targeted stage** ("audit the upgrade moment")—run that play deeply. Mark the other rows `N/E—outside targeted scope`, and do not print a native total or common band. `N/E` means not evaluated, not zero.
 - **Funnel data**—a drop-off locates a change in behavior. Establish whether it represents lost value and check at least one alternative cause. Use cohorts with a shared start point, and read distributions rather than averages.
 - **An artifact** (a screenshot, a page, a flow, a product)—diagnose heuristically from the play's own checks. This is the common case and it is legitimate; label it as diagnosed rather than measured. If the artifact and supplied context expose no evidence for a play, use `N/E—insufficient evidence` rather than inventing lifecycle behavior.
+- **A marketing page, guide or lesson**—start with the visitor's question. Check the accuracy, relevance, supporting evidence and limits of the answer. Look for understanding, application or an informed decision, including declining. A single page can cover the entire job. A silent exit alone leaves success unknown.
 - **A finite or infrequent service**—judge completion, handoff, safe exit, and any explicitly intended later use. Do not treat absent return, frequency, conversion, engagement, or sharing as a defect unless the product's intended outcome requires it.
 
 ## Step 0—Frame, then find the leak
 
 Before scoring, establish in one or two sentences each:
 
-- **What is this product, and who is it for?** A growth judgment with no audience is a guess.
+- **What does the first encounter communicate?** For each material entry path in scope, name what this person could do or learn, why it matters, the proof, the starting point and the cost. Compare that message with the actual offer and any unprompted explanation or first choice. If comprehension is untested, say what to ask. Keep reviewer inference distinct from observed understanding.
+- **Whose situation should improve?** Describe the current alternative, the change sought and the difference in effort, cost or risk. Name the evidence of success for the beneficiary separately from any conversion for the business. If a material assumption could change the diagnosis, give the quickest check.
 - **What is first value?** Name the event that changes the user's situation. If the team has not defined it, infer the strictest definition supported by the product evidence and label it as the audit's working definition—stage selection depends on it. Missing internal terminology does not cap a UX score by itself. If the evidence cannot establish a value-changing outcome, state the gap and use N/E for any play that depends on it. Score a weak outcome only when the observed product supports that finding.
 - **What is the intended cadence and success outcome?** Record `finite`, `one-off`, `infrequent`, `recurring`, or `unknown`, then name the outcome that defines success for that cadence. A finite service may succeed by completing and exiting; do not invent a return, conversion, upgrade, share, or engagement target.
 - **What are the stakes?** Low, medium, or high. In finance, health, children's products, employment, housing, education, identity, and safety, protective friction is a foundation and its removal is a defect, not an optimization.
@@ -59,9 +73,19 @@ Before scoring or suggesting a change, build a four-part implementation locator.
 
 Use the narrowest defensible locator. `Report screen → result · report generation flow · success after processing · first value for a new signup` is actionable; `activation` is not. If any locator field is not evidenced, write `not shown` and name the metric or behavior that would confirm it in **Coverage** or **Basis**—do not invent behavior.
 
+## Value and return evidence
+
+Use the five distinctions in [Flywheel](../SKILL.md) to trace one consequential promise to its use. State what is supported, contradicted or unknown and how to verify the weakest link. Group stages that coincide. A demo can establish fit, a successful job can deliver a result, and the recipient can still be unable to apply it. Look for use outside the product when relevant.
+
+For recurring jobs, trace the next occasion and show what makes this product worth choosing again. Look for another useful result, whether from reliable repeated service or accumulated work. State what remains unverified. Separate fresh outcomes from recovery, repeated checks, forced activity and reminders. For finite jobs, trace completion, handoff and exit instead. For unknown cadence, give the check that would establish whether another occasion exists.
+
+Keep this assessment **unscored**. Report design evidence separately from observed outcomes. Missing longitudinal data alone cannot lower a design score or prove retention. When there is no support for a play's essential judgment, use the existing N/E rule. In a targeted review, include only the links relevant to the requested play. Under Shape, pass the findings through its evidence and coverage notes.
+
 ## Conversion assessment
 
-For each device state the user's intended result, the business outcome and the exact event that represents a conversion. Record eligible starters, deduplication, observation window, denominator, baseline, meaningful downstream outcome and unintended consequences to monitor. Count qualified outcomes against the same eligible cohort. Keep consent, safe refusal, access, duplicate submissions and support burden in view.
+For each device distinguish the intended user result and any business outcome. Where conversion applies, record the event, eligible starters, deduplication, observation window, denominator, baseline, meaningful downstream outcome and unintended consequences to monitor. Count qualified outcomes against the same eligible cohort. Keep consent, safe refusal, access, duplicate submissions and support burden in view. Without a conversion objective, use the user outcome and its verification method. A correct answer can be sufficient.
+
+For activation, measure elapsed time from eligible start to first verified benefit alongside the share reaching it. For repeat use, measure time from first to second distinct benefit. Divide unique recipients achieving that second benefit within the chosen window by all eligible first-value recipients with full follow-up. Use a consistent person or team unit. Separate pending windows, deduplicate retries and disclose missing coverage. If renewed need is independently known, also report that subgroup's rate including eligible non-returners. Keep the original cohort visible. Report distributions or the measurement plan when times are unknown. See [Relationship](emotion.md) for a worked example.
 
 Separate access to first value (Activation), recognizing and using it (Value Realization) and control after completion (Relationship). A submitted request can be counted even when delivery or usefulness is unknown. Report measured outcomes apart from UX scores. Never estimate rates from an interface. If measurement is absent, specify the event and follow-up needed. For cross-device journeys define attribution and link starts to completions only when supported. Avoid double counting and keep unlinked completions unknown.
 
@@ -73,7 +97,7 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 
 ### Gate 1—Trust *(the first push)*
 
-- Can a stranger name who this is for and what changes for them, from the first screen alone?
+- Can a newcomer identify a useful action or question this experience can answer from the actual entry state? Check how the promised outcome compares with the available capability and any evidence of comprehension.
 - Can the user identify the next relationship commitment and its consequence? Local CTA competition is evidence only when it disrupts trust at this stage; Focal owns the screen-level hierarchy and action model.
 - Is supporting evidence easy to find where the claim affects a decision, including on narrow screens?
 - Do the entry points that carry real traffic preserve the promise that brought the user?
@@ -91,7 +115,7 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 
 - Is first value identifiable as an outcome rather than setup? If the team has not named it, use the audit's evidence-backed working definition. A demonstrated path that ends at setup without delivering a value-changing outcome supports a score no higher than `2`; missing documentation or an unshown outcome supports an evidence check, not a cap.
 - Walk the effort before first value and name its friction type. Use Compass to establish route mechanics; Flywheel scores whether that effort and uncertainty prevent the relationship from reaching value. Accidental and cognitive friction are waste; protective and productive friction are not.
-- Is any commitment asked before value has been delivered?
+- Does the person reach a useful result relative to their alternative? Check whether a sample, setup milestone or request is being mistaken for delivery. Is an avoidable commitment delaying value?
 - Do empty states create a path to value, and do errors preserve the user's work?
 
 | Score | Criteria |
@@ -102,9 +126,9 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 | 3 | Lean path, purposeful steps, progress preserved, recovery designed |
 | 4 | Exemplary—the fewest honest steps; safe inference and defaults do the work; protection intact and explained |
 
-### Gate 3—Value Realization *(recognizing the result)*
+### Gate 3—Value Realization *(recognizing and using the result)*
 
-- Name the largest win the product delivers. Does the user recognize it happened?
+- Can the intended recipient inspect, understand and use the result for the original task? What evidence shows actual benefit or a barrier to use? Distinguish an unusable output from a useful one that went unnoticed.
 - Does feedback intensity match the magnitude of the win?
 - Does every important workflow have a designed ending, or does it stop? For a finite or infrequent service, inspect completion, handoff, and safe exit instead of inventing repeat use.
 - Does each ask land after the value it extends? Does declining preserve value already earned, with any foregone benefit explicit and noncoercive?
@@ -112,16 +136,16 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 | Score | Criteria |
 |-------|----------|
 | 0 | Claimed value is fabricated, or an ask uses hidden material consequence or coercion to extract action |
-| 1 | Value is delivered silently, or an interruptive ask materially blocks inspection of the value just earned |
-| 2 | Outcomes are acknowledged generically; endings stop rather than close |
-| 3 | The main win is visible and proportionate; asks follow related value and preserve already-earned value when declined |
+| 1 | Value is delivered silently, or a major barrier prevents inspection or use of the result |
+| 2 | Feedback is generic, the ending leaves uncertainty or the result only partly supports the intended decision |
+| 3 | The useful result is recognizable and actionable, with proportionate feedback. Related asks follow value and preserve it when declined |
 | 4 | An unusually clear result helps the user verify or apply what changed. A finite service can earn this with a definitive receipt and clean exit. Any next ask is earned and optional. |
 
 ### Gate 4—Relationship *(continued value or a confident exit)*
 
 - Is the intended relationship state named—confidence, control, momentum, mastery, belonging—and is there evidence it supports the product's stated success outcome? For recurring products, that may be return or preference; for finite services, it may be a confident completion and handoff.
-- When re-entry is intended, does it restore context, show what changed, and preserve accumulated value? When it is not intended, is completion and exit clear?
-- When repeated use is intended, does it become easier or more valuable? Do not score absent repetition as a defect for a finite or infrequent service.
+- What need brings someone back, and how can they benefit again? Does the product preserve useful context or provide dependable utility for a new job? Check what a saved state actually enables. A restored workspace alone cannot establish a reason to return.
+- If no return is intended, are completion, handoff and exit clear? Do not penalize healthy departure or require accumulation for an independent task.
 - Does anything here rely on shame, urgency, streak pressure, or guilt?
 
 | Score | Criteria |
@@ -129,8 +153,8 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 | 0 | Emotion is weaponized—shame, false urgency, punitive streaks, guilt-based retention |
 | 1 | A recurring journey repeatedly loses earned context, or a finite service leaves users unable to establish who is responsible after handoff. |
 | 2 | Some control exists, but a material gap undermines return, completion, handoff or exit. |
-| 3 | The intended return preserves relevant context, or completion leaves a clear, controlled handoff and exit. |
-| 4 | Evidence shows unusually effective continuity or control. A one-time service can earn this through independently verifiable completion, clear recourse and a safe exit with no return obligation. |
+| 3 | The next real need has a dependable path to further value, with relevant context preserved where useful. A finite job ends with a clear, controlled handoff and exit. |
+| 4 | Evidence shows unusually effective repeat utility, continuity or control. A one-time service can earn this through independently verifiable completion, clear recourse and a safe exit with no return obligation. |
 
 ## What makes a finite service successful?
 
@@ -160,6 +184,8 @@ Before assigning `0`, `1`, or `2`, identify the observed condition that meets th
 
 
 Score each evaluated play holistically against its local rubric. Read all checks and evidence, choose the anchor that best describes the play overall, apply explicit local caps or prerequisites only where that rubric states one, and let one severe material failure determine the score when the rubric warrants it. Missing internal terminology is never a score cap. Do not use hidden sub-scores, checklist subtraction, averaging, or half-points. A 4 is exemplary for the play being scored; expressive distinctiveness is Soul's concern, not a Flywheel prerequisite.
+
+A working signup requirement before a public preview can cost people their first benefit. Flywheel owns that premature commitment under Activation. A separate broken route belongs to Compass, a misleading action label to Focal and excessive celebration to Soul. Keep one repair per cause.
 
 ### Score rationale—required
 
@@ -219,9 +245,15 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <rival explanation and distinguishing check, plus the conversion definition and guardrail when relevant>
 **Blocker:** <affected device and path, none observed or unverified>
 
+## Value and return (unscored)
+- First encounter: <what someone can do or learn, why, proof, starting point and cost vs observed understanding or the quickest check>
+- Benefit: <user's goal, alternative and tradeoff. Trace promised, demonstrated, delivered, perceived and realized value with evidence or gaps>
+- Return or exit: <what carries forward, next need, reason to return and second benefit, or completion and controlled exit. State what is known>
+
 ## Conversion assessment
-- User outcome · business outcome · conversion event and attribution
-- Eligible cohort · unique conversions · observation window · baseline · qualified result per starter
+- User outcome · business outcome and conversion event if applicable · attribution
+- Eligible cohort · time to first value · window · baseline · qualified result per starter
+- When recurring: <time to second value, repeat value numerator and denominator, renewed-need comparison where known, or the measurement plan>
 - Evidence and gaps · competing explanation · negative consequence to monitor · reversal condition
 
 ## Scorecard
@@ -246,10 +278,11 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Now**: **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage> · <the change at the leaking stage>
 - **After it moves**: **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage> · <what becomes worth doing once that stage holds>
-- **Hand off**: **At:** screen: <exact touchpoint or `not shown`> · flow: <named flow or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact relationship stage or `not shown`> · <single-screen structure → Focal; multi-screen path → Compass; expressive moment treatment → Soul; "None" if all of it is Flywheel's>
+- **Hand off**: **At:** screen: <exact touchpoint or `not shown`> · flow: <named flow or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact relationship stage or `not shown`> · <isolated screen structure → Focal; isolated multi-screen path → Compass; isolated expressive moment treatment → Soul; one cross-owner decision → Shape; "None" if all of it is Flywheel's>
 ```
 
 Filling it:
+- **Value and return**—use brief evidence statements per device. Omit out-of-scope lines in a targeted pass. Do not turn a demonstrated capability into a claim about comprehension, application or repeat behavior. Assess any supported issue under its own play. The trace adds no score, deduction or ceiling.
 - **Coverage**—name only relationship stages and app states the evidence actually exposes. Use `gaps` for consequential stages such as first value, completion/exit, return, lapse, or re-engagement that were not shown or measured.
 - **Scope and total**—use `/16` only when all four required plays have supported scores. In a full diagnosis, an unsupported play is `N/E—insufficient evidence`; in a targeted stage review, the three out-of-scope rows are `N/E—outside targeted scope`. Neither kind of `N/E` is `0`, and either prevents a total, average, band, or weakest-play ceiling.
 - **Issues and suggestions**—repeat the issue line once per issue, and give every issue, Fix this first recommendation, Next item, and handoff a complete **Screen · Flow · State · Lifecycle** locator. Keep the `At` locator precise enough to identify the exact touchpoint and cohort moment that must change. `<observation>` may run two or three sentences when being specific and quantitative; the rest stay tight. If nothing ranks above P3, write "None above P3." under the Issues header and keep the header.

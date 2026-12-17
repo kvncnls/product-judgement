@@ -19,7 +19,7 @@ Common uses include an instruction file, a rules file, or an uploaded knowledge 
 
 ---
 name: compass
-description: "Design or audit a journey through screens and states. Check orientation, actual effort, input method, transitions, interruption, safe recovery and return for forms, navigation, search and task lists."
+description: "Design or audit journeys across screens and states. Check whether people can find a route to their goal, predict destinations, change course, recover and verify the outcome. Use for navigation, forms, search, task lists, missing paths and handoffs."
 license: MIT
 argument-hint: "[consult | build | review] <flow, journey, or description>"
 ---
@@ -29,22 +29,32 @@ argument-hint: "[consult | build | review] <flow, journey, or description>"
 <a id="shared-consult"></a>
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
 **Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
 <!-- END SHARED: consult -->
 
+<a id="shared-context"></a>
+
+<!-- BEGIN SHARED: context -->
+**Shared context.** Work independently or reuse the relevant context supplied. Keep only what affects this decision. Identify the person, trigger, task, underlying goal, first benefit, observable success and current alternative. Distinguish the product's responsibility, business objective and constraints. Separate materially different roles, devices or stages. Use these as working notes. No intake form or prior review is required.
+
+**Carry evidence forward.** Preserve the source, scope and limits of a consequential claim, whether observed, required or inferred. Keep its status (Supported, Contradicted or Unknown) separate from evidence strength (Strong, Moderate, Weak or Unknown). A repeated assumption gains no support. When new evidence changes a claim, flag the conflict, what changed and which decisions need another look. Share only the relevant facts and open questions.
+
+**Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
+<!-- END SHARED: context -->
+
 **Formal audits.** Use the device and evidence rules in [the review guide](#source-compass-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
-**Quick decision.** Trace the most costly transition. Count the work for the input method used, identify what survives and give the next safe action if the outcome is uncertain. For a consult, stop here. Full builds and reviews follow below.
+**Quick decision.** From this person's starting point, what are they trying to achieve? Check the costliest or most consequential transition, including how they find it, what they expect, where it leads and what survives. Count effort for their input method. If the goal or result is uncertain, give the quickest check and next safe action. For a consult, stop here. No inventory or scorecard.
 
 **Never lost.**
 
-Compass is the cross-screen lens. A journey is a sequence of screens and transitions governed by one intent. At every applicable point, the user can answer: *Where am I? What remains when this journey has an end? How do I retreat, get home, or leave?* Focal owns structure inside a screen; Compass owns the path, its seams, and its recovery.
+Compass follows a person's goal across screens, from choosing where to start to confirming a result or leaving deliberately. Their immediate goal can change along the way. Focal owns the structure of one screen. Compass owns how people find, follow and adapt the route between screens.
 
-Compass uses three equally weighted disciplines. **Orientation** makes position, meaningful progress or location, and retreat or home legible. **Path Economy** removes needless effort while retaining protection and informed choice. **Continuity** carries context and handles state across transitions, interruption, and re entry when that retention is safe and permitted.
+Compass uses three equally weighted disciplines. **Orientation** makes destinations, position, progress and exits legible. **Path Economy** checks for a viable route and removes needless effort while protecting informed choice. **Continuity** carries permitted context through changes, interruptions and handoffs so the person can recover and verify the result.
 
 Orientation is the load bearing promise for the Never Lost verdict, but it does not receive extra numeric weight. The native Compass score remains one `0–4` score for each discipline and a `/12` total only when all three are evaluable.
 
@@ -52,22 +62,28 @@ Orientation is the load bearing promise for the Never Lost verdict, but it does 
 
 Use Compass for onboarding, signup, checkout, setup, wizards, finite task-list services, hub-and-spoke work, drill downs, search and discovery, and any experience where people move between screens to complete or pursue something.
 
-Do not use it for screen-local hierarchy or composition ([Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md)), relationship momentum ([Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md)), expressive treatment ([Soul](https://github.com/kvncnls/product-judgement/blob/main/soul/SKILL.md)), visual styling, backend behavior, or a speculative whole-app sitemap. Use [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) when the decision crosses several scales.
+Do not use it for screen-local hierarchy or composition ([Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md)), relationship momentum ([Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md)), expressive treatment ([Soul](https://github.com/kvncnls/product-judgement/blob/main/soul/SKILL.md)), visual styling, backend behavior, or a speculative whole-app sitemap. A single journey stays in Compass even when another skill owns a repair on one screen. Use [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) for a decision that crosses several scales or owners.
 
 ## Methodology: Never Lost
 
-The outcome-or-anchor test. For a finite journey, name one outcome: *“This flow gets the user from ___ to ___.”* If two outcomes can succeed independently, split the flow. For an open ended journey, name one organizing intent and a stable home: *“This space lets the user ___, and ___ is home.”* Do not invent an endpoint for browsing.
+**Establish the goal before tracing the route.** Who arrived, what prompted them and what would count as success for them? Distinguish the user's goal, the part this product promises to handle and any stated business target. Use the brief to set scope. Separate requirements, observations and inferences. A prominent route, click or exit alone cannot establish motivation. If a plausible competing goal changes the route, describe the difference and the quickest check. Withhold only judgments that depend on the answer.
 
-The **drop test.** Place the user on each evidenced screen or transition with no memory of arrival. Can they identify their position, what remains when the journey is bounded, and how to proceed, retreat, get home, or leave? Apply only the questions that fit the journey shape.
+**Outcome or anchor.** For a finite journey, name the starting situation and an observable result. Keep alternative resolutions of one decision together. Assess independently achievable jobs separately. For open-ended work, name the organizing intent and a stable home. Avoid inventing an endpoint for browsing.
+
+**Check both directions.** For each required outcome, find a usable route from the relevant entries, including alternatives when the usual path is unavailable. Then ask what goal or protection each offered route serves. Distinguish an absent path, a hard-to-find path, a deliberate restriction and a path outside the evidence.
+
+**Drop test.** At each evidenced screen or transition, keep the person's goal but remove memory of how they arrived. Can they tell where they are, which route advances that goal, what remains when bounded and how to change course, retreat, get home or leave? After a commitment, can they tell what happened and who acts next? Apply only the questions that fit.
 
 ### Orientation
 
+- Check **information scent**, the clues people use to predict where a route leads. Start before the first click. Compare the label and surrounding choices with the destination, object and state reached. Check how someone recognizes and recovers from a wrong turn. Distinguish predicted meaning from an expectation a person actually expressed.
 - Signpost the actual outcome and remaining work. A bounded journey may use named stages, task statuses, a checklist, a stable count, or another clear cue. A counter is optional: a named three stage stepper is valid without one. Open ended work needs position in the space and a route home, not completion progress.
 - Show the branch when a choice changes the route; show the hub relationship when a detail screen returns to a center; show task status, available tasks, and the final completion condition in a finite task list.
 - Give every owned flow a platform appropriate retreat and escape: in product Back, browser Back when history is meaningful and state safe, a breadcrumb or hub link, Cancel, Close, or Save and return as the service supports. Every screen has a next step or a way out.
 
 ### Path Economy
 
+- Compare materially different starts. A new visitor, a returning applicant and someone following a status link may already have different knowledge, access and completed work. Check prerequisites, detours and any usable fallback for the same role and input. Preserve necessary authorization and revalidation.
 - Count the honest work for the journey shape. Merge redundant screens and round trips, default the common route, and defer setup until users have context. A task list may let users choose task order; do not call that freedom waste or force it into a linear count.
 - Infer only safe, useful values. Show the inferred value and its source or meaning, let the user correct it, and provide a manual route when confidence is low. Confirm financial, identity, permission, legal, security, destination, quantity, destructive, or otherwise consequential values before commit.
 - Never shorten a path by hiding cost, risk, permission, consequence, or protective confirmation. That is a dark pattern, not economy.
@@ -78,15 +94,18 @@ Compare actual work on the same task, including decisions, typing, repeated entr
 
 ### Continuity
 
+- Reassess the next step when the person learns a cost, changes a choice, loses access or decides to stop. Check what carries over, what must change and whether they can switch or leave without an unintended commitment. An informed exit can meet a decision goal. An unexplained departure alone proves neither success nor failure.
 - Show required context at the point of use; do not make the user remember a code, choice, amount, or destination across screens. Within one process, avoid redundant entry while honoring essential, security, and invalid-data exceptions.
 - Preserve state across Back when it is safe. Cross session save and return is conditional, not a universal requirement: retain only data the service may safely and permissibly store, with clear expiry, the authentication and authorization appropriate to the data and service at re entry, stale-data revalidation, and a recoverable route when access or retention changes. Explain what will be lost when it cannot be retained.
 - Land deep links, notifications, and search results in context. Keep the mental model and focused object stable across the seam. Do not claim persistence, validation, permission, or re entry behavior that the artifact or requirements do not expose.
 
 For consequential actions distinguish **pending**, **confirmed**, **known failure** and **unknown outcome**. A lost response may leave the original action in progress. State what is known, preserve permitted input and provide a way to verify status before another attempt might duplicate it. Do not promise a safe retry, cancellation or persistence without evidence. In a design specify the guarantee the interface needs from the service.
 
+Compare the last verified result with the original goal. If another person or service must finish the work, identify what transferred, who owns the next step, how to check status and what to do if it stalls. A submitted application can satisfy the filing requirement while the decision is still pending. Keep later fulfillment outside the verdict when it is outside the reviewed journey.
+
 ## Registers: journey types
 
-Classify the dominant journey. Record a local branch, return loop or handoff separately when it changes recovery. Take the first match for the dominant shape.
+Classify the dominant journey. Record a change in immediate intent, entry, branch, return loop or handoff where it changes the route or recovery. Take the first match for the dominant shape.
 
 ```
 Is free exploration the goal, without a required return loop?
@@ -104,7 +123,7 @@ Is free exploration the goal, without a required return loop?
 | Type | Shape | Compass emphasis |
 |---|---|---|
 | Linear | One path from entry to outcome | Make the outcome and remaining milestones legible; Back retreats with safe state. |
-| Branching | A choice sends the user down a distinct route | Name the branch, show how to change it, and prune dead branches. |
+| Branching | A choice sends the user down a distinct route | Name each branch, show how to change it and verify that every required choice has a viable path. |
 | Task-list | Finite task hub → independently completable task details → hub → final review and submit | Let users choose order; show task status and the finite outcome; represent Save and return, expiry, permission, revalidation, and final submit when applicable. |
 | Hub-and-spoke | Center → detail → center loop | Keep the hub as home and make the return route explicit; no progress counter is required. |
 | Open-ended | Explore a space with no fixed completion | Show location, active refinements, and home; do not invent progress. |
@@ -116,6 +135,8 @@ A wizard with optional steps remains linear when it rejoins the same path. A dri
 For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
 
 **Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) orchestrates a cross-scale audit, treat Compass as a `review` over the evidence supplied. Do not ask a framing question, invent a state, or emit Compass's standalone template; return Compass findings through Shape's wrapper and its Handoffs section. Never hand a cross-scale request back to Shape; do not read [reference/examples.md](#source-compass-reference-examples-md) during this pass. Use [reference/review.md](#source-compass-reference-review-md) for the native contract and score only what the evidence supports.
+
+For each independent journey, separate roles when their goals or outcomes differ. Pass unmet goals, route gaps, handoffs and unverified outcomes through Shape's findings and coverage. Preserve Never Lost, each discipline's rationale and score, and the native total or N/E rule.
 
 - **No argument:** explain Never Lost and ask whether the user is building or reviewing a journey.
 - **`build` or a flow description:** read [reference/build.md](#source-compass-reference-build-md), then return its Flow Spec. Use [reference/patterns.md](#source-compass-reference-patterns-md) for techniques.
@@ -129,7 +150,7 @@ Before a standalone build, read [reference/build.md](#source-compass-reference-b
 - [reference/build.md](#source-compass-reference-build-md): conditional build workflow, state and transition inventory, and Flow Spec.
 - [reference/review.md](#source-compass-reference-review-md): native three discipline audit, scoring, evidence gaps, severity, and output format.
 - [reference/patterns.md](#source-compass-reference-patterns-md): orientation, task list, path, continuity, and anti pattern techniques.
-- [reference/examples.md](#source-compass-reference-examples-md): one evidence bounded review and one finite task list build.
+- [reference/examples.md](#source-compass-reference-examples-md) covers a partial review, a finite task-list build and a device comparison.
 
 <!-- END GENERATED SOURCE: compass/SKILL.md -->
 
@@ -174,36 +195,54 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 - A confirmed **P0** on any supported device or input blocks a positive release recommendation everywhere. **P1** still requires repair before release. If critical coverage is missing, report readiness as provisional unless already blocked. Never let a stronger result elsewhere override a blocker.
 <!-- END SHARED: devices -->
 
+<a id="shared-reconciliation"></a>
+
+<!-- BEGIN SHARED: reconciliation -->
+### Scope and ownership
+
+For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
+
+Ask what would remain if the underlying cause were fixed. Record one owner and one repair for that cause. A second reviewer may reflect an observed consequence in its own score if the evidence meets its rubric, even when one repair resolves both effects. Preserve each reviewer's rules against double counting within its own disciplines. Add a separate fix only for a problem that survives. Revisit or drop dependent advice when a step changes or disappears. Score the current experience throughout.
+
+Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
+
+Verify each handoff up to the last observed event. Distinguish a local message, service receipt, fulfillment and the recipient's use. Keep unverified effects in validation, without severity or score deductions.
+<!-- END SHARED: reconciliation -->
+
 ## Input contract and modes
 
-Provide the journey's entry points, intended finite outcome or open ended intent and home, audience, stakes, and the screens or routes in order. Include branches and the transitions that matter. When available, include loading, validation and error, retry, permission, Back, refresh, interruption, save and return, re entry, deep link, review, and final submit states. Mark a state or seam as `not shown` when the artifact does not expose it.
+Use the supplied task, audience, stakes, entry points, paths and states. Identify the relevant choices, interruptions, recovery and outcome or home anchor. Mark an unseen state or transition `not shown`. A review scoped to one transition can proceed without a complete map of the product.
 
 Use the mode that matches the evidence:
 
-- **A described flow:** reconstruct only the narrated sequence, name its outcome or anchor, and keep uncertain transitions `not shown`. If the description cannot establish the journey shape, ask before scoring.
+- **A described flow:** reconstruct only the narrated sequence. If the goal or journey type is uncertain, name the plausible interpretations, state which judgment changes and give the quickest check. Continue with supported findings. Ask a focused question only when necessary to proceed in a standalone review.
 - **Screens or screenshots:** read the selected screens in order and judge the transitions they actually show. Screens prove visible structure and selected seams; they do not prove persistence, validation, timing, permission, or lifecycle behavior that is absent.
-- **Clickable prototype or live URL:** walk the route, branches, Back, refresh, a relevant deep link, and any save, re entry, error, or submit states that the product exposes. Record what was actually tested.
+- **Clickable prototype or live URL:** trace the route, branches, Back, refresh and a relevant deep link. Check save, re-entry, error and submit states safely in a sandbox or simulation. Stop before any unauthorized live effect. Identify the last verified event and what remains untested.
 - **Codebase:** inspect routes, state transitions, validation, persistence, permissions, expiry, revalidation, and re entry before making a claim. Treat code as evidence of behavior only where the path and state are reachable or otherwise verified.
 - **Finite task-list service:** model a finite outcome composed of independently completable tasks. Capture the task hub, task names and statuses, user chosen order, task detail → hub returns, Save and return behavior, final review and submit, and any task dependencies or permission gates. Do not force this journey into a linear screen count.
 
 ## Step 0: frame and inventory the journey
 
-Walk the actual path before judging it. Count screens only when a count is meaningful; for a task list, count the task level work and hops rather than pretending each user chosen task order is one fixed sequence. Read position cues and retreat labels verbatim. Record what each transition carries, drops, or makes the user re-enter.
+Start with the person's job before following the provided route. Separate the desired outcome, the product's responsibility and any business target. Distinguish a stated requirement from observed behavior and an inferred goal. Use the brief, research, support reports or usage data where available. If sources conflict, name the disagreement. A click, conversion or exit alone cannot tell you why someone acted.
 
 Name, in one or two sentences each:
 
-- **The journey:** product, purpose, entry, and finite outcome or open ended home anchor.
-- **The user:** first time, returning, interrupted, rushed, one handed, expert, or another evidenced situation; include stakes.
+- **The journey:** what observable result would meet the goal, or what the person is exploring and where home is. Separate independent jobs. Keep alternative resolutions of one decision together.
+- **The user:** role, trigger, stakes and prior context. For materially different entries, compare what they expect, already know, have completed and are permitted to do. Check the actual prerequisites for each path.
 - **The covered states and lifecycle paths:** only conditions walked or shown, such as default, loading, validation, retry, permission, Back, refresh, branch change, task order, save and return, interruption, re entry, deep link, review, or final submit.
 - **The bar:** the best in category journey used as a comparator, when one is known.
 
-Build a compact state and transition inventory before scoring. Use one row per evidenced surface or seam and keep the last column as a check when the behavior is not shown:
+For each required goal or exception, look for a route from the relevant start. Then ask which need each step serves, including protection and informed choice. Read route and retreat labels verbatim, record what carries over or must be repeated and note where the immediate goal changes. For a task list, count task work and hub visits without assuming a fixed order.
 
-| Screen or transition | State and lifecycle | What is evidenced | Next evidence check |
+Use this compact inventory as working notes. Group equivalent transitions. Locate a verified missing route at the last reachable decision or entry point.
+
+| Goal and entry | State and lifecycle | Cue → destination or result | Next evidence check |
 |---|---|---|---|
-| <source → destination> | <state · lifecycle> | <visible or tested behavior> | <fastest check, or `none`> |
+| <role, need and starting point> | <state · lifecycle> | <expected vs evidenced route, change, exit or gap> | <fastest check, or `none`> |
 
 Include only states appropriate to the actual flow. A task list usually needs task status, task detail → hub, order freedom, save and return, and final review → submit; a linear checkout may need payment retry and confirmation instead. Do not turn an exhaustive state checklist into a requirement.
+
+**Decide what the evidence establishes.** A route can be present but poorly signposted, unavailable to one supported input, intentionally restricted for a role or simply outside the sample. Before reporting a missing route, establish both the requirement and the absence of a viable path for that role and context. Check alternate entries, existing service channels and automatic handling where relevant. An unshown link or one missed attempt establishes neither absence nor intent. Keep unresolved cases in Coverage with a targeted check.
 
 ### Evidence and N/E policy
 
@@ -235,7 +274,7 @@ Use the narrowest defensible locator supported by the evidence. If one field is 
 Classify with the decision tree in [SKILL.md](#source-compass-skill-md), taking its first match. The journey type changes what counts as progress and recovery:
 
 - **Linear:** one path to one outcome. Make the outcome and remaining work legible with a cue that fits the journey; a counter is optional. Back and exit should preserve safe state.
-- **Branching:** a choice sends the user down a distinct sequence. Name the branch, show how to change it, and prune dead branches. Do not require one global progress count when the path differs.
+- **Branching:** a choice sends the user down a distinct sequence. Check the branch label, how to switch and whether each required choice has a viable path. Progress can differ by route.
 - **Task-list:** a finite service has a task hub, independently completable tasks in user chosen order, returns to the hub, and one final review or submit outcome. Task statuses and the completion condition can orient the user; a linear step counter is not required. Judge Save and return, expiry, permission, stale-data revalidation, and recoverable re entry only when the service needs or exposes them.
 - **Hub-and-spoke:** a center → detail → center loop. The hub is home and the return route must be explicit; a progress counter is not required when there is no endpoint beyond the loop.
 - **Open ended:** browse, search, or explore without a fixed completion event. Judge position and home; do not penalize the absence of a progress indicator or invent a finish line.
@@ -244,9 +283,10 @@ An optional step that rejoins the same path remains linear. A drill down inside 
 
 ## Gate 1: Orientation (load bearing)
 
-*At every evidenced step, can the user answer where am I, what remains when bounded, and how do I retreat, get home, or leave?*
+*Can the person choose a promising route, tell where they are, understand what remains when bounded, and retreat, get home or leave?*
 
 - Run the drop test on each evidenced screen and seam, applying only the questions that fit its journey type.
+- Check information scent before entry and at material forks. Compare labels and neighboring choices with the destination, object and state actually reached. Can someone recognize a wrong turn and get back? In a task test, give the goal without naming the route. Observe the first choice, ask what they expect, then compare with the landing. Without a test, distinguish your interpretation of the cue from user perception.
 - Check that the outcome and remaining work are legible through an appropriate cue: named stages, task statuses, a checklist, a stable count when meaningful, or location and home. A named three stage stepper can be valid without a numeric counter.
 - Check branch identity, the task hub and return route, or the home anchor as applicable. Browser Back can be sufficient when history is expected, discoverable, and state safe.
 - Check a platform appropriate retreat and an escape from every owned bounded flow, modal, success, and error state that is shown. Do not demand duplicate controls that add no clarity.
@@ -271,6 +311,7 @@ When a supported audience cannot complete the core task using its input method, 
 *For this journey type, is this the least needless effort without cutting protection?*
 
 - Compare the current path with a credible alternative for the same job. Observe the heaviest decision, repeated entry, scrolling, forced input switches, waits and rework. Check keyboard-only completion from trigger through correction to focus return, plus touch and pointer where applicable. Record what was exercised. Avoid inventing times or adding unlike costs into a single number.
+- Check route availability before optimizing length. Can the person satisfy the prerequisites from this entry? When the common route is unavailable, verify whether an alternative actually serves the same goal and audience. Include the cost of finding and using it. Check returning users for repeated setup and preserve required permission or freshness checks.
 - Count the honest work. For a task list, include task completion and the hops through the hub, but respect user chosen order and do not invent one canonical route.
 - Merge redundant screens and round trips where the result remains comprehensible. Defer screen density questions to Focal.
 - Infer or default only safe, useful values. The inferred value and its source or meaning must be visible and correctable; provide a manual route when confidence is low.
@@ -295,6 +336,8 @@ When a supported audience cannot complete the core task using its input method, 
 - Trace a slow submit, a known failure and a lost response where relevant. Does the user know what happened, what is safe to retry, and how to check without triggering a duplicate? Verify whether cancellation stops the work or only dismisses the UI. Mark unseen guarantees unknown. Use simulated requests for consequential tests.
 - Test deep links, notifications, and search results where shown. They should land in context rather than at an unrelated start screen.
 - Check whether consecutive screens keep the same object, anchors, and mental model.
+- At a change of direction, compare the old and new goals. Can the person revise a choice, pause or decline without an unintended commitment? Verify which work survives and which choices need reconfirmation. Separate an observed informed exit from a forced dead end. Leave unexplained abandonment unresolved.
+- Follow the result as far as the evidence and product responsibility extend. Compare the promised outcome with the last confirmed state for the same object. For a handoff, identify what the receiver accepted, who acts next, the status or return route and how to recover from delay, refusal or a lost response. A receipt can prove submission while fulfillment remains unverified. For open-ended exploration, check the return or chosen exit.
 
 | Score | Criteria |
 |-------|----------|
@@ -305,6 +348,10 @@ When a supported audience cannot complete the core task using its input method, 
 | 4 | Context and permitted state carry dependably across relevant seams and entry points; expiry, security-driven reset, and recovery remain understandable and effective |
 
 ## Scoring rules
+
+Goal and route checks supply evidence for the existing three disciplines. Attribute each cause once. Use **Orientation** for misleading route cues, **Path Economy** for an unusable required path or avoidable detour, and **Continuity** for context lost during a switch or handoff. A second Compass deduction needs an independent failure that survives the first fix. For example, a misleading route label may cause extra hops. Count that once under Orientation unless unnecessary work remains after the label is fixed.
+
+If a supported audience has no viable way to complete its core job, record P0 regardless of the total. A recoverable wrong turn is different. Use the anchors for numeric effects. If a confirmed failure falls outside the three rubrics, record its consequence and owner without a discipline tag or score deduction. Keep later results outside the product's responsibility separate from the release judgment.
 
 Every discipline uses these shared integer anchors:
 
@@ -367,7 +414,9 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Flow:** <name> · type: <linear | branching | hub-and-spoke | task-list | open-ended> · audience: <novice | mixed | expert>
-**Outcome / anchor:** <finite destination | open-ended organizing intent + home anchor>
+**Goal:** <role, trigger, intended outcome and basis. Include a competing business aim or material alternative only when relevant.>
+**Routes:** <relevant start and prerequisites → cue and expected destination → observed landing, alternative, change of course, deliberate exit or gap>
+**Outcome / anchor:** <promised vs confirmed result, remaining work, owner and status check, or exploration intent and home>
 **Screen:** <source and destination screens or exact seam reviewed>
 **State:** <states and transitions actually reviewed>
 **Lifecycle:** <exact journey moment(s) reviewed>
@@ -400,7 +449,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Structural** (do first): **At:** screen: <source/destination screen or seam or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact journey moment or `not shown`> · <evidenced structural change, or the next evidence check when unseen>
 - **Executional** (after): **At:** screen: <source/destination screen or seam or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact journey moment or `not shown`> · <evidenced presentation change, or the next evidence check when unseen>
-- **Hand off**: **At:** screen: <source/destination screen or seam or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact journey moment or `not shown`> · <single-screen hierarchy → Focal; relationship leak → Flywheel; expressive treatment → Soul; `None` if all of it is Compass's>
+- **Hand off**: **At:** screen: <source/destination screen or seam or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact journey moment or `not shown`> · <isolated screen hierarchy → Focal; isolated relationship leak → Flywheel; isolated expressive treatment → Soul; one cross-owner decision → Shape; `None` if all of it is Compass's>
 ```
 
 Use `None.` under **Issues**, **Top moves**, or a **Next** item when no evidenced item is warranted; do not add filler. For a single-screen hierarchy problem, route it to [Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/reference/review.md). Re-run after an evidenced fix when the user requests a follow-up audit.
@@ -423,6 +472,18 @@ Use this catalog when building a journey or prescribing a fix that the evidence 
 - [GOV.UK task list](https://design-system.service.gov.uk/components/task-list/) describes a finite service where users can complete tasks in whatever order works for them, see task statuses, return to the task list, and move on only when the required tasks are complete. It also says to consider Save and return when a service spans multiple sessions. Use this as a pattern reference, not as a universal product requirement.
 - [W3C WCAG 2.2 Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html) covers information repeated within the same process and allows essential, security, and invalid-data exceptions. It explicitly does not add a requirement to store information between sessions. Use it to avoid memory bridges, not to certify a product or prescribe cross session persistence.
 
+## From goal to route
+
+Suppose a team wants more completed renewals. Someone who follows a reminder may want to file, finish a draft or check whether they already filed. Verify the job from the brief or observed task before optimizing for another submission.
+
+| Starting context | Route to check | What counts as a useful result |
+|---|---|---|
+| First visit from search | Compare “Renew a license” with “Check an application”. Show eligibility and required evidence before lengthy entry. | The applicant can choose the right service or leave after learning they are ineligible. |
+| Returning with a draft | After any necessary sign-in, return to the permitted draft and identify what expired or changed. | They can continue with valid work intact or understand how to recover. |
+| Following a receipt link | Match the application reference and show status, any action due and who owns it. | They can verify receipt or respond to a request without filing again. |
+
+If the artifact only shows the filing form, check the receipt link and account history before concluding status lookup is missing. If status is present under an unexpected label, test the entry cue. If the service promises lookup and no supported route or alternative exists, report the missing path.
+
 ## Orientation patterns
 
 The goal is a user who can answer *Where am I? What remains when bounded? How do I get back, home, or out?*
@@ -432,7 +493,8 @@ The goal is a user who can answer *Where am I? What remains when bounded? How do
 - **Branch and hub cues.** Name a branch when a choice changes the route. In a hub-and-spoke journey, show the active hub location and a labeled route back to the center. Do not require a progress bar where the journey has no endpoint.
 - **Platform appropriate retreat.** Use product Back when the product owns the stack, browser Back when history is expected and state safe, a breadcrumb or hub link in nested spaces, and Cancel, Close, or Save and return when the service supports it. Do not duplicate controls without adding clarity.
 - **Escape and no dead ends.** Back retreats one step; an escape hatch leaves the bounded flow. Every shown screen, error, success state, and modal has a clear next step or a way out.
-- **Drop test.** Remove the content and leave only title, position cue, applicable progress or task status, retreat/home path, and exit. A stranger should still identify the journey and leave or return home.
+- **Information scent.** Give someone the goal “Download last month's transactions” without naming a destination. If they choose Activity over Reports, ask what they expect there. Check where each route leads and whether a wrong turn preserves their selected account and date range. A first choice alone cannot explain the person's reasoning.
+- **Drop test.** Start on a detail page without the history of arrival. Check whether the page identifies the object, position, meaningful next step and route back or out. Keep the person's task and the content that makes the page intelligible.
 
 ## Path Economy techniques
 
@@ -446,7 +508,8 @@ Every screen is effort. Remove waste while keeping protection and informed choic
 | **Consequential confirmation** | A value changes money, identity, permission, destination, quantity, legal status, or an irreversible action | Show the interpreted value and effect before Submit |
 | **First value before setup** | Configuration is blocking the first useful result | Open a usable workspace, then ask for optional setup in context |
 | **Task list** | Several tasks are finite, independently completable, and users need order freedom | Task hub with Incomplete/Completed statuses, task detail, return, and final review |
-| **Prune dead branches** | A choice has no real continuation | Remove it or give it a complete route |
+| **Resolve dead branches** | A choice has no real continuation | Restore a route for a required goal. Remove a misleading option only if it serves no supported need. |
+| **Alternative entry** | A required route depends on access some supported users lack | Verify that an invitee without an account can complete required setup and return to the invitation |
 | **Collapse adjacent steps** | Two thin screens fit without overloading one screen | Merge name and email; ask Focal to judge the resulting screen density |
 
 Count the honest work for the journey type. User chosen task order is not waste. A step that protects the user or earns informed consent is not waste. Hiding cost, risk, permission, consequence, or a needed confirmation to make a path look shorter is a dark pattern, not economy.
@@ -460,13 +523,15 @@ Moving between screens should not cost users context or safe work they already p
 - **Conditional Save and return.** Decide retention from the data and journey, not from a blanket promise. Save only where the service may safely store the data, the user has the required permission, the retention and expiry are clear, re entry has the authentication and authorization the data requires, stale or consequential data is revalidated, and revoked access or conflicts can recover. Show what was saved and what will expire. If the conditions are absent, explain the limit and offer a recoverable re entry or safe alternative.
 - **Deep links land in context.** A notification, shared URL, or email opens the relevant task or object with its route, permissions, and current state clear. If access has expired, explain it and route to a recoverable place.
 - **Stable mental model.** Keep layout anchors, focused object, and transition direction coherent across a seam. A visual jump that loses context is a continuity issue even when the data remains.
+- **Change of mind.** A shopper sees the delivery fee and switches to pickup. Keep eligible items, update availability and totals, and reconfirm the location. If they choose to leave, make clear whether an order was placed. An exit event alone cannot distinguish an informed choice from getting stuck.
+- **External handoff.** A booking service sends someone to a provider for confirmation. Compare the request reference, provider acknowledgment and booking status on return. If acknowledgment is missing, check status before offering another request. Verify what happens if the person closes the provider tab or returns to a different account.
 
 At each seam, ask what the user knew and had on the source screen that the destination needs. If it must be re entered, re found, or re remembered, close the leak or explain why re entry is essential, security required, or invalidated.
 
 ## Flow type playbooks
 
 - **Linear:** one path to one outcome. Use outcome based milestones, a task appropriate cue, and safe Back with an escape from the whole flow.
-- **Branching:** a user choice creates a distinct sequence. Name the branch, make switching possible, default the common safe route, and remove dead branches.
+- **Branching:** a user choice creates a distinct sequence. Name each branch, make switching possible and keep every required outcome reachable. Default to the common route only when safe.
 - **Task-list:** a finite task hub leads to independently completable task details in user chosen order, back to the hub, then to final review and submit. Status tells users what is complete and actionable. Save and return, expiry, permission, revalidation, and recovery are part of the design only when the service needs or exposes them.
 - **Hub-and-spoke:** center → detail → center. Keep the center as home and preserve the hub state on return. No progress counter is needed without a finite endpoint.
 - **Open-ended:** browse, search, or explore with no fixed completion. Show location, active refinements, and home. Do not force a funnel or invent progress.
@@ -482,8 +547,8 @@ At each seam, ask what the user knew and had on the source screen that the desti
 
 - **The mandatory widget:** a flow is judged against a prescribed counter, progress bar, or breadcrumb even though its outcome is better expressed by named stages, task status, or location. *(Orientation)* Use the clearest outcome based cue; a named three stage stepper may omit a counter.
 - **The hidden progress bar:** a bounded journey gives no clue about its outcome or remaining work. *(Orientation)* Add a meaningful named milestone, task status, checklist, or count when stable.
-- **The task-list funnel:** independently completable tasks are forced into an arbitrary order or the hub hides the final completion condition. *(Orientation + Path Economy)* Preserve user chosen order, status, return to hub, and final review/submit.
-- **The phantom Back:** Back resets entered data. *(Orientation + Continuity)* Preserve safe state or disclose the retention boundary before retreat.
+- **The task-list funnel.** Forcing an arbitrary order creates unnecessary work *(Path Economy)*. Hiding the final completion condition makes progress unclear *(Orientation)*. Report each only when independently evidenced.
+- **The phantom Back.** Back resets entered data. *(Continuity)* Preserve safe state or disclose the retention boundary before retreat.
 - **The over persistent draft:** sensitive or stale data is retained indefinitely or reopens without permission, expiry, or revalidation. *(Continuity)* Limit retention, authenticate and authorize re entry, surface expiry, and revalidate before commit.
 - **The opaque inference:** a consequential value is silently guessed. *(Path Economy)* Show the value and meaning, let the user correct it, and provide a manual fallback.
 - **The unconfirmed consequence:** Submit silently applies a material amount, identity, permission, destination, quantity, or irreversible change. *(Path Economy)* Show the effect and require confirmation before commit.
@@ -493,10 +558,10 @@ At each seam, ask what the user knew and had on the source screen that the desti
 ## Quick reference
 
 ```text
-FRAME      finite: entry → outcome · task-list: tasks → hub → final submit · open-ended: intent + home
-ORIENT     outcome based position/progress or location · retreat/home · exit · no widget quota
-ECONOMY    fewest honest steps · safe visible defaults · correctable inference · confirmed consequence
-CARRY      context across seams · safe/permissioned state · expiry and revalidation · recoverable re entry
+FRAME      person and trigger → required result or exploration intent · identify the product's part
+ORIENT     cue → expected vs actual destination · position and progress when useful · retreat/home/exit
+ECONOMY    routes by starting context · viable alternatives · effort including protection and recovery
+CARRY      change of mind · permitted state · revalidation · confirmed result or handoff and status
 NEVER      dead ends, traps, silent resets, opaque consequence, or invented behavior
 ```
 
@@ -517,7 +582,7 @@ These examples calibrate the native review and build shapes. The review demonstr
 
 ## Example 1 — Review: a task list with an unseen re entry seam
 
-**Input:** Mobile · 390 × 844 · touch layout · selected frames. A municipal license renewal service shows a start page, a task hub, and one task detail screen. The hub lists “Applicant details,” “Supporting evidence,” and “Review and submit”; the first task is marked Completed and the other tasks Incomplete. The description says users may choose their task order and return to the hub after each task. No frame or test shows Back, refresh, Save and return, expiry, permission changes, re entry, validation, or final submission.
+**Input:** Mobile · 390 × 844 · touch layout · selected frames. The city wants more renewals. The brief covers filing an application. The start page offers “Renew a license” and “Check an application”. The renewal hub lists “Applicant details,” “Supporting evidence,” and “Review and submit”. The first task is marked Completed and the others Incomplete. One task detail is shown. The description says applicants may choose their task order and return to the hub after each task. No frame or test shows the status route, Back, refresh, Save and return, expiry, permission changes, re-entry, validation or final submission.
 
 **Compass's output:**
 
@@ -526,13 +591,15 @@ These examples calibrate the native review and build shapes. The review demonstr
 **Environment:** Mobile · 390 × 844 · touch layout · selected frames. Preferences unverified. Desktop N/E. Check the same task there.
 
 **Flow:** Municipal license renewal · type: task-list · audience: mixed
-**Outcome / anchor:** submitted renewal application
+**Goal:** An applicant starting a renewal needs to file once and know the city received it. Filing is in the brief. Verify the receipt expectation with applicants. The city's volume target cannot tell us why a returning visitor arrived.
+**Routes:** “Renew a license” suggests a new filing. The supplied frames show the task hub and one detail. “Check an application” suggests status lookup. Follow that link with a test reference before judging its destination.
+**Outcome / anchor:** Filing ends at confirmed receipt. Submission and receipt are unverified. The city's later decision is outside this review.
 **Screen:** start page → task hub → Applicant details task
 **State:** task hub default, one completed task, one incomplete task, and task detail default; Save and return and final submit not shown
 **Lifecycle:** first-run application setup before submission
 **Context:** applicant completing work across tasks · bar: a clear government service with task statuses and a visible final review
 **Coverage:** start page, task hub, task order statement, task detail, and hub return · gaps: Back, refresh, validation, permission, expiry, Save and return, re entry, final review, and submit not shown
-**Basis:** walked from a description and selected frames · confirm with: complete two tasks in different orders, leave and re-enter, then review and submit
+**Basis:** walked from a description and selected frames · confirm with: give a first-time applicant the filing task without naming the route. Observe their first choice, try different task orders, leave and re-enter, then simulate submission and verify receipt.
 **Blocker:** None observed. The final submission and re-entry behavior are not shown.
 
 **Effort:** Task choice avoids forced sequencing. Input switching, waits, recovery and assistive technology completion remain untested.
@@ -541,7 +608,7 @@ These examples calibrate the native review and build shapes. The review demonstr
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Orientation | 3/4 | Moderate | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | Walk final review and submit plus error and permission states; change only what that evidence warrants. |
-| Path Economy | 3/4 | Moderate | The service lets users choose task order and return to the hub, so it avoids an arbitrary linear funnel; the unseen task dependencies and final route prevent an exemplary judgment. | Confirm task dependencies and final review hops before proposing a cut. |
+| Path Economy | 3/4 | Moderate | The described task loop permits either starting task and one direct return to the hub. This is a practical way to work in the order evidence becomes available. Effort after the hub is unknown. | Confirm task dependencies and final review hops before proposing a cut. |
 | Continuity | N/E—insufficient evidence | Unknown | The selected frames expose no Back, Save and return, refresh, expiry, permission, or re-entry seam, so this rubric cannot be judged without turning unknown behavior into a defect. | N/E—walk Save and return, expiry, permission, revalidation, and re-entry before proposing a change. |
 
 ## Issues (most severe first)
@@ -560,27 +627,35 @@ The missing variants do not erase the supported Orientation and Path Economy fin
 
 ## Example 2 — Build: a finite task-list service
 
-**Input:** “Design a license renewal service for mixed-expertise applicants. They must complete three tasks in whatever order works, may save a safe draft and return, and must review and submit the renewal.”
+**Input:** “Design a license renewal service for mixed-expertise applicants. They must complete three tasks in whatever order works, may save a safe draft and return, and must review and submit the renewal. The licensing office decides later.”
 
 **Compass's output:**
 
 ```text
 **Flow:** License renewal—gets the user from the service start page to a submitted renewal.
 **Type:** task-list   ·   **Audience:** mixed
-**Outcome / anchor:** renewal submitted after all required tasks are complete
+**Goal:** Applicants with an expiring license need to file once, either now or after gathering their documents. The brief separates filing from the licensing office's later decision.
+**Outcome / anchor:** The service confirms receipt with a reference and explains how to check the pending decision.
+**Routes:** “Renew a license” opens requirements and the task hub. “Continue saved renewal” returns an authorized applicant to outstanding tasks. “Check an application” opens the existing record. Verify that the service can retrieve drafts and submission status separately.
 
 ## Steps
 1. Task list hub—shows the three finite tasks, their Completed or Incomplete status, the task the user can choose next, and the final Review and submit condition. Users choose order and return here after each task.
 2. Task detail—completes Applicant details, Supporting evidence, or Renewal dates, then offers Save and return when safe and permitted; Back returns to the hub with safe values intact. [repeat: one task at a time in user-chosen order]
 3. Review and submit—shows the completed task summary, fee, effective date, and renewal consequence; the user corrects errors, confirms the consequential values, and submits.
+4. Receipt—identify the submitted application, show the office's next step and offer a route to status or home.
 
 ## State / transition inventory
-- States: hub default with mixed statuses; task detail default, loading, validation error, permission denied, saved draft, expired draft, and success; review with unresolved validation; submit confirmation and submitted success.
-- Transitions: start → hub; hub → any incomplete task; task → hub; Back; Save and return; authenticated re-entry; expired or unauthorized draft recovery; hub → review when required tasks are complete; review → correction or submit; submit → success/home.
+- States: hub with mixed statuses, task detail, loading, validation error, permission denied, saved or expired draft, review, submission in progress, unknown result and confirmed receipt with the decision pending.
+- Transitions: start → hub → chosen task → hub. Resume after authentication or restart if the draft expired. Once tasks are complete, review → correct, defer or submit. If the fee changes the applicant's decision, offer Save and return or explain what leaving discards. Neither commits the application. After submission, show the receipt or a status check.
+
+## Effort and recovery
+- Compare: a returning applicant can resume the missing evidence task directly after sign-in, avoiding a second search through completed tasks. Keep identity and freshness checks.
+- Input paths: on keyboard return focus to the updated task after each save. On validation failure, focus the error summary with links to fields. Keep correction, exit and status lookup reachable by keyboard and touch.
+- Uncertain result: if the response is lost, check the original submission through the authenticated account before retrying. This needs a service lookup that works even without a receipt. Until confirmed, show the uncertainty and a support route.
 
 ## Cut
 - Merged: task completion and return → one task detail → hub loop, so each task can be completed without a confirmation round trip.
-- Removed: a forced task order and a setup tour—neither protects the renewal and both delay the service outcome.
+- Removed: none established in the brief. Keep the choice of task order.
 - Kept as protection: the final review and submit step, fee and effective-date disclosure, validation, permission checks, and confirmation of consequential values.
 
 ## Orientation
@@ -592,14 +667,16 @@ The missing variants do not erase the supported Orientation and Path Economy fin
 - Survives: Back keeps safe task values in the current activity. Save and return stores only permitted draft fields after the user chooses it, shows what was saved and the expiry date, requires authenticated and authorized re-entry, and revalidates permissions, dates, fee, and stale evidence before review or submit. An expired or revoked draft explains the limit and offers a recoverable new start; it does not promise that everything resumes tomorrow.
 - Entry points: a signed resume link opens the authorized task hub or named task with status and expiry visible; an unauthorized or expired link explains the result and routes to the service start.
 - Consequence checks: before submit, show the final task summary, fee, effective date, and permission to submit; ask for explicit confirmation and keep correction routes available.
+- Result or handoff: on confirmed receipt show “Application received · Decision pending”, the reference and “Check status”. Confirm the office's escalation channel for a delayed decision before promising it.
 
 ## Gates
-- [x] Finite: one outcome with no independent second outcome · open-ended: one organizing intent and a stable home anchor
-- [x] Every step earns its place; nothing protective cut
+- [x] Filing has a named start and a route for returning applicants
+- [x] The applicant can revise or defer before committing. Protective checks remain
+- [ ] Confirm that status lookup after a lost response works without a receipt and that the office can resolve an unknown result
 - [x] Where-am-I + journey-appropriate progress or location + retreat/home + exit throughout
 - [x] No memory bridge; safe state handling; deep links land in context
 - [x] Inferred defaults are visible and correctable; consequential values are confirmed
-- [x] Drop test passes on every applicable screen and transition
+- [ ] Test recovery from an interrupted submission before ruling out a dead end
 ```
 
 The task list remains finite without pretending that users follow one sequence. Its Save and return behavior is specified with safety, permission, expiry, revalidation, and recovery conditions; the W3C redundant-entry guidance is not used as a claim that every service must persist across sessions.
@@ -634,10 +711,10 @@ Read this reference only for a `build` request or when turning a reviewed journe
 
 ## Four moves
 
-1. **Frame the journey.** Name the finite outcome or the open ended intent and home anchor. Record the audience, stakes, entry points, and journey type. A finite task list is a `task-list` journey when users complete several tasks in a user chosen order before one final outcome.
-2. **Map the route or space.** List the screens, repeat loops, branches, task hub and task details, and the final review or submit path that the user actually needs. A task list is a finite hub/detail loop, not a linear screen count: users may choose task order, return to the hub, and submit only when the service's required tasks are complete.
-3. **Inventory applicable states and transitions.** Record only the states and seams the journey needs: default, loading, validation or error, partial completion or failure, retry, permission, Back, branch change, save and return, interruption, re entry, review, final submit, and completion as applicable. For each, state what is visible, what carries forward, what can be safely retained, what expires or must be revalidated, and how the user recovers. Do not add a generic state checklist to a flow that does not need it.
-4. **Signpost and join the seams.** Give each screen a cue for its actual position and remaining work. Use a stable count only when it is meaningful; a named three stage stepper can omit a counter. Give every owned flow a platform appropriate retreat, home path, and exit. Make defaults visible and correctable, confirm consequential values, and specify context and state across each transition.
+1. **Frame the journey.** Name the person's role, trigger, stakes and desired outcome. Describe what would demonstrate success or what makes exploration useful. State which part the product owns and distinguish any competing business aim. Record the basis for the goal and how to check any assumption that changes the design. Choose the journey type and its finite outcome or home anchor.
+2. **Map the routes people need.** Start from required outcomes and relevant exceptions. For each materially different entry, identify prior work, expectations, access and prerequisites. Specify the cue someone would choose among competing destinations, what they expect to find and where they land. Include a way back from a wrong turn. Reuse a suitable route or automatic behavior. If a needed path depends on an unconfirmed capability, name the dependency and a way to check it.
+3. **Trace changes of course.** Specify only applicable states, including validation, partial failure, permission changes, Back, interruption, re-entry and recovery. At a consequential choice, show how a person can revise it, pause or decline. Identify what remains valid, what must be cleared or reconfirmed and what leaving actually does. For task lists, let users choose task order, return to the hub and proceed to final review once dependencies are met.
+4. **Signpost progress and verify the outcome.** Show position, meaningful remaining work or home, retreat and exit. A named stage can suffice. Make defaults correctable and confirm consequential values. For each material ending, specify what the person can verify. If another actor takes over, show the receiving party, what was accepted, how to return to the right record and what to do if confirmation never comes. Mark any required service guarantee as proposed until confirmed.
 
 For persistence, choose the smallest safe scope. Retain data only when the service has a safe and permitted place to keep it, a stated retention and expiry policy, a re entry path with the authentication and authorization the data requires, and a way to revalidate stale or consequential data. If those conditions do not hold, explain the loss at exit and provide a recoverable re entry or safe alternative appropriate to the service. “Return tomorrow resumes everything” is not a default requirement.
 
@@ -648,7 +725,9 @@ Return the following template in this order. Number screens the user passes thro
 ```text
 **Flow:** <name>—<finite: gets the user from entry to outcome | open-ended: lets the user pursue one intent while keeping one named place as home>.
 **Type:** linear | branching | hub-and-spoke | task-list | open-ended   ·   **Audience:** novice | mixed | expert
-**Outcome / anchor:** <finite destination | open-ended organizing intent + home anchor>
+**Goal:** <role, trigger, desired result, basis and any material business conflict or assumption to check>
+**Outcome / anchor:** <observable product responsibility or organizing intent and home>
+**Routes:** <entry and prerequisites → cue and predicted destination → proposed path, alternative or dependency for each material need>
 
 ## Steps
 1. <screen>—<its job> [skip: <the safe, visible, correctable default that removes this step, if any>]
@@ -656,10 +735,10 @@ Return the following template in this order. Number screens the user passes thro
 
 ## State / transition inventory
 - States: <only the applicable default, loading, validation/error, partial completion/failure, retry, permission, saved, expired, review, success, or other states>
-- Transitions: <forward/back, branch change, task order, save/return, interruption/re entry, deep link, final review/submit, and recovery as applicable>
+- Transitions: <relevant choices and changes of goal, branch, task order, interruption, return or deliberate exit. Specify what changes and what can be recovered.>
 
 ## Effort and recovery
-- Compare: <current and proposed effort on the same task, including input switching, attention, waiting and rework>
+- Compare: <current or simplest viable route vs proposal for the same job and start, including input switching, attention, waiting and rework>
 - Input paths: <keyboard entry to exit with focus destinations, pointer and touch constraints where applicable>
 - Uncertain result: <how to check status and avoid duplicating an action after interruption, or reason this cannot arise>
 
@@ -675,17 +754,18 @@ Return the following template in this order. Number screens the user passes thro
 ## Continuity
 - Carries forward: <context passed across steps; inferred values shown and correctable>
 - Survives: <state kept on Back / refresh / interruption / re entry only when safe, permitted, unexpired, and revalidated as needed; otherwise the stated recovery>
-- Entry points: <where deep links / notifications land>
+- Entry points: <which prior choices, permissions and completed work change the landing or safe next step>
 - Consequence checks: <what is confirmed before a consequential commit, and what permission or revalidation is required>
+- Result or handoff: <what is confirmed, what remains, who acts next and how to check status or recover. For exploration, show the return or exit instead.>
 
 ## Gates
-- [ ] Finite: one outcome with no independent second outcome · open-ended: one organizing intent and a stable home anchor
-- [ ] Every step earns its place and protective work remains
+- [ ] Each required outcome has a discoverable route from its relevant starts, or exploration has a stable home
+- [ ] Every step serves a goal or protection. Meaningful choices can be revised or declined where possible
 - [ ] The complete input path works through correction and recovery, including safe handling of uncertain results
 - [ ] Where-am-I + journey-appropriate progress or location + retreat/home + exit throughout
 - [ ] No memory bridge; safe state handling; deep links land in context
 - [ ] Inferred defaults are visible and correctable; consequential values are confirmed
-- [ ] Drop test passes on every applicable screen and transition
+- [ ] The drop test covers the route, including any result, handoff or exit
 ```
 
 Build output is a proposal. Do not claim that a state, persistence rule, permission, validation path, or implementation exists unless it is supplied as a requirement or deliberately specified in the proposal. Design each individual screen with [Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md).

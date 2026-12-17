@@ -4,7 +4,7 @@
 
 All six Skills in one file. Signal examines the premise. Shape coordinates design and four UX reviews.
 
-Use just the relevant sections for a consultation, idea challenge, design or comparison. A holistic audit uses all four reviewers. Common uses include a ChatGPT Project or custom GPT knowledge file, a Claude Project, or a single rules file. If your agent supports multi-file Skills, install the Skill folders instead so references load on demand.
+Use just the relevant sections for a consultation, idea challenge, design or comparison. In a holistic audit consider Focal → Compass → Flywheel → Soul in order and assess the applicable areas. Common uses include a ChatGPT Project or custom GPT knowledge file, a Claude Project, or a single rules file. If your agent supports multi-file Skills, install the Skill folders instead so references load on demand.
 
 ---
 
@@ -17,7 +17,7 @@ Use just the relevant sections for a consultation, idea challenge, design or com
 
 ---
 name: shape
-description: "Design or improve a product experience, compare alternatives, advise on a UX decision or audit an existing flow across screens, navigation, value and craft. Use when tradeoffs span multiple areas. For a single question use Signal, Focal, Compass, Flywheel or Soul directly."
+description: "Review a design, prototype or product even without a brief. Start with the visible design, check the matching code, then use relevant product context to infer goals and prioritize improvements across screens, journeys, value and craft. Also use to design an experience, compare alternatives or advise on UX tradeoffs across several areas."
 license: MIT
 argument-hint: "[consult | design | challenge | explore | audit] <product decision or flow>"
 ---
@@ -26,26 +26,67 @@ argument-hint: "[consult | design | challenge | explore | audit] <product decisi
 
 **Design and improve the whole product experience.**
 
-Start with the decision the user is making. A question about an idea, a request for options and an audit of a working product need different outputs. Describe what is known, inferred or missing. Preserve the user's scope and explicit choices.
+Shape coordinates the decision and stays **unscored**. Respect the requested scope, deliverable and settled choices. “Review this design $shape” is enough to start when the subject can be identified. A brief or previous Signal run is optional.
+
+**When reviewing an existing design, inspect the project in this order.**
+
+1. Open the selected view by itself and note the visible promise.
+2. List the project files. Follow the matching action in source to its last effect. Search by label, route, feature or handler name. An exact copy search can miss a handler in a prototype. A screenshot or text capture can have matching code beside it.
+3. Then read project notes, research or prior briefs. Compare the requirement with the promise and actual effect before deciding whether Signal or a question is needed.
+
+In the review, cite the implementation file or test and what it establishes. Use “design only” when the scope excludes implementation, access is unavailable or a targeted search found no matching source. Say which applies. Keep any context already supplied distinct from the visible cues.
 
 <a id="shared-consult"></a>
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
 **Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
 <!-- END SHARED: consult -->
 
+<a id="shared-context"></a>
+
+<!-- BEGIN SHARED: context -->
+**Shared context.** Work independently or reuse the relevant context supplied. Keep only what affects this decision. Identify the person, trigger, task, underlying goal, first benefit, observable success and current alternative. Distinguish the product's responsibility, business objective and constraints. Separate materially different roles, devices or stages. Use these as working notes. No intake form or prior review is required.
+
+**Carry evidence forward.** Preserve the source, scope and limits of a consequential claim, whether observed, required or inferred. Keep its status (Supported, Contradicted or Unknown) separate from evidence strength (Strong, Moderate, Weak or Unknown). A repeated assumption gains no support. When new evidence changes a claim, flag the conflict, what changed and which decisions need another look. Share only the relevant facts and open questions.
+
+**Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
+<!-- END SHARED: context -->
+
 **Formal audits.** Use the device and evidence rules in [the audit guide](#source-shape-reference-audit-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+
+## Understand before judging
+
+Apply the inspection order above even when a brief is supplied. Scale the investigation to the decision. Keep a quick answer short.
+
+1. **First impression.** Use the selected frame, screenshot, prototype, running view or relevant entry point. Use only the setup information necessary to open it. Who appears to benefit? What does it offer, where would someone start and what would they expect to receive? Name the cues. This interpretation cannot establish actual user comprehension.
+2. **Implementation.** Check the relevant components, handlers, routes, permissions, state changes and result or handoff. Exercise safe representative interactions where possible. Look for alternate ways to reach the goal. Preserve discrepancies, including capabilities that only became apparent in source.
+3. **Filter the evidence.** Define the requested audience, entry and endpoint. Check prior Signal briefs and other sources against that task, role, state, version and date. Carry forward only claims that apply here. Exclude other journeys from the context passed to reviewers. If a constraint crosses audiences, verify it applies to this task independently. Keep mismatched versions separate when comparing design and implementation.
+4. **Form a working understanding.** Use the shared context above. For each distinct job or role, trace the first benefit through observable success, which can include informed decline, filing a request or a successful exit. At a handoff, record what each person needs and which event transfers responsibility. For a consequential inference, consider the strongest plausible alternative. A prominent signup button establishes emphasis. It cannot establish that people came to register.
+
+If a source is unavailable, use what remains. With only a design, keep behavior unverified. With only code, try to render the relevant view first. If that is infeasible, label the walkthrough as code-based and leave first impressions untested. A new idea may have no existing experience. Never imply an inspection occurred. If the subject itself remains ambiguous after checking available context, ask which design or route to review.
+
+## Decide when more context matters
+
+After the available checks, ask for **each decision** whether another plausible answer would change the goal, route, recommendation, priority, release judgment or commitment. If the answer is no, proceed. A known blocker can be reported while demand remains unknown.
+
+- **Evidence already suffices.** Proceed when you can explain who benefits, what success means and why the recommendation holds across plausible interpretations. Scope this to the choice at hand. A missing brief alone never triggers Signal or an interview.
+- **Behavior is uncertain.** Inspect or test the specific gap. If inaccessible, name the fastest check. Leave unsupported behavior out of defects, fixes and scores.
+- **A product premise could change the choice.** When coordinating the user's request, use [Signal](#source-signal-skill-md) in consult mode if available, even for quick advice. Give it the single disputed claim, evidence, plausible alternative and decision at stake. This applies to uncertain need, value over the alternative, scope or competing investments. Signal cannot supply missing evidence. If unavailable, keep the premise explicit and the affected advice conditional.
+- **Only the requester can resolve a consequential fact or priority.** Ask one focused question only if the decision cannot usefully proceed without it. Explain what the answer changes. Otherwise give conditional guidance and continue with supported work. Never start an automatic interview.
+
+Pass the same filtered context to each relevant reviewer. Preserve Signal's applicable claim status, evidence strength, source, limits, decision, commitment and conditions. Show material assumptions once so the user can correct them. Ask reviewers to flag conflicting evidence and affected judgments. When a claim changes, update the shared account and revisit only dependent findings. Treat unresolved disagreements as conditional choices with a distinguishing check.
 
 ## Route by intent
 
-- **Consult** for a quick opinion, a tradeoff, or advice to another skill. Read the relevant sibling entrypoint if available. Return one concise recommendation to the caller. No interview, formal scorecard or implementation unless requested.
+- **Consult** for a quick opinion or tradeoff. If another skill requested input, answer it directly without further routing. For the user's own question, coordinate any necessary input and return one concise recommendation. No interview, formal scorecard or implementation unless requested.
 - **Challenge** only for an explicit interview or request to be grilled. Use [Signal](#source-signal-skill-md) and its interview guide, one question per turn. If unavailable, ask about the most consequential missing evidence, wait for the answer, and close with the remaining risk and smallest test. Never imply that a missing skill was run.
-- **Design** for a new experience or proposed change. **Explore** when the user wants alternatives or a novel interaction needs comparison. Follow [Design and exploration](#source-shape-reference-design-md). Give one proposal or comparison, without scoring ideas. A request for code still belongs to the host implementation workflow.
-- **Audit** for a holistic review, prioritization or critique of an existing experience spanning several areas, including a single complex flow. Follow [the audit contract](#source-shape-reference-audit-md). A single-area review goes straight to its owner. When invoked on an existing product without a requested mode, default to review. When only an idea is available, use Signal to assess its premise. If neither is available, ask for the decision and user goal.
+- **Design** for a new experience or proposed change, including “build” when the requested output is a design. **Explore** when the user wants alternatives or a novel interaction needs comparison. Follow [Design and exploration](#source-shape-reference-design-md). Give one proposal or comparison, without scoring ideas. A request for code still belongs to the host implementation workflow.
+- **Audit** by default for a general review of an existing design or product, including one complex flow. Follow [the audit contract](#source-shape-reference-audit-md). Send an explicitly single-area review to its owner with the relevant context. Keep the owner's scope and output rules. For example, a request to score only Flywheel Activation stays a targeted `/4` review. In a mixed request assess the existing experience separately from the proposed change.
+- **Idea only.** For a decision about whether to invest, use Signal's decision brief if available. If the user already chose to build or asked for a design, honor that request and examine only open assumptions that could change the scope.
 
 ## Who owns the decision?
 
@@ -56,6 +97,10 @@ Start with the decision the user is making. A question about an idea, a request 
 | Can they act, recover and leave with the right context and reasonable effort? | [Compass](#source-compass-skill-md) |
 | Does the experience deliver value, earn a commitment and support the intended outcome? | [Flywheel](#source-flywheel-skill-md) |
 | Where does craft make a working interaction more useful or distinctive? | [Soul](#source-soul-skill-md) |
+
+Outside a formal audit, start with the unresolved question whose answer could invalidate the most work. Involve another owner only if its answer could change the decision or safeguard the outcome. Stop when the choice is clear. In a holistic audit consider **Focal → Compass → Flywheel → Soul** in that order and evaluate what applies. When several owners are needed, Shape reconciles their input once. Keep an explicitly local request focused even if it reveals a wider dependency.
+
+**Reconcile before recommending.** Revisit earlier advice when a later finding changes its premise. Keep, revise, defer or drop the affected change. Explain consequential reversals and check what each remaining change helps someone achieve or protects within scope. Preserve the observed problem even if its proposed fix changes.
 
 Resolve each sibling from the installed collection, its available entrypoint or an included bundle section. Read only what the task needs. For informal work use the available guidance and state material limitations. Keep one owner per problem and avoid recursive routing. In a formal audit only Focal, Compass, Flywheel and Soul supply scores. Follow the audit contract for missing reviewers. Signal is optional and unscored.
 
@@ -70,7 +115,7 @@ Resolve each sibling from the installed collection, its available entrypoint or 
 
 # Holistic audit
 
-Run the four UX reviews against one evidence map. Signal is optional context for disputed premises and never contributes a score. Keep product assumptions separate from observed UX issues.
+Shape is unscored. Consider the four UX reviewers in order against one shared understanding of the task and evidence. Signal is optional and unscored. Keep product assumptions separate from observed UX issues.
 
 ## Evidence and device coverage
 
@@ -102,13 +147,31 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 - A confirmed **P0** on any supported device or input blocks a positive release recommendation everywhere. **P1** still requires repair before release. If critical coverage is missing, report readiness as provisional unless already blocked. Never let a stronger result elsewhere override a blocker.
 <!-- END SHARED: devices -->
 
+<a id="shared-reconciliation"></a>
+
+<!-- BEGIN SHARED: reconciliation -->
+### Scope and ownership
+
+For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
+
+Ask what would remain if the underlying cause were fixed. Record one owner and one repair for that cause. A second reviewer may reflect an observed consequence in its own score if the evidence meets its rubric, even when one repair resolves both effects. Preserve each reviewer's rules against double counting within its own disciplines. Add a separate fix only for a problem that survives. Revisit or drop dependent advice when a step changes or disappears. Score the current experience throughout.
+
+Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
+
+Verify each handoff up to the last observed event. Distinguish a local message, service receipt, fulfillment and the recipient's use. Keep unverified effects in validation, without severity or score deductions.
+<!-- END SHARED: reconciliation -->
+
 ## Frame the evidence
 
-Establish the audience, user goal, product goal, stakes, intended first-value event, expected usage cadence, and constraints. Use available research, support themes, analytics, and prior experiments to explain the artifact; do not manufacture that context.
+Follow [Understand before judging](#source-shape-skill-md) before calling any reviewer. For “Review this design”, capture what the visible entry suggests first. Check relevant implementation and context next. Only then decide if Signal or a question is warranted. With limited evidence, report what could be assessed and where the interpretation might change. Do not wait for a brief.
 
-Combine evidence according to the claim. Rendered UI supports hierarchy and visible states; code exposes routes, validation, and state logic; interaction tests establish behavior; product data and user research inform outcomes. Static frames and code alone do not prove lived usability, retention, or memory. Preserve distinctions between **observed, inferred, walked, tested, and measured** claims.
+Share the filtered context from Shape with all applicable reviewers. Name each role's goal, first benefit and observable success. In an invitation flow, the sender can finish inviting while the recipient still lacks access. Track the transfer, owner of the next step and last verified event separately. Establish cadence only where it matters. Explain any conflict between the design, implementation and observed behavior. Preserve the plausible alternative that most changes the review.
 
-Map the relevant screens, ordered journeys and branches, lifecycle stages, and happy-path moments. Include consequential failure, permission, completion, interruption, and re-entry states when available. Mark missing evidence `not shown` and name the fastest check that would expose it. Missing evidence is a validation task, not proof that the product needs an implementation change.
+Match the source to the claim. Rendered UI shows hierarchy and visible states. Code exposes routes, validation and state logic. Interaction tests establish behavior in the tested environment. Product data and user research inform outcomes. Separate **observed, inferred, walked, tested and measured** claims. Record where a prototype, stub or simulated service stops. A local confirmation proves that the message appeared. To say a request was received or fulfilled, verify the corresponding handoff or result.
+
+For example, a prototype says “Request sent” after writing a local flag. Report “simulates a request” throughout, including the headline. Approval is a constraint. If the screen promises immediate fulfillment, Focal owns that misleading promise. Check for a separate supported effect before changing another reviewer's score. The same wording alone cannot establish a tone problem for Soul, a failed handoff for Compass or lost value for Flywheel. Receipt, recovery and duplicate prevention remain validation questions until observed.
+
+Map relevant screens, entries, branches, lifecycle stages and moments. Reassess the immediate goal when someone changes course, role or permissions. Include consequential failures, interruption and re-entry. Follow each material branch to the last verified result, pending handoff or deliberate exit. An informed decline may complete the job. An unexplained departure stays unknown. Mark missing evidence `not shown` and name the fastest check. Keep it out of defects and implementation recommendations.
 
 Use the narrowest defensible **Screen · Flow · State · Lifecycle** locator for findings, priorities, and handoffs. State means the rendered/system condition; lifecycle means when it occurs in use. A missing field stays `not shown`.
 
@@ -121,24 +184,28 @@ Use the narrowest defensible **Screen · Flow · State · Lifecycle** locator fo
 | Untrusted promise, excessive effort before value, invisible value, or unearned return | Flywheel |
 | Misplaced, exhausting or inconsistent treatment on a working path | Soul |
 
-A coherent but over-demanding setup can be Flywheel; a broken route through that setup is Compass. Voluntary return because value compounds is Flywheel; how that working return is authored is Soul. Fixing hierarchy is Focal even when it affects activation.
+Consider moving an account requirement from preview to Save. Flywheel owns the premature commitment. If Save still forces repeated entry, Compass owns that detour. Focal owns an inaccurate label and Soul owns a celebration that interrupts work. If signup disappears, withdraw its proposed polish. Keep protection that private data still requires.
 
-One condition may legitimately affect several local scores, but prints once in the issue ledger. For example, lost drafts on resume lower Compass Continuity and may damage Flywheel Relationship; Compass owns the state repair, and Flywheel cites its relationship consequence.
+At a handoff, distinguish a button promising approval when it only submits a request (Focal), no way to check pending status or recover (Compass), and evidence that recipients cannot use the result (Flywheel). Soul can improve how the verified outcome is recognized. Keep external fulfillment outside the product's responsibility unless the product promises it.
+
+For example, losing a draft on resume may impair both Compass Continuity and Flywheel Relationship. Compass owns the repair. To lower Relationship too, show how the loss undermines the relevant return or completion. Resolve severity from the actual consequence, reach and recovery for each affected path. When reviewers disagree, compare their evidence for the same role and state before choosing a severity.
 
 ## Run the local passes
 
-Load each relevant spine and its review contract. Follow its decision procedures and rubric, including conditionally needed references. Reuse a shared contract already in context rather than rereading identical material. This is the evidence order, not an automatic fix order:
+Consider **Focal → Compass → Flywheel → Soul** in this order. For each applicable reviewer load the available entrypoint and review contract and follow its decision procedures and rubric, including conditionally needed references. Reuse shared contracts already in context. Pass along material discoveries and conflicts. Set the repair order during reconciliation.
 
-1. **Focal:** [spine](#source-focal-skill-md) and [review](#source-focal-reference-review-md). Review the decision surfaces and representative states. Preserve the Clear Intent verdict. For multiple screens name the decision and screen behind each result. Surface the most consequential failure on the core task within each device, preserve affected screen scores separately and avoid averaging screens. Show the purpose, action and prediction checks, including any comprehension cap.
-2. **Compass:** [spine](#source-compass-skill-md) and [review](#source-compass-reference-review-md). Trace primary journeys, branches, entry points, retreat, interruption, and recovery. Preserve the Never Lost verdict. Cover cognitive, physical, waiting, recovery and input-access costs. A supported audience unable to complete the core path is a release blocker. Do not rescore local layout here.
-3. **Flywheel:** [spine](#source-flywheel-skill-md) and [review](#source-flywheel-reference-review-md). Establish first value and intended cadence. Evaluate Trust, Activation, Value Realization, and Relationship. Record the earliest evidenced relationship problem separately from the most consequential repair, and make the ordering provisional when lifecycle evidence is missing. Healthy completion or infrequent use can be the intended outcome. Preserve the separate conversion assessment for each device, including quality after the conversion event.
-4. **Soul:** [spine](#source-soul-skill-md) and [review](#source-soul-reference-review-md). Check unscored Readiness, then assess Placement, Proportion and Character, including justified restraint, repetition and reduced motion. Record evaluable treatment even when Readiness is Deferred; sequence expression after structural, trust, or value repairs. Zero Net-New recommendations is valid.
+Determine applicability from the task. On a marketing page, guide or lesson, Flywheel can assess an answer that supports a decision and Soul can assess the first encounter. Apply Focal to functional decisions such as a plan picker, form or calculator. Apply Compass where an actual route, navigation choice or handoff is part of the job. A purely informational answer may require neither. Record each exclusion once with the reason. Unrelated areas do not reduce confidence or make a review provisional. When only one area applies, give that focused review.
+
+1. **Focal** — [instructions](#source-focal-skill-md) and [review](#source-focal-reference-review-md). Compare needed actions with available capabilities, cues, observed interpretations and actual scope or result. Preserve Clear Intent, the three comprehension checks and any applicable cap. Without evidence from a person, mark purpose, action and prediction N/E. A label that contradicts the handler supports a design finding on its own. It cannot establish what anyone understood. Identify each decision and its screen. Preserve affected screen scores separately per device and surface the most consequential failure without averaging screens.
+2. **Compass** — [instructions](#source-compass-skill-md) and [review](#source-compass-reference-review-md). From each material entry, check discovery, expected versus actual destinations, viable routes, effort, retreat, interruption and recovery. Include cognitive, physical, waiting and input-access costs. At handoffs check what transferred, who acts next and how to verify progress. Preserve Never Lost. A supported audience unable to complete the core path is a release blocker.
+3. **Flywheel** — [instructions](#source-flywheel-skill-md) and [review](#source-flywheel-reference-review-md). Run all four plays. Distinguish promised, demonstrated, delivered, perceived and realized value where they differ. Check what earns a distinct second benefit or makes completion and exit successful. Preserve the earliest evidenced loss separately from the highest priority repair, unscored value and return evidence, and conversion quality per device. Keep ordering provisional where lifecycle evidence is missing.
+4. **Soul** — [instructions](#source-soul-skill-md) and [review](#source-soul-reference-review-md). Preserve unscored Readiness. Assess Placement, Proportion and Character, including first impressions, significance, repetition, reduced motion and restraint. Separate strengths, supported problems and optional creative opportunities. Record evaluable treatment even when Readiness is Deferred. Keep expressive investment conditional on repairing the underlying experience. Zero Net-New recommendations is valid.
 
 ### When a sibling Skill is not installed
 
 Check whether each methodology and its review contract are readable at the linked paths or already present in context. `bundles/all.md` contains them in one file; do not mistake absent filesystem paths for absent instructions. Never simulate a methodology you could not read.
 
-Keep unavailable rows as `N/E—Skill not installed`, name the gap in Coverage, and make reconciliation provisional. With fewer than two available scales, stop the holistic pass and offer the available local review. The complete plugin or `scripts/install.sh` installs all six skills. Consult the installation guide for the current platform.
+For a missing applicable reviewer use `N/E—Skill not installed`, name the gap in Coverage, and make reconciliation provisional. If the request spans several areas but fewer than two applicable reviewers are available, stop the holistic pass and offer the available local review. The complete plugin or `scripts/install.sh` installs all six skills. Missing Signal alone has no impact on UX coverage.
 
 ### Shared evidence and scoring
 
@@ -150,21 +217,31 @@ Use `N/E—insufficient evidence` when the available artifact cannot support a d
 Before assigning `0`, `1`, or `2`, identify the observed condition that meets the negative rubric anchor. “Not shown,” “untested,” and “unknown” cannot supply that condition. If an essential part of the dimension is unsupported, use N/E rather than a lower score as a substitute for uncertainty. Supported strengths can still be described without a number.
 <!-- END SHARED: evidence -->
 
-Preserve each evaluated component's integer and rationale: **evidence → consequence → rubric anchor → next-point change**. A next-point change can be an evidence check when the limitation is evidence; it must not assert missing functionality. Fully evaluated Focal, Compass, and Soul use `/12`; Flywheel uses `/16`. Scores are ordinal judgments within the named coverage, not percentages or measured product outcomes. Compare scores only with equivalent scope, evidence, rubric, and audience.
+Before calculating totals, remove unknowns from each score rationale and check whether the remaining evidence meets that anchor. One visible button alone cannot establish low journey effort. An unverified receipt alone cannot justify an Activation deduction. When the remaining evidence is insufficient, use N/E and omit that assessment's total. Preserve the supported dimensions.
+
+Give each integer a rationale using **evidence → consequence → rubric anchor → next-point change**. Where more evidence is needed, name the check. Fully evaluated Focal, Compass and Soul use `/12`. Full Flywheel uses `/16`. Scores express ordinal quality within the named coverage. Compare them only with equivalent scope, evidence, rubric and audience.
 
 ## Reconcile and prioritize
+
+Before ranking changes, check the premise behind each recommendation against later findings. Keep the original evidence and explain material reversals. If a premise remains contested, show which choice depends on it and the smallest check that would resolve it. Update only affected judgments when their evidence changes.
+
+For each remaining change, identify the outcome it advances or the access, choice, safety or recovery it protects. Omit unsupported fixes. A verified interaction failure can block release without fitting any numeric dimension. Keep its owner, consequence and severity, omit the dimension and apply the release rule. Assign a score consequence only where the local rubric supports it.
 
 Deduplicate conditions, assign one primary owner, preserve secondary score consequences, and record dependencies. Sort by severity first. Within one severity compare consequence, reach, recovery and confidence. For comparable benefits prefer the smaller, reversible change. Check dependencies and ongoing cost. Do not assign invented percentages or let convenience outrank harm. Do not prioritize a finding merely because its Skill ran first.
 
 Rank concrete changes: prevent material harm and loss of informed choice; repair upstream blockers to the user's outcome; clarify decision surfaces; make delivered value understandable; then consider expressive treatment. Evidence may change that sequence. A relationship problem does not outrank a state-loss defect just because retention is the business goal.
 
-For each priority give the outcome to check, the baseline or alternative, and a sign the change made things worse. Revisit the same path after implementation, including recovery. Separate a verified interaction from a measured improvement in the intended outcome. Keep uncertain claims in validation work until supported. Preserve deliberate conventions and justified restraint. Do not fill a quota or reserve a priority slot for Soul.
+For each priority give the outcome to check, the baseline or alternative, and a sign the change made things worse. Revisit the same path after implementation, including recovery. Compare observed results with the original prediction and safeguard. Distinguish working behavior, comprehension and actual benefit. A broken test leaves the claim open. Update only affected priorities and explain any reversal. Preserve deliberate conventions and justified restraint. Do not fill a quota or reserve a priority slot for Soul.
 
 ## Summarize the decision
 
-Answer whether the change is worth building, whether it is ready to ship within the reviewed scope and what would most improve the experience. State when evidence of demand is missing. Use Signal only when a premise is open. Do not infer demand from UX scores. For readiness, mark **Blocked** for P0, **Fix before release** for P1, **Provisional** for material coverage gaps or **Ready within reviewed scope** otherwise. Apply the most restrictive supported finding across devices. A high quality score never cancels a release issue.
+Lead with the decision and what to improve first. Keep these questions separate.
 
-Use one scorecard per device with one row per available reviewer, or compare them side by side. Preserve missing reviewer and N/E reasons. Report evidence strength for each claim. For the overview, name the evidence behind the principal decision without averaging confidence. Keep quality, evidence strength and issue severity independent. Never calculate a product total.
+- **Is the opportunity supported?** If investment is open, preserve the applicable Signal recommendation, claim status, evidence limits and conditions, or state the remaining uncertainty. Never infer demand from an audit.
+- **Does the experience work?** Report UX readiness for the tested scope and environment. Use the first matching verdict in priority order. **Blocked** for P0. **Fix before release** for P1. **Provisional** for material coverage gaps. Otherwise **Ready within reviewed scope**. Keep coverage gaps separate when a P0 or P1 already decides readiness. Apply the most restrictive supported finding across devices. A high quality score never cancels a release issue.
+- **What can proceed?** State the warranted commitment and the next condition for expanding it. A usable prototype can be ready for a controlled test while production remains unverified and demand is unknown. Strong demand cannot waive a blocker. Respect settled choices and preserve safe work that can proceed independently.
+
+Use a compact overview followed by the supporting assessments. For each device, repeat rows by the units below. Separate roles when the assessment changes. Keep state-specific differences under the corresponding screen or journey. Group identical evidence with explicit scope. Preserve distinct scores, verdicts, critical exceptions and reasons for omissions. Never average screens, journeys, audiences, confidence or devices, or calculate a product total.
 
 ## Holistic output
 
@@ -172,41 +249,53 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 
 ```markdown
 **Verdict:** <most consequential supported finding and affected devices>
-**Worth building:** <reason, unresolved premise or already settled>
-**Release:** <decision, blocker and device/input or outstanding coverage>
+**Opportunity:** <if open, decision, scope, conditions and evidence for the premise>
+**UX readiness:** <release verdict within the reviewed scope, affected device/input or outstanding coverage>
+**Commitment now:** <what can proceed, what must wait and what would change that>
 **Improve first:** <action, user benefit and validation>
-**Product:** <audience, user goal, business goal, first value, cadence and stakes>
+**Working understanding:** <who, trigger, desired outcome and success, product responsibility, constraints and distinct business aim if known. Mark material inferences and competing interpretations.>
+**First impression:** <what the visible cues suggested and what investigation confirmed, contradicted or left open. State if no rendered view was available.>
 **Coverage:** <device, viewport, input, preferences, task, version and gaps>
-**Basis:** <sources, confidence and limits matched to claims>
+**Basis:** <design source, matching handler, route or test inspected, then relevant context. State evidence strength, last verified event, simulations and gaps.>
 
 ## Four-scale scorecard · <device>
-| Skill | Verdict and dimensions (each /4 or N/E) | Principal finding and evidence strength | Highest severity |
-| --- | --- | --- | --- |
-| Focal | <Clear Intent, comprehension, IA, disclosure, hierarchy> | <screen and basis> | <P0–P3 or none observed> |
-| Compass | <Never Lost, orientation, path economy, continuity> | <transition and basis> | <severity> |
-| Flywheel | <earliest loss, Trust, Activation, Value Realization, Relationship> | <stage and basis> | <severity> |
-| Soul | <Readiness, placement, proportion, character> | <moment and basis> | <severity> |
+| Reviewer and scope | Unscored findings | Native dimensions (each /4 or N/E) | Principal finding and evidence strength | Highest severity |
+| --- | --- | --- | --- | --- |
+| Focal · <screen, noting material states> | <Clear Intent Yes/No/N/E, purpose, action and prediction each Pass/Fail/N/E> | <Information Architecture, Progressive Disclosure, Visual Hierarchy> | <decision and basis> | <P0–P3 or none observed> |
+| Compass · <independent journey and role> | <Never Lost Yes/No/N/E> | <Orientation, Path Economy, Continuity> | <transition and basis> | <severity> |
+| Flywheel · <audience and intended outcome> | <earliest loss, none observed or undetermined> | <Trust, Activation, Value Realization, Relationship> | <stage and basis> | <severity> |
+| Soul · <journey> | <Readiness Ready/Deferred/N/E, significant moments and tiers> | <Placement, Proportion, Character> | <moment and basis> | <severity> |
 
 ## Score rationale
 - **<device · skill · component · integer/4 or N/E · evidence strength>** <locator, evidence → consequence → anchor → next change or specific check>
-- **<device · skill>** <secondary native total, average, band and applied ceilings only for a complete review>
+- **<device · skill · assessed unit>** <secondary native total, average, band and applied ceilings including any Focal comprehension cap only for a complete assessment of that unit>
 
-## Conversion and comparison
-- <device · user outcome · business outcome · event · eligible cohort and window · baseline · downstream quality · guardrail · evidence gaps>
+## Outcomes and comparison
+- <device · role · first benefit · what was promised, demonstrated, delivered, understood and used · verified handoff or informed exit · gaps>
+- <if activation or conversion matters, eligible starters · share and time to first benefit · business event · window · baseline · downstream quality per starter · guardrail>
+- <if recurring, time to next distinct benefit · repeat recipients / eligible first-benefit recipients with full follow-up · pending windows and retries kept separate · renewed-need subgroup including non-returners if known · or a measurement plan>
 - <device differences and strengths to preserve · matched changes within each device · regressions and reason · unknowns>
 
 ## Cross-scale findings
-- **[<P0–P3 · device scope · owner · dimension · evidence strength>]** <Screen · Flow · State · Lifecycle>. <Observed behavior and consequence, fix and dependency>.
+- **[<P0–P3 · device scope · owner · dimension if applicable · evidence strength>]** <Screen · Flow · State · Lifecycle>. <Observed behavior and consequence, fix and dependency>.
 
 ## Priority changes (up to 4)
-1. **<priority · device · owner>** <Screen · Flow · State · Lifecycle>. <Change, why now, outcome versus baseline, guardrail and reversal condition>.
+1. **<priority · device · one primary owner>** <Screen · Flow · State · Lifecycle>. <Repair linked to an observed finding, why now, outcome versus baseline, guardrail and reversal condition>.
 
 ## Handoffs and validation
 - **<device · owner>** <Screen · Flow · State · Lifecycle>. <Remaining work and dependencies>.
-- **Validation** <highest-consequence uncertain claim, evidence to obtain and what would change the recommendation>.
+- **Validation** <unverified claim, evidence to obtain and what would change the recommendation. No severity or repair rank>.
+- **Optional opportunity** <only where justified, include benefit, dependency and check. Keep separate from defects.>
 ```
 
-Repeat component rationales for every evaluated device and local dimension. For a missing skill or entirely untested device, one N/E row with the next check suffices. Keep useful findings from partial coverage. Emit zero to four supported priority changes and distinguish proposed validation from completed checks.
+Even in a compact response, keep the unscored findings column. Repeat component rationales for every assessed unit, device and local dimension. Soul's gates remain journey-level. Keep moments and proposed tiers unscored. For a missing skill or entirely untested device, one N/E row with the next check suffices. Omit irrelevant measurement lines. Emit zero to four supported priority changes and distinguish proposed validation from completed checks.
+
+### Check the report against the evidence
+
+- Before calling behavior unknown, check whether the matching source is available. If it is, trace the action to its effect and cite the file or test. For design-only coverage, name the search that found no matching implementation or the specific access or scope limit. A requirement alone cannot establish behavior.
+- Trace the headline, scores and priorities back to the last verified event. If the prototype simulates a handoff, say so wherever that result matters. Keep a misleading promise as a finding. Move unknown delivery, comprehension and impact to validation. An expected wait or a required approval alone supplies no defect.
+- For each negative rating or severity, name the observed problem that warrants it under that reviewer's rules. Remove deductions inherited from another reviewer without a supported consequence here. Use N/E when the essential judgment is unsupported and recompute any affected totals. Derive the release decision once from the surviving findings and use it consistently.
+- Check that every proposed repair addresses a finding within scope. For example, a local confirmation warrants no new status or retry feature unless the evidence shows a gap. Check the handoff safely first. Keep checks out of the numbered repairs. Give each repair a single primary owner and list other affected reviewers as dependencies.
 
 <!-- END GENERATED SOURCE: shape/reference/audit.md -->
 
@@ -221,11 +310,15 @@ Repeat component rationales for every evaluated device and local dimension. For 
 
 ## Define success before proposing a surface
 
-Identify the actor, triggering moment, current alternative, user outcome and business outcome. State where they could diverge. What would an informed person be glad to have done, even if it meant declining the offer? Separate evidence, working assumptions and unknowns. Use Signal in consult mode for a contested premise or uncertain demand. Capture the one risk that could change the design. Respect a settled decision.
+Use [Shape's discovery sequence](#source-shape-skill-md) before proposing changes to an existing experience. Preserve the first impression and check it against the relevant implementation before deciding whether to consult Signal or ask for context. For a new experience, start with the supplied situation and any evidence of today's alternative.
+
+Give a short account of who needs what, why now, what the product can deliver and what success would look like. Distinguish the business aim. Would a person still have achieved their goal if they declined? Identify any assumption that changes the proposal and what would settle it. Keep an unverified opportunity separate from a demonstrated problem.
 
 ## Design
 
-Work back from first useful value to the fewest necessary commitments. Consider keeping the current path, removing a requirement or reusing a primitive. Consult only the owners needed for unresolved questions. Read a local build reference when its detail changes the proposal. Keep a single decision record, without concatenating templates.
+Work back from the first useful outcome to the fewest necessary commitments. Consider keeping the current path, removing a requirement or extending an existing behavior. Choose reviewers by dependency. For example, Flywheel can locate the first benefit before Compass designs a way to reach it. Focal can then specify the actions and cues. Consult Soul where treatment could improve understanding, recognition or lasting usefulness. If the route is settled and only the interaction is uncertain, begin there. Read a local build reference only when its detail changes the proposal.
+
+Revisit the proposal when a dependency changes. Suppose Focal suggests emphasizing “Create account”. If investigation shows people can preview a result anonymously and need an account only to save it, consider leading with the preview and moving signup to Save. If identity is required to view private data, keep that protection. A brief on restoring access for returning staff has no bearing on this first visit. Leave restoration steps and metrics outside the proposal. Drop obsolete work, including enhancements to a step that disappears.
 
 Describe what the user sees, does and gets, using realistic content. Give the critical transitions, available actions, defaults, error recovery, focus and retained state. Keep protective work. Say which detail deserves exceptional execution and what to defer. If there is no supported reason to add a feature, say so.
 
@@ -233,19 +326,25 @@ Describe what the user sees, does and gets, using realistic content. Give the cr
 
 Identify the real tension, such as speed versus recoverability. Vary the mechanism along that axis. Compare the current or minimum viable path and one or two distinct alternatives. Push the promise toward opposite limits where safe. Avoid cosmetic variants of a single idea unless the question is specifically visual.
 
-For each option describe the user behavior it assumes, its effect on the same task, what becomes harder, and the evidence that would rule it out. Hold inputs, user intent and constraints constant. If timing or handling matters, specify a side-by-side trial with normal, interrupted and repeated use. When prototyping is in scope, build only the critical interaction, using representative non-sensitive data and no live side effects. Separate a proposed test from what was actually observed.
+For each option describe the user behavior it assumes, its effect on the same task, what becomes harder, and the evidence that would rule it out. Hold inputs, user intent and constraints constant. If timing or handling matters, specify a side-by-side trial with normal, interrupted and repeated use.
+
+For advice, stop at a comparison plan. When prototyping is in scope, an available Design Lab can preserve the baseline and compare independent hypotheses in parallel. A manual comparison or isolated prototype also works. Sequence dependent tests. Use representative non-sensitive data, the same starting state and failure case, and no live side effects. Build only the critical interaction. Mark simulations and state which outcomes the prototype cannot establish.
 
 Consider a draft editor where people need both speed and control. Compare the current exit warning, recoverable local drafts where retention is permitted, and a prompt only for unsaved changes. Test accidental exit, deliberate discard and return on a shared device. Respect privacy and retention requirements in every option. Do not optimize dismissal speed at the cost of unexpected storage.
 
 ## Compare device paths
 
-Specify how the same outcome works with desktop keyboard and pointer, mobile touch and interruptions, and other relevant inputs. Name shared invariants and any differences that remove work or protect access. Include a recovery case per path and a measurable guardrail. A proposed design stays unscored.
+For devices in scope, specify how the same outcome works with desktop keyboard and pointer, mobile touch and interruptions, and other relevant inputs. Name what should stay consistent and any differences that remove work or protect access. Include a recovery case per path and a measurable guardrail. A proposed design stays unscored.
 
 ## Choose and validate
 
 Lead with the recommendation or the unresolved choice. Explain what it improves, what it costs users and maintainers, and why the next best option loses. Identify what to keep, cut and test. State which finding would reverse the decision. Give the implementer a small acceptance check, an outcome to compare with the baseline, and a safeguard to watch. For a conversion claim specify who qualifies, what counts, over what interval and which downstream result must hold. If the evidence is thin, recommend the cheapest informative test.
 
-After a change, repeat the same task and the most consequential failure case. Report separately what works, what users understood, and what the outcome data shows. Leave unmeasured effects open.
+Name the commitment the evidence warrants now, such as a direct fix, comparison, pilot or rollout. Preserve the scope of any applicable Signal decision. Separate a promising opportunity, the quality of the proposed interaction and what can responsibly proceed. A working prototype can justify a pilot while adoption remains unknown. Say what evidence would allow expansion and which protections must hold first. Keep one proposal or decision record. Avoid concatenating local templates.
+
+When results arrive, repeat the same task and most consequential failure case where possible. Compare with the original prediction, baseline, guardrail and decision rule. Distinguish a fair negative result from a broken or inconclusive test. Report separately what worked, what people understood, what outcome followed and what remains unknown. Revisit only the affected assumptions, recommendations and dependencies. Explain what changed and why.
+
+**Final scope check.** If you removed the unrelated background, which proposed steps or measures would disappear? Cut those. Briefly explain any material mismatch in audience or task.
 
 <!-- END GENERATED SOURCE: shape/reference/design.md -->
 
@@ -258,34 +357,57 @@ After a change, repeat the same task and the most consequential failure case. Re
 
 ---
 name: signal
-description: "Decide whether a product, feature or pivot is worth building. Use for idea validation, competing requests, differentiation, scope, discovery, or choosing the first experiment. Challenge mode interviews one question at a time on explicit request. For an existing UX audit use Shape."
+description: "Decide whether a product, feature or pivot deserves investment now. Use for discovery, idea validation, competing requests, differentiation, scope, parallel experiments or revisiting a decision after a pilot. Challenge mode interviews one question at a time on explicit request. For an existing UX audit use Shape when available."
 license: MIT
-argument-hint: "[consult | challenge | explore] <idea, observation, or decision>"
+argument-hint: "[brief | consult | challenge | explore] <idea, observation, decision or results>"
 ---
 
 # Signal
 
-**Build the right thing.** Which assumption, if false, would change your decision? Sometimes the best outcome is to keep today's experience, remove something, or try a manual service first.
+**Build the right thing.** What is the user trying to accomplish? What would solving the problem be worth? Which approach would help most? What commitment is justified now? A working comparison can be worth making today even when a permanent feature would be premature.
+
+Signal works independently and stays **unscored**. Use only the questions that could change the decision.
 
 See the [shared consult contract](#shared-consult) already included above.
 
+See the [shared context contract](#shared-context) already included above.
+
 ## Choose the depth
 
-- For a quick consult, answer the one question most likely to change the decision. A routine fix can end with a few sentences and a direct check in the existing workflow. Skip a pilot when that check suffices. Return the premise, risk and smallest useful test to a calling skill. Never start an interview during an automatic consultation.
+- For a quick consult, answer the one question most likely to change the decision. A routine fix can end with a few sentences and a direct check in the existing workflow. When Shape asks, return the claim with its status, evidence strength and limits, risk, smallest useful check and what commitment it supports. Stop there. Never start an interview during an automatic consultation.
 - For “grill me”, “interview me” or an explicit challenge, follow [Challenge](#source-signal-reference-challenge-md). Ask for one fact and wait. Split compound questions across turns. A critique alone gets a direct recommendation.
-- For alternatives, compare ways to test or fulfill the same promise, including one that adds no feature. When a tradeoff is unclear, compare opposite ends of one choice under the same constraints. Explain where each could fail and what evidence would favor it. For a new product, include the adoption check below. See [Decisions](#source-signal-reference-decisions-md) for examples.
-- Otherwise give the decision brief below. Use supplied evidence first. Include only checks that could change the decision. If the user has decided to build, focus on the uncertain part of scope. Respect the requested deliverable.
+- For **explore**, compare genuinely different explanations or ways to meet the same need, including one that adds no feature. Hold constraints constant and say what would favor or rule out each. Compare competing opportunities separately when they serve different jobs. See [worked decisions](#source-signal-reference-decisions-md) for examples.
+- For **brief** or an ordinary decision, use the decision brief below. When results arrive, revisit the prior decision first. If the user has decided to build, focus on the uncertain part of scope. Respect the requested deliverable.
 
 ## Work backward from a real decision
 
-1. **Find the need.** Who tried to do what last time, under what constraint? Look for a workaround, failed attempt, repeated request or abandoned task. An anonymous account is enough. Someone excluded by the design may have no workaround. Separate words and actions from inferred motives or frustrations. If the cause matters, test a rival explanation, especially when the proposed fix happens to be the team's specialty.
-2. **State the promise.** Finish “When ___, this helps ___ do ___ better than ___ because ___.” Compare with the current tool, a manual process or doing nothing. Include effort, risk, switching cost and the trigger to try it. Would someone still choose this if both options were equally easy to find? Distinguish what attracts a first try from what stays valuable after competitors copy the feature.
-3. **Find the common problem.** Group requests by the job they serve. Try removing a step or extending an existing capability before adding a mode, preference or surface. Separate daily user, buyer, operator and maintainer when their incentives differ. Name who pays the ongoing cost. Retain controls that preserve consent, safety or access.
-4. **Expose the dependencies.** List up to four claims in causal order, from need through use to the outcome. Label each supported, contradicted or unknown with its basis. Choose the earliest unresolved prerequisite that would change the decision. If a later risk can independently rule it out more cheaply, explain why to test that first. Never use a polished screen as proof of demand.
-5. **Test one uncertainty.** Choose the cheapest credible comparison with today's approach. Name the task, the smallest relevant group and the earliest version they can try. Make the critical part realistic with representative messy inputs, protect sensitive details and disclose any simulation. Define success, failure and an inconclusive result. For a pilot, say what evidence would justify expanding, revising or stopping. Record manual help and check whether the benefit survives without it. Label unrun tests as proposals.
-6. **Check adoption when it matters.** For a new product, launch or pivot, say who would introduce it to the first users, why they'd help and whose approval matters. If an existing tool could add the feature, state how that would change the recommendation and what benefit users could still verify. For pricing, prefer a defensible unit of delivered value and test willingness to pay separately. Usage, expressed interest and outages alone cannot establish fit.
+### Identify the user outcome
+
+Reconstruct the last attempt. Who faced what trigger, constraint or obstacle? What did they actually do, including workarounds, failure or abandonment? An anonymous account is enough. Someone excluded by the design may have no workaround. Separate observations from inferred motives. Identify the immediate task, the underlying goal and an observable sign of success. Distinguish what the product can deliver from the business objective. Would an informed decision to decline be a good outcome for the person? Name any conflict.
+
+Group requests by the job they serve. Consider a rival explanation, especially when the proposed solution is the team's specialty. Separate user, buyer, operator and maintainer when incentives differ.
+
+### Estimate the opportunity
+
+Who is affected, how often, how severely and how urgently? Describe today's workaround, satisfaction with it and the cost of doing nothing. Look for repeated small burdens, rare consequential failures and people who cannot participate. Estimate the improvement within reach over the best available alternative. Use counts, ranges and time periods only where defensible. Otherwise describe the stakes and identify the missing comparison.
+
+Finish “When ___, this helps ___ do ___ better than ___ because ___.” Consider removing a step, extending an existing tool, manual service, doing nothing and any AI assistance people can already use. Include switching costs, verification effort, access and risk. Would people still choose this if the alternatives were equally easy to find?
+
+### Assess fit and timing
+
+Check whether people want the outcome, whether the team can deliver it reliably, who can support it at a sustainable cost and how it advances a stated priority. Surface material risks to privacy, safety, accessibility and informed choice. A dependency that could rule out delivery deserves an early check.
+
+Separate the costs to **explore, build, own and remove**. Account for how much AI can shorten exploration and implementation in this case. Reassess the actual bottleneck, including evaluation, scarce expertise, upkeep, added choices for nonusers and reversibility. A cheap change with serious consequences still needs safeguards. A small, reversible improvement with clear benefit may warrant implementation and a direct check today.
+
+When opportunities compete, compare user impact, evidence, risk, strategic fit and demands on the same scarce resource over the same period. Name the next-best use of that resource, what waiting costs, what waiting might improve and what each choice unlocks or delays. Explain why this one now and what would reverse the order. Where parallel work is credible, account for who can evaluate and maintain the results.
+
+For a launch, new product or pivot, identify the trigger to try it, who would introduce it to the first users, why they would help and whose approval matters. What value survives if an incumbent copies the feature? For pricing, identify a defensible unit of delivered value and test willingness to pay separately. Usage, expressed interest and outages alone cannot establish fit.
 
 ## Assess each assumption
+
+Trace up to four decisive claims from need through use to outcome. Check the earliest unresolved prerequisite that could change the decision, unless a cheaper independent check could rule it out first. Say why. Keep independent questions separate.
+
+Use supplied evidence first. Check recency, selection and leading questions. Distinguish follow-ups about one incident from recurring incidents and independent reports. Look for contrary cases and missing perspectives, including nonusers and people who left. Name the strongest rival explanation and the observation that could distinguish it when it matters.
 
 For each assumption show **claim · device or context · status · evidence strength · source and limits · what would change the decision**. Use **Supported** when the evidence favors it, **Contradicted** when it weighs against it, and **Unknown** when it is missing or unresolved. Strong evidence can contradict a promising idea. Evidence that people ask for something does not establish that they would switch.
 
@@ -293,11 +415,35 @@ See the [shared confidence contract](#shared-confidence) already included above.
 
 Split a claim when desktop and mobile serve different jobs or contexts. Check interruptions, location, available inputs and switching costs. Keep a shared claim only where its evidence applies to both. A desktop trial leaves mobile adoption unknown. No numeric quality score, total, probability or averaging across assumptions or devices.
 
+## Choose the smallest credible way to learn
+
+Match the effort to uncertainty, harm and reversibility. Observe existing behavior for demand, try a technical check for feasibility or build a working comparison when experiencing the alternatives answers the question faster. A prototype can demonstrate an interaction. Preference, adoption, willingness to pay and lasting value each need appropriate evidence.
+
+For consequential alternatives, explore independent hypotheses in parallel when their results can be interpreted separately and reviewed affordably. Sequence dependent tests. Keep today's approach as a baseline when available. Use the same task, representative inputs, starting state and failure case. For each direction name the distinct prediction, smallest working interaction, observable outcome and what would rule it out. Combine redundant variants. Skip variants for a settled choice.
+
+**Optional Design Lab.** When parallel prototypes are in scope and `design-lab` is available, give it the shared task, baseline, inputs, failure case, predictions and rejection criteria. Build independent directions simultaneously and compare them side by side. Without Design Lab, use the same plan with a manual comparison, existing tools or small isolated prototypes. No installation or other skill is required. Keep experiments separate from production. Preserve reusable studies, observations, rejected directions and reasons to revisit them. For advice only, propose the experiment and stop before building.
+
+Identify the smallest relevant group and baseline. Protect sensitive inputs, disclose simulations and record any coaching or manual work. Specify success, failure, an inconclusive result and a guardrail before the test. Use existing thresholds or derive them from baseline and consequences. Qualitative rules are fine. For a pilot, explain what would justify expanding, revising or stopping. Label unrun tests as proposals.
+
+## Reassess after a test
+
+Compare the original prediction and decision rule with the observed result and baseline. Check who participated, what help they received, what failed and whether a fair test was possible. Distinguish evidence against the claim from a broken experiment or unresolved result. If the rule was set afterward, label it retrospective. Update only affected claims, their status and evidence strength. Preserve contradictions, limits and alternative explanations. State what changed in the recommendation, what remains open and when to revisit it.
+
 ## Decision brief
 
-Lead with **proceed, test first, reshape, hold, or stop** and why. Name the user, current alternative and one promise. Show the short chain of claims and mark the one under test. Give the smallest test, its comparison, decision rule, guardrail and unresolved risk. End with what to do well now, what to simulate and what to leave out.
+Lead with a recommendation and why now. Name the commitment it covers (exploration, working prototype, limited pilot, direct fix or sustained production use). Skip stages that would teach nothing useful.
 
-Use existing thresholds when available. Otherwise propose how to set them from the baseline and consequences before testing. Allow a qualitative decision rule when numbers would be spurious. State what evidence would reverse the recommendation. Never turn missing evidence into a negative verdict or a numerical product score.
+| Decision | When to use it |
+|---|---|
+| **Proceed** | The benefit justifies the named investment and the downside is manageable. |
+| **Test first** | A credible check, prototype or limited pilot could change the commitment. |
+| **Reshape** | The need warrants attention but a different approach or narrower scope fits better. |
+| **Hold** | Timing, a dependency or another priority makes waiting worthwhile. Name the trigger to reconsider. |
+| **Stop** | Evidence undermines the premise or costs and harms outweigh the attainable benefit. |
+
+Name the user outcome, current alternative, one promise and stakes. Show the decisive claims, evidence and remaining risk. Highlight the assumption most likely to change the decision. When proposing a test, give the comparison, decision rule and guardrail. Identify what to do now, what to simulate or omit, and what evidence would justify further investment or reverse the decision. Missing evidence alone never warrants a negative verdict.
+
+Make the decision reusable. Tie the recommendation to the relevant role, task, scope, date or version where known. State any conditions on the commitment and what remains undecided. For example, strong evidence that members understand a demo can justify a pilot while willingness to switch stays Unknown. Carry that distinction through a later design review. A UX score alone cannot change the investment decision.
 
 <!-- END GENERATED SOURCE: signal/SKILL.md -->
 
@@ -320,12 +466,16 @@ Ask one question per turn, give one short cue about evidence for that same fact,
 
 Save the trigger, cost and possible causes for separate turns if they still matter.
 
-Work through the stages in order. Skip settled questions and anything that wouldn't change the decision.
+Follow the evidence. Choose one question at a time from the relevant area, using the last answer to decide what matters next. Skip settled questions. A completed pilot can make the result the right place to start.
 
-1. **Need.** Reconstruct the last occurrence. What happened just before the person asked for a change? If frustration matters, ask how they described the moment in their own words. Keep your interpretation tentative. What else could explain the same behavior?
-2. **Scope.** What new ability or reduction in effort justifies switching? Who benefits and who takes on extra work? If the team favors a familiar solution, ask “If you couldn't build that, how would you solve this in today's workflow?” Look for evidence that distinguishes the two approaches.
-3. **Test.** Which claim has to hold for the rest to matter? What result would make us stop? Choose a baseline and make the critical interaction credible enough to interpret failure.
-4. **Adoption.** What would demonstrate value after the first trial or at a successful one-time handoff? When reach is uncertain, who has a reason to introduce this to the first users? If their current tool added this tomorrow, why would they switch? Ask about pricing only when it changes the decision.
+1. **Need.** Reconstruct the last occurrence. What happened just before the request? What would success have looked like for that person? If frustration matters, ask for their words. Keep motives tentative, especially when the business wants a particular outcome.
+2. **Stakes and evidence.** What did the workaround cost last time? How many independent incidents are behind the requests? Whose experience might be missing? Follow a surprising counterexample before generalizing.
+3. **Alternatives.** If the team favors a familiar solution, ask “If you couldn't build that, how would you solve this in today's workflow?” Include existing AI tools when relevant. What would justify switching?
+4. **Commitment.** What would this displace? What gets harder if we wait? What remains costly after a quick prototype? Probe the constraint that matters most, including delivery, ownership, reversibility and consequences for others.
+5. **Test or result.** What observation would distinguish competing explanations? If several can be tried together, identify the comparison they share. If results exist, ask what was predicted beforehand or which condition might explain the outcome. Follow the answer before recommending another test.
+6. **Adoption.** What would demonstrate value after the first trial or at a successful one-time handoff? Who has a reason to introduce this to the first users? If their current tool added this tomorrow, why would they switch? Ask about pricing only when it changes the decision.
+
+For example, if “twenty requests” turns out to be one operator following up on one incident, explore the consequence of that incident. If it blocked a critical task, the cost of a repeat may matter more than broad demand.
 
 Probe a vague answer with one concrete follow-up before changing topics. If a decisive gap needs field evidence, name the gap and propose how to learn it. Do not badger the user, demand contact information or proceed as if it were resolved. Stop when the decision is clear, the user asks to stop, the next step needs external evidence or fifteen questions have been asked. Close with the decision brief and the material questions left open.
 
@@ -358,18 +508,41 @@ A team asks for project bookmarks, document sharing and export to an assistant. 
 
 **Test first.** Compare the current copy workflow, a dated export with sources, and a stable link to the relevant section. Give each reviewer the same task with a renamed section and one stale fact. Check whether the recipient can identify the right version and verify the claim without asking the sender. If the existing link suffices, keep it. If every approach fails because participants need to edit together, revisit the collaboration hypothesis before investing in export polish. Keep private annotations out of public links.
 
-## What must hold for a report service?
+## Which investment deserves the specialist's time?
 
-A developer report is supposed to help a team decide what to migrate first.
+**Proceed with a small correction this week. Hold the recommendations service.** Support can reproduce a mislabeled unit that forces every operator to recalculate totals on the daily export. A specialist can verify the fix and check that existing imports still work before the next reporting cycle. Keep the data format stable. Revert the label if it misrepresents a supported unit.
 
-1. Teams have consequential questions after reading general guidance. Supported in this example by repeated tickets about a specific integration.
-2. **Under test.** A tailored answer changes the team's next action beyond what the guide already provides.
-3. Teams will provide the minimum context needed to get that answer. Unknown.
-4. The team can deliver it at a sustainable cost. Unknown.
+The same specialist could review AI-generated recommendations instead. A prototype takes an afternoon, but reviewing exceptions would consume the only ongoing support slot. Twelve requests trace back to one buyer following up on a single incident last year. Find out whether that incident still blocks a critical decision. Reconsider the order if a repeat would cause serious harm and the existing workaround is inadequate. The request count alone tells us little about prevalence.
 
-**Test first.** With permission, compare decisions made from the guide alone with decisions made using a manually prepared example for an equivalent task. Keep the material accurate and use comparable teams and tasks. Look for a correct next action and reasoning the guide alone did not enable. If both groups succeed equally, try improving the guide or stop. If the tailored answer helps only with live coaching, isolate that dependency. Record preparation effort. Defer a full intake wizard and automation until the extra value is credible.
+## Should we build a migration report?
 
-A request submission measures willingness to ask. A delivered report is a handoff. Whether it helped someone make a better decision needs separate evidence.
+**Test first.** Compare two small prototypes before funding a report service. The business wants more migrations. A developer evaluating a dependency needs a defensible next action. Deferring migration because of a real blocker counts as success.
+
+| Claim in this decision | Status and strength | Basis, limits and what could change the decision |
+|---|---|---|
+| Teams miss a dependency when planning a migration. | Supported · Moderate | Two desktop walkthroughs showed the same mistake. Check other teams before estimating reach. |
+| Teams can supply the required project context. | Unknown · Weak | One lead offered a sample. Confirm what typical teams may share before building intake. |
+| A tailored answer improves the next decision. | Unknown · Unknown | No comparison yet. Test on approved examples first because parity with the guide would rule out the service cheaply. |
+| The team can keep advice accurate. | Unknown · Unknown | Track specialist review time and errors as dependencies change. Stop expanding if the advice cannot stay current. |
+
+### Parallel comparison
+
+Use the same sanitized project, outdated dependency, starting knowledge and task for each direction. Ask developers which change to make first and why. Include the current guide and any permitted AI assistant they already use as the baseline. Precheck the expected answer with a specialist. Give comparable teams different versions or use equivalent cases to limit learning from repetition.
+
+| Explanation | Small working comparison | Prediction and rejection condition |
+|---|---|---|
+| Developers miss compatibility evidence. | Select a dependency and reveal a source-backed compatibility check. | They identify the blocker and cite the evidence. Reject this direction if they still miss it or rely on a stale claim. |
+| Developers see the blocker but cannot sequence the work. | Reorder a suggested plan and see which prerequisite each step needs. | They choose a safe first step and explain the order. Reject this direction if the plan encourages work before the prerequisite. |
+
+Design Lab can present both working directions against the baseline. With no lab, use a prepared check and movable task cards, disclose the simulation and record any assistance. Either approach can test reasoning. A manual comparison leaves automated accuracy unverified.
+
+Advance to a limited pilot only if a direction improves correct, unaided decisions over the baseline without introducing unsafe advice. Keep the existing approach if it performs as well on a fair comparison. Treat inconsistent instructions or extra coaching in one condition as inconclusive. Defer automated intake and recurring reports. A request shows willingness to ask, delivery confirms a handoff, and the developer's next action tests the promised benefit.
+
+### Revisit the decision when results arrive
+
+Suppose the plan group picked the right step more often, but the facilitator explained the prerequisite only to that group. **Test first, with a corrected comparison.** The plan's independent benefit remains Unknown with Weak evidence. The difference could come from coaching. Keep the earlier finding about missed dependencies. Retry with equal instructions and a fresh case.
+
+If repeated, representative trials with equal instructions show the same safe decisions with the existing guide, the extra benefit is Contradicted with Strong evidence for those tasks. **Stop the standalone report for this use case.** Keep the guide and record why. Reopen if an underserved group or new dependency changes the task.
 
 ## Same idea, different evidence
 
@@ -395,7 +568,7 @@ Suppose a team is considering uploads from a phone as well as a desktop. These a
 
 ---
 name: focal
-description: "Design or review a functional screen, form or dashboard. Check section intent, information architecture, disclosure, visual hierarchy, affordances and signifiers. Use for confusing controls, dense content and unclear next steps."
+description: "Design or review a functional screen, form or dashboard. Check user and section intent, information architecture, disclosure, visual hierarchy, affordances and signifiers. Use for dense content, unclear next steps, missing actions or controls whose effect is hard to predict."
 license: MIT
 argument-hint: "[consult | build | review] <screen, file, or description>"
 ---
@@ -404,9 +577,11 @@ argument-hint: "[consult | build | review] <screen, file, or description>"
 
 See the [shared consult contract](#shared-consult) already included above.
 
+See the [shared context contract](#shared-context) already included above.
+
 **Formal audits.** Use the device and evidence rules in [the review guide](#source-focal-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
-**Quick decision.** Focus on the section or control in question. What is the person trying to do? What fact or cue do they need here? Compare the visible label, accessible name and result where known. A screenshot shows cues only. If behavior is unverified, give the quickest check. For a consult, stop here. No inventory or scorecard.
+**Quick decision.** For the section or control in question, what does this person need to achieve in their current role and state? Is there a usable way to do it? Compare the visible cue, accessible name, expected target and actual effect where known. A screenshot shows visible cues only. Label assumptions about intent or perception and give the quickest check for a consequential unknown. For a consult, stop here. No inventory or scorecard.
 
 **One screen, one clear intent.**
 
@@ -442,15 +617,31 @@ or other functional interface. Dense expert tools are in scope. Density is
 judged against audience expertise, stakes, device, and frequency; it is not a
 defect by item count alone.
 
-Focal owns the local structure and attention of one screen. It does not own
-typography, color or spacing systems, motion implementation, research,
-marketing pages, backend work, or the path across screens. Hand cross-screen
-navigation to [Compass](#source-compass-skill-md), activation/value/return leaks to
-[Flywheel](#source-flywheel-skill-md), memorable treatment to [Soul](#source-soul-skill-md), and
-cross-scale audits to [Shape](#source-shape-skill-md).
+Focal owns the local structure and attention of one screen. Functional
+decisions embedded in a marketing, guide or documentation page—such as a
+calculator, form or plan picker—are in scope. Focal does not own typography,
+color or spacing systems, motion implementation, research, purely editorial
+page architecture, backend work, or the path across screens. Hand
+cross-screen navigation to [Compass](#source-compass-skill-md), activation/value/return
+leaks to [Flywheel](#source-flywheel-skill-md), memorable treatment to [Soul](#source-soul-skill-md),
+and cross-scale audits to [Shape](#source-shape-skill-md).
 
-Classify before judging. Walk this tree top to bottom and answer what the user
-came to do, not what the current layout happens to resemble:
+**Establish the goal before classifying.** Identify who arrived, why now,
+and what observable result would count as success. Separate that outcome
+from the screen's job and any stated business objective. For example, a
+business may want faster approvals. The screen supports invoice review.
+The reviewer needs to decide whether the invoice should be paid, including
+what to do when the amount is wrong.
+
+Use the supplied task to scope the work. Distinguish a requirement from
+observed user behavior and your own inference. Use available briefs,
+research, task observations and product evidence. A prominent button or a
+conversion target alone cannot establish intent. If a plausible alternative
+would change which action matters, state the difference and the quickest
+check. Ask only if the answer is needed to proceed. Continue with supported
+judgments.
+
+Classify by what the person came to do. Walk this tree top to bottom:
 
 ```text
 Did the user come here to complete one specific job?
@@ -461,7 +652,7 @@ Did the user come here to complete one specific job?
     └── Did they come to browse content, with no particular endpoint?
         ├── Yes → EXPLORATION
         └── Neither is clearly true
-            └── CLASSIFY TENTATIVELY; verify intent before scoring
+            └── CLASSIFY TENTATIVELY and withhold judgments that depend on it
 ```
 
 - **Task** completes one coherent job. One primary action usually wins; an
@@ -474,29 +665,28 @@ Did the user come here to complete one specific job?
 A record/detail screen is a hub when its job is to show state and route
 onward, and a task when its job is editing. Search results are exploration
 when the user is discovering and task when they are finding one known item to
-act on. Use a supplied task intent unless observed behavior contradicts it.
-A queue or table is not automatically a hub: processing an active item is a
-task; routing to other destinations is a hub. If the answer is unclear, record the tentative classification and the
-fastest intent check; use `task-overloaded` and flag IA only when competing
-outcomes are evidenced.
+act on. In a queue or table, processing an active item is a task.
+Routing to other destinations makes it a hub. If intent is unclear, record
+the tentative classification and the fastest intent check. Reserve
+`task-overloaded` for evidence of competing outcomes.
 
 ## Decision procedures
 
 ### 1. Name the intent and action model
 
-Finish: *“This screen exists so the user can ___.”* An “and” is a problem only
-when it joins outcomes that can succeed independently. Review and approve an
-invoice can remain one intent when review is necessary to approval. Name the
-action model after the sentence: one primary action, an inherent co-equal set,
-ranked routes, or a content field that leads.
+Finish *“This screen exists so the user can ___.”* An “and” is a problem only
+when it joins outcomes that can succeed independently. Name the action model
+that fits the goal (one primary action, an inherent co-equal set, ranked
+routes or a content field that leads). When a role, permission or state
+changes the immediate job, revisit the needed actions, cues and priority.
+Keep the screen's broader purpose in view.
 
-**Section intent.** For each meaningful section in scope, connect the person's
-local goal, the information and actions they need, and how these serve the
-screen's purpose. A task can include a browsable history. Group equivalent
-rows or cards, keeping meaningful exceptions. Skip decorative or irrelevant
-regions. Use the supplied context and evidence. Label inferred intent and
-give the fastest way to confirm it before scoring anything that depends on it.
-No brief or section-by-section interview is required.
+**Section intent.** Derive the necessary facts and actions from the local
+goal before inventorying controls. Include material exceptions and recovery.
+For each need, find a way to meet it, even if there is no dedicated button.
+Then work back from each offered action to the goal it serves. A task can
+include a browsable history. Group equivalent rows or cards, keeping meaningful
+exceptions. Skip decorative regions unless they interfere.
 
 ### 2. Architect the information
 
@@ -541,16 +731,22 @@ with a useful summary or comparison while retaining exact values as evidence.
 
 Before an action, can someone say what changes, for whom, what they get and whether they can undo it? Afterward, can they tell what actually happened? Compare the promise in the label with the result, especially for request versus fulfillment, preview versus publish and save versus submit. A more prominent button cannot repair a misleading promise.
 
-**Affordances and signifiers.** An affordance is what someone can do. A
-signifier is the cue that tells them how. Compare the two for relevant
-controls, including secondary actions. Can people recognize the control,
-operate it, predict the result, tell its current state and see whether it
-worked? Check similar elements for inconsistent, missing or misleading cues.
-For drag, resize or scroll interactions, check how people discover and use
-them with each supported input. See [patterns](#source-focal-reference-patterns-md) for
-examples when needed.
+**Affordances and signifiers.** An actual affordance is what this person
+can do in this role and state with their input method. A signifier is a cue
+to that possibility. A perceived affordance is what the person believes
+they can do. Separate the three. A cue supports a hypothesis about perception.
+Use people's predictions or observed attempts to check it.
 
-Test the busiest decision with a novice and the repeat path with an expert where possible. Use realistic data, missing values, long labels, narrow layouts, keyboard focus order and the accessible name. In a review distinguish a proposed test from evidence of actual comprehension. Count each cause in one score row. A second row needs an independent problem that survives the first fix.
+Trace each consequential action, including secondary actions, from discovery
+through operation to feedback. What can someone activate, which object or
+set will change, and does the result satisfy the original goal? Compare
+similar controls for inconsistent cues and check for static lookalikes.
+Distinguish a missing capability, an undiscoverable one, a deliberate
+restriction and an untested path. Check supported inputs, including how to
+discover and operate drag, resize and scroll interactions. See
+[patterns](#source-focal-reference-patterns-md) for examples.
+
+Test the busiest decision with a novice and the repeat path with an expert where possible. Use realistic data, missing values, long labels, narrow layouts and relevant assistive technology. Check control semantics, focus, target boundaries and feedback as applicable. Keep proposed tests separate from observations. Score each cause at most once. A verified interaction failure can block release independently of the three scores.
 
 ### 6. Route state and evidence
 
@@ -582,14 +778,15 @@ wants to build a new screen or review an existing one.
   review.
 - **Technique or anti-pattern question:** read the relevant section of
   [reference/patterns.md](#source-focal-reference-patterns-md).
-- **Multi-screen flow or navigation:** hand off to Compass. If the issue is
-  activation, first value, value recognition, or return, also hand off to
-  Flywheel. Do not turn a path problem into a screen-local fix.
-- **Whole-app or cross-scale audit:** hand off to Shape.
+- **Single-screen task:** keep local decisions in Focal, including those inside
+  a marketing page. An isolated navigation question belongs to Compass.
+- **Whole-app or cross-scale request:** hand off once to Shape when the
+  decision depends on several owners. Keep a focused review local and flag
+  any wider dependency.
 
 **Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](#source-shape-skill-md) loads Focal for a cross-scale audit, treat the pass as review over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Shape during this pass. Do not read [reference/examples.md](#source-focal-reference-examples-md) in this mode.
 
-Pass section and control findings to Shape within its existing evidence, issues and coverage notes. Only a full standalone review prints Focal's Affordances section.
+For each screen and device, include the unscored purpose, action and prediction checks with any comprehension cap. Pass intent assumptions, missing capabilities, control findings and interaction blockers through Shape's existing evidence, issues and coverage notes. Only a full standalone review prints Focal's Affordances section.
 
 Before a direct build or review, read [reference/examples.md](#source-focal-reference-examples-md)
 for calibration. This calibration read is skipped in the orchestrated pass.
@@ -632,6 +829,8 @@ See the [shared confidence contract](#shared-confidence) already included above.
 
 See the [shared devices contract](#shared-devices) already included above.
 
+See the [shared reconciliation contract](#shared-reconciliation) already included above.
+
 ## Input modes
 
 - **Screenshot / image**—read it, critique what you see. The common mode for design review.
@@ -641,7 +840,9 @@ See the [shared devices contract](#shared-devices) already included above.
 
 ## Step 0—Notice, frame, and name the intent
 
-Start with the parts of the screen that affect the requested decision. Read labels verbatim and describe only observable presentation. Skip decorative regions unless they interfere with the task.
+Before taking cues from the layout, describe the outcome a person needs in this situation and the observable sign of success. Separate the user's job, the screen's contribution and any stated business goal. Identify what the brief requires, what people actually did and what you inferred. A supplied task sets scope. It cannot establish usage frequency, motivation or comprehension. If sources disagree, preserve the conflict and say what would resolve it.
+
+Derive the necessary information and actions, including consequential exceptions, from that goal. Then inspect what the interface offers. Read labels verbatim and describe only observable presentation. Skip decorative regions unless they interfere with the task.
 
 Then frame, in one or two sentences each:
 - **What is this?** App type, screen purpose, target user.
@@ -672,25 +873,37 @@ Read the gates through the register you classified in Step 0. The disciplines st
 - **Task-overloaded**: score by task rules and flag the overload as the leading Gate 1 issue.
 - **Audience:** weigh expertise. The working-memory budget is ~4 *chunks*, and experts read dense displays as a few learned groups. Don't score a pro tool's dense panel as overload if its users chunk it; do score a novice or first-run screen strictly. Density is a function of who's reading it.
 
-**Section intent.** Use the screen's audience and job to interpret each meaningful section in scope. Identify the local goal, facts and actions needed, and how they support the page. An activity log can support exploration inside an approval task. Judge its density locally by the facts needed together, never by row count. Group equivalent rows and separate exceptions. Keep one screen scorecard per device. Label inferred intent. If another plausible intent would change a judgment, name the fastest check and withhold only the unsupported judgment. Continue with the rest.
+**Section intent.** Connect each meaningful section's local job, facts and actions to the screen's purpose. An activity log can support exploration inside an approval task. Judge its density by the facts needed together. Label inferred intent. If a plausible alternative changes the judgment, state what would change, give the quickest check and withhold only the unsupported judgment.
+
+**Changes in role or state.** When the job, authority or affected scope changes, reassess what leads, which actions are available and how the change is conveyed. For instance, after a partial import, the goal may shift to retrying only the failed rows. Compare before and after where evidenced. Describe differences alongside the original finding, keeping one screen scorecard per device.
 
 ## Decision clarity across the three gates
 
-Run an **unscored comprehension check** per device. Can a first-time user explain what this is, identify what to do and predict what will happen? Record Pass, Fail or N/E for each question with evidence. Compare a prediction with the actual commitment and result where possible. Separate observed comprehension from your interpretation. An untested prediction stays unknown.
+Run an **unscored comprehension check** per device. Can a first-time user explain what this is, identify what to do and predict what will happen? Record Pass, Fail or N/E independently for each question with evidence. If only the person's prediction was tested, leave purpose and action N/E. With only design or implementation evidence, mark all three N/E. A contradiction between a label and its effect still supports a design finding.
 
 Check density, keyboard focus and reading order on desktop. Check stacking, truncation, reach and disclosure on mobile. If a consequential mismatch is evidenced, the band cannot exceed **Solid** even with strong presentation scores. Keep the raw dimensions and any stricter ceiling. Unknown comprehension goes in coverage and carries no automatic penalty.
 
-Trace one decision from its visible and accessible label through the commitment to the actual result. For example, “Get report” could suggest immediate delivery where “Request report” describes a handoff. A static frame can expose the wording but cannot prove the eventual outcome or what users believe. Ask a first-time user to predict the result, let them act, then compare the prediction with the receipt. Use a realistic stress case such as a long translated label, empty price or keyboard-only traversal. Record the issue under its root cause in the three existing gates. Missing evidence goes in Coverage.
+Trace a consequential decision in depth. When testing with a person, give them a realistic goal without naming the control. Observe what they try first, ask what they expect to change and for whom, then compare the prediction with the actual result and receipt in a safe test. Otherwise propose the check. For example, “Get report” could suggest immediate delivery where “Request report” describes a handoff. Distinguish one person's expectation from a pattern across users. Try a long translated label, missing value or keyboard-only path when relevant.
 
 ## Compare affordances with signifiers
 
-Follow each relevant action from cue to result, including secondary actions. Check what looks interactive, how to operate it, the expected effect, enabled, disabled or selected state, and feedback after acting. Before grouping repeated controls, compare their labels, styling, icons and state cues side by side. Call out exceptions by location. Check for static elements that look actionable. For drag, resize or scroll, check discoverability and operation with each relevant input. A hover cue alone says nothing about keyboard or touch access.
+**Start from the need.** For each required outcome, find a usable route for this role, state and input. Consider alternatives and automatic behavior. A missing button alone proves little. Report a missing capability only when the requirement and absence of a suitable route are both verified in scope. Distinguish a supported action with no perceptible cue, a route that fails on one input, and an intentional restriction. For a restriction, check whether the person understands the limit and can take any appropriate next step.
+
+**Work back from the interface.** Which goal does each relevant control serve? Include secondary actions and static elements that look actionable. Compare repeated controls' labels, styling, icons and state cues before grouping them. Locate exceptions. Keep three kinds of evidence distinct.
+
+- **Signifier.** What suggests an action, its availability and its target? Compare the visible label with the accessible name and state.
+- **Perceived affordance.** What did a person say or try? Label a likely interpretation as a hypothesis when untested. A failed attempt alone cannot establish why it failed.
+- **Actual affordance.** What could that person activate and complete? Compare the apparent hit area with the active area. Verify which item, account, selection or set changed, including offscreen items. Compare the resulting state and feedback with the intended outcome. A success message alone cannot verify persistence.
+
+**Check interaction where relevant.** For each supported input, test discovery and operation, including alternative ways to drag, resize or reach scrollable content. With pointer or touch, check adjacent targets, accidental activation, cancellation and recovery. Check keyboard order, visible focus, opening and dismissal, and focus after a reveal, error or return. Check states such as selected or disabled without relying on color alone. Inspect accessible role, name, value, state and relationships. Verify status and error announcements with the relevant assistive technology before claiming they work. A hover cue or accessible name alone cannot establish operability.
 
 Separate **visible** cues from **verified** behavior. A screenshot can show inconsistent styling or a missing visible cue. It cannot prove activation, focus, scrolling, persistence, success, failure or what people understood. Mark unknown behavior `unverified` or `not shown`, name the quickest check in the affected state and input, and keep it out of defect counts and scores. Report actual gaps in coverage even if the visible cues look clear.
 
-Attribute each supported issue to one score row by cause. Use **Information Architecture** for misleading meaning or grouping, **Progressive Disclosure** for a hidden option or missing decision context, and **Visual Hierarchy** for misleading emphasis or control styling. Use the existing anchors. No section scores, affordance points or checklist deductions.
+**Score only a supported rubric cause.** Use **Information Architecture** for misleading meaning, scope or grouping, **Progressive Disclosure** for a hidden option or missing decision context, and **Visual Hierarchy** for misleading emphasis or control styling. Apply at most one row per cause. No section scores, affordance points or checklist deductions.
 
-**Check for double counting.** A mislabeled action belongs under IA. Before lowering another score, cite a separate observation that would still be a problem after fixing the label. For instance, a misleading delivery promise does not establish that timing information is hidden. If the account is silent on timing, verify that in Coverage. The same finding can still inform comprehension, severity and the existing band cap.
+A verified failure can fall outside all three rubrics. For example, a clearly labeled, correctly ranked button may ignore keyboard activation. Record the issue and severity, identify any blocked path and apply the existing release rules. When no rubric anchor fits, omit the discipline tag on that issue and leave the three scores unchanged. A verified inability to complete the core job on a supported input is a P0 even with a strong scorecard.
+
+**Check for double counting.** Before lowering a second Focal score, identify a separate problem that survives the first fix. Give an issue at most one discipline tag. If a button promises to archive the selected rows and the handler archives every row, correcting the handler may resolve the entire mismatch. Treat that as an interaction failure. A label that misstates the intended scope belongs under IA. Lower Disclosure only with independent evidence of hidden context that remains material after the fix. A serious consequence can change severity, comprehension or release readiness without supplying another rubric cause.
 
 ## The three gates
 
@@ -700,7 +913,7 @@ Run each gate in turn, in the order the disciplines apply. Each produces a 0–4
 
 *What belongs on this screen, and how is it organized?*
 
-- Apply the **one-sentence test** to the actual content: write *"This screen exists so the user can ___."* If "and" joins independently completable outcomes, IA has put competing intents on one screen. A phrase such as *review and approve this invoice* can remain one coherent intent when the first action is necessary to the second.
+- Apply the **one-sentence test** to the actual content. Write *"This screen exists so the user can ___."* Look for independently completable outcomes competing on a task screen. Approving a valid invoice and returning a disputed one can serve the same decision.
 - Identify the **action model** and test it against the register. On a task screen, multiple primary-weight actions usually signal competing intents unless they form an inherent binary or dual-mode set. On a hub, ranked routes are expected; in exploration, the content field leads.
 - Check **grouping and labeling**: are related things together? Are labels in the user's words or in system jargon?
 - Check whether the screen **infers recognizable input before asking for classification**. Does it show the interpretation, allow correction, and retain a fallback when ambiguity remains?
@@ -815,21 +1028,22 @@ Assign severity from consequence, reach, and recoverability. A methodology rule 
 
 ## Output format
 
-Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
+Lead with the highest-impact outcome and release implications across supported paths. Answer **One Screen, One Clear Intent** independently in Verdict. A screen can have a clear purpose and still be blocked. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
 For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
 
 ```
-**Verdict:** <clear intent—yes | no | N/E—insufficient evidence> · <the one biggest problem, one phrase>
+**Verdict:** <Yes | No | N/E—insufficient evidence> for One Screen, One Clear Intent · <biggest problem or strength>
 **Environment:** <device and viewport · input · preferences · source and limitations>
 
-**Screen:** <what it is> · register: <task | hub | exploration | task-overloaded> · audience: <novice | mixed | expert>
+**Screen:** <what it does and how actions are organized> · register: <task | hub | exploration | task-overloaded> · audience: <novice | mixed | expert>
+**Goal:** <role, situation, desired outcome, observable success and basis. Distinguish any conflicting business aim or material alternative and the quickest check.>
 **Sections:** <meaningful groups, local jobs, required facts and actions, and connection to screen intent. Label material inferences and checks. Omit when the screen line suffices.>
 **Flow:** <named journey or `screen-local`; if not evidenced, `not shown`>
 **State:** <exact rendered or system state(s) reviewed>
 **Lifecycle:** <exact user/product moment(s) reviewed>
 **Context:** <the user's state in a few words> · bar: <the best-in-class comparator you judged against>
-**Coverage:** <app states and lifecycle moments actually reviewed> · gaps: <material states not shown or tested, or "none">
+**Coverage:** <roles, inputs, states and lifecycle moments reviewed> · gaps: <material unknowns and checks, or "none">
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <the fastest validating check>
 **Blocker:** <affected device and path, none observed or unverified>
 
@@ -846,9 +1060,10 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
 ## Affordances
-- <device · element or family> · <observed cue and verified or unverified behavior> → <specific fix, issue reference or quickest check for this finding>
+- <device · required action, even if no control exists> · <cue and scope, observed or inferred interpretation, verified result or gap for the affected role, state and input> → <fix, issue reference or quickest check>
 
 ## Issues (most severe first)
+- **[P0 · <device scope> · <evidence strength>]** **At:** screen: <region> · flow: <journey> · state: <state> · lifecycle: <moment>. <Verified failure outside the score rubrics and its impact>. **Fix:** <fix>.
 - **[P0 · IA · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
 - **[P1 · Disclosure · <device scope> · <evidence strength>]** **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment>. <Name>—<observation>. <impact>. **Fix:** <fix>.
 
@@ -860,14 +1075,14 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Structural** (do first): **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment> · <what changes what the screen *is*—split or merge, regroup, relabel, re-triage>
 - **Executional** (after): **At:** screen: <exact screen/region> · flow: <named flow or `screen-local`> · state: <exact state> · lifecycle: <exact moment> · <what changes how it *looks*—weight, color, type, spacing, motion>
-- **Hand off**: **At:** screen: <exact screen/region or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact moment or `not shown`> · <anything that is not this screen's problem—cross-screen path issues go to Compass; activation, value-recognition, or return leaks go to Flywheel; "None" if all of it is Focal's>
+- **Hand off**: **At:** screen: <exact screen/region or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact moment or `not shown`> · <isolated path issue → Compass; isolated value/return leak → Flywheel; isolated treatment → Soul; one cross-owner decision → Shape; "None" if all of it is Focal's>
 ```
 
 Filling it:
-- **Affordances** belongs only in a full standalone audit. Group equivalent controls and call out exceptions. A short all-clear is enough for verified scope. Name material untested controls, inputs or states and the quickest check. Reference a ranked issue by name or ID for its full locator and fix instead of repeating it. Verification gaps stay out of Issues. Under Shape, send these observations through its existing findings and coverage format.
+- **Affordances** belongs only in a full standalone audit. Report material differences and unmet needs. Group equivalent controls and call out exceptions. A short all-clear is enough for verified scope. Name consequential unknowns and the quickest check. Reference a ranked issue by name or ID for its full locator and fix. Verification gaps stay out of Issues. Under Shape, use its existing findings and coverage format.
 - **Coverage**—name only states and lifecycle moments the evidence actually exposes. Use `gaps` for consequential variants such as loading, error, first-run, re-entry, worst-case data, success, partial failure, permission, or recovery that were not shown or tested. If a dimension has no support for its rubric, mark that row `N/E—insufficient evidence`; a missing variant by itself does not make the dimension N/E.
 - **Issues and suggestions**—repeat the issue line once per issue, and give every issue, Top move, Next item, and handoff a complete **Screen · Flow · State · Lifecycle** locator. Emit one to three Top moves, only when each names a real change; never invent filler to reach three. If no move is warranted, write `None.` Keep each locator specific enough that a designer or engineer can reproduce the state without rereading the diagnosis. `<observation>` may run two or three sentences when specificity requires it. If behavior is unknown, the next step is an evidence check; do not prescribe an implementation for the unknown condition. If nothing ranks above P3, write "None above P3." under the Issues header and keep the header.
-- **Next**—structural before executional, always: polishing a screen with an unresolved organizing intent only organizes the clutter. Resolve structural items with the five-move build workflow in [build.md](#source-focal-reference-build-md). Single-screen work is Focal's; if the real problem is the path between screens, hand off to Compass; if it is a lifecycle leak in activation, value recognition, or return, hand off to Flywheel.
+- **Next**—structural before executional, always: polishing a screen with an unresolved organizing intent only organizes the clutter. Resolve structural items with the five-move build workflow in [build.md](#source-focal-reference-build-md). Single-screen work is Focal's; if the real problem is the path between screens, hand off to Compass; if it is a lifecycle leak in activation, value recognition, or return, hand off to Flywheel. If the decision spans owners, make one Shape handoff rather than several sibling calls.
 - Re-run the audit after fixes to watch the score climb.
 
 <!-- END GENERATED SOURCE: focal/reference/review.md -->
@@ -932,6 +1147,18 @@ Match the technique to *why* the content is deferred.
 
 ## Control cues in context
 
+Suppose a team wants fewer failed payouts. On the review screen, a sender needs to verify the destination and correct a mistake before sending. Check the path for that outcome even when there is no Edit button.
+
+| Evidence | What follows |
+|---|---|
+| A screenshot shows the address with no visible edit cue. | Editing is unverified. Try correcting the address in a safe preview, including through Back. |
+| Tapping the address edits it. A sender says “that's read-only” and leaves without trying. | Editing works by touch. This sender missed it. Try a labeled edit action and repeat the task without naming the control. |
+| The workflow and tests confirm an authorized sender has no way to correct a mistake. | Report the missing capability. Check whether returning to the existing editor with entered data preserved can meet the need. |
+| A reviewer can flag a mistake but only the sender may edit. | Verify that the reviewer can find “Return for correction” and tell which payout will be returned. Respect the role boundary. |
+
+- **Target and scope.** A row title opens one invoice. Its menu archives that invoice. Check edges and padding to catch overlaps. With several rows selected, compare a row's “Archive invoice 24” with the toolbar's “Archive 3 selected”. Verify affected IDs, including offscreen selections.
+- **State change.** After two of three files upload, “Retry invoice.pdf” names the remaining file. Check that retry leaves both successes intact and announces the result. Pair status color with text or an icon.
+- **Dismissal.** If a dialog is warranted, name its target. Check focus on open, cancellation without committing and focus return. If the action removed its trigger, move focus to a sensible surviving item.
 - **Disclosure.** A row can show a summary while a named control reveals its history. Show whether the history is open. Check the same label and state with keyboard focus, pointer and touch when supported.
 - **Reordering or resizing.** A handle suggests where to start. Specify how to move or resize without dragging, how the new order or size is conveyed and what happens if the change fails.
 - **Scrolling.** An edge cut off mid-item may suggest more content. Check that people can reach the remainder by the supported inputs, especially in nested regions. A crop in a screenshot alone cannot establish overflow.
@@ -974,7 +1201,7 @@ Products live or die on the states most teams treat as afterthoughts. Each is a 
 - **Loading.** Always communicate system status. Skeletons over spinners for content; optimistic UI for actions the user just took. Never a blank screen with no signal.
 - **Success and partial states.** When the screen can complete an action or render only part of its data, show what changed or what is available, identify what remains, and keep the next local action clear. Do not assume full success from a partial response.
 - **Error.** Plain language, name the actual problem, offer the fix, preserve the user's work. "Email is missing an @" beats "Invalid input." Place it at the source, not in a banner far away.
-- **Permission and recovery states.** If access, device permission, interruption, or resumption can change the screen, name the blocked capability, preserve recoverable context, and offer the appropriate retry or return path. These states are relevant only when the screen can enter them.
+- **Permission and recovery states.** If access, interruption or a role change affects the task, explain the constraint, preserve recoverable context and offer an appropriate next step. Recheck available controls, focus and feedback after the transition.
 - **First-use state.** Make the screen's local action model legible without a wall of coach marks. Defer controls that are not needed on this visit. Whether the whole onboarding path reaches first value is Flywheel's question.
 - **Completion state.** Confirm what changed, preserve control, and expose the next locally relevant action. Flywheel owns whether the win earns return; Soul owns whether the moment deserves expressive treatment.
 
@@ -989,6 +1216,7 @@ Each entry: the tell, the discipline it breaks, the fix. Severity is assigned in
 - **The jargon label**—sections and actions named in system terms. *(IA)* Rename in the user's words; test labels blind.
 - **The classification tax**—recognizable input requires the user to select its type, network, or mode before the product can proceed. *(IA)* Parse the input, show the interpretation, allow correction, and keep a manual fallback for ambiguous cases.
 - **The context jump**—the user must leave the decision surface to inspect history, status, price, or consequence. *(IA)* Bring the decision-relevant slice into the same screen or region; defer deep detail, not the context needed to choose.
+- **Ambiguous scope.** “Select all” could mean this page or every match. *(IA)* Name the set and count. Keep the selected scope visible when the page changes.
 - **The memory bridge**—step 3 needs a fact only shown on step 1. *(IA, PD)* Carry the context forward, or co-locate the decision with its inputs.
 - **The wall of options**—many equal, unfamiliar choices at one decision point. *(PD)* Defaults + reveal; recommend one; group the rest. Count alone is not the diagnosis: judge familiarity, stakes, grouping, and whether the choices change the next action.
 - **The numeric fog**—raw values leave the user to derive the relationship, tradeoff, or process state that matters. *(VH)* Add a clear summary, comparison, preview, or visualization; keep exact values available as evidence.
@@ -1040,15 +1268,16 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 
 ## Example 1—Review: a CRM contact detail screen
 
-**Input:** Desktop · 1440 × 900 · pointer · described layout. A CRM contact record for reps who primarily check recent activity and the open deal during calls. The description shows name/photo/title; six editable fields; 40 activity entries expanded with no grouping or filter; open “Log a call” and “Send email” composers; Deals, Notes, and Files panels; eight similar contacts in a right rail; and Save, Convert to Deal, and Delete styled as identical filled buttons. Every panel header has equal weight. The supplied workflow says prospecting happens in the search view. No empty state, autosave, confirmation, or responsive behavior is supplied.
+**Input:** Desktop · 1440 × 900 · pointer · described layout. Sales wants more conversions. The supplied workflow says reps check recent activity and the open deal during calls and prospect in search. The contact record shows a name, photo and title, six editable fields, 40 ungrouped activity entries without filters, open “Log a call” and “Send email” composers, Deals, Notes and Files panels, and eight similar contacts in a right rail. Save, Convert to Deal and Delete are identical filled buttons. Every panel header has equal weight. One rep predicted Delete would remove the open deal. No activation, empty state, autosave, confirmation or responsive behavior is supplied.
 
 **Focal's output:**
 
 ```text
-**Verdict:** No · the record’s read-first purpose competes with two open composers
+**Verdict:** No for One Screen, One Clear Intent · the record’s read-first purpose competes with two open composers
 **Environment:** Desktop · 1440 × 900 · pointer · described layout. Preferences unverified. Mobile N/E. Check the same task there.
 
-**Screen:** CRM Contact detail · register: task-overloaded · audience: mixed
+**Screen:** CRM Contact detail mixes record review with composing and prospecting · register: task-overloaded · audience: mixed
+**Goal:** During a call, a rep needs to identify the last interaction and current deal before responding. The supplied workflow establishes this job. Sales' conversion target alone gives no reason to prioritize Convert here.
 **Sections:** Reps scan activity entries for the last interaction and check the open deal before responding. The call and email composers support follow-up. The supplied workflow puts prospecting in search.
 **Flow:** screen-local
 **State:** full/default only
@@ -1058,7 +1287,7 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 **Basis:** walked from a description · confirm with: observe a rep locating the last interaction and open deal, then inspect save and Delete behavior
 **Blocker:** None observed. Delete’s consequence and reversibility are not shown.
 
-**Comprehension:** Purpose N/E · Action N/E · Result N/E. The description shows competing actions. Ask a rep to name the task, choose a control and predict its result before activation.
+**Comprehension:** Purpose N/E · Action N/E · Predicted result N/E. One rep expected Delete to remove the deal. Its actual target is unverified.
 
 ## Scorecard
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
@@ -1069,7 +1298,8 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 | **Total** | **4/12 · 1.3/4** | — | **Broken** | The average sets the band. The weakest-discipline ceiling does not lower it. |
 
 ## Affordances
-- Desktop · Save, Convert to Deal and Delete · Identical styling suggests equal priority. See the action bar issue below. The effect of Delete is unverified. Check it on a disposable test record.
+- Desktop · Find the latest interaction · All 40 entries are exposed. See Activity timeline below.
+- Desktop · Save, Convert to Deal and Delete · Identical styling suggests equal priority. See the action bar issue below. Compare the rep's prediction with what Delete actually removes on a disposable contact and linked deal before judging the label.
 
 ## Issues (most severe first)
 - **[P1 · IA · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Contact detail body · flow: screen-local · state: full/default · lifecycle: recurring record review. Open composers and prospecting content compete with the supplied activity-and-deal task. **Fix:** use a record hub with explicitly selected call/email composers and move prospecting to search. Keep editing available; verify save semantics before changing persistence or retiring Save.
@@ -1090,56 +1320,59 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 
 ## Example 2—Build: the "Log a call" screen
 
-**Input:** "Build the Log a call screen launched from the contact record."
+**Input:** "Build the Log a call screen launched from the contact record. Sales wants more follow-ups."
 
 **Proposal assumptions:** a dialer can supply call context; authorized users may access an existing recording; follow-up scheduling and deal association are optional. Confirm these capabilities before implementation. The state handling below specifies intended behavior rather than claiming it already exists.
 
 **Focal's output:**
 
 ```
-**Screen:** Log a call—organized around recording what happened on a call the user just made. **Action model:** one primary: Log call.
+**Goal:** After a call, the rep can verify a saved outcome on the right contact. Sales wants more follow-ups, but a wrong number can be logged successfully without scheduling one.
+**Screen:** Log a call captures a call and its outcome. **Action model:** one primary action, Log call.
 **Register:** task   ·   **Audience:** mixed
 
 ## Information
 - The call context identifies the right record. The rep records the outcome and notes, then uses the optional follow-up section to schedule a task tied to this call.
 - Call context strip (contact name, photo, number dialed, timestamp, prefilled)—co-locates the decision with its inputs so the rep never has to remember who they called or when; read-only, no fields to re-enter.
-- Outcome selector: Connected / Voicemail / No answer / Wrong number—the one fact every logged call must carry. The four supplied outcomes form one recognizable decision; verify labels and selection behavior with reps.
+- Outcome selector: propose Connected / Voicemail / No answer / Wrong number as a single choice. Confirm the categories and labels with reps.
 - Duration—prefilled from the dialer, editable. Sits beside Outcome because the two are read together as one "what happened" chunk.
 - Notes—the reason the rep is on this screen thirty seconds after hanging up. Given the most vertical space of anything on the screen.
 - “Schedule follow-up” checkbox. After a connected call, a rep may want to plan the next contact. Check how often this happens with reps.
-- "Add to deal (3)"—one quiet control, with the count, because a call that moves a deal must be attributable to it.
+- “Choose deal (3)” opens three available deals. A rep can link the call to one deal or leave it unlinked.
 - Last call line ("Last call: Jul 2, voicemail")—one ambient line, so the rep knows whether this is a first attempt or a fifth without leaving for the timeline.
 - Moved off: the six editable contact fields → Contact detail hub, edited using the record’s verified save model.
 - Moved off: the full 40+ activity timeline → Contact detail hub, grouped and filterable; only the relevant last-call summary stays here.
 - Moved off: Send email composer → its own compose screen, launched from the Contact detail header.
-- Moved off: Deals, Notes, and Files panels → Contact detail hub; this screen reaches Deals only through "Add to deal (3)".
+- Moved off: Deals, Notes, and Files panels → Contact detail hub. The picker here only links this call to a deal.
 - Moved off: the 8 similar contacts → search and list views, where comparing people is the actual job.
 
 ## Disclosure
 - Now: call context strip, Outcome (4 options), Duration, Notes, last-call line, "Log call". Busiest decision point holds 4 chunks—context, outcome, duration, notes.
 - On-demand: follow-up date and task title → shown when the rep checks “Schedule follow-up”.
-- On-demand: deal association picker → behind "Add to deal (3)", with the count shown so the deferral reads as depth, not absence.
+- On-demand: deal picker → “Choose deal (3)” shows how many are available.
 - On-demand: call recording and transcript → behind a "Recording" link in the context strip, present for the rare dispute, absent from the fast path.
 - Cut: lifecycle stage and lead source editors—a call log is not where a rep re-classifies a contact, and offering it invites a wrong edit under time pressure.
 - Cut: the similar-contacts rail. Nobody logging a call needs eight other people.
 - Exit: Discard names that unsaved notes will be lost; offer the safe draft option when supported. No extra confirmation is needed when there is no unsaved work.
 
 ## Decision
-- Controls: a labeled “Schedule follow-up” checkbox exposes its checked state and reveals the date and title when selected. Support Space, click and tap. Use a visible focus indicator.
-- Before acting: show who the call belongs to and whether logging it will also create a follow-up.
-- After acting: report the saved call and the follow-up result separately. If scheduling fails, retry only that task.
-- Stress case: tab through an expanded follow-up with a long title at a narrow width. Keep its date and validation message readable.
+- Controls: “Schedule follow-up” uses a native checkbox with a visible checkmark and focus ring. Space or a click or tap on the box or label reveals the related date and title fields next in focus order. Expose the checked state and associate validation errors with their fields.
+- Controls: the deal picker shows one radio group. Selecting a deal stages a link for this call. Cancel or Escape leaves the prior choice intact and returns focus to the trigger. Keep Discard outside the Log call hit area.
+- Before acting: show the contact, optional selected deal and whether logging will also create a follow-up.
+- After acting: display and announce the saved call and follow-up results separately. Name the affected contact and linked deal.
+- Stress case: ask a rep to log a call against one of three deals without naming the picker. Check their prediction, keyboard selection, cancellation and the saved record. Try a long follow-up title at a narrow width and verify the error is announced.
 
 ## Hierarchy
 - Primary: "Log call"—the only filled button on the screen, at the form’s completion point, with placement tested against the viewport, keyboard, and product conventions.
 - Secondary: the Outcome selector (four clearly labeled targets; focus follows the supported input method), the Notes field (largest area, quiet-bordered), Duration.
-- Ambient: the call context strip and last-call line (muted, read-only), "Schedule follow-up", "Add to deal (3)", "Recording", and "Discard" as a plain text link. Space and weight carry the whole ranking; the single accent color is spent only on "Log call".
+- Ambient: call context and last-call line (muted, read-only), “Schedule follow-up”, “Choose deal (3)”, “Recording” and the quiet “Discard” button. Reserve the strongest accent for “Log call”.
 
 ## States
 - Empty: a first-ever call shows "First call with Ana" in place of the last-call line.
-- Loading: context strip skeletons while the dialer record resolves; the form is interactive immediately.
+- Loading: allow notes while the dialer record resolves. Explain why logging is unavailable until the rep can verify the contact.
 - Partial: if the dialer returns the contact but not duration or timestamp, show the available context, mark missing values as unavailable, and let the rep edit them before logging.
-- Permission denied: if access to an existing recording is denied, explain that it is unavailable while keeping call logging available. Do not request microphone access merely to play a stored recording.
+- Permission denied: reps without playback rights see “Recording restricted” in place of the link. They can still log the call. Do not request microphone access to play a stored recording.
+- Partial success: if the call saves but scheduling fails, keep the saved call receipt and proposed date. Announce the failure. “Retry follow-up” becomes primary and retries only that task.
 - Error: a save failure states the verified result and retains the current input while the screen is open. Say “Saved locally” only if that storage succeeded and the service permits it.
 - Recovery: retry preserves the entered notes and avoids duplicate call logs. Specify draft storage, expiry, appropriate access control, and revalidation only if the service safely supports return; otherwise explain the loss before exit.
 - Success: after "Log call," show the new last-call line. Confirm a scheduled follow-up separately or offer "Schedule follow-up" if none was requested.
@@ -1148,12 +1381,12 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 Scope note: all listed variants apply because dialer data, recording access, save completion, and interruption are part of this task’s possible states.
 
 ## Gates
-- [x] One-sentence organizing intent; no unrelated second outcome
+- [x] A rep can record a call without having to schedule a follow-up
 - [x] Action model matches the register; any co-equal actions are inherent to the same intent
 - [x] Grouped + labeled; no orphans; no memory bridge
 - [x] Decision load fits the audience and stakes; nothing essential deferred
 - [x] One element or region is materially heaviest and expresses the action model; any primary action reads as actionable
-- [x] The visible “Log call” label and accessible name match the proposed saved record. A separate status confirms the optional follow-up.
+- [x] The named controls identify the affected contact and deal. The proposal covers selection, cancellation and separate accessible feedback for each result.
 - [x] Every applicable state is specified, including success, partial, permission, and recovery modes when relevant; irrelevant modes have a reason
 ```
 
@@ -1166,11 +1399,12 @@ Scope note: all listed variants apply because dialer data, recording access, sav
 **Focal’s output:**
 
 ```text
-**Verdict:** Yes · the described local intent is clear. Visual hierarchy is unevaluable.
+**Verdict:** Yes for One Screen, One Clear Intent · the described local intent is clear. Visual hierarchy is unevaluable.
 **Environment:** Unverified · content inventory only. Desktop and mobile layouts are N/E. Inspect the rendered preview on each.
 
-**Screen:** Import preview · register: task · audience: mixed
-**Sections:** Choose the source, then compare rows against the three required fields to decide whether to import. Optional mapping lets the user correct a mismatch.
+**Screen:** Import preview leads from source verification to import · register: task · audience: mixed
+**Goal:** The brief requires checking the source and importing it. Success means the intended records arrive with the verified field values.
+**Sections:** Choose the source, then compare rows against the three required fields. “Edit mapping” suggests a way to correct a mismatch. Test the reveal.
 **Flow:** screen-local
 **State:** described default contents only
 **Lifecycle:** before import
@@ -1188,8 +1422,8 @@ Scope note: all listed variants apply because dialer data, recording access, sav
 | Visual Hierarchy | N/E—insufficient evidence | Unknown | The inventory contains no rendered order, weight, spacing, or control styling, so it cannot support this rubric. | Obtain a rendered view or the relevant styles before scoring. |
 
 ## Affordances
-- Unverified device · Edit mapping · The inventory names the control. Reveal behavior is unverified. Activate it in a preview and check that the mapping fields open with a clear expanded state.
-- Unverified device · Import · Completion feedback is not shown. Try a sample file and check which records the receipt says were imported.
+- Unverified device · Correct mismapped columns · “Edit mapping” is named. Open it and check the expanded state, fields and keyboard access.
+- Unverified device · Import the intended records · Scope and completion are unverified. Ask which rows will import, then compare the prediction and receipt with the saved sample records, including rows outside the preview.
 
 ## Issues (most severe first)
 None observed in the supplied inventory.
@@ -1206,6 +1440,11 @@ None. The next step is to inspect the missing evidence.
 Missing visual evidence prevents a hierarchy score. Missing interaction variants
 remain coverage gaps for otherwise supported dimensions. No native total,
 average, band, or weakest-dimension ceiling is reported.
+
+**How additional evidence changes this case.** Consider these independently.
+
+- If operators must exclude invalid rows before importing, the inventory alone leaves that capability unknown. Check validation, automatic exclusions and alternative routes. If a complete test and the implementation confirm that every route imports invalid rows, report the unmet requirement even without a control to point to. The fix must let operators import only valid rows. A checkbox is one option.
+- If the editor opens by pointer but a keyboard test confirms there is no way to correct a required mismatch, record a blocker for that supported path. With no evidence of a labeling, disclosure or hierarchy failure, the issue takes no discipline tag. Preserve the supported scores.
 
 <!-- END GENERATED SOURCE: focal/reference/examples.md -->
 
@@ -1230,19 +1469,22 @@ calibration read.
 
 Write the answers in the Screen Spec below, in order.
 
-1. **Name the intent and action model.** Finish *“This screen exists so the
-   user can ___.”* Reject an “and” only when it joins independently
-   completable outcomes. Classify the register, then name one primary action,
-   an inherent co-equal set, ranked routes, or the content field that leads.
-   For each meaningful section, connect the local job to that purpose in
-   Information. Name the facts and actions it needs. Group repeated items.
-   Flag material assumptions and how to check them. For one simple decision,
-   the screen intent can do this work.
-2. **Architect the information.** Keep elements that support the intent,
-   group related items, label them in the user’s words, infer recognizable
-   input before asking for classification, and keep decision-critical context
-   beside the action. Move an independent outcome to its own focused screen or
-   make the current screen an explicit hub.
+1. **Name the intent and action model.** Start with the Goal line. State who
+   needs what outcome, when, and how they will know they succeeded. If a
+   business objective is supplied, show how it relates to user success and
+   where the two could diverge. State the screen's part in the job. Flag
+   assumptions that change the design and give the quickest check. Classify
+   the register and name the corresponding action model.
+2. **Architect the information.** Derive the facts and capabilities each
+   meaningful section needs, including ways to handle a consequential
+   exception. Map each need to an existing or proposed action or automatic
+   behavior. Flag any unconfirmed dependency and how to verify it. Respect
+   the role's permissions. Leave out speculative features and redundant
+   controls. Check what purpose each offered action serves. Group related
+   items and label them in the user’s words. Infer recognizable input before
+   asking for classification. Keep decision-critical context beside the
+   action. Move an independent outcome to a focused screen or make the
+   current screen an explicit hub.
 3. **Triage disclosure.** Minimize decisions without withholding evidence.
    Judge the local decision load in context of audience, familiarity, stakes,
    device, frequency, and grouping. Sort every relevant element into Now,
@@ -1255,20 +1497,29 @@ Write the answers in the Screen Spec below, in order.
    product’s design system and verify against content, viewport, input method,
    reachability, and task frequency. When the dominant element is an action,
    name its control signifier. For each relevant control family, including
-   secondary actions, pair the intended action with a consistent cue.
-   Show how someone would discover and operate it by keyboard, pointer or
-   touch as applicable. Give hidden gestures and draggable, resizable or
-   scrollable areas a discoverable route to the same result. Use a summary,
-   comparison or preview when it makes a consequence easier to understand.
+   secondary actions, pair a consistent cue with the intended interpretation
+   and a way to test it. Specify the active area and which object, selection
+   or account the action changes. Show scope before commitment and confirm
+   the actual effect afterward. Use a summary, comparison or preview where
+   helpful. Give gestures and draggable, resizable or scrollable areas a
+   discoverable route to the same result.
 5. **Map applicable states and run the gates.** Enumerate the states this
    screen can actually enter. Include success/completion, partial data or
    failure, permission denial, and interruption/recovery when the screen has
-   those modes. For each applicable state, specify visible status, action
-   availability, retained work or context, and recovery. Distinguish enabled,
-   disabled and selected states where relevant. Show how someone knows the
-   action succeeded or failed. Describe proposed behavior as a design.
-   Mark an impossible mode `N/A—<reason>` only when that reason matters. Do not add irrelevant
-   variants to satisfy a universal checklist.
+   those modes. When a role or state changes the job, show what now leads,
+   which actions or targets change, how constraints are explained and what
+   remains recoverable. Describe just the differences. Specify how someone
+   knows the action succeeded or failed. Mark an impossible mode
+   `N/A—<reason>` only when that reason matters.
+
+For the interactions that matter, specify operation by supported inputs
+(keyboard, pointer, touch or assistive technology). Include relevant
+accessible names, roles, relationships, states and values. Make focus,
+selection and disabled states discernible without color alone. For dynamic
+changes, specify focus placement and return, linked errors and status
+announcements. For adjacent or destructive targets, specify how to avoid
+accidental activation, cancel or recover. Keep this guidance in Decision
+or States. Predictions and proposed behavior still need verification.
 
 ## Screen Spec
 
@@ -1277,11 +1528,12 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 `None.` when it has no entries.
 
 ```text
+**Goal:** <role and situation, desired outcome, observable success and basis. Distinguish any stated business aim.>
 **Screen:** <name>—organized around <one clear intent; no unrelated second outcome>. **Action model:** <one primary | inherent co-equal set | ranked routes | content-led>: <name the action, set, routes, or content field>.
 **Register:** <task | hub | exploration | task-overloaded>   ·   **Audience:** <novice | mixed | expert>
 
 ## Information
-- <section or group> · <local goal, necessary facts and actions, connection to screen intent, any material assumption and check>
+- <section or group> · <local goal, required facts and capabilities, how each need is met or what remains unresolved>
 - Moved off: <element> → <where it goes instead>
 
 ## Disclosure
@@ -1290,10 +1542,10 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 - Cut: <removed, or unsafe affordance replaced with what>
 
 ## Decision
-- Controls: <action or family, cue, supported ways to operate it, current state and result feedback>
+- Controls: <action or family, cue and expected interpretation, active area and affected scope, operation and feedback by relevant input>
 - Before acting: <what is promised, the decisive fact and how the user can check it>
 - After acting: <the actual outcome and how it is conveyed>
-- Stress case: <long or incomplete real content, narrow layout or keyboard sequence that could break understanding>
+- Stress case: <use representative data and a failure from the brief. How would you check discovery, predicted scope and actual outcome with a relevant input?>
 
 ## Hierarchy
 - Primary: <the visual entry point—the task action, read-first content, leading hub route/group, or exploration content field; when it is an action, say what makes it read as actionable>
@@ -1301,16 +1553,16 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 - Ambient: <the muted rest>
 
 ## States
-- <applicable state or mode>: <visible status, available action, retained work/context, and recovery>
+- <applicable state or role>: <immediate job, leading action and cue, status, retained work and recovery as applicable>
 - Scope note: <why the listed variants apply; name any material impossible mode as `N/A—<reason>`>
 
 ## Gates
-- [ ] One-sentence organizing intent; no unrelated second outcome
+- [ ] The screen serves the stated user outcome and has one clear purpose
 - [ ] Action model matches the register; any co-equal actions are inherent to the same intent
 - [ ] Grouped + labeled; no orphans; no memory bridge
 - [ ] Decision load fits the audience and stakes; nothing essential deferred
 - [ ] One element or region is materially heaviest and expresses the action model; any primary action reads as actionable
-- [ ] The next action, accessible name and result agree in meaning with realistic inputs
+- [ ] Required actions have a usable route. Cues, accessible semantics, scope and feedback agree for supported inputs
 - [ ] Every applicable state is specified, including success, partial, permission, and recovery modes when relevant; irrelevant modes have a reason
 ```
 
@@ -1332,7 +1584,7 @@ constraint or evidence check, not an invented implementation detail.
 
 ---
 name: compass
-description: "Design or audit a journey through screens and states. Check orientation, actual effort, input method, transitions, interruption, safe recovery and return for forms, navigation, search and task lists."
+description: "Design or audit journeys across screens and states. Check whether people can find a route to their goal, predict destinations, change course, recover and verify the outcome. Use for navigation, forms, search, task lists, missing paths and handoffs."
 license: MIT
 argument-hint: "[consult | build | review] <flow, journey, or description>"
 ---
@@ -1341,15 +1593,17 @@ argument-hint: "[consult | build | review] <flow, journey, or description>"
 
 See the [shared consult contract](#shared-consult) already included above.
 
+See the [shared context contract](#shared-context) already included above.
+
 **Formal audits.** Use the device and evidence rules in [the review guide](#source-compass-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
-**Quick decision.** Trace the most costly transition. Count the work for the input method used, identify what survives and give the next safe action if the outcome is uncertain. For a consult, stop here. Full builds and reviews follow below.
+**Quick decision.** From this person's starting point, what are they trying to achieve? Check the costliest or most consequential transition, including how they find it, what they expect, where it leads and what survives. Count effort for their input method. If the goal or result is uncertain, give the quickest check and next safe action. For a consult, stop here. No inventory or scorecard.
 
 **Never lost.**
 
-Compass is the cross-screen lens. A journey is a sequence of screens and transitions governed by one intent. At every applicable point, the user can answer: *Where am I? What remains when this journey has an end? How do I retreat, get home, or leave?* Focal owns structure inside a screen; Compass owns the path, its seams, and its recovery.
+Compass follows a person's goal across screens, from choosing where to start to confirming a result or leaving deliberately. Their immediate goal can change along the way. Focal owns the structure of one screen. Compass owns how people find, follow and adapt the route between screens.
 
-Compass uses three equally weighted disciplines. **Orientation** makes position, meaningful progress or location, and retreat or home legible. **Path Economy** removes needless effort while retaining protection and informed choice. **Continuity** carries context and handles state across transitions, interruption, and re entry when that retention is safe and permitted.
+Compass uses three equally weighted disciplines. **Orientation** makes destinations, position, progress and exits legible. **Path Economy** checks for a viable route and removes needless effort while protecting informed choice. **Continuity** carries permitted context through changes, interruptions and handoffs so the person can recover and verify the result.
 
 Orientation is the load bearing promise for the Never Lost verdict, but it does not receive extra numeric weight. The native Compass score remains one `0–4` score for each discipline and a `/12` total only when all three are evaluable.
 
@@ -1357,22 +1611,28 @@ Orientation is the load bearing promise for the Never Lost verdict, but it does 
 
 Use Compass for onboarding, signup, checkout, setup, wizards, finite task-list services, hub-and-spoke work, drill downs, search and discovery, and any experience where people move between screens to complete or pursue something.
 
-Do not use it for screen-local hierarchy or composition ([Focal](#source-focal-skill-md)), relationship momentum ([Flywheel](#source-flywheel-skill-md)), expressive treatment ([Soul](#source-soul-skill-md)), visual styling, backend behavior, or a speculative whole-app sitemap. Use [Shape](#source-shape-skill-md) when the decision crosses several scales.
+Do not use it for screen-local hierarchy or composition ([Focal](#source-focal-skill-md)), relationship momentum ([Flywheel](#source-flywheel-skill-md)), expressive treatment ([Soul](#source-soul-skill-md)), visual styling, backend behavior, or a speculative whole-app sitemap. A single journey stays in Compass even when another skill owns a repair on one screen. Use [Shape](#source-shape-skill-md) for a decision that crosses several scales or owners.
 
 ## Methodology: Never Lost
 
-The outcome-or-anchor test. For a finite journey, name one outcome: *“This flow gets the user from ___ to ___.”* If two outcomes can succeed independently, split the flow. For an open ended journey, name one organizing intent and a stable home: *“This space lets the user ___, and ___ is home.”* Do not invent an endpoint for browsing.
+**Establish the goal before tracing the route.** Who arrived, what prompted them and what would count as success for them? Distinguish the user's goal, the part this product promises to handle and any stated business target. Use the brief to set scope. Separate requirements, observations and inferences. A prominent route, click or exit alone cannot establish motivation. If a plausible competing goal changes the route, describe the difference and the quickest check. Withhold only judgments that depend on the answer.
 
-The **drop test.** Place the user on each evidenced screen or transition with no memory of arrival. Can they identify their position, what remains when the journey is bounded, and how to proceed, retreat, get home, or leave? Apply only the questions that fit the journey shape.
+**Outcome or anchor.** For a finite journey, name the starting situation and an observable result. Keep alternative resolutions of one decision together. Assess independently achievable jobs separately. For open-ended work, name the organizing intent and a stable home. Avoid inventing an endpoint for browsing.
+
+**Check both directions.** For each required outcome, find a usable route from the relevant entries, including alternatives when the usual path is unavailable. Then ask what goal or protection each offered route serves. Distinguish an absent path, a hard-to-find path, a deliberate restriction and a path outside the evidence.
+
+**Drop test.** At each evidenced screen or transition, keep the person's goal but remove memory of how they arrived. Can they tell where they are, which route advances that goal, what remains when bounded and how to change course, retreat, get home or leave? After a commitment, can they tell what happened and who acts next? Apply only the questions that fit.
 
 ### Orientation
 
+- Check **information scent**, the clues people use to predict where a route leads. Start before the first click. Compare the label and surrounding choices with the destination, object and state reached. Check how someone recognizes and recovers from a wrong turn. Distinguish predicted meaning from an expectation a person actually expressed.
 - Signpost the actual outcome and remaining work. A bounded journey may use named stages, task statuses, a checklist, a stable count, or another clear cue. A counter is optional: a named three stage stepper is valid without one. Open ended work needs position in the space and a route home, not completion progress.
 - Show the branch when a choice changes the route; show the hub relationship when a detail screen returns to a center; show task status, available tasks, and the final completion condition in a finite task list.
 - Give every owned flow a platform appropriate retreat and escape: in product Back, browser Back when history is meaningful and state safe, a breadcrumb or hub link, Cancel, Close, or Save and return as the service supports. Every screen has a next step or a way out.
 
 ### Path Economy
 
+- Compare materially different starts. A new visitor, a returning applicant and someone following a status link may already have different knowledge, access and completed work. Check prerequisites, detours and any usable fallback for the same role and input. Preserve necessary authorization and revalidation.
 - Count the honest work for the journey shape. Merge redundant screens and round trips, default the common route, and defer setup until users have context. A task list may let users choose task order; do not call that freedom waste or force it into a linear count.
 - Infer only safe, useful values. Show the inferred value and its source or meaning, let the user correct it, and provide a manual route when confidence is low. Confirm financial, identity, permission, legal, security, destination, quantity, destructive, or otherwise consequential values before commit.
 - Never shorten a path by hiding cost, risk, permission, consequence, or protective confirmation. That is a dark pattern, not economy.
@@ -1383,15 +1643,18 @@ Compare actual work on the same task, including decisions, typing, repeated entr
 
 ### Continuity
 
+- Reassess the next step when the person learns a cost, changes a choice, loses access or decides to stop. Check what carries over, what must change and whether they can switch or leave without an unintended commitment. An informed exit can meet a decision goal. An unexplained departure alone proves neither success nor failure.
 - Show required context at the point of use; do not make the user remember a code, choice, amount, or destination across screens. Within one process, avoid redundant entry while honoring essential, security, and invalid-data exceptions.
 - Preserve state across Back when it is safe. Cross session save and return is conditional, not a universal requirement: retain only data the service may safely and permissibly store, with clear expiry, the authentication and authorization appropriate to the data and service at re entry, stale-data revalidation, and a recoverable route when access or retention changes. Explain what will be lost when it cannot be retained.
 - Land deep links, notifications, and search results in context. Keep the mental model and focused object stable across the seam. Do not claim persistence, validation, permission, or re entry behavior that the artifact or requirements do not expose.
 
 For consequential actions distinguish **pending**, **confirmed**, **known failure** and **unknown outcome**. A lost response may leave the original action in progress. State what is known, preserve permitted input and provide a way to verify status before another attempt might duplicate it. Do not promise a safe retry, cancellation or persistence without evidence. In a design specify the guarantee the interface needs from the service.
 
+Compare the last verified result with the original goal. If another person or service must finish the work, identify what transferred, who owns the next step, how to check status and what to do if it stalls. A submitted application can satisfy the filing requirement while the decision is still pending. Keep later fulfillment outside the verdict when it is outside the reviewed journey.
+
 ## Registers: journey types
 
-Classify the dominant journey. Record a local branch, return loop or handoff separately when it changes recovery. Take the first match for the dominant shape.
+Classify the dominant journey. Record a change in immediate intent, entry, branch, return loop or handoff where it changes the route or recovery. Take the first match for the dominant shape.
 
 ```
 Is free exploration the goal, without a required return loop?
@@ -1409,7 +1672,7 @@ Is free exploration the goal, without a required return loop?
 | Type | Shape | Compass emphasis |
 |---|---|---|
 | Linear | One path from entry to outcome | Make the outcome and remaining milestones legible; Back retreats with safe state. |
-| Branching | A choice sends the user down a distinct route | Name the branch, show how to change it, and prune dead branches. |
+| Branching | A choice sends the user down a distinct route | Name each branch, show how to change it and verify that every required choice has a viable path. |
 | Task-list | Finite task hub → independently completable task details → hub → final review and submit | Let users choose order; show task status and the finite outcome; represent Save and return, expiry, permission, revalidation, and final submit when applicable. |
 | Hub-and-spoke | Center → detail → center loop | Keep the hub as home and make the return route explicit; no progress counter is required. |
 | Open-ended | Explore a space with no fixed completion | Show location, active refinements, and home; do not invent progress. |
@@ -1421,6 +1684,8 @@ A wizard with optional steps remains linear when it rejoins the same path. A dri
 For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
 
 **Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](#source-shape-skill-md) orchestrates a cross-scale audit, treat Compass as a `review` over the evidence supplied. Do not ask a framing question, invent a state, or emit Compass's standalone template; return Compass findings through Shape's wrapper and its Handoffs section. Never hand a cross-scale request back to Shape; do not read [reference/examples.md](#source-compass-reference-examples-md) during this pass. Use [reference/review.md](#source-compass-reference-review-md) for the native contract and score only what the evidence supports.
+
+For each independent journey, separate roles when their goals or outcomes differ. Pass unmet goals, route gaps, handoffs and unverified outcomes through Shape's findings and coverage. Preserve Never Lost, each discipline's rationale and score, and the native total or N/E rule.
 
 - **No argument:** explain Never Lost and ask whether the user is building or reviewing a journey.
 - **`build` or a flow description:** read [reference/build.md](#source-compass-reference-build-md), then return its Flow Spec. Use [reference/patterns.md](#source-compass-reference-patterns-md) for techniques.
@@ -1434,7 +1699,7 @@ Before a standalone build, read [reference/build.md](#source-compass-reference-b
 - [reference/build.md](#source-compass-reference-build-md): conditional build workflow, state and transition inventory, and Flow Spec.
 - [reference/review.md](#source-compass-reference-review-md): native three discipline audit, scoring, evidence gaps, severity, and output format.
 - [reference/patterns.md](#source-compass-reference-patterns-md): orientation, task list, path, continuity, and anti pattern techniques.
-- [reference/examples.md](#source-compass-reference-examples-md): one evidence bounded review and one finite task list build.
+- [reference/examples.md](#source-compass-reference-examples-md) covers a partial review, a finite task-list build and a device comparison.
 
 <!-- END GENERATED SOURCE: compass/SKILL.md -->
 
@@ -1455,36 +1720,42 @@ See the [shared confidence contract](#shared-confidence) already included above.
 
 See the [shared devices contract](#shared-devices) already included above.
 
+See the [shared reconciliation contract](#shared-reconciliation) already included above.
+
 ## Input contract and modes
 
-Provide the journey's entry points, intended finite outcome or open ended intent and home, audience, stakes, and the screens or routes in order. Include branches and the transitions that matter. When available, include loading, validation and error, retry, permission, Back, refresh, interruption, save and return, re entry, deep link, review, and final submit states. Mark a state or seam as `not shown` when the artifact does not expose it.
+Use the supplied task, audience, stakes, entry points, paths and states. Identify the relevant choices, interruptions, recovery and outcome or home anchor. Mark an unseen state or transition `not shown`. A review scoped to one transition can proceed without a complete map of the product.
 
 Use the mode that matches the evidence:
 
-- **A described flow:** reconstruct only the narrated sequence, name its outcome or anchor, and keep uncertain transitions `not shown`. If the description cannot establish the journey shape, ask before scoring.
+- **A described flow:** reconstruct only the narrated sequence. If the goal or journey type is uncertain, name the plausible interpretations, state which judgment changes and give the quickest check. Continue with supported findings. Ask a focused question only when necessary to proceed in a standalone review.
 - **Screens or screenshots:** read the selected screens in order and judge the transitions they actually show. Screens prove visible structure and selected seams; they do not prove persistence, validation, timing, permission, or lifecycle behavior that is absent.
-- **Clickable prototype or live URL:** walk the route, branches, Back, refresh, a relevant deep link, and any save, re entry, error, or submit states that the product exposes. Record what was actually tested.
+- **Clickable prototype or live URL:** trace the route, branches, Back, refresh and a relevant deep link. Check save, re-entry, error and submit states safely in a sandbox or simulation. Stop before any unauthorized live effect. Identify the last verified event and what remains untested.
 - **Codebase:** inspect routes, state transitions, validation, persistence, permissions, expiry, revalidation, and re entry before making a claim. Treat code as evidence of behavior only where the path and state are reachable or otherwise verified.
 - **Finite task-list service:** model a finite outcome composed of independently completable tasks. Capture the task hub, task names and statuses, user chosen order, task detail → hub returns, Save and return behavior, final review and submit, and any task dependencies or permission gates. Do not force this journey into a linear screen count.
 
 ## Step 0: frame and inventory the journey
 
-Walk the actual path before judging it. Count screens only when a count is meaningful; for a task list, count the task level work and hops rather than pretending each user chosen task order is one fixed sequence. Read position cues and retreat labels verbatim. Record what each transition carries, drops, or makes the user re-enter.
+Start with the person's job before following the provided route. Separate the desired outcome, the product's responsibility and any business target. Distinguish a stated requirement from observed behavior and an inferred goal. Use the brief, research, support reports or usage data where available. If sources conflict, name the disagreement. A click, conversion or exit alone cannot tell you why someone acted.
 
 Name, in one or two sentences each:
 
-- **The journey:** product, purpose, entry, and finite outcome or open ended home anchor.
-- **The user:** first time, returning, interrupted, rushed, one handed, expert, or another evidenced situation; include stakes.
+- **The journey:** what observable result would meet the goal, or what the person is exploring and where home is. Separate independent jobs. Keep alternative resolutions of one decision together.
+- **The user:** role, trigger, stakes and prior context. For materially different entries, compare what they expect, already know, have completed and are permitted to do. Check the actual prerequisites for each path.
 - **The covered states and lifecycle paths:** only conditions walked or shown, such as default, loading, validation, retry, permission, Back, refresh, branch change, task order, save and return, interruption, re entry, deep link, review, or final submit.
 - **The bar:** the best in category journey used as a comparator, when one is known.
 
-Build a compact state and transition inventory before scoring. Use one row per evidenced surface or seam and keep the last column as a check when the behavior is not shown:
+For each required goal or exception, look for a route from the relevant start. Then ask which need each step serves, including protection and informed choice. Read route and retreat labels verbatim, record what carries over or must be repeated and note where the immediate goal changes. For a task list, count task work and hub visits without assuming a fixed order.
 
-| Screen or transition | State and lifecycle | What is evidenced | Next evidence check |
+Use this compact inventory as working notes. Group equivalent transitions. Locate a verified missing route at the last reachable decision or entry point.
+
+| Goal and entry | State and lifecycle | Cue → destination or result | Next evidence check |
 |---|---|---|---|
-| <source → destination> | <state · lifecycle> | <visible or tested behavior> | <fastest check, or `none`> |
+| <role, need and starting point> | <state · lifecycle> | <expected vs evidenced route, change, exit or gap> | <fastest check, or `none`> |
 
 Include only states appropriate to the actual flow. A task list usually needs task status, task detail → hub, order freedom, save and return, and final review → submit; a linear checkout may need payment retry and confirmation instead. Do not turn an exhaustive state checklist into a requirement.
+
+**Decide what the evidence establishes.** A route can be present but poorly signposted, unavailable to one supported input, intentionally restricted for a role or simply outside the sample. Before reporting a missing route, establish both the requirement and the absence of a viable path for that role and context. Check alternate entries, existing service channels and automatic handling where relevant. An unshown link or one missed attempt establishes neither absence nor intent. Keep unresolved cases in Coverage with a targeted check.
 
 ### Evidence and N/E policy
 
@@ -1510,7 +1781,7 @@ Use the narrowest defensible locator supported by the evidence. If one field is 
 Classify with the decision tree in [SKILL.md](#source-compass-skill-md), taking its first match. The journey type changes what counts as progress and recovery:
 
 - **Linear:** one path to one outcome. Make the outcome and remaining work legible with a cue that fits the journey; a counter is optional. Back and exit should preserve safe state.
-- **Branching:** a choice sends the user down a distinct sequence. Name the branch, show how to change it, and prune dead branches. Do not require one global progress count when the path differs.
+- **Branching:** a choice sends the user down a distinct sequence. Check the branch label, how to switch and whether each required choice has a viable path. Progress can differ by route.
 - **Task-list:** a finite service has a task hub, independently completable tasks in user chosen order, returns to the hub, and one final review or submit outcome. Task statuses and the completion condition can orient the user; a linear step counter is not required. Judge Save and return, expiry, permission, stale-data revalidation, and recoverable re entry only when the service needs or exposes them.
 - **Hub-and-spoke:** a center → detail → center loop. The hub is home and the return route must be explicit; a progress counter is not required when there is no endpoint beyond the loop.
 - **Open ended:** browse, search, or explore without a fixed completion event. Judge position and home; do not penalize the absence of a progress indicator or invent a finish line.
@@ -1519,9 +1790,10 @@ An optional step that rejoins the same path remains linear. A drill down inside 
 
 ## Gate 1: Orientation (load bearing)
 
-*At every evidenced step, can the user answer where am I, what remains when bounded, and how do I retreat, get home, or leave?*
+*Can the person choose a promising route, tell where they are, understand what remains when bounded, and retreat, get home or leave?*
 
 - Run the drop test on each evidenced screen and seam, applying only the questions that fit its journey type.
+- Check information scent before entry and at material forks. Compare labels and neighboring choices with the destination, object and state actually reached. Can someone recognize a wrong turn and get back? In a task test, give the goal without naming the route. Observe the first choice, ask what they expect, then compare with the landing. Without a test, distinguish your interpretation of the cue from user perception.
 - Check that the outcome and remaining work are legible through an appropriate cue: named stages, task statuses, a checklist, a stable count when meaningful, or location and home. A named three stage stepper can be valid without a numeric counter.
 - Check branch identity, the task hub and return route, or the home anchor as applicable. Browser Back can be sufficient when history is expected, discoverable, and state safe.
 - Check a platform appropriate retreat and an escape from every owned bounded flow, modal, success, and error state that is shown. Do not demand duplicate controls that add no clarity.
@@ -1546,6 +1818,7 @@ When a supported audience cannot complete the core task using its input method, 
 *For this journey type, is this the least needless effort without cutting protection?*
 
 - Compare the current path with a credible alternative for the same job. Observe the heaviest decision, repeated entry, scrolling, forced input switches, waits and rework. Check keyboard-only completion from trigger through correction to focus return, plus touch and pointer where applicable. Record what was exercised. Avoid inventing times or adding unlike costs into a single number.
+- Check route availability before optimizing length. Can the person satisfy the prerequisites from this entry? When the common route is unavailable, verify whether an alternative actually serves the same goal and audience. Include the cost of finding and using it. Check returning users for repeated setup and preserve required permission or freshness checks.
 - Count the honest work. For a task list, include task completion and the hops through the hub, but respect user chosen order and do not invent one canonical route.
 - Merge redundant screens and round trips where the result remains comprehensible. Defer screen density questions to Focal.
 - Infer or default only safe, useful values. The inferred value and its source or meaning must be visible and correctable; provide a manual route when confidence is low.
@@ -1570,6 +1843,8 @@ When a supported audience cannot complete the core task using its input method, 
 - Trace a slow submit, a known failure and a lost response where relevant. Does the user know what happened, what is safe to retry, and how to check without triggering a duplicate? Verify whether cancellation stops the work or only dismisses the UI. Mark unseen guarantees unknown. Use simulated requests for consequential tests.
 - Test deep links, notifications, and search results where shown. They should land in context rather than at an unrelated start screen.
 - Check whether consecutive screens keep the same object, anchors, and mental model.
+- At a change of direction, compare the old and new goals. Can the person revise a choice, pause or decline without an unintended commitment? Verify which work survives and which choices need reconfirmation. Separate an observed informed exit from a forced dead end. Leave unexplained abandonment unresolved.
+- Follow the result as far as the evidence and product responsibility extend. Compare the promised outcome with the last confirmed state for the same object. For a handoff, identify what the receiver accepted, who acts next, the status or return route and how to recover from delay, refusal or a lost response. A receipt can prove submission while fulfillment remains unverified. For open-ended exploration, check the return or chosen exit.
 
 | Score | Criteria |
 |-------|----------|
@@ -1580,6 +1855,10 @@ When a supported audience cannot complete the core task using its input method, 
 | 4 | Context and permitted state carry dependably across relevant seams and entry points; expiry, security-driven reset, and recovery remain understandable and effective |
 
 ## Scoring rules
+
+Goal and route checks supply evidence for the existing three disciplines. Attribute each cause once. Use **Orientation** for misleading route cues, **Path Economy** for an unusable required path or avoidable detour, and **Continuity** for context lost during a switch or handoff. A second Compass deduction needs an independent failure that survives the first fix. For example, a misleading route label may cause extra hops. Count that once under Orientation unless unnecessary work remains after the label is fixed.
+
+If a supported audience has no viable way to complete its core job, record P0 regardless of the total. A recoverable wrong turn is different. Use the anchors for numeric effects. If a confirmed failure falls outside the three rubrics, record its consequence and owner without a discipline tag or score deduction. Keep later results outside the product's responsibility separate from the release judgment.
 
 Every discipline uses these shared integer anchors:
 
@@ -1619,7 +1898,9 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Flow:** <name> · type: <linear | branching | hub-and-spoke | task-list | open-ended> · audience: <novice | mixed | expert>
-**Outcome / anchor:** <finite destination | open-ended organizing intent + home anchor>
+**Goal:** <role, trigger, intended outcome and basis. Include a competing business aim or material alternative only when relevant.>
+**Routes:** <relevant start and prerequisites → cue and expected destination → observed landing, alternative, change of course, deliberate exit or gap>
+**Outcome / anchor:** <promised vs confirmed result, remaining work, owner and status check, or exploration intent and home>
 **Screen:** <source and destination screens or exact seam reviewed>
 **State:** <states and transitions actually reviewed>
 **Lifecycle:** <exact journey moment(s) reviewed>
@@ -1652,7 +1933,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Structural** (do first): **At:** screen: <source/destination screen or seam or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact journey moment or `not shown`> · <evidenced structural change, or the next evidence check when unseen>
 - **Executional** (after): **At:** screen: <source/destination screen or seam or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact journey moment or `not shown`> · <evidenced presentation change, or the next evidence check when unseen>
-- **Hand off**: **At:** screen: <source/destination screen or seam or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact journey moment or `not shown`> · <single-screen hierarchy → Focal; relationship leak → Flywheel; expressive treatment → Soul; `None` if all of it is Compass's>
+- **Hand off**: **At:** screen: <source/destination screen or seam or `not shown`> · flow: <named flow or `not shown`> · state: <exact state or `not shown`> · lifecycle: <exact journey moment or `not shown`> · <isolated screen hierarchy → Focal; isolated relationship leak → Flywheel; isolated expressive treatment → Soul; one cross-owner decision → Shape; `None` if all of it is Compass's>
 ```
 
 Use `None.` under **Issues**, **Top moves**, or a **Next** item when no evidenced item is warranted; do not add filler. For a single-screen hierarchy problem, route it to [Focal](#source-focal-reference-review-md). Re-run after an evidenced fix when the user requests a follow-up audit.
@@ -1675,6 +1956,18 @@ Use this catalog when building a journey or prescribing a fix that the evidence 
 - [GOV.UK task list](https://design-system.service.gov.uk/components/task-list/) describes a finite service where users can complete tasks in whatever order works for them, see task statuses, return to the task list, and move on only when the required tasks are complete. It also says to consider Save and return when a service spans multiple sessions. Use this as a pattern reference, not as a universal product requirement.
 - [W3C WCAG 2.2 Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html) covers information repeated within the same process and allows essential, security, and invalid-data exceptions. It explicitly does not add a requirement to store information between sessions. Use it to avoid memory bridges, not to certify a product or prescribe cross session persistence.
 
+## From goal to route
+
+Suppose a team wants more completed renewals. Someone who follows a reminder may want to file, finish a draft or check whether they already filed. Verify the job from the brief or observed task before optimizing for another submission.
+
+| Starting context | Route to check | What counts as a useful result |
+|---|---|---|
+| First visit from search | Compare “Renew a license” with “Check an application”. Show eligibility and required evidence before lengthy entry. | The applicant can choose the right service or leave after learning they are ineligible. |
+| Returning with a draft | After any necessary sign-in, return to the permitted draft and identify what expired or changed. | They can continue with valid work intact or understand how to recover. |
+| Following a receipt link | Match the application reference and show status, any action due and who owns it. | They can verify receipt or respond to a request without filing again. |
+
+If the artifact only shows the filing form, check the receipt link and account history before concluding status lookup is missing. If status is present under an unexpected label, test the entry cue. If the service promises lookup and no supported route or alternative exists, report the missing path.
+
 ## Orientation patterns
 
 The goal is a user who can answer *Where am I? What remains when bounded? How do I get back, home, or out?*
@@ -1684,7 +1977,8 @@ The goal is a user who can answer *Where am I? What remains when bounded? How do
 - **Branch and hub cues.** Name a branch when a choice changes the route. In a hub-and-spoke journey, show the active hub location and a labeled route back to the center. Do not require a progress bar where the journey has no endpoint.
 - **Platform appropriate retreat.** Use product Back when the product owns the stack, browser Back when history is expected and state safe, a breadcrumb or hub link in nested spaces, and Cancel, Close, or Save and return when the service supports it. Do not duplicate controls without adding clarity.
 - **Escape and no dead ends.** Back retreats one step; an escape hatch leaves the bounded flow. Every shown screen, error, success state, and modal has a clear next step or a way out.
-- **Drop test.** Remove the content and leave only title, position cue, applicable progress or task status, retreat/home path, and exit. A stranger should still identify the journey and leave or return home.
+- **Information scent.** Give someone the goal “Download last month's transactions” without naming a destination. If they choose Activity over Reports, ask what they expect there. Check where each route leads and whether a wrong turn preserves their selected account and date range. A first choice alone cannot explain the person's reasoning.
+- **Drop test.** Start on a detail page without the history of arrival. Check whether the page identifies the object, position, meaningful next step and route back or out. Keep the person's task and the content that makes the page intelligible.
 
 ## Path Economy techniques
 
@@ -1698,7 +1992,8 @@ Every screen is effort. Remove waste while keeping protection and informed choic
 | **Consequential confirmation** | A value changes money, identity, permission, destination, quantity, legal status, or an irreversible action | Show the interpreted value and effect before Submit |
 | **First value before setup** | Configuration is blocking the first useful result | Open a usable workspace, then ask for optional setup in context |
 | **Task list** | Several tasks are finite, independently completable, and users need order freedom | Task hub with Incomplete/Completed statuses, task detail, return, and final review |
-| **Prune dead branches** | A choice has no real continuation | Remove it or give it a complete route |
+| **Resolve dead branches** | A choice has no real continuation | Restore a route for a required goal. Remove a misleading option only if it serves no supported need. |
+| **Alternative entry** | A required route depends on access some supported users lack | Verify that an invitee without an account can complete required setup and return to the invitation |
 | **Collapse adjacent steps** | Two thin screens fit without overloading one screen | Merge name and email; ask Focal to judge the resulting screen density |
 
 Count the honest work for the journey type. User chosen task order is not waste. A step that protects the user or earns informed consent is not waste. Hiding cost, risk, permission, consequence, or a needed confirmation to make a path look shorter is a dark pattern, not economy.
@@ -1712,13 +2007,15 @@ Moving between screens should not cost users context or safe work they already p
 - **Conditional Save and return.** Decide retention from the data and journey, not from a blanket promise. Save only where the service may safely store the data, the user has the required permission, the retention and expiry are clear, re entry has the authentication and authorization the data requires, stale or consequential data is revalidated, and revoked access or conflicts can recover. Show what was saved and what will expire. If the conditions are absent, explain the limit and offer a recoverable re entry or safe alternative.
 - **Deep links land in context.** A notification, shared URL, or email opens the relevant task or object with its route, permissions, and current state clear. If access has expired, explain it and route to a recoverable place.
 - **Stable mental model.** Keep layout anchors, focused object, and transition direction coherent across a seam. A visual jump that loses context is a continuity issue even when the data remains.
+- **Change of mind.** A shopper sees the delivery fee and switches to pickup. Keep eligible items, update availability and totals, and reconfirm the location. If they choose to leave, make clear whether an order was placed. An exit event alone cannot distinguish an informed choice from getting stuck.
+- **External handoff.** A booking service sends someone to a provider for confirmation. Compare the request reference, provider acknowledgment and booking status on return. If acknowledgment is missing, check status before offering another request. Verify what happens if the person closes the provider tab or returns to a different account.
 
 At each seam, ask what the user knew and had on the source screen that the destination needs. If it must be re entered, re found, or re remembered, close the leak or explain why re entry is essential, security required, or invalidated.
 
 ## Flow type playbooks
 
 - **Linear:** one path to one outcome. Use outcome based milestones, a task appropriate cue, and safe Back with an escape from the whole flow.
-- **Branching:** a user choice creates a distinct sequence. Name the branch, make switching possible, default the common safe route, and remove dead branches.
+- **Branching:** a user choice creates a distinct sequence. Name each branch, make switching possible and keep every required outcome reachable. Default to the common route only when safe.
 - **Task-list:** a finite task hub leads to independently completable task details in user chosen order, back to the hub, then to final review and submit. Status tells users what is complete and actionable. Save and return, expiry, permission, revalidation, and recovery are part of the design only when the service needs or exposes them.
 - **Hub-and-spoke:** center → detail → center. Keep the center as home and preserve the hub state on return. No progress counter is needed without a finite endpoint.
 - **Open-ended:** browse, search, or explore with no fixed completion. Show location, active refinements, and home. Do not force a funnel or invent progress.
@@ -1734,8 +2031,8 @@ At each seam, ask what the user knew and had on the source screen that the desti
 
 - **The mandatory widget:** a flow is judged against a prescribed counter, progress bar, or breadcrumb even though its outcome is better expressed by named stages, task status, or location. *(Orientation)* Use the clearest outcome based cue; a named three stage stepper may omit a counter.
 - **The hidden progress bar:** a bounded journey gives no clue about its outcome or remaining work. *(Orientation)* Add a meaningful named milestone, task status, checklist, or count when stable.
-- **The task-list funnel:** independently completable tasks are forced into an arbitrary order or the hub hides the final completion condition. *(Orientation + Path Economy)* Preserve user chosen order, status, return to hub, and final review/submit.
-- **The phantom Back:** Back resets entered data. *(Orientation + Continuity)* Preserve safe state or disclose the retention boundary before retreat.
+- **The task-list funnel.** Forcing an arbitrary order creates unnecessary work *(Path Economy)*. Hiding the final completion condition makes progress unclear *(Orientation)*. Report each only when independently evidenced.
+- **The phantom Back.** Back resets entered data. *(Continuity)* Preserve safe state or disclose the retention boundary before retreat.
 - **The over persistent draft:** sensitive or stale data is retained indefinitely or reopens without permission, expiry, or revalidation. *(Continuity)* Limit retention, authenticate and authorize re entry, surface expiry, and revalidate before commit.
 - **The opaque inference:** a consequential value is silently guessed. *(Path Economy)* Show the value and meaning, let the user correct it, and provide a manual fallback.
 - **The unconfirmed consequence:** Submit silently applies a material amount, identity, permission, destination, quantity, or irreversible change. *(Path Economy)* Show the effect and require confirmation before commit.
@@ -1745,10 +2042,10 @@ At each seam, ask what the user knew and had on the source screen that the desti
 ## Quick reference
 
 ```text
-FRAME      finite: entry → outcome · task-list: tasks → hub → final submit · open-ended: intent + home
-ORIENT     outcome based position/progress or location · retreat/home · exit · no widget quota
-ECONOMY    fewest honest steps · safe visible defaults · correctable inference · confirmed consequence
-CARRY      context across seams · safe/permissioned state · expiry and revalidation · recoverable re entry
+FRAME      person and trigger → required result or exploration intent · identify the product's part
+ORIENT     cue → expected vs actual destination · position and progress when useful · retreat/home/exit
+ECONOMY    routes by starting context · viable alternatives · effort including protection and recovery
+CARRY      change of mind · permitted state · revalidation · confirmed result or handoff and status
 NEVER      dead ends, traps, silent resets, opaque consequence, or invented behavior
 ```
 
@@ -1769,7 +2066,7 @@ These examples calibrate the native review and build shapes. The review demonstr
 
 ## Example 1 — Review: a task list with an unseen re entry seam
 
-**Input:** Mobile · 390 × 844 · touch layout · selected frames. A municipal license renewal service shows a start page, a task hub, and one task detail screen. The hub lists “Applicant details,” “Supporting evidence,” and “Review and submit”; the first task is marked Completed and the other tasks Incomplete. The description says users may choose their task order and return to the hub after each task. No frame or test shows Back, refresh, Save and return, expiry, permission changes, re entry, validation, or final submission.
+**Input:** Mobile · 390 × 844 · touch layout · selected frames. The city wants more renewals. The brief covers filing an application. The start page offers “Renew a license” and “Check an application”. The renewal hub lists “Applicant details,” “Supporting evidence,” and “Review and submit”. The first task is marked Completed and the others Incomplete. One task detail is shown. The description says applicants may choose their task order and return to the hub after each task. No frame or test shows the status route, Back, refresh, Save and return, expiry, permission changes, re-entry, validation or final submission.
 
 **Compass's output:**
 
@@ -1778,13 +2075,15 @@ These examples calibrate the native review and build shapes. The review demonstr
 **Environment:** Mobile · 390 × 844 · touch layout · selected frames. Preferences unverified. Desktop N/E. Check the same task there.
 
 **Flow:** Municipal license renewal · type: task-list · audience: mixed
-**Outcome / anchor:** submitted renewal application
+**Goal:** An applicant starting a renewal needs to file once and know the city received it. Filing is in the brief. Verify the receipt expectation with applicants. The city's volume target cannot tell us why a returning visitor arrived.
+**Routes:** “Renew a license” suggests a new filing. The supplied frames show the task hub and one detail. “Check an application” suggests status lookup. Follow that link with a test reference before judging its destination.
+**Outcome / anchor:** Filing ends at confirmed receipt. Submission and receipt are unverified. The city's later decision is outside this review.
 **Screen:** start page → task hub → Applicant details task
 **State:** task hub default, one completed task, one incomplete task, and task detail default; Save and return and final submit not shown
 **Lifecycle:** first-run application setup before submission
 **Context:** applicant completing work across tasks · bar: a clear government service with task statuses and a visible final review
 **Coverage:** start page, task hub, task order statement, task detail, and hub return · gaps: Back, refresh, validation, permission, expiry, Save and return, re entry, final review, and submit not shown
-**Basis:** walked from a description and selected frames · confirm with: complete two tasks in different orders, leave and re-enter, then review and submit
+**Basis:** walked from a description and selected frames · confirm with: give a first-time applicant the filing task without naming the route. Observe their first choice, try different task orders, leave and re-enter, then simulate submission and verify receipt.
 **Blocker:** None observed. The final submission and re-entry behavior are not shown.
 
 **Effort:** Task choice avoids forced sequencing. Input switching, waits, recovery and assistive technology completion remain untested.
@@ -1793,7 +2092,7 @@ These examples calibrate the native review and build shapes. The review demonstr
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Orientation | 3/4 | Moderate | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | Walk final review and submit plus error and permission states; change only what that evidence warrants. |
-| Path Economy | 3/4 | Moderate | The service lets users choose task order and return to the hub, so it avoids an arbitrary linear funnel; the unseen task dependencies and final route prevent an exemplary judgment. | Confirm task dependencies and final review hops before proposing a cut. |
+| Path Economy | 3/4 | Moderate | The described task loop permits either starting task and one direct return to the hub. This is a practical way to work in the order evidence becomes available. Effort after the hub is unknown. | Confirm task dependencies and final review hops before proposing a cut. |
 | Continuity | N/E—insufficient evidence | Unknown | The selected frames expose no Back, Save and return, refresh, expiry, permission, or re-entry seam, so this rubric cannot be judged without turning unknown behavior into a defect. | N/E—walk Save and return, expiry, permission, revalidation, and re-entry before proposing a change. |
 
 ## Issues (most severe first)
@@ -1812,27 +2111,35 @@ The missing variants do not erase the supported Orientation and Path Economy fin
 
 ## Example 2 — Build: a finite task-list service
 
-**Input:** “Design a license renewal service for mixed-expertise applicants. They must complete three tasks in whatever order works, may save a safe draft and return, and must review and submit the renewal.”
+**Input:** “Design a license renewal service for mixed-expertise applicants. They must complete three tasks in whatever order works, may save a safe draft and return, and must review and submit the renewal. The licensing office decides later.”
 
 **Compass's output:**
 
 ```text
 **Flow:** License renewal—gets the user from the service start page to a submitted renewal.
 **Type:** task-list   ·   **Audience:** mixed
-**Outcome / anchor:** renewal submitted after all required tasks are complete
+**Goal:** Applicants with an expiring license need to file once, either now or after gathering their documents. The brief separates filing from the licensing office's later decision.
+**Outcome / anchor:** The service confirms receipt with a reference and explains how to check the pending decision.
+**Routes:** “Renew a license” opens requirements and the task hub. “Continue saved renewal” returns an authorized applicant to outstanding tasks. “Check an application” opens the existing record. Verify that the service can retrieve drafts and submission status separately.
 
 ## Steps
 1. Task list hub—shows the three finite tasks, their Completed or Incomplete status, the task the user can choose next, and the final Review and submit condition. Users choose order and return here after each task.
 2. Task detail—completes Applicant details, Supporting evidence, or Renewal dates, then offers Save and return when safe and permitted; Back returns to the hub with safe values intact. [repeat: one task at a time in user-chosen order]
 3. Review and submit—shows the completed task summary, fee, effective date, and renewal consequence; the user corrects errors, confirms the consequential values, and submits.
+4. Receipt—identify the submitted application, show the office's next step and offer a route to status or home.
 
 ## State / transition inventory
-- States: hub default with mixed statuses; task detail default, loading, validation error, permission denied, saved draft, expired draft, and success; review with unresolved validation; submit confirmation and submitted success.
-- Transitions: start → hub; hub → any incomplete task; task → hub; Back; Save and return; authenticated re-entry; expired or unauthorized draft recovery; hub → review when required tasks are complete; review → correction or submit; submit → success/home.
+- States: hub with mixed statuses, task detail, loading, validation error, permission denied, saved or expired draft, review, submission in progress, unknown result and confirmed receipt with the decision pending.
+- Transitions: start → hub → chosen task → hub. Resume after authentication or restart if the draft expired. Once tasks are complete, review → correct, defer or submit. If the fee changes the applicant's decision, offer Save and return or explain what leaving discards. Neither commits the application. After submission, show the receipt or a status check.
+
+## Effort and recovery
+- Compare: a returning applicant can resume the missing evidence task directly after sign-in, avoiding a second search through completed tasks. Keep identity and freshness checks.
+- Input paths: on keyboard return focus to the updated task after each save. On validation failure, focus the error summary with links to fields. Keep correction, exit and status lookup reachable by keyboard and touch.
+- Uncertain result: if the response is lost, check the original submission through the authenticated account before retrying. This needs a service lookup that works even without a receipt. Until confirmed, show the uncertainty and a support route.
 
 ## Cut
 - Merged: task completion and return → one task detail → hub loop, so each task can be completed without a confirmation round trip.
-- Removed: a forced task order and a setup tour—neither protects the renewal and both delay the service outcome.
+- Removed: none established in the brief. Keep the choice of task order.
 - Kept as protection: the final review and submit step, fee and effective-date disclosure, validation, permission checks, and confirmation of consequential values.
 
 ## Orientation
@@ -1844,14 +2151,16 @@ The missing variants do not erase the supported Orientation and Path Economy fin
 - Survives: Back keeps safe task values in the current activity. Save and return stores only permitted draft fields after the user chooses it, shows what was saved and the expiry date, requires authenticated and authorized re-entry, and revalidates permissions, dates, fee, and stale evidence before review or submit. An expired or revoked draft explains the limit and offers a recoverable new start; it does not promise that everything resumes tomorrow.
 - Entry points: a signed resume link opens the authorized task hub or named task with status and expiry visible; an unauthorized or expired link explains the result and routes to the service start.
 - Consequence checks: before submit, show the final task summary, fee, effective date, and permission to submit; ask for explicit confirmation and keep correction routes available.
+- Result or handoff: on confirmed receipt show “Application received · Decision pending”, the reference and “Check status”. Confirm the office's escalation channel for a delayed decision before promising it.
 
 ## Gates
-- [x] Finite: one outcome with no independent second outcome · open-ended: one organizing intent and a stable home anchor
-- [x] Every step earns its place; nothing protective cut
+- [x] Filing has a named start and a route for returning applicants
+- [x] The applicant can revise or defer before committing. Protective checks remain
+- [ ] Confirm that status lookup after a lost response works without a receipt and that the office can resolve an unknown result
 - [x] Where-am-I + journey-appropriate progress or location + retreat/home + exit throughout
 - [x] No memory bridge; safe state handling; deep links land in context
 - [x] Inferred defaults are visible and correctable; consequential values are confirmed
-- [x] Drop test passes on every applicable screen and transition
+- [ ] Test recovery from an interrupted submission before ruling out a dead end
 ```
 
 The task list remains finite without pretending that users follow one sequence. Its Save and return behavior is specified with safety, permission, expiry, revalidation, and recovery conditions; the W3C redundant-entry guidance is not used as a claim that every service must persist across sessions.
@@ -1886,10 +2195,10 @@ Read this reference only for a `build` request or when turning a reviewed journe
 
 ## Four moves
 
-1. **Frame the journey.** Name the finite outcome or the open ended intent and home anchor. Record the audience, stakes, entry points, and journey type. A finite task list is a `task-list` journey when users complete several tasks in a user chosen order before one final outcome.
-2. **Map the route or space.** List the screens, repeat loops, branches, task hub and task details, and the final review or submit path that the user actually needs. A task list is a finite hub/detail loop, not a linear screen count: users may choose task order, return to the hub, and submit only when the service's required tasks are complete.
-3. **Inventory applicable states and transitions.** Record only the states and seams the journey needs: default, loading, validation or error, partial completion or failure, retry, permission, Back, branch change, save and return, interruption, re entry, review, final submit, and completion as applicable. For each, state what is visible, what carries forward, what can be safely retained, what expires or must be revalidated, and how the user recovers. Do not add a generic state checklist to a flow that does not need it.
-4. **Signpost and join the seams.** Give each screen a cue for its actual position and remaining work. Use a stable count only when it is meaningful; a named three stage stepper can omit a counter. Give every owned flow a platform appropriate retreat, home path, and exit. Make defaults visible and correctable, confirm consequential values, and specify context and state across each transition.
+1. **Frame the journey.** Name the person's role, trigger, stakes and desired outcome. Describe what would demonstrate success or what makes exploration useful. State which part the product owns and distinguish any competing business aim. Record the basis for the goal and how to check any assumption that changes the design. Choose the journey type and its finite outcome or home anchor.
+2. **Map the routes people need.** Start from required outcomes and relevant exceptions. For each materially different entry, identify prior work, expectations, access and prerequisites. Specify the cue someone would choose among competing destinations, what they expect to find and where they land. Include a way back from a wrong turn. Reuse a suitable route or automatic behavior. If a needed path depends on an unconfirmed capability, name the dependency and a way to check it.
+3. **Trace changes of course.** Specify only applicable states, including validation, partial failure, permission changes, Back, interruption, re-entry and recovery. At a consequential choice, show how a person can revise it, pause or decline. Identify what remains valid, what must be cleared or reconfirmed and what leaving actually does. For task lists, let users choose task order, return to the hub and proceed to final review once dependencies are met.
+4. **Signpost progress and verify the outcome.** Show position, meaningful remaining work or home, retreat and exit. A named stage can suffice. Make defaults correctable and confirm consequential values. For each material ending, specify what the person can verify. If another actor takes over, show the receiving party, what was accepted, how to return to the right record and what to do if confirmation never comes. Mark any required service guarantee as proposed until confirmed.
 
 For persistence, choose the smallest safe scope. Retain data only when the service has a safe and permitted place to keep it, a stated retention and expiry policy, a re entry path with the authentication and authorization the data requires, and a way to revalidate stale or consequential data. If those conditions do not hold, explain the loss at exit and provide a recoverable re entry or safe alternative appropriate to the service. “Return tomorrow resumes everything” is not a default requirement.
 
@@ -1900,7 +2209,9 @@ Return the following template in this order. Number screens the user passes thro
 ```text
 **Flow:** <name>—<finite: gets the user from entry to outcome | open-ended: lets the user pursue one intent while keeping one named place as home>.
 **Type:** linear | branching | hub-and-spoke | task-list | open-ended   ·   **Audience:** novice | mixed | expert
-**Outcome / anchor:** <finite destination | open-ended organizing intent + home anchor>
+**Goal:** <role, trigger, desired result, basis and any material business conflict or assumption to check>
+**Outcome / anchor:** <observable product responsibility or organizing intent and home>
+**Routes:** <entry and prerequisites → cue and predicted destination → proposed path, alternative or dependency for each material need>
 
 ## Steps
 1. <screen>—<its job> [skip: <the safe, visible, correctable default that removes this step, if any>]
@@ -1908,10 +2219,10 @@ Return the following template in this order. Number screens the user passes thro
 
 ## State / transition inventory
 - States: <only the applicable default, loading, validation/error, partial completion/failure, retry, permission, saved, expired, review, success, or other states>
-- Transitions: <forward/back, branch change, task order, save/return, interruption/re entry, deep link, final review/submit, and recovery as applicable>
+- Transitions: <relevant choices and changes of goal, branch, task order, interruption, return or deliberate exit. Specify what changes and what can be recovered.>
 
 ## Effort and recovery
-- Compare: <current and proposed effort on the same task, including input switching, attention, waiting and rework>
+- Compare: <current or simplest viable route vs proposal for the same job and start, including input switching, attention, waiting and rework>
 - Input paths: <keyboard entry to exit with focus destinations, pointer and touch constraints where applicable>
 - Uncertain result: <how to check status and avoid duplicating an action after interruption, or reason this cannot arise>
 
@@ -1927,17 +2238,18 @@ Return the following template in this order. Number screens the user passes thro
 ## Continuity
 - Carries forward: <context passed across steps; inferred values shown and correctable>
 - Survives: <state kept on Back / refresh / interruption / re entry only when safe, permitted, unexpired, and revalidated as needed; otherwise the stated recovery>
-- Entry points: <where deep links / notifications land>
+- Entry points: <which prior choices, permissions and completed work change the landing or safe next step>
 - Consequence checks: <what is confirmed before a consequential commit, and what permission or revalidation is required>
+- Result or handoff: <what is confirmed, what remains, who acts next and how to check status or recover. For exploration, show the return or exit instead.>
 
 ## Gates
-- [ ] Finite: one outcome with no independent second outcome · open-ended: one organizing intent and a stable home anchor
-- [ ] Every step earns its place and protective work remains
+- [ ] Each required outcome has a discoverable route from its relevant starts, or exploration has a stable home
+- [ ] Every step serves a goal or protection. Meaningful choices can be revised or declined where possible
 - [ ] The complete input path works through correction and recovery, including safe handling of uncertain results
 - [ ] Where-am-I + journey-appropriate progress or location + retreat/home + exit throughout
 - [ ] No memory bridge; safe state handling; deep links land in context
 - [ ] Inferred defaults are visible and correctable; consequential values are confirmed
-- [ ] Drop test passes on every applicable screen and transition
+- [ ] The drop test covers the route, including any result, handoff or exit
 ```
 
 Build output is a proposal. Do not claim that a state, persistence rule, permission, validation path, or implementation exists unless it is supplied as a requirement or deliberately specified in the proposal. Design each individual screen with [Focal](#source-focal-skill-md).
@@ -1953,7 +2265,7 @@ Build output is a proposal. Do not claim that a state, persistence rule, permiss
 
 ---
 name: flywheel
-description: "Diagnose conversion, activation, retention or value delivery. Assess trust, activation, value realization and the relationship. Use for drop-off, onboarding, upgrades, commitment timing, handoffs, re-entry and quality of completion."
+description: "Design or diagnose how people understand, receive and return for value in apps, marketing sites, documentation and learning experiences. Use for first impressions, onboarding, conversion, activation, retention, upgrades, handoffs and successful exits."
 license: MIT
 argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 ---
@@ -1962,17 +2274,41 @@ argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 
 See the [shared consult contract](#shared-consult) already included above.
 
+See the [shared context contract](#shared-context) already included above.
+
 **Formal audits.** Use the device and evidence rules in [the review guide](#source-flywheel-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
-**Quick decision.** Name the intended outcome, the observed symptom, a rival explanation and a check that distinguishes them. For conversion include the eligible group, time window, downstream quality and a guardrail. For a consult, stop here. Full builds and reviews follow below.
+**Quick decision.** What did this person come to do or learn? Compare the benefit and cost with their current alternative. Identify the observed symptom, a rival explanation and a check that distinguishes them. For arrival, compare the actual entry with what a newcomer can explain unprompted. For value, distinguish a demonstration from a result someone can use. An informed decision to leave can be success. For return, name the next need, why they would choose this product again and what counts as another useful result. For conversion include the eligible group, time window, downstream quality and a guardrail. For a consult, stop here. Full builds and reviews follow below.
 
 **Earn the next valuable step.**
 
-## Diagnose the loss
+## Establish value before diagnosing a loss
 
 The four plays are **Trust**, **Activation**, **Value Realization** and **Relationship**. Accept older requests for Friction, Wins and Emotion as aliases for the last three, respectively. Use the current labels in the report. Reassess old examples under the current rubric before comparing scores.
 
-Name the audience, first useful outcome, cadence and intended success first. A recurring tool may support return. A one-off or infrequent service can succeed through completion, a safe handoff and exit. In a shared workflow separate the buyer's conversion from what the daily user receives. Use a working definition when necessary and label unknowns.
+**First encounter.** At the actual entry point, can someone tell who this is for, what they can do or learn here, why it matters, what supports the promise, where to begin and what it will cost them? Separate what the product supports, what the surface communicates and what people understood without prompting. A frame can show a cue. Test understanding by asking a newcomer to explain the opportunity and choose a starting point in their own words.
+
+**User outcome.** Name the person, their situation, the alternative they use today and the useful change they seek. What effort, time, money or exposure does each option require? Define the earliest observable benefit and what would count as success for the whole job. Separate these from a business goal or buyer's conversion. Label assumptions and name the quickest consequential check.
+
+For marketing sites, documentation and education, identify the question someone brought and what a credible answer enables. Correctly ruling out a product, resolving uncertainty or applying a lesson can complete the job on the first page. A click, signup or second visit needs its own justification.
+
+**Check the evidence for value.** Use these distinctions within the four plays. They can coincide or occur in a different order. They carry no points.
+
+| Value | Evidence to look for |
+| --- | --- |
+| Promised | The specific improvement someone is offered and any conditions. |
+| Demonstrated | A credible example, preview or explanation that shows how it works. |
+| Delivered | The person actually receives a relevant, usable result or answer. |
+| Perceived | The person recognizes what changed, shown by their explanation or behavior. |
+| Realized | They use the result to accomplish the intended job or make an informed decision. |
+
+Verify each consequential claim separately. A sample can help a buyer evaluate fit while the daily user's own task remains undone. A generated output alone cannot establish receipt, understanding or use. Follow delayed benefits to the recipient where possible. Leave unknowns explicit.
+
+**Follow the value loop.** For recurring use, trace the first benefit → what stays useful → the next real need and its timing → why choose this product again → the next distinct benefit. A dependable answer to a fresh question can earn return without saved state. Where work accumulates, show how using it improves the next outcome and who controls it. Distinguish a proposed reason to return from verified repeat value.
+
+For finite, one-off or infrequent jobs, check completion, handoff, control and safe exit. Include later use only when the job calls for it. For unknown cadence, check whether the need recurs before recommending retention work.
+
+## Diagnose the loss
 
 Scan Trust, Activation, Value Realization and Relationship for a full diagnosis. A targeted request examines one play. Treat each symptom as a starting point. Locate the earliest supported loss, then prioritize repairs separately.
 
@@ -1982,6 +2318,7 @@ Scan Trust, Activation, Value Realization and Relationship for a full diagnosis.
 | Starts but stops before value | Missing prerequisite, reluctance to share data, blocked input, competing task | Observe the last successful action and compare completion after recovery for similar users. |
 | Receives a result without continuing | Goal met, result missed, unsuitable follow-up | Check understanding, actual use of the result and whether any next action is needed. |
 | Returns less frequently | Need ended, cadence changed, context lost, better alternative | Compare similar users with a continuing need and inspect re-entry. |
+| Visits increase | Fresh value, retry, unresolved problem, reminder or required check | Link visits to distinct needs and completed outcomes. Check support burden and rework. |
 
 Separate the observation, a proposed mechanism and a credible rival. Use a check whose results distinguish them. Do not infer motivation from an exit or call a missing event a loss without checking measurement coverage. Report `No leak observed` if the intended outcome is met with no supported loss, or `undetermined` when the evidence cannot tell. An artifact can expose a concrete barrier without establishing its prevalence or effect on conversion.
 
@@ -2006,7 +2343,7 @@ Each play has its own reference file. The review contract scans all four; read a
 ### 1. Trust—the first push
 *Read [reference/trust.md](#source-flywheel-reference-trust-md).*
 
-The user is deciding whether this is relevant, credible, and worth continuing. Check five layers in order: **relevance**, **comprehension**, **credibility**, **craft**, and **safety/control**.
+The user is deciding whether this is relevant, credible and worth continuing. Check **relevance**, **comprehension**, **credibility**, **craft** and **safety/control** at the first meaningful encounter.
 
 Craft is not a substitute for truth. Its job is to make the product's real quality legible.
 
@@ -2017,19 +2354,19 @@ The goal is **useful momentum**, not zero friction. Remove accidental drag, redu
 
 Define first value before redesigning onboarding: activation is experiencing value, not completing setup.
 
-### 3. Value Realization — recognizing the result
+### 3. Value Realization — recognizing and using the result
 *Read [reference/wins.md](#source-flywheel-reference-wins-md).*
 
-Find the moments the user's situation measurably improves, make them visible, match feedback to magnitude, and place every ask *after* the value it extends.
+Check whether the promised improvement reached the intended person, how they recognize it and whether they can apply it. Match feedback to magnitude and place each growth ask after the value it extends.
 
 An ask before value converts momentum into resistance.
 
 ### 4. Relationship — continued value or a confident exit
 *Read [reference/emotion.md](#source-flywheel-reference-emotion-md).*
 
-For recurring products, assess whether returning is easier or more valuable. For finite services, assess confidence, control, handoff and exit. Name the state and success behavior—confidence, control, momentum, or mastery—and test it. Restore context on re-entry only when re-entry is intended.
+Assess what makes another use worthwhile or completion trustworthy. Test the connection between a state such as confidence or mastery and an observable outcome. Where recurrence matters, measure the time to first and second value and the share receiving value again at the natural cadence.
 
-Flywheel owns relationship value and intended return, preference, or advocacy; Soul owns expressive treatment. Quiet continuity can create mass, while a finite service can earn trust through a complete, controlled ending without creating a habit.
+Flywheel owns the reason to return, preference and advocacy. Soul owns expressive treatment.
 
 ---
 
@@ -2037,12 +2374,15 @@ Flywheel owns relationship value and intended return, preference, or advocacy; S
 
 For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](#source-shape-skill-md) loads this Skill for a cross-scale audit, take this paragraph and skip the rest of this section. Treat the pass as `diagnose` over the evidence Shape supplies: never ask a framing question and never stall—write `not shown` and name the fastest validating check instead. Never hand a cross-scale request back to Shape, and send a sibling-owned finding to its **Handoffs** section rather than invoking that Skill. Run the whole contract in [reference/review.md](#source-flywheel-reference-review-md)—every gate, score, rationale, band, ceiling, severity, and locator—but do not print the locked template, do not read [reference/examples.md](#source-flywheel-reference-examples-md), and do not apply this Skill's **Voice**, opening-line, or re-run instructions: Shape owns the emitted response, and prints this template only when the user asks for the detailed passes. When its wrapper has no slot for something this contract produces, hand that to Shape in working notes—never append a line after its output. Run the full four-play diagnosis; read an individual play's reference file only when a next-point change cannot be grounded without it.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](#source-shape-skill-md) loads Flywheel for a cross-scale audit, run the full four-play diagnosis in [reference/review.md](#source-flywheel-reference-review-md) on the evidence supplied. Never ask a framing question or stall. For a gap, write `not shown` and name the fastest check. Never hand a cross-scale request back to Shape. Put sibling-owned findings in its **Handoffs** section. Do not read [reference/examples.md](#source-flywheel-reference-examples-md), apply Flywheel's Voice, opening or re-run instructions, or print the local template. Shape owns the response and any detailed passes requested.
+
+For each audience, outcome and device, preserve the native scores, rationales, totals or N/E rules, ceilings, severity and locators. Include the earliest evidenced loss, value and return evidence, conversion quality and any successful finite exit. Keep material details that do not fit Shape's wrapper in the working notes. Read a play's reference only when needed to ground the next change.
 
 - **No argument** → explain the wheel and the four plays briefly, then ask: diagnosing an existing product, or designing a relationship stage?
-- **A whole-app or cross-scale audit request** → hand off to [Shape](#source-shape-skill-md), which runs Flywheel with Focal, Compass, and Soul and reconciles the results.
+- **Single-stage or single-outcome diagnosis** → keep the value question in Flywheel and flag wider dependencies.
+- **Whole-app or cross-scale request** → hand off once to [Shape](#source-shape-skill-md) when several owners must decide together.
 - **`diagnose` / `audit` / `review` of the product or relationship** → load and follow [reference/review.md](#source-flywheel-reference-review-md). A full diagnosis evaluates all four plays, scores every supported play 0–4, reports `/16` only when all four are evaluable, and selects the earliest evidenced leak. A request explicitly limited to one stage uses the same rubric but reports that play `/4` with no fabricated `/16` total. Both modes require evidence-based rationales, P0–P3 issues, and exact **Screen · Flow · State · Lifecycle** locators.
-- **`build` (a relationship stage to design)** → name first value, intended cadence, and success outcome; compare explanations to identify the relevant stage; then read that play's reference and [reference/build.md](#source-flywheel-reference-build-md). That order is fixed: define first value and the intended endpoint before selecting a stage.
+- **`build` (a relationship stage to design)** → establish the user outcome, first value and cadence, then select the stage and read its playbook and [reference/build.md](#source-flywheel-reference-build-md).
 - **A question about one play** → read that play's reference file.
 
 Before emitting either output, read [reference/examples.md](#source-flywheel-reference-examples-md). It is the calibration for length, tone, and how the locked templates look when filled well. The orchestrated pass skips that read as stated above.
@@ -2076,10 +2416,11 @@ Match-and-refuse. These are ways a wheel is damaged while appearing to spin fast
 ## References
 
 - [reference/review.md](#source-flywheel-reference-review-md)—audit rubric, scorecard, severity, and output format.
+- [reference/build.md](#source-flywheel-reference-build-md)—stage design, evidence and unscored checks.
 - [reference/trust.md](#source-flywheel-reference-trust-md)—trust stack and first-impression checks.
 - [reference/friction.md](#source-flywheel-reference-friction-md)—friction taxonomy and first-value checks.
 - [reference/wins.md](#source-flywheel-reference-wins-md)—win map, visibility, endings, asks, and shareable artifacts.
-- [reference/emotion.md](#source-flywheel-reference-emotion-md)—relationship state, continuity, accumulation, and re-entry.
+- [reference/emotion.md](#source-flywheel-reference-emotion-md)—reasons to return, repeat value rate, continuity and successful exit.
 - [reference/examples.md](#source-flywheel-reference-examples-md)—worked diagnosis and stage design.
 
 <!-- END GENERATED SOURCE: flywheel/SKILL.md -->
@@ -2101,19 +2442,23 @@ See the [shared confidence contract](#shared-confidence) already included above.
 
 See the [shared devices contract](#shared-devices) already included above.
 
+See the [shared reconciliation contract](#shared-reconciliation) already included above.
+
 ## Input modes
 
 - **A symptom** ("they sign up and never return")—compare possible explanations using [SKILL.md](#source-flywheel-skill-md), scan all four plays and examine the best-supported one deeply.
 - **A targeted stage** ("audit the upgrade moment")—run that play deeply. Mark the other rows `N/E—outside targeted scope`, and do not print a native total or common band. `N/E` means not evaluated, not zero.
 - **Funnel data**—a drop-off locates a change in behavior. Establish whether it represents lost value and check at least one alternative cause. Use cohorts with a shared start point, and read distributions rather than averages.
 - **An artifact** (a screenshot, a page, a flow, a product)—diagnose heuristically from the play's own checks. This is the common case and it is legitimate; label it as diagnosed rather than measured. If the artifact and supplied context expose no evidence for a play, use `N/E—insufficient evidence` rather than inventing lifecycle behavior.
+- **A marketing page, guide or lesson**—start with the visitor's question. Check the accuracy, relevance, supporting evidence and limits of the answer. Look for understanding, application or an informed decision, including declining. A single page can cover the entire job. A silent exit alone leaves success unknown.
 - **A finite or infrequent service**—judge completion, handoff, safe exit, and any explicitly intended later use. Do not treat absent return, frequency, conversion, engagement, or sharing as a defect unless the product's intended outcome requires it.
 
 ## Step 0—Frame, then find the leak
 
 Before scoring, establish in one or two sentences each:
 
-- **What is this product, and who is it for?** A growth judgment with no audience is a guess.
+- **What does the first encounter communicate?** For each material entry path in scope, name what this person could do or learn, why it matters, the proof, the starting point and the cost. Compare that message with the actual offer and any unprompted explanation or first choice. If comprehension is untested, say what to ask. Keep reviewer inference distinct from observed understanding.
+- **Whose situation should improve?** Describe the current alternative, the change sought and the difference in effort, cost or risk. Name the evidence of success for the beneficiary separately from any conversion for the business. If a material assumption could change the diagnosis, give the quickest check.
 - **What is first value?** Name the event that changes the user's situation. If the team has not defined it, infer the strictest definition supported by the product evidence and label it as the audit's working definition—stage selection depends on it. Missing internal terminology does not cap a UX score by itself. If the evidence cannot establish a value-changing outcome, state the gap and use N/E for any play that depends on it. Score a weak outcome only when the observed product supports that finding.
 - **What is the intended cadence and success outcome?** Record `finite`, `one-off`, `infrequent`, `recurring`, or `unknown`, then name the outcome that defines success for that cadence. A finite service may succeed by completing and exiting; do not invent a return, conversion, upgrade, share, or engagement target.
 - **What are the stakes?** Low, medium, or high. In finance, health, children's products, employment, housing, education, identity, and safety, protective friction is a foundation and its removal is a defect, not an optimization.
@@ -2132,9 +2477,19 @@ Before scoring or suggesting a change, build a four-part implementation locator.
 
 Use the narrowest defensible locator. `Report screen → result · report generation flow · success after processing · first value for a new signup` is actionable; `activation` is not. If any locator field is not evidenced, write `not shown` and name the metric or behavior that would confirm it in **Coverage** or **Basis**—do not invent behavior.
 
+## Value and return evidence
+
+Use the five distinctions in [Flywheel](#source-flywheel-skill-md) to trace one consequential promise to its use. State what is supported, contradicted or unknown and how to verify the weakest link. Group stages that coincide. A demo can establish fit, a successful job can deliver a result, and the recipient can still be unable to apply it. Look for use outside the product when relevant.
+
+For recurring jobs, trace the next occasion and show what makes this product worth choosing again. Look for another useful result, whether from reliable repeated service or accumulated work. State what remains unverified. Separate fresh outcomes from recovery, repeated checks, forced activity and reminders. For finite jobs, trace completion, handoff and exit instead. For unknown cadence, give the check that would establish whether another occasion exists.
+
+Keep this assessment **unscored**. Report design evidence separately from observed outcomes. Missing longitudinal data alone cannot lower a design score or prove retention. When there is no support for a play's essential judgment, use the existing N/E rule. In a targeted review, include only the links relevant to the requested play. Under Shape, pass the findings through its evidence and coverage notes.
+
 ## Conversion assessment
 
-For each device state the user's intended result, the business outcome and the exact event that represents a conversion. Record eligible starters, deduplication, observation window, denominator, baseline, meaningful downstream outcome and unintended consequences to monitor. Count qualified outcomes against the same eligible cohort. Keep consent, safe refusal, access, duplicate submissions and support burden in view.
+For each device distinguish the intended user result and any business outcome. Where conversion applies, record the event, eligible starters, deduplication, observation window, denominator, baseline, meaningful downstream outcome and unintended consequences to monitor. Count qualified outcomes against the same eligible cohort. Keep consent, safe refusal, access, duplicate submissions and support burden in view. Without a conversion objective, use the user outcome and its verification method. A correct answer can be sufficient.
+
+For activation, measure elapsed time from eligible start to first verified benefit alongside the share reaching it. For repeat use, measure time from first to second distinct benefit. Divide unique recipients achieving that second benefit within the chosen window by all eligible first-value recipients with full follow-up. Use a consistent person or team unit. Separate pending windows, deduplicate retries and disclose missing coverage. If renewed need is independently known, also report that subgroup's rate including eligible non-returners. Keep the original cohort visible. Report distributions or the measurement plan when times are unknown. See [Relationship](#source-flywheel-reference-emotion-md) for a worked example.
 
 Separate access to first value (Activation), recognizing and using it (Value Realization) and control after completion (Relationship). A submitted request can be counted even when delivery or usefulness is unknown. Report measured outcomes apart from UX scores. Never estimate rates from an interface. If measurement is absent, specify the event and follow-up needed. For cross-device journeys define attribution and link starts to completions only when supported. Avoid double counting and keep unlinked completions unknown.
 
@@ -2146,7 +2501,7 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 
 ### Gate 1—Trust *(the first push)*
 
-- Can a stranger name who this is for and what changes for them, from the first screen alone?
+- Can a newcomer identify a useful action or question this experience can answer from the actual entry state? Check how the promised outcome compares with the available capability and any evidence of comprehension.
 - Can the user identify the next relationship commitment and its consequence? Local CTA competition is evidence only when it disrupts trust at this stage; Focal owns the screen-level hierarchy and action model.
 - Is supporting evidence easy to find where the claim affects a decision, including on narrow screens?
 - Do the entry points that carry real traffic preserve the promise that brought the user?
@@ -2164,7 +2519,7 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 
 - Is first value identifiable as an outcome rather than setup? If the team has not named it, use the audit's evidence-backed working definition. A demonstrated path that ends at setup without delivering a value-changing outcome supports a score no higher than `2`; missing documentation or an unshown outcome supports an evidence check, not a cap.
 - Walk the effort before first value and name its friction type. Use Compass to establish route mechanics; Flywheel scores whether that effort and uncertainty prevent the relationship from reaching value. Accidental and cognitive friction are waste; protective and productive friction are not.
-- Is any commitment asked before value has been delivered?
+- Does the person reach a useful result relative to their alternative? Check whether a sample, setup milestone or request is being mistaken for delivery. Is an avoidable commitment delaying value?
 - Do empty states create a path to value, and do errors preserve the user's work?
 
 | Score | Criteria |
@@ -2175,9 +2530,9 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 | 3 | Lean path, purposeful steps, progress preserved, recovery designed |
 | 4 | Exemplary—the fewest honest steps; safe inference and defaults do the work; protection intact and explained |
 
-### Gate 3—Value Realization *(recognizing the result)*
+### Gate 3—Value Realization *(recognizing and using the result)*
 
-- Name the largest win the product delivers. Does the user recognize it happened?
+- Can the intended recipient inspect, understand and use the result for the original task? What evidence shows actual benefit or a barrier to use? Distinguish an unusable output from a useful one that went unnoticed.
 - Does feedback intensity match the magnitude of the win?
 - Does every important workflow have a designed ending, or does it stop? For a finite or infrequent service, inspect completion, handoff, and safe exit instead of inventing repeat use.
 - Does each ask land after the value it extends? Does declining preserve value already earned, with any foregone benefit explicit and noncoercive?
@@ -2185,16 +2540,16 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 | Score | Criteria |
 |-------|----------|
 | 0 | Claimed value is fabricated, or an ask uses hidden material consequence or coercion to extract action |
-| 1 | Value is delivered silently, or an interruptive ask materially blocks inspection of the value just earned |
-| 2 | Outcomes are acknowledged generically; endings stop rather than close |
-| 3 | The main win is visible and proportionate; asks follow related value and preserve already-earned value when declined |
+| 1 | Value is delivered silently, or a major barrier prevents inspection or use of the result |
+| 2 | Feedback is generic, the ending leaves uncertainty or the result only partly supports the intended decision |
+| 3 | The useful result is recognizable and actionable, with proportionate feedback. Related asks follow value and preserve it when declined |
 | 4 | An unusually clear result helps the user verify or apply what changed. A finite service can earn this with a definitive receipt and clean exit. Any next ask is earned and optional. |
 
 ### Gate 4—Relationship *(continued value or a confident exit)*
 
 - Is the intended relationship state named—confidence, control, momentum, mastery, belonging—and is there evidence it supports the product's stated success outcome? For recurring products, that may be return or preference; for finite services, it may be a confident completion and handoff.
-- When re-entry is intended, does it restore context, show what changed, and preserve accumulated value? When it is not intended, is completion and exit clear?
-- When repeated use is intended, does it become easier or more valuable? Do not score absent repetition as a defect for a finite or infrequent service.
+- What need brings someone back, and how can they benefit again? Does the product preserve useful context or provide dependable utility for a new job? Check what a saved state actually enables. A restored workspace alone cannot establish a reason to return.
+- If no return is intended, are completion, handoff and exit clear? Do not penalize healthy departure or require accumulation for an independent task.
 - Does anything here rely on shame, urgency, streak pressure, or guilt?
 
 | Score | Criteria |
@@ -2202,8 +2557,8 @@ In a full diagnosis, evaluate all four plays even when only one appears to leak�
 | 0 | Emotion is weaponized—shame, false urgency, punitive streaks, guilt-based retention |
 | 1 | A recurring journey repeatedly loses earned context, or a finite service leaves users unable to establish who is responsible after handoff. |
 | 2 | Some control exists, but a material gap undermines return, completion, handoff or exit. |
-| 3 | The intended return preserves relevant context, or completion leaves a clear, controlled handoff and exit. |
-| 4 | Evidence shows unusually effective continuity or control. A one-time service can earn this through independently verifiable completion, clear recourse and a safe exit with no return obligation. |
+| 3 | The next real need has a dependable path to further value, with relevant context preserved where useful. A finite job ends with a clear, controlled handoff and exit. |
+| 4 | Evidence shows unusually effective repeat utility, continuity or control. A one-time service can earn this through independently verifiable completion, clear recourse and a safe exit with no return obligation. |
 
 ## What makes a finite service successful?
 
@@ -2219,6 +2574,8 @@ See the [shared evidence contract](#shared-evidence) already included above.
 
 
 Score each evaluated play holistically against its local rubric. Read all checks and evidence, choose the anchor that best describes the play overall, apply explicit local caps or prerequisites only where that rubric states one, and let one severe material failure determine the score when the rubric warrants it. Missing internal terminology is never a score cap. Do not use hidden sub-scores, checklist subtraction, averaging, or half-points. A 4 is exemplary for the play being scored; expressive distinctiveness is Soul's concern, not a Flywheel prerequisite.
+
+A working signup requirement before a public preview can cost people their first benefit. Flywheel owns that premature commitment under Activation. A separate broken route belongs to Compass, a misleading action label to Focal and excessive celebration to Soul. Keep one repair per cause.
 
 ### Score rationale—required
 
@@ -2269,9 +2626,15 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <rival explanation and distinguishing check, plus the conversion definition and guardrail when relevant>
 **Blocker:** <affected device and path, none observed or unverified>
 
+## Value and return (unscored)
+- First encounter: <what someone can do or learn, why, proof, starting point and cost vs observed understanding or the quickest check>
+- Benefit: <user's goal, alternative and tradeoff. Trace promised, demonstrated, delivered, perceived and realized value with evidence or gaps>
+- Return or exit: <what carries forward, next need, reason to return and second benefit, or completion and controlled exit. State what is known>
+
 ## Conversion assessment
-- User outcome · business outcome · conversion event and attribution
-- Eligible cohort · unique conversions · observation window · baseline · qualified result per starter
+- User outcome · business outcome and conversion event if applicable · attribution
+- Eligible cohort · time to first value · window · baseline · qualified result per starter
+- When recurring: <time to second value, repeat value numerator and denominator, renewed-need comparison where known, or the measurement plan>
 - Evidence and gaps · competing explanation · negative consequence to monitor · reversal condition
 
 ## Scorecard
@@ -2296,10 +2659,11 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Now**: **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage> · <the change at the leaking stage>
 - **After it moves**: **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage> · <what becomes worth doing once that stage holds>
-- **Hand off**: **At:** screen: <exact touchpoint or `not shown`> · flow: <named flow or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact relationship stage or `not shown`> · <single-screen structure → Focal; multi-screen path → Compass; expressive moment treatment → Soul; "None" if all of it is Flywheel's>
+- **Hand off**: **At:** screen: <exact touchpoint or `not shown`> · flow: <named flow or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact relationship stage or `not shown`> · <isolated screen structure → Focal; isolated multi-screen path → Compass; isolated expressive moment treatment → Soul; one cross-owner decision → Shape; "None" if all of it is Flywheel's>
 ```
 
 Filling it:
+- **Value and return**—use brief evidence statements per device. Omit out-of-scope lines in a targeted pass. Do not turn a demonstrated capability into a claim about comprehension, application or repeat behavior. Assess any supported issue under its own play. The trace adds no score, deduction or ceiling.
 - **Coverage**—name only relationship stages and app states the evidence actually exposes. Use `gaps` for consequential stages such as first value, completion/exit, return, lapse, or re-engagement that were not shown or measured.
 - **Scope and total**—use `/16` only when all four required plays have supported scores. In a full diagnosis, an unsupported play is `N/E—insufficient evidence`; in a targeted stage review, the three out-of-scope rows are `N/E—outside targeted scope`. Neither kind of `N/E` is `0`, and either prevents a total, average, band, or weakest-play ceiling.
 - **Issues and suggestions**—repeat the issue line once per issue, and give every issue, Fix this first recommendation, Next item, and handoff a complete **Screen · Flow · State · Lifecycle** locator. Keep the `At` locator precise enough to identify the exact touchpoint and cohort moment that must change. `<observation>` may run two or three sentences when being specific and quantitative; the rest stay tight. If nothing ranks above P3, write "None above P3." under the Issues header and keep the header.
@@ -2317,9 +2681,18 @@ Filling it:
 
 # Trust—the first push
 
-The wheel is at rest and inertia is highest. The user is deciding whether this is relevant, credible, and worth another minute, and they are deciding it before they have read carefully. Most of the energy you spend on attention is lost right here.
+## Test the first meaningful encounter
 
-**The job:** let a qualified person form an accurate, positive orientation almost immediately.
+Start where the person actually lands. Inspect what is available before the first commitment, including a deep link, shared result or empty state. Record what someone can reasonably infer there, then compare it with the actual experience. A later explanation may arrive too late to guide the initial choice.
+
+| Check | App | Marketing, reference or learning site |
+| --- | --- | --- |
+| Relevance and benefit | Whose task can I complete, and what improves? | Which question or decision will this help me resolve? |
+| Opportunity | What can I actually do here? | What could I learn, compare or rule out? |
+| Proof and limits | What shows this works for my situation? | What evidence, conditions or exceptions qualify the claim? |
+| Start and cost | Where can I try it, and what data, time or payment is required? | Where is the answer, and what can I access before signing up? |
+
+In a study, show the actual entry state without explaining the product. Ask “What could you get out of this?” and “Where would you start?” Let people choose, then ask what they expect to receive or give up. Compare their words and first action with the supported capability or answer. Keep a prediction based on copy distinct from an observed response. Assess what matters for this visit, without a feature tour or universal time limit.
 
 ## The trust stack
 
@@ -2328,19 +2701,19 @@ Five layers, in this order. A failure at a lower layer cannot be fixed by a high
 ### 1. Relevance—"is this for someone like me?"
 The user recognizes the problem, the audience, or the outcome.
 
-- **Test:** cover everything but the headline and first visual. Can a stranger name who this is for and what changes for them? If they can only name the category, relevance has failed.
+- For a page led by a headline and visual, isolate them as a quick check. Recognizing the category alone leaves the benefit unclear. On a reference page the answer itself may establish relevance.
 - Weak: *"The future of intelligent collaboration."* Strong: *"Turn customer interviews into prioritized product evidence in minutes."* The strong version gives a job, an output, and a reason to care.
 
 ### 2. Comprehension—"what is this and what do I do?"
 The user understands the mechanism and the next step.
 
-- **Test:** one dominant relationship message per viewport or state, and a clear next commitment with its consequence. A genuine binary choice or several ranked hub routes can be correct. If local visual competition obscures the next commitment, hand that screen to Focal; score Trust only when the competition disrupts relevance, comprehension, or safe agency at this stage.
+- Check that someone can identify a useful starting point or find the answer directly. Where a commitment is necessary, make its effect clear. A genuine binary choice or several ranked hub routes can be correct. Hand visual competition to Focal. Score Trust only when it disrupts relevance, comprehension or safe agency.
 - Concrete beats abstract. Product visuals that explain beat visuals that decorate. Labels in the user's language beat internal names.
 
 ### 3. Credibility—"is this promise supported?"
 Evidence proportional to the claim. A large promise requires strong proof.
 
-- **Test:** for each claim on the screen, name the evidence within one scroll of it. A claim whose proof is three sections away is an unsupported claim at the moment it is read.
+- Check that supporting evidence is available when someone must decide. For a compatibility claim, show the relevant versions, exclusions and how to verify them before requesting a trial.
 - Real screenshots, specific outcomes, named customers, transparent identity, discoverable pricing. Generic testimonials and decorative security badges are not evidence; they are the shape of evidence.
 
 ### 4. Craft—"is this maintained and intentional?"
@@ -2363,7 +2736,7 @@ Audit the entry points that actually carry traffic, not the one that is easiest 
 
 ## Message match
 
-When the acquisition promise and the first product state emphasize different things, the user has to reinterpret why they are there—and reinterpretation is where they leave. For each major entry path, check continuity:
+For each major entry path, check whether the first useful action or answer fulfills the promise that brought someone there. Test a mismatch as one possible explanation for departure.
 
 | Acquisition promise | Landing message | First product state | Continuity gap |
 |---|---|---|---|
@@ -2385,7 +2758,7 @@ An inaccessible conversion path is a growth leak and a quality failure at the sa
 
 ## What to measure
 
-Qualified landing continuation, primary-CTA click-through, signup start, invite acceptance, wallet-connect initiation, time to first meaningful interaction, and unprompted comprehension in testing ("what does this do, and who is it for?").
+Compare unprompted explanations and first choices with the actual opportunity, proof and commitment. For an informational visit, check whether the person can accurately answer their question, explain a limitation or make a defensible choice. Track continuation, signup or invite acceptance only where relevant.
 
 **Do not read bounce rate as a verdict.** A high bounce can mean poor relevance, slow performance, accidental traffic, or a question fully answered on the page.
 
@@ -2414,9 +2787,7 @@ Qualified landing continuation, primary-CTA click-through, signup start, invite 
 
 # Activation — reaching first value
 
-The push landed and the wheel is turning, but effort is stealing it. This play is where most activation is won or lost.
-
-**The job is not zero friction. It is useful momentum.** A bearing with no friction is a bearing that has come out of the wheel—some effort is what keeps the thing safe, understood, and worth having done.
+Start with the job and the person's current alternative, including waiting or doing nothing. Compare the outcome and the effort, risk, cost and dependencies required on each path. Identify any work transferred to a teammate, recipient or support team. Keep protective steps and effort that improves the result.
 
 ## The six kinds of friction
 
@@ -2459,6 +2830,10 @@ Onboarding is not a set of introductory screens. It is the path from expectation
 | Completed the tutorial | Completed the first successful transaction |
 | Reached the dashboard | Imported data and received an actionable insight |
 | Enabled notifications | Invited a collaborator who participated |
+| Opened a documentation page | Used the example to resolve the error |
+| Clicked “Check compatibility” | Identified a documented constraint that rules out the proposed migration |
+
+Choose the earliest useful change for the specific job. A buyer may decide from a sample whether the tool is suitable. A practitioner seeking a diagnosis needs a result about their own data. When the benefit arrives later, identify any genuine intermediate benefit and follow the handoff separately. Treat a request, page view or generated file as a proxy until it establishes the intended outcome.
 
 **Validate it.** If people who complete the proposed activation event do not reach the product's intended success outcome more often than comparable people who do not, the event is weak evidence of value and the definition should be revisited. For recurring products, that outcome may be return; for finite or infrequent services, it may be completion, handoff, or safe exit. The cohort comparison shows association, not causation; control for acquisition, intent, and survivorship, and use experiments or research before claiming the event caused retention or completion.
 
@@ -2473,7 +2848,7 @@ Onboarding is not a set of introductory screens. It is the path from expectation
 7. **Preserve progress.** Can they leave and resume?
 8. **Make completion visible.** Do they recognize that value occurred?
 
-Step 8 is the handoff to the Value Realization play. Value the user does not notice did not land.
+At step 8, distinguish delivery from recognition. An automated check may prevent an error before anyone sees feedback. Verify the prevention separately from whether the person understands it.
 
 ## Progressive disclosure across the stage
 
@@ -2491,9 +2866,7 @@ Sequence setup so only prerequisites for the next value-bearing step are require
 
 ## What to measure
 
-Onboarding completion, step-level abandonment, time to first value, error rate, backtracking, repeated attempts, support contact during activation, and activation rate by acquisition source. For recurring products add meaningful return; for finite or infrequent services add completion, handoff, or safe exit.
-
-**Use distributions, not averages.** A median hides the tail of people who are stuck, and the tail is the leak.
+Measure **time to first value** from a defined eligible start to the first verified benefit. Include waiting and handoff time. If only generation time is known, label it accordingly. Pair the distribution for successful starters with the share reaching value within the window. Separate pending cases from elapsed windows with no observed benefit. Use errors, backtracking, setup and support contact to investigate delays.
 
 Compare the intended success outcome for comparable activated and non-activated cohorts as one validation signal: retention or meaningful return when recurring, completion, handoff, or safe exit when finite or infrequent. Report the result as association unless an experiment or stronger causal design isolates the activation event.
 
@@ -2518,11 +2891,21 @@ Compare the intended success outcome for comparable activated and non-activated 
 
 <!-- BEGIN GENERATED SOURCE: flywheel/reference/wins.md -->
 
-# Value Realization — recognizing the result
+# Value Realization — recognizing and using the result
 
-Energy enters the system here. The user's situation actually improved, and this play decides whether they notice, whether it accumulates, and what they are invited to do next.
+## Verify the benefit
 
-**The job:** find the moments the product genuinely improves someone's situation, make them unmistakable, and place every ask after the value it extends.
+Work backward from the user's goal. Compare the promised change, demonstration, delivered result, recognition and application. Locate the earliest gap supported by evidence. The examples below describe evidence one could collect.
+
+| Value | Ticket analysis tool | Compatibility guide |
+| --- | --- | --- |
+| Promised | Find the issues worth fixing first. | Determine whether a project can migrate. |
+| Demonstrated | A labeled sample links a theme to source tickets. | An example shows how to check a dependency. |
+| Delivered | The lead receives a relevant analysis grounded in their team's tickets. | The reader finds the applicable version rule and its exceptions. |
+| Perceived | The lead explains which issue recurs and why. | The reader correctly describes the constraint. |
+| Realized | The team uses the finding to choose a fix. | The reader rules out an incompatible version and avoids wasted work. |
+
+These distinctions isolate different repairs. If an output is irrelevant, check source coverage and usefulness before changing feedback. If the benefit arrived unnoticed, show the change. If someone understands it but cannot use it, identify the missing access, context or next action. When learning is the job, an accurate explanation may itself fulfill it. A later business conversion or downstream improvement needs separate evidence.
 
 ## What counts as a win
 
@@ -2543,13 +2926,13 @@ Identity wins can be durable when they reflect a useful change the user voluntar
 
 Map the core journey and record every candidate:
 
-| Journey moment | User goal | Evidence of success | Likely emotion | Current feedback | Appropriate next action |
+| Journey moment | User goal | Evidence of success | Unverified benefit | Current feedback | Appropriate next action |
 |---|---|---|---|---|---|
-| first analysis completes | understand a theme | prioritized themes appear | relief, clarity | generic "Done" toast | save, share, or analyze another source |
+| First analysis | Choose which issue to fix | The lead explains a newly discovered pattern | Whether it informed a decision | Generic “Done” toast | Inspect the supporting tickets |
 
 Then rank each on **magnitude** (how meaningful), **frequency** (how often, when repeat use is intended), **distinctiveness** (does this product create it in a way others do not), **visibility** (does the user recognize it), **shareability** (is there a natural artifact), and **commercial relevance** (does it support an authorized deeper use or payment). For a finite or infrequent service, rank completion quality, handoff, and safe exit instead of inventing a recurring frequency or next ask.
 
-Work the highest magnitude × visibility gap first: a large win the user does not notice is the cheapest fix available anywhere in the wheel.
+Prioritize consequential gaps by the repair rules in [Flywheel](#source-flywheel-skill-md). A large, verified benefit that goes unnoticed is a candidate for clearer feedback.
 
 ## Make value visible
 
@@ -2574,7 +2957,7 @@ Over-celebrating routine actions reads as juvenile or manipulative. Under-playin
 
 Teams invest in starting tasks and abandon what happens after. A strong ending answers: did it work, what changed, where is the result, is anything still processing, what should I do next, and can I undo, export, share, or continue.
 
-**Closure without a dead end.** The end of a workflow is the highest-energy moment in the whole wheel; leaving the user there with nothing to do wastes it.
+**Closure.** If the person can act on the result independently or their question is answered, a clear ending may be enough. Offer another action when it serves an outstanding need.
 
 ## Time asks after value
 
@@ -2602,7 +2985,7 @@ A shareable artifact is useful or expressive to the sender, makes sense to the r
 
 Completion of the core value event, then the product's intended success outcome: repeat use, conversion, or advocacy for a recurring relationship; completion, handoff, or safe exit for a finite or infrequent service. Measure upgrade, invite, and share behavior only when that ask is part of the stated outcome, and measure both initiation and completion. Use time from first win to second win only when a second win is intended.
 
-The comparison that matters: users prompted **after a meaningful win** versus users prompted at arbitrary or time-based moments. That single test settles most arguments about placement.
+Where an ask is justified, compare its timing with a later or no-ask alternative. Check use of the result, informed refusal and harm alongside acceptance. A higher response rate alone cannot verify the original benefit.
 
 ## Anti-patterns
 
@@ -2631,7 +3014,7 @@ What keeps a recurring relationship turning between visits, or makes a finite or
 
 **The job:** create a substantive reason for the product's intended success outcome, then verify that the relationship state is associated with it. For recurring products this may be return, preference, and advocacy; for finite or infrequent services it may be completion, handoff, safe exit, or explicitly intended later use. Do not treat absent return as a defect when return is not part of the outcome.
 
-**Boundary with Soul.** Flywheel owns whether the relationship earns return, preference, and advocacy. Soul owns where and how a working moment receives expressive authorship. Do not require novelty, visual distinctiveness, motion, or a “recognizable without the logo” signature to pass this play. A restrained product can have strong mass when it remembers the user, compounds value, and gets easier to resume.
+**Boundary with Soul.** Flywheel owns whether the relationship earns return, preference, and advocacy. Soul owns where and how a working moment receives expressive authorship. Do not require novelty, visual distinctiveness, motion, or a “recognizable without the logo” signature to pass this play. A quietly dependable product can earn repeat use.
 
 ## Name the relationship state
 
@@ -2652,17 +3035,29 @@ What keeps a recurring relationship turning between visits, or makes a finite or
 
 In high-stakes contexts, calm and control usually outperform excitement. Trustworthy restraint is a relationship decision, not an absence of emotion.
 
-## The three sources of mass
+## Trace the next useful occasion
+
+Start from a specific first benefit. What real event creates another need, at what cadence, and why choose this product over the usual alternative then? Inspect what carries forward, what changes on return, and the next benefit the person can verify. Mark the parts supported by observation and the parts still proposed. A saved workspace establishes continuity. It cannot establish demand for another visit.
+
+| Pattern | First benefit | Next occasion and reason to return | Evidence of further value |
+| --- | --- | --- | --- |
+| Recurring utility | A developer resolves an error with a reference | A different error arises. The reference was accurate and searchable. | The developer uses another answer to resolve it. No stored history is necessary. |
+| Accumulation | A lead identifies a recurring complaint | New tickets arrive. Prior categories make changes comparable. | Comparing periods reveals a new priority that informs the next decision. |
+| Finite use | A visitor confirms a product is unsuitable | No further need is known. | A correct decision and safe exit complete this visit. |
+
+Treat interrupted work, checking an unresolved request, a failed retry and a new job separately. A reminder or mandatory visit can lead to value, but the open alone establishes neither benefit nor preference. If the need ended, record that outcome. If the cadence is unknown, ask when this situation last recurred or examine evidence across an appropriate cycle.
+
+## How returning can help
 
 ### 1. Continuity—return without reconstruction
 
-At re-entry, when re-entry is intended, restore the exact object, progress, filters, draft, or decision context that matters. Show what changed while the user was away. Never require someone to rebuild work the product already had. When the service is finite, provide the completion, handoff, and exit context the user needs instead.
+Restore relevant context when permitted, show what changed and recheck stale or sensitive state. Explain what cannot safely be retained. For a new independent task, a clean start may be more useful. For finite services, provide the completion, handoff and exit context the person needs.
 
 Compass owns whether state survives a specific transition. Flywheel owns the relationship consequence: repeated reconstruction teaches the user that returning is expensive.
 
 ### 2. Accumulation—repeated use leaves something valuable behind
 
-Make prior effort visible as history, progress, learned preferences, a growing body of work, improved recommendations, reusable configuration, reputation, or another durable asset the user controls when repeated use is intended. Accumulation must serve the user; streak pressure, artificial loss, and punitive reset mechanics are coercion, not mass.
+When accumulation matters, show how one use improves the next. A team might correct a category this week, reuse it next week and spend less time sorting new tickets. Verify the improvement, identify what the next use contributes and let the team inspect, edit or remove what is saved. Avoid punitive resets and artificial loss.
 
 ### 3. Preference—continued use fits the user's life better
 
@@ -2674,15 +3069,19 @@ The product becomes easier to choose because it is dependable, anticipates legit
 
 **At re-entry:** restore context, show what changed, surface the next meaningful action, and make accumulated value visible without manufacturing urgency.
 
-For recurring products, retention depends less on novelty than on respectful continuity. A product that remembers where the user was and has become more useful beats one that merely greets them with something new. For finite or infrequent services, a complete and safe ending is the success condition.
+For finite or infrequent services, a complete and safe ending can be the success condition. A later renewal is a separate occasion when relevant.
 
 ## What to measure
 
-Measure behavior and direct research, and keep causality claims honest:
+Define a distinct successful occasion and one counting unit (person, account or team). Use a window suited to the need. Keep the unit, event definitions and follow-up comparable across groups.
 
-- For recurring products: return frequency relative to the intended cadence, time to next meaningful action, successful resume after interruption or lapse, depth of repeat use, adoption of adjacent value, and voluntary sharing tied to a useful artifact.
-- For finite or infrequent services: completion, successful handoff, safe exit, and any explicitly intended later use.
-- For either cadence: preference evidence, switching intent, how users describe the relationship state unprompted, and whether accumulated value remained useful and under their control.
+- **Time to first value** runs from eligible start to first verified benefit. **Time to second value** runs from that first benefit to a distinct later one. If observable, separate waiting for a new need from the effort to satisfy it. Show distributions with event coverage and the number still pending.
+- **Repeat value rate** is the share of eligible first-value recipients who receive a distinct second benefit within the window after first value. Count each recipient once. Use cohorts with full follow-up, report immature cohorts separately and keep missing tracking explicit. Deduplicate retries, repeat opens and cross-device events. When identities or outcomes cannot be linked, report what is measurable and the gap.
+- **When another need is observable**, also report the rate among those independently known to have that opportunity, including people who did not return. Use the same subgroup for numerator and denominator. Do not infer renewed need from visits or call everyone else churned.
+
+For example, suppose 100 people received first value and all had complete 30-day follow-up. Forty reopened the app and 18 received another verified benefit. The 30-day repeat value rate is 18/100 (18%). If independent evidence establishes 30 people had a new need and includes all 18 repeat successes, the rate among that group is 18/30 (60%). Neither figure explains why the others left.
+
+For a finite job, measure completion, useful handoff, control and exit. For any cadence, check user preference directly before attributing it to repeated use.
 
 Activated-versus-non-activated or exposed-versus-unexposed cohorts show association. Use experiments, longitudinal evidence, or direct research before claiming one mechanism caused retention.
 
@@ -2709,101 +3108,119 @@ Activated-versus-non-activated or exposed-versus-unexposed cohorts show associat
 
 # Flywheel Examples
 
-Two worked examples in the locked output templates—one incomplete full diagnosis, one relationship-stage design. Each input states the supplied facts; proposed changes and assumptions are labeled so the output does not invent analytics or unshown states.
+The diagnosis and Stage Spec below use the same product. The evidence is illustrative. Each input establishes what the reviewer knows.
 
----
+## Example 1—Diagnose a retention complaint
 
-## Example 1—Diagnose: a team analytics product with a retention complaint
+**Input:** “People sign up and never come back. We think we need better re-engagement emails.” A support lead reviews exported tickets manually each week to decide what to fix. The product promises to prioritize themes. The business wants more teams to activate.
 
-**Input:** Desktop · 1280 × 800 · keyboard and pointer · described flow. *"People sign up and never come back. We think we need better re-engagement emails."* The product turns support tickets into themed insight reports for support and product teams. The complete landing-page copy contains the headline "Turn support tickets into prioritized themes" and a "Get started" CTA, with no report example or indication that a CSV export is required. Signup is email plus a 6-field workspace setup, then a required CSV upload with no sample data, then an empty dashboard reading "No reports yet." A first report takes about 4 minutes to generate and completes with a toast reading "Done." The working first-value event is a user reading a prioritized report. The intended cadence is recurring weekly. No analytics beyond signup counts are supplied. The re-engagement email is a proposed intervention, not an observed state; no returning-user, lapse, or advocacy state is supplied.
+The desktop session used a 1280 × 800 viewport, keyboard and pointer. Mobile is supported but untested. The landing page says “Turn support tickets into prioritized themes” and “Get started.” It shows no example or CSV requirement. Email signup and six required workspace fields precede CSV upload. No sample is available. The empty dashboard says “No reports yet.” Analysis takes about four minutes. A toast says “Done.” In one observed session the lead missed the result until a moderator directed them to the report. They then identified a recurring issue and showed the supporting tickets. No follow-up decisions, return states or cohort data are available.
 
 **Flywheel's output:**
 
 ```
-**Verdict:** Trust is the earliest gap. Activation is the first repair · setup precedes any chance to inspect a report
-**Environment:** Desktop · 1280 × 800 · keyboard and pointer · described flow. Preferences unverified. Mobile N/E. Check the same task there.
+**Verdict:** Trust is the earliest gap. Repair Activation first because every lead must configure a workspace and export data before seeing any evidence of usefulness. Resolve both major issues before release.
+**Environment:** Desktop · 1280 × 800 · keyboard and pointer · flow description and one session · preferences unverified
 
-**Product:** support-ticket analytics for support and product teams · first value: a user reads a prioritized report · cadence: recurring weekly · success outcome: repeated weekly analysis that informs a support or product decision · stakes: low
+**Product:** ticket analysis for support leads · first value: identify a recurring issue in the team's own tickets with supporting evidence · cadence: recurring weekly · success outcome: use a weekly finding to decide what to fix · stakes: medium given customer data
 **Scope:** full relationship diagnosis
-**Screen:** landing promise, workspace setup, report result, and empty dashboard
-**Flow:** signup-to-first-report
-**State:** first encounter, required setup, empty dashboard, report loading, and report success
-**Lifecycle:** arrival, activation before first value, and first value
-**Coverage:** landing promise, signup, pre-value setup, CSV upload, empty dashboard, report loading/success · gaps: measured activation cohorts, returning-user state, lapse timing, re-engagement, and advocacy not shown
-**Basis:** walked from a description · confirm with: compare report use within seven days per eligible signup with the existing path, deduplicating retries. Check CSV availability as a rival explanation and weekly repeat analysis as a guardrail
-**Blocker:** None.
+**Screen:** landing page, workspace setup, upload, dashboard and report
+**Flow:** signup to first report
+**State:** first encounter, required setup, empty dashboard, processing and completion
+**Lifecycle:** arrival through first value
+**Coverage:** desktop through assisted recognition · gaps: unassisted comprehension at entry, decision, weekly return and population rates
+**Basis:** walked from a description and one observed session · confirm with: compare leads with and without an available export to distinguish missing data from reluctance to configure
+**Blocker:** No P0 observed. Mobile readiness unverified.
+
+## Value and return (unscored)
+- First encounter: the headline promises prioritization. “Get started” hides the work ahead and there is no example. Ask a new lead what they expect to get, where they would start and what they would need.
+- Benefit: compared with manual review, analysis might save effort at the cost of setup and sharing data. No preview demonstrates the promise. One lead received a report and explained a finding after help. Time saved and use in a decision remain unknown.
+- Return or exit: next week's tickets create a fresh need. Comparing a new issue with last week's priorities could save work. Check whether leads actually make a second evidence-backed assessment.
 
 ## Conversion assessment
-- The team needs an actionable report. The business wants qualified activation. Count each eligible workspace reading its first prioritized report within seven days once.
-- Baseline and actual downstream use are unknown. Compare the decisions enabled per eligible workspace. Check acquisition mix, support burden and consent before attributing effects.
+- Count a workspace once when a lead independently identifies a supported issue in its own data. Attribute to the first lead's signup device where linked. Track assisted outcomes separately.
+- Start at signup initiation per eligible workspace. Compare the seven-day share and time to first value with the current path. Four minutes measures processing alone. Baseline unknown.
+- Measure elapsed time to a fresh assessment and the share completing it within seven days of first value among all first-value workspaces with full follow-up. Exclude duplicate reads. Report pending and unlinked cases separately.
+- Check decisions informed per eligible starter. Reconsider if faster setup increases unsafe uploads or fewer teams can act on the findings.
 
 ## Scorecard
 | Play | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
-| Trust | 2/4 | Moderate | The landing headline names the audience problem and output, but the supplied page omits a report example and the required CSV commitment; the category is functional while credibility and the next commitment remain partial. | Show a real or clearly labeled sample report beside the promise and expose the next commitment and its consequence. |
-| Activation | 1/4 | Moderate | Six setup fields and a required CSV upload block any first report; the outcome remains technically reachable, but commitment effort is seriously misplaced before value. | Generate a real report from sample data in one click and defer fields that are unnecessary for safe processing until after first value. |
-| Value Realization | 1/4 | Moderate | The supplied 4-minute generation ends in a generic "Done" toast, so the user is not shown what changed or why the result matters; value arrives but is largely invisible. | Replace the toast with the report result, what was analyzed, and one next action that extends the win. |
-| Relationship | N/E—insufficient evidence | Unknown | The supplied description contains no returning-user, lapse, re-entry, accumulated-value, or advocacy state; no recurring relationship judgment is supportable from this artifact. | N/E—confirm the intended weekly return state and inspect successful re-entry after a first report. |
+| Trust | 2/4 | Moderate | The output is clear, but leads cannot assess it or anticipate the CSV requirement. | Show an example beside the promise and explain the import requirement. |
+| Activation | 1/4 | Moderate | Every lead must complete six fields and supply data before seeing what a report contains. One reached the result, so access is possible. | Preview the output and defer fields with no processing or safety purpose. |
+| Value Realization | 1/4 | Moderate | “Done” leaves the result hard to find. One lead needed help to inspect an otherwise useful finding. Prevalence unknown. | Reveal the top theme and its supporting tickets on completion. |
+| Relationship | N/E—insufficient evidence | Unknown | Weekly intent is known. No return experience or repeated result is shown. | N/E—inspect the next week's analysis. |
+
+| Environment | Quality | Evidence gap and next check |
+|---|---|---|
+| Mobile | N/E | Observe the same task from landing through opening the completed report. |
+
+**Comparison:** Preserve the specific headline and links to source tickets. No comparable revision or mobile observation.
 
 ## Issues (most severe first)
-- **[P1 · Activation · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Workspace setup → CSV upload · flow: signup-to-first-report · state: required configuration with no sample · lifecycle: activation before first value. The setup wall—6 workspace fields and a CSV upload sit before any output. The upload requires an export before someone can inspect the output; the purpose and processing dependency of the six fields need verification. This is commitment friction placed before value. **Fix:** ship a sample dataset that generates a real report in one click; verify which fields are unnecessary for safe processing and defer those until after the first report exists.
-- **[P1 · Value Realization · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Report generation → result · flow: signup-to-first-report · state: success after a 4-minute loading wait · lifecycle: first value. The silent power stroke—the product's whole value arrives after a 4-minute wait and is announced by a toast reading "Done." The supplied artifact does not show what was found, how many tickets were read, or what changed. **Fix:** replace the toast with the result—themes found, tickets analyzed, the top theme stated in one line—and a next action that extends it.
-- **[P2 · Trust · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Landing promise · flow: signup-to-first-report · state: first encounter with no report example or CSV requirement in the supplied page · lifecycle: arrival before signup. The headline is specific, but the complete supplied landing-page copy omits a report example and the CSV requirement. **Fix:** put an actual or clearly labeled sample output beside the promise and verify the first commitment's consequence.
+- **[P1 · Activation · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Workspace setup → CSV upload · flow: signup to first report · state: six required fields and no preview · lifecycle: before first value. Leads must commit time and data without knowing if the output is useful. **Fix:** show a labeled sample and defer any setup verified unnecessary for safe processing.
+- **[P1 · Value Realization · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Dashboard · flow: signup to first report · state: “Done” after processing · lifecycle: first value. The observed lead missed the result until prompted. **Fix:** surface the top theme with source tickets and access to the full report.
+- **[P2 · Trust · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Landing page · flow: signup to first report · state: promise without proof or prerequisites · lifecycle: arrival. Leads cannot assess the output or required data. **Fix:** show the sample beside the claim and disclose the CSV requirement.
 
 ## Fix this first
-**At:** screen: Workspace setup and Reports dashboard · flow: signup-to-first-report · state: required setup and empty dashboard · lifecycle: activation before first value
-Activation. Repair the effort before the first report first; the downstream retention hypothesis remains unverified. The Relationship play is N/E because no recurring return state was supplied, so validate it after first value rather than inventing a re-engagement intervention.
+**At:** screen: Workspace setup → CSV upload · flow: signup to first report · state: required setup · lifecycle: before first value
+Activation on desktop. Every lead faces the setup burden. Trust appears earlier, and the frequency of the missed result is unknown. Revisit that priority if further sessions show widespread failure to find reports.
 
 ## Next
-- **Now**: **At:** screen: Workspace setup and Reports dashboard · flow: signup-to-first-report · state: required setup and empty dashboard · lifecycle: activation before first value · cut the path to first report to one click on sample data; defer fields confirmed unnecessary for safe processing; turn the empty state into the entry point.
-- **After it moves**: **At:** screen: Report result · flow: signup-to-first-report · state: success after processing · lifecycle: first value · replace the "Done" toast with the result and a next action; test a related upgrade or weekly return prompt only if that outcome is part of the supplied product goal.
-- **Hand off**: **At:** screen: Workspace setup form · flow: signup-to-first-report · state: required pre-value setup · lifecycle: activation before first value · the 6-field setup form is a single-screen structure problem once it is repositioned—Focal.
+- **Now**: **At:** screen: Workspace setup · flow: signup to first report · state: configuration · lifecycle: before first value · desktop · offer a sample, then ask only for essential information.
+- **After it moves**: **At:** screen: Dashboard · flow: signup to first report · state: completion · lifecycle: first value · desktop · test independent recognition and a decision before investing in reminders.
+- **Hand off**: **At:** screen: Dashboard · flow: signup to first report · state: completion · lifecycle: first value · desktop · Focal can review how the finding and supporting evidence appear together.
 ```
 
----
+## Example 2—Design the first-report stage
 
-## Example 2—Stage design: the first-report stage
-
-**Input:** *"Design the first-report experience the diagnosis called for."* Supplied facts: the product turns support tickets into themed reports; signup has email plus 6 workspace fields; a required CSV upload precedes an empty dashboard; the first report takes about 4 minutes and ends with a "Done" toast. The product is intended for recurring weekly use by support leads. The sample dataset, generated report, deferred fields, and state behavior below are proposal assumptions; no implementation is supplied.
+**Input:** “Design the first-report experience the diagnosis called for.” Use the same supplied evidence. A sample, deferred fields and all proposed state behavior still need verification.
 
 **Flywheel's output:**
 
 ```
-**Stage:** First report—the activation play, for a support lead evaluating the product in their first session.
-**First value:** a themed report generated from real tickets, read and understood   ·   **Success outcome:** a weekly analysis that informs a support or product decision   ·   **Cadence:** recurring
-**Stakes:** low
+**Stage:** First report—the Activation play, for a support lead evaluating the product.
+**User goal:** Find a recurring problem with less effort than reading an export manually, while keeping customer data under control.
+**First value:** independently identify an issue in the team's tickets and verify it against the source   ·   **Success outcome:** use weekly findings to choose what to fix   ·   **Cadence:** recurring
+**Stakes:** medium
 
 ## Evidence / assumptions
-- Evidence: email signup, 6 workspace fields, required CSV upload, empty dashboard, 4-minute report generation, and a "Done" toast.
-- Proposal assumptions: a safe sample dataset can be shown, a generated report can render before real upload, and deferred workspace fields can be saved after first value.
+- Evidence: six fields and a CSV precede any output. Analysis takes four minutes. One lead found an issue only after help locating the report.
+- Proposal assumptions: a synthetic example can be shown before signup and some fields can be deferred. Confirm processing requirements, deletion rules and safe recovery before launch.
 
 ## The leak
-- Today: 6 workspace fields and a required CSV upload stand between signup and any output, and the empty state offers no path. Nobody can see a report without exporting data first.
-- Hypothesis: commitment friction is asked before the user has evidence that the report is useful.
-- Confirm with: share of signups generating a first report within 24 hours, then weekly return among those who read it.
+- Today: leads cannot inspect the output before configuring a workspace and supplying their own data.
+- Hypothesis: uncertainty about usefulness makes this effort hard to justify.
+- Alternative: the lead may lack a usable export regardless of the demonstration. Inspect export availability separately.
+- Confirm with: compare independent identification within seven days and subsequent decisions per eligible workspace against the existing path.
+- Reconsider if: fewer teams act on a finding or an upload exposes data outside its authorized use.
 
 ## The design
-- Signup asks for email only. Proposal assumption: infer the workspace name from the domain, show it as editable text, and defer nonessential fields.
-- Show a generated sample report after signup so the user reads an actual output before doing work. Label the data as sample and explain what will change when real tickets replace it.
-- One primary action: "Run this on your tickets." It opens the upload after value has been demonstrated.
-- Show the 4-minute generation state with tickets read and themes forming instead of an indeterminate spinner. This is a proposed progress treatment, not a claim about current behavior.
-- Completion states the result: themes found, tickets analyzed, the top theme in one sentence, and the report itself. Replace the current "Done" toast with the result.
+- First encounter: show “Find recurring problems in your support tickets” and a labeled sample with a theme linked to example tickets. Explain that personal analysis requires an account, authorized CSV and about four minutes of processing. Ask new leads what they expect to get and where they would start.
+- Let visitors inspect the sample without supplying data. “Analyze your tickets” begins signup. Request email and essential fields only. Explain what will be processed, who can see it and how long it stays before upload.
+- During analysis, show actual progress when available, otherwise state that processing continues. On completion show the top theme, its source tickets and the full report.
+- Value: a sample helps assess fit. Check whether the lead can explain an issue in their own report unaided. Follow up on the decision it informed.
+- Return or exit: next week's tickets may justify another analysis. Test whether a comparison with prior themes helps identify a new priority. Keep any history under team control.
 
 ## State / applicability inventory
-- Applicable states: completion, partial upload or generation failure, recovery/retry, cancellation/abandonment, and no ask.
-- Completion: proposed report summary and saved result; the user can inspect the report or run it on real tickets.
-- Partial/failure: preserve uploaded work where safe, identify what failed, and offer retry or a clear recovery path.
-- Recovery/retry: return to the failed step with context intact; proposal assumption pending implementation evidence.
-- Cancellation/abandonment: explain what is retained or discarded and how to return safely; do not promise persistence until verified.
-- N/A states or gates: permission—N/A—no permission request is supplied; decline—N/A—there is no ask on this stage.
-- Unknown behavior: report persistence, upload recovery, and generation failure behavior require an implementation check; they are not observed facts.
+- Applicable states: completion, partial failure, recovery, cancellation and no ask.
+- Completion: display the result and retention terms. Allow inspection, authorized saving or exit.
+- Partial failure: identify rejected rows and the scope of any partial analysis. Let the lead correct the file before relying on results.
+- Recovery: preserve safe settings, retry failed work once per request and prevent duplicate reports. Request the file again if it cannot safely be retained.
+- Cancellation: show what will be discarded and what remains. Offer a return to the sample without uploading.
+- No ask: the lead can leave with the result without an upgrade or invitation.
+- N/A states or gates: no additional platform permission or commercial ask is proposed, so permission and decline prompts do not apply.
+- Unknown behavior: verify cancellation, retention, deletion and recovery against the implementation.
 
 ## Conversion assessment
-Compare first useful reports read per eligible starter in seven days with the existing flow, split by device. Check whether teams acted on an insight. Watch sensitive data exposure and failed imports. No measured change yet.
+- Desktop and mobile measurement plan. Attribute linked journeys by signup device and check coverage separately.
+- Qualified activation requires an independent finding in real data. Track sample engagement separately and check whether the team acts on the finding.
+- Compare eligible workspaces starting signup against the current flow. Count each once within seven days, measure elapsed time from start and check decisions per starter. Also track all eligible entrants because the sample could change who starts signup.
+- Measure time from first finding to another from a fresh analysis. Divide workspaces receiving that benefit within seven days by all first-value workspaces with a complete window. Deduplicate retries and report pending or missing follow-up.
+- Investigate any decline in decisions per entrant or unsafe handling of customer data before rollout.
 
 ## Friction kept
-- The upload step itself. It is procedural—the product cannot analyze tickets it does not have—and it now sits after the user has seen what the analysis produces.
-- Naming the report before saving it. Productive friction: a named report is easier to find for the intended weekly return, and the cost is a few seconds against a durable gain.
+- Review the scope and data terms before upload. Real analysis needs authorized source tickets.
 
 ## The ask
 - Ask: None—no ask on this stage
@@ -2811,16 +3228,16 @@ Compare first useful reports read per eligible starter in seven days with the ex
 - Declining changes: N/A—no ask
 
 ## Gates
-- [x] First value, intended cadence, and success outcome are named; a finite or infrequent stage is not given a fabricated recurring target
-- [x] The leak and diagnostic hypothesis are grounded in supplied evidence, and the confirming metric is named
+- [x] The person can discover what they can do or learn and assess the commitment
+- [x] The plan distinguishes demonstrating the benefit, delivering it and verifying its use
+- [x] First value and success fit the cadence, including a reason for repeat use or a confident exit
+- [x] The leak and diagnostic hypothesis are grounded in evidence or labeled as assumptions, and the confirming metric or behavior is named
 - [x] Every required step has a purpose the user could be told
 - [x] Applicable states and exits are inventoried only where relevant; N/A reasons and unknown behavior are explicit
 - [x] Protective and productive friction preserved
 - [x] Any ask lands after the value it extends; declining preserves value already earned and any foregone benefit is explicit and noncoercive; a no-ask path is stated when relevant
-- [x] Nothing here hides cost, consequence, permission, reversibility, cancellation, or recovery
+- [ ] Nothing here hides cost, consequence, permission, reversibility, cancellation, or recovery — confirm actual data and cancellation terms before marking this complete.
 ```
-
-The first diagnosis does not turn the proposed email into a lapsed-user state or score a missing recurring behavior as a defect. It identifies the supported Activation and Value Realization evidence, leaves Relationship N/E, and puts the fastest validation before a re-engagement intervention. The stage design then makes its sample report and state handling explicit proposal assumptions, while preserving the upload as procedural friction.
 
 <!-- END GENERATED SOURCE: flywheel/reference/examples.md -->
 
@@ -2837,19 +3254,21 @@ Read this reference only for a `build` request or when turning a reviewed relati
 
 ## The workflow
 
-1. **Frame the relationship.** Name the product, audience, stakes, first-value event, intended cadence, and success outcome. First value changes the user's situation; it is not setup completed. Cadence is `finite`, `one-off`, `infrequent`, `recurring`, or `unknown`; success must fit it. A finite service can succeed by safe completion and exit.
+1. **Frame the relationship.** Start with the person, their job or question, current alternative, stakes and the useful change relative to the effort, cost or risk. Separate first benefit, final success and any business objective. Match success to the cadence. On a marketing page, in documentation or in a lesson, specify what someone should be able to explain, decide or apply even if they leave immediately.
 2. **Name one stage and its leak.** Choose Trust, Activation, Value Realization, or Relationship. State what is lost there today, or what would be lost if the stage shipped poorly. Give a diagnostic hypothesis when evidence supports one, and label assumptions.
 3. **Run one play.** Read that play's reference and apply its checks deeply. A stage build is focused; it does not redesign the other three plays.
-4. **Design the stage.** Describe what the user encounters in order, what each element does, and which protective or productive effort remains. Keep the proposal within Flywheel's relationship scope; hand screen structure to Focal, route mechanics to Compass, and expressive treatment to Soul.
+4. **Design the stage.** Show what people can do or learn at the actual entry, why it matters, evidence, where to begin and what it requires. Propose an unprompted check. Use the value distinctions in [Flywheel](#source-flywheel-skill-md) to show what the stage promises or demonstrates, how the relevant result reaches the person and how they can recognize and use it. Name dependencies outside this stage without redesigning them. Hand screen structure to Focal, route mechanics to Compass and expressive treatment to Soul.
 5. **Place or refuse the ask.** If the stage contains an upgrade, invite, share, rating, subscription, or other commercial or social ask, put it after the related value. State what declining preserves and any real foregone benefit. If the product has no justified ask, write `None—no ask on this stage`; do not invent one.
 6. **Inventory applicable states and exits.** Select only the states this stage can enter from completion, partial completion or failure, permission, recovery or retry, cancellation or abandonment, decline, and no ask. For each selected state specify what is visible, what remains available, what context is retained, and how the user exits or recovers. Give `N/A—<reason>` for a named state or gate that cannot apply. Do not turn an unknown behavior into an implementation claim.
+7. **Test the outcome.** For recurring use, name the next real need, why someone would choose this product again, what remains useful and what counts as a second benefit. Reliable fresh utility can suffice. For finite use, show how someone can verify completion, act independently, hand off or leave. For unknown cadence, specify how to find out. Keep these links brief and conditional when they sit outside the selected stage.
 
 ## Output format: use this exact structure
 
 Return this template in order. Mark `[x]` only when the proposal actually satisfies a gate; keep `[ ]` with a short reason otherwise. Gates are unscored. Use `N/A—<reason>` for an inapplicable state or gate; a justified N/A is not a failed gate. Repeat design and state bullets when needed, but do not add a universal state checklist to a stage that does not need it.
 
 ```text
-**Stage:** <name>—the <trust | friction | wins | emotion> play, for <who>.
+**Stage:** <name>—the <Trust | Activation | Value Realization | Relationship> play, for <who>.
+**User goal:** <job or question, current alternative and improvement relative to cost, effort or risk>
 **First value:** <the event that changes the user's situation>   ·   **Success outcome:** <the outcome that defines success for this product>   ·   **Cadence:** finite | one-off | infrequent | recurring | unknown
 **Stakes:** low | medium | high
 
@@ -2865,8 +3284,10 @@ Return this template in order. Mark `[x]` only when the proposal actually satisf
 - Reconsider if: <harm to watch and a result that would change the choice>
 
 ## The design
-- <what the user encounters, in order>
-- <each element and the job it does for this stage>
+- First encounter: <opportunity, benefit, proof, starting point and cost. How to check understanding without prompting>
+- <what the user encounters in order and how it serves the job>
+- Value: <distinguish a sample or promise from a delivered result, how the person recognizes it and how to verify application>
+- Return or exit: <next need, retained or renewed benefit and evidence of a second outcome, or a successful ending>
 
 ## State / applicability inventory
 - Applicable states: <only the relevant states selected from completion, partial completion/failure, permission, recovery/retry, cancellation/abandonment, decline, and no ask>
@@ -2877,8 +3298,9 @@ Return this template in order. Mark `[x]` only when the proposal actually satisf
 ## Conversion assessment
 
 - <device and whether this is a measurement plan or observed results>
-- <user outcome, business outcome and qualifying event>
-- <unique eligible population, time window, attribution rule and baseline>
+- <user outcome and check, business outcome and qualifying conversion only where intended>
+- <unique eligible population, start, time to first value, window, attribution and baseline>
+- <when recurring, time from first to second benefit and share of eligible first-value recipients achieving it within a full window. Exclude duplicate attempts and distinguish unknown outcomes>
 - <downstream quality check, potential harm and what would reverse the recommendation>
 
 ## Friction kept
@@ -2891,7 +3313,9 @@ Return this template in order. Mark `[x]` only when the proposal actually satisf
 - Declining changes: <what already-earned value remains, plus any explicit foregone benefit or real consequence, or `N/A—no ask`>
 
 ## Gates
-- [ ] First value, intended cadence, and success outcome are named; a finite or infrequent stage is not given a fabricated recurring target
+- [ ] The person can discover what they can do or learn and assess the commitment
+- [ ] The plan distinguishes demonstrating the benefit, delivering it and verifying its use
+- [ ] First value and success fit the cadence, including a reason for repeat use or a confident exit
 - [ ] The leak and diagnostic hypothesis are grounded in evidence or labeled as assumptions, and the confirming metric or behavior is named
 - [ ] Every required step has a purpose the user could be told
 - [ ] Applicable states and exits are inventoried only where relevant; N/A reasons and unknown behavior are explicit
@@ -2911,167 +3335,72 @@ Return this template in order. Mark `[x]` only when the proposal actually satisf
 
 ---
 name: soul
-description: "Choose where distinctive product craft belongs on a working path. Use for interaction feedback, waits, first impressions, confirmation, restraint, motion and memorable moments under real use and repetition."
+description: "Find moments to keep familiar, elevate or make unforgettable in product journeys, first use and marketing pages. Use for creative directions, distinctive interactions, recognition, feedback, restraint and repetition."
 license: MIT
-argument-hint: "[consult | build | search] <product, flow, or moment>"
+argument-hint: "[consult | search | explore | build] <product, journey, or moment>"
 ---
 
 # Soul
 
+**Make the right moments unforgettable.**
+
 See the [shared consult contract](#shared-consult) already included above.
+
+See the [shared context contract](#shared-context) already included above.
 
 **Formal audits.** Use the device and evidence rules in [the review guide](#source-soul-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
-**Quick decision.** Identify the moment, the desired feeling and the simplest treatment that serves it. State what must stay true under failure, repetition and reduced motion. For a consult, stop here. Full builds and reviews follow below.
+**Quick decision.** What is the person trying to do, what led here and what changes for them now? Name the familiar behavior to protect. Weigh frequency per person against personal significance, then explain why the simplest sufficient treatment is Expected, Elevated or Net-New. Name the intended feeling and what must survive failure, repetition and reduced motion. For a consult, stop here.
 
-**Never boring.**
+## Discover
 
-Use **Character** for the dimension formerly called Signature. Judge whether feedback, tone and restraint serve the task. A deliberately familiar, exceptionally clear recovery can earn 4/4. Require evidence of a material weakness before recommending more expression.
+Follow one person's path from arrival to a useful outcome or informed exit. Include the first encounter with an app or marketing page. Look for opportunities even when the experience already works. Where could the person see a promise come true, make a discovery, recognize their own effort or take something meaningful away?
 
-Most products work and feel like nothing. Every screen is functional, every flow passable, yet nothing feels authored. Soul treats that flatness as a placement problem.
+1. Establish the audience, job, product promise, entry point and successful outcome. Use supplied research, recordings, screens, code or a walkthrough. Separate evidence, assumptions and missing information. Ask only when an unresolved decision would materially change the direction.
+2. Map entry → first impression → understanding → action → system response → outcome → what the person takes away. Split where understanding, effort, feeling or control changes. Group routine repetitions. Include waits, handoffs and returns when relevant.
+3. For each beat record the touchpoint, actual treatment, lifecycle, frequency per person, significance and stakes. Separate first use, a milestone and ordinary repeat use of the same control. At promising turns, describe the current → intended feeling and mark unverified feelings as hypotheses. Write `not shown` and name a check for missing evidence.
+4. Look between existing screens too. Identify a meaningful transition that gets no acknowledgment, a missed first demonstration or a result someone could keep. Label an imagined addition as an opportunity. Establish an observable cost before calling the present experience defective.
 
-**Soul is not a spec—it is what accumulates when specific moments are placed well.** It maps the default path and sorts every beat into one of three tiers: functional, crafted, or a zero-to-three full rebuild.
+**Use context from sibling skills when available.** [Focal](#source-focal-skill-md) supplies the user's intent and the cues and actions that must stay clear. [Compass](#source-compass-skill-md) supplies the journey, accumulated effort, state and return path. [Flywheel](#source-flywheel-skill-md) can locate first value, wins and reasons to return or finish. Soul can establish this context directly. No prior reviews are required. When the underlying screen, path or delivery of value fails, identify the owner and sequence repair first. Preserve supported observations and conditional ideas. Keep a question about one moment or the treatment of a journey in Soul. When a decision depends on multiple owners, hand off once to Shape.
 
-Three contextual hypotheses guide every placement:
+## Classify
 
-- **Memory is a hypothesis, not a law.** Peaks and endings can shape recall when users reach them, the moment carries meaning, and recall or user evidence supports the effect. Compare reach, utility, stakes, frequency, implementation and maintenance cost, and any actual recall evidence; a later beat is not automatically stronger.
-- **Reach and consequence matter more than cheap risk.** Delight traditionally goes where failing is cheap—the 404 page, the easter egg—which is exactly where nobody walks. Use `reach × likely memory` as a working comparison, then test it against the user's job, the cost of getting it wrong, and the cost to build and maintain it.
-- **Repetition changes the bar.** A treatment that plays every session must remain perceivable, comprehensible, and under the user's control when repeated. A one-time treatment may spend more, but neither frequency nor novelty alone proves that it will endure.
+Assign one target to each evidenced moment in context. A tier describes the experience we recommend. It carries no points. Excellent work is possible at every tier.
 
-**The three tiers.** Every beat on the path gets exactly one:
+| Tier | User benefit | When to choose it |
+|---|---|---|
+| **Expected** | Respect the user's time. | Conventional, polished and immediate. Especially useful for frequent actions, recovery and moments where additional attention would get in the way. |
+| **Elevated** | Recognize what the user is experiencing. | Give an existing moment particular care through language, timing, feedback or interaction. Look for uncommon transitions, meaningful effort and useful details that survive repetition. |
+| **Net-New** | Create something worth remembering. | A rare opportunity to offer a distinctive experience someone could describe, keep, revisit or show. A familiar interaction can qualify through an exceptionally original execution. |
 
-| Tier | What it is | Where it goes | The test |
-|---|---|---|---|
-| **Expected** | the obvious version, fully functional | beats that must simply work | nothing missing, nothing added |
-| **Elevated** | the same moment, executed with more craft | the small things, spread wide—this is how a product stops being boring | nothing new is introduced |
-| **Net-New** | an entirely new experience in place of the old one | up to three justified moments; zero is valid | it could not be mistaken for a competitor, or for the moment it replaced |
+**Classify the moment, including what came before it.** Next on question 4 and Submit after 25 considered answers can deserve different treatment. The final button itself can carry the user's work into the result while remaining unmistakably Submit. Preserve its label, semantics, consequence and keyboard behavior. A new surface alone earns no promotion.
 
----
+Use the [selection guide](#source-soul-reference-moments-md) for full passes. Start with frequency and significance. Weigh effort, anticipation, emotional transition, distinctiveness, shareability and reach. Check stakes, accessibility, repetition, implementation and maintenance before deciding. A rare event still needs a reason to stand out. Choose the least elaborate treatment that delivers the intended benefit. Select **zero to three Net-New moments per journey**. Zero is a complete recommendation.
 
-## When to use
+## Create
 
-Soul is for a working product that reads as anonymous: a flat happy path, a success state that stops instead of lands, or an ending nobody designed. Give it a product, flow, screens, code, or description.
+For the strongest eligible Elevated and Net-New opportunities, develop distinct **Refined**, **Unexpected** and **Distinctive** directions using the [creative guide](#source-soul-reference-treatments-md). These are alternative ideas for the same beat. All three can fit one tier. Recommend one, explain the tradeoff and say what evidence would change the choice. Give Expected moments a concrete protection and a reason. Skip forced alternatives for routine fixes, deferred decisions and settled choices.
 
-It is **not** for:
-- Single-screen structure, hierarchy, or clutter—that is [Focal](#source-focal-skill-md).
-- Multi-screen paths and navigation—that is [Compass](#source-compass-skill-md).
-- Losing users before value—that is [Flywheel](#source-flywheel-skill-md). Soul makes a sound path memorable; it cannot repair a broken one.
-- Brand identity systems, logo, illustration style, or marketing pages. Soul places moments inside the product's default path; it does not define the visual language they are executed in.
-
----
-
-## Map the path first
-
-Every job starts with the happy path: the default flow the primary user walks, entry to outcome. Build it from the artifact; where it is silent, ask.
-
-```
-1. Enters from [source]
-2. Sees [first surface or message]
-3. Understands [core value or next step]
-4. Takes [primary action]
-5. System responds with [result]
-6. Reaches [successful outcome]
-7. Feels [intended emotional state]
-```
-
-- **Keep the default path compact.** Expand the skeleton only when a beat changes understanding, action, system response, or feeling. Five to twelve beats is a diagnostic range, not a quota. Exclude edge branches and do not merge consequential beats to hit a number.
-- **Tag every beat** with its touchpoint (screen, email, notification, external), frequency, and stakes: `once` (first-run only), `recurring` (weekly-to-monthly rhythm), `every-run` (every session); stakes are `low`, `medium`, or `high`. If frequency or stakes are not evidenced, write `not shown` and name the check.
-- **Beat 7 is a design input.** If the feeling is unclear, propose a testable intention and label it as a hypothesis. Missing design notes alone do not establish a defect.
-- First-run empty states and waits are in scope. Error branches are excluded from Net-New selection, but belong in the restraint check: failure must stay clear and respectful without becoming a delight destination.
-
-## Sort every beat
-
-The tiers have owners:
-
-- **Expected** owns load-bearing convention, high stakes, and any beat where addition taxes the task. It is a verdict, not a failure; record the restraint.
-- **Elevated** owns the small things: the same moment with clearer language, feedback, anticipation, or feel. Distribute it where the ceiling allows.
-- **Net-New** owns up to three exceptional moments, and zero is valid. It replaces the old experience and earns its place only after the contextual comparison below; it is a budget, never a quota.
-
-Walk this for every beat, top to bottom, first match wins:
-
-```
-Which tier may this beat take?
-├── Off the default path ................. none—dumping ground; relocate the budget
-├── The floor fails here ................. none yet—hand off first (leak → Flywheel,
-│                                          screen → Focal, maze → Compass)
-├── Load-bearing convention .............. Expected—muscle memory is the feature
-├── High stakes .......................... Expected or calm Elevated by default; Net-New
-│                                          only when it strengthens reassurance or control
-├── Every-run ............................ Elevated by default; Net-New only when later-use
-│                                          utility is supported or explicitly tested
-└── Otherwise ............................ Elevated; promote to Net-New only if it clears
-                                           the selection bar and ranks within the top three
-```
-
-**Frequency sets each beat's ceiling:**
-
-- `every-run` beats take treatment that evidence shows can remain useful, perceivable, comprehensible, and controllable under repetition—speed, feel, anticipation, useful variation, or an exceptional Net-New capability. Jokes, celebration, and surprise often decay; test the actual beat instead of assuming either decay or durability.
-- `once` beats may take one-shot expressive treatment.
-- `recurring` beats sit between: intensity below first-run, with variation tested against later arrivals.
-
-**Refuse dumping grounds.** 404 pages, error mascots, easter eggs, and release-note bits are often low-reach places to spend expression. Relocate existing craft to an on-path beat; route frequent error exposure to [Flywheel](#source-flywheel-skill-md) or [Focal](#source-focal-skill-md). A high-traffic 404 is an entry beat: state what happened and provide one clear way back.
-
-Selection heuristics, archetypes, and the full dumping-grounds list live in [reference/moments.md](#source-soul-reference-moments-md).
-
----
-
-## Generate candidates before selecting a treatment
-
-Start with what the user should understand or feel at one exact moment. Consider a quiet improvement first. Try a different mechanism such as clearer words, a useful artifact, anticipating a reversible next step, truthful progress, or a product-specific metaphor. Personalize only from context the user understands. For an uncertain choice compare distinct candidates at the same tier, including a simpler alternative. Expected, Elevated and Net-New are ceilings, not three mandatory designs.
-
-Hold the task, latency and content constant. Check whether the treatment still communicates correctly on a slow response, interruption, repeat visit and reduced motion. Compare what a person can explain or do afterward. A carefully timed acknowledgment may earn its place through confidence and care without a conversion claim. Retire treatment that implies a result too early, adds waiting or depends on novelty.
+Protect the action on the first and fiftieth encounter. Keep the actual result clear during delay, interruption and failure. Establish success before recognition. Put records and control first when consequences are material. Keep failure plain, preserve work and make recovery clear. Never make someone wait for expression, disclose private data, share to proceed or rely on motion, color or sound to understand the result.
 
 ## Routing
 
-For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
-
 **Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](#source-shape-skill-md) loads Soul for a cross-scale audit, treat it as `search` over supplied evidence: never ask a framing question or stall; write `not shown` and name the fastest check. Never hand a cross-scale request back to Shape; put sibling-owned findings in its **Handoffs** section. Run [reference/review.md](#source-soul-reference-review-md)'s full contract—gates, scores, rationales, bands, ceilings, severity, and locators—but do not print its locked template, do not read [reference/examples.md](#source-soul-reference-examples-md), or apply Soul's Voice/opening/re-run instructions. Shape owns the emitted response and any working notes; keep findings even when an earlier pass found a broken floor so its repair sequence can account for Soul.
 
-- **No argument** → explain the placement idea in three sentences, then ask: search an existing product, or build one moment?
-- **A whole-app or cross-scale audit request** → hand off to [Shape](#source-shape-skill-md), which runs Soul after Focal, Compass, and Flywheel and reconciles the results.
-- **`search` / `sweep` / `audit` / `review` / `find` (a product, a flow, screens, or "it feels generic")** → load and follow [reference/review.md](#source-soul-reference-review-md). It first runs an unscored Readiness check, then maps the path, assigns every beat a tier, and evaluates three Soul-local gates 0–4—Placement, Proportion, and Character—with a `/12` total only when all three are evaluable. It requires evidence-based rationales, P0–P3 issues, and exact **Screen · Flow · State · Lifecycle** locators before returning up to three justified Net-New moments plus the small things worth elevating.
-- **`build` / `design` / `treat` (one beat)** → run the beat through the sort tree above; its tier is the build's **Target**. Load [reference/build.md](#source-soul-reference-build-md) for the build workflow, applicable state inventory, Moment Spec, and gates. Read [reference/treatments.md](#source-soul-reference-treatments-md)—plus [reference/moments.md](#source-soul-reference-moments-md) when the target is Net-New, to confirm it clears the selection bar.
-- **A question about a moment type or a treatment lever** → [reference/moments.md](#source-soul-reference-moments-md) or [reference/treatments.md](#source-soul-reference-treatments-md).
+For each journey and device, return the native scores and the unscored Readiness verdict. Identify significant moments and their tiers within that journey. Preserve justified restraint and any conditions on new treatments.
 
-Before emitting standalone output, read [reference/examples.md](#source-soul-reference-examples-md) for calibrated length, tone, and template use. The orchestrated pass skips examples.
+- **Quick advice or input to another skill** → use Quick decision. For a general question about tiers or creative techniques, answer directly from the relevant guide.
+- **`search` / `sweep` / `audit` / `review` / `find`** → apply [review.md](#source-soul-reference-review-md) and [moments.md](#source-soul-reference-moments-md). Score the existing experience on Placement, Proportion and Character, each 0–4, with a total out of 12 only when all are supported. Use [treatments.md](#source-soul-reference-treatments-md) for creative opportunities.
+- **`explore` / brainstorm / “what could this become?”** → use [moments.md](#source-soul-reference-moments-md) and the unscored Explore workflow in [treatments.md](#source-soul-reference-treatments-md). Discover where to invest, compare creative directions and recommend a test.
+- **`build` / design one moment** → classify with [moments.md](#source-soul-reference-moments-md), choose a treatment with [treatments.md](#source-soul-reference-treatments-md) and return the unscored Moment Spec in [build.md](#source-soul-reference-build-md).
+- **Whole-app or cross-scale audit** → [Shape](#source-shape-skill-md). A first impression, landing-page demonstration or campaign moment is in scope here. Brand strategy, whole-page architecture and production animation are separate work.
+- **No subject supplied** → explain the three tiers briefly and ask for a journey or moment and the user's goal.
 
----
+## Voice and output
 
-## Voice (when giving feedback)
+Before a standalone Search, Explore or Build, read the matching [example](#source-soul-reference-examples-md). Follow that mode's template in order, retaining empty sections with `None` and a reason. Use compact, concrete language. Quote the cue, name the action, describe exactly what changes and when. Use a feeling such as relief, pride or curiosity. “Make it delightful” leaves the decision open.
 
-- **Emit the exact output template.** Search has the locked structure in [reference/review.md](#source-soul-reference-review-md). One-beat build output follows the template loaded by the build route. Use each template verbatim: same sections, same order, same headers, same table columns. If a section has nothing, keep its header and write "None."
-- **Template precedence.** The template is the complete contract for what gets emitted. If any instruction in this skill asks for something the template has no slot for, put it in the nearest slot that fits, or leave it out—never invent a section. A gap like that is a bug in this skill: name it in one line after the output so it can be fixed.
-- **Name the feeling, every time.** "Delight," "personality," "magic," and "soul" never appear as specifications. The feeling, the beat, and the second it happens—or it is not a design decision yet.
-- **Separate observed from assumed.** Findings read off the artifact and findings inferred from a description carry different weight; the Basis line says which is which.
-- **Be specific and quantitative.** "The paid notification says 'Done' and nothing else" beats "the success state is underwhelming." Quote the copy, count the beats, name the second.
-- **Locate every issue.** Name the exact beat or touchpoint, rendered app state, and lifecycle occurrence where the treatment—or restraint—belongs.
-- **Your output is a spec, not a performance.** Zero wit is the default register; one placed line is the ceiling, and never at anyone's expense.
-
----
-
-## Absolute don'ts
-
-Match-and-refuse. Each of these is expressiveness spending trust it did not earn.
-
-- **Wit at failure or loss.** The joke at the worst moment reads as mockery. Personality is tested at failure, and it passes the test by restraint.
-- **Celebration before confirmation on high-stakes actions.** Confetti before "your money arrived safely" reads as a casino. Reassurance, records, and control come first; feeling comes after.
-- **Motion or speed that taxes the task.** Any animation or response that delays the primary action, hides failure, removes control, or cannot be perceived or understood converts treatment into friction. Respect reduced-motion preferences without exception.
-- **Every-run novelty.** A joke on a beat users hit daily may become noise by week two. If the beat is every-run, require evidence that speed, feel, anticipation, or useful variation stays perceivable, comprehensible, and controllable; nothing may depend on surprise alone.
-- **The dumping grounds.** Delight placed by low risk instead of reach. If the path is sterile and the 404 has an easter egg, the budget is upside down.
-- **Charm covering confusion.** A mascot in front of an unclear flow is a bandage on a structural problem—fix the structure first (Focal or Flywheel), then decide if the moment deserves treatment.
-- **Breaking load-bearing convention.** Checkout, save, undo, back—muscle-memory beats rely on the Expected. Novelty there costs comprehension and pays back nothing.
-- **"Make it delightful" as a requirement.** Refuse the adjective; extract the moment. Which beat, for whom, feeling what? Then work.
-- **Manufactured intimacy.** Personalization the relationship has not earned—first-name warmth from a product used twice, references to sensitive data, false friendship.
-- **Decorating a broken path.** If users cannot reliably reach the outcome, hand off before treating anything—a leak is Flywheel's, a screen is Focal's, a maze is Compass's.
-
----
-
-## References
-
-- [reference/review.md](#source-soul-reference-review-md)—the search mode: unscored Readiness plus the three-gate audit (Placement, Proportion, Character), 0–4 rubrics, `/12` bands, severity, and the locked Moment Map template.
-- [reference/moments.md](#source-soul-reference-moments-md)—moment archetypes, frequency classes, selection heuristics, the up-to-three budget, and the dumping grounds.
-- [reference/treatments.md](#source-soul-reference-treatments-md)—the three tiers in depth, the rungs a build lays out, the craft levers, repetition-proof design, and proportionality.
-- [reference/examples.md](#source-soul-reference-examples-md)—a worked search and a worked build, in the locked templates.
+Keep strengths, observed problems and optional opportunities distinct. Treat recall, emotion and willingness to share as hypotheses until observed. Use **Character** for the discipline formerly called Signature. A quiet experience can earn 4/4. A proposed idea earns no credit for the current product.
 
 <!-- END GENERATED SOURCE: soul/SKILL.md -->
 
@@ -3092,29 +3421,29 @@ See the [shared confidence contract](#shared-confidence) already included above.
 
 See the [shared devices contract](#shared-devices) already included above.
 
+See the [shared reconciliation contract](#shared-reconciliation) already included above.
+
 ## Input modes
 
 - **A product or flow description**—reconstruct the default path and label every assumed beat. Walked evidence is valid when it is named as such; borrowed confidence is not.
 - **Screens, Figma/Paper frames, or a prototype**—read the visible beats and their order. Include first-use, repeat-use, success, failure, interruption, and re-entry states when available. A frame does not prove timing, persistence, or repetition.
-- **A live product or codebase**—walk the default path, trigger the real success state, repeat frequent beats, inspect reduced-motion behavior, and test failure for restraint. The codebase can expose lifecycle and frequency behavior that static frames cannot.
+- **A live product or codebase**—walk the default path without live side effects. Use a sandbox or simulation to repeat frequent moments, reach success and test failure. Inspect reduced-motion behavior and note the last verified event. Code can expose lifecycle and frequency rules that static frames cannot.
 
-## Step 0—Map the path and check readiness
+## Step 0 — Discover and check readiness
 
-Build the happy path with the seven-part skeleton in [SKILL.md](#source-soul-skill-md), then expand only where a beat changes understanding, action, system response, or feeling. Tag each beat with its touchpoint, frequency, and stakes; if one is not evidenced, write `not shown` and name the check. State the intended ending feeling; mark an unknown intention as an evidence gap.
-
-Then run Readiness before choosing treatment:
+Map the path with [SKILL.md](#source-soul-skill-md). Include current treatment, the user's goal, entry, outcome, frequency per person, significance and stakes. Separate what happens now from proposed additions. Inspect what people bring to the moment and take away from it. Identify first impressions, effort, discoveries, wins, transformations, handoffs and returns that deserve consideration even if no flaw is apparent. Mark inferred feelings as hypotheses.
 
 - **Ready**—the primary user can reach the outcome with enough clarity, stability, trust, and control that expressive work will not cover a defect.
 - **Deferred**—a screen, path, or relationship failure materially prevents the outcome or makes treatment cosmetic. Name the owner: Focal for the screen, Compass for the path, Flywheel for the relationship stage.
 - **N/E—insufficient evidence**—the available artifact cannot establish whether that working floor holds. Name the next check; this is neither an observed failure nor a blocker. Continue recording supported treatment findings, with investment conditional on that check.
 
-Readiness is deliberately **unscored**. The other Skills already score structural and lifecycle quality; scoring it again would double-penalize the same failure. A Deferred result still records observed treatment problems and future candidates, but **Next** starts with the handoff. Any gate that the available evidence cannot support is `N/E—insufficient evidence`, whether or not readiness is Deferred; supported gates remain scored. Do not calculate a `/12` total when a required gate is N/E.
+Readiness is deliberately **unscored**. The other Skills already score structural and lifecycle quality; scoring it again would double-penalize the same failure. A Deferred result still records observed treatment problems and future candidates, but **Next** starts with the handoff. Any gate that the available evidence cannot support is `N/E—insufficient evidence`, whether or not readiness is Deferred; supported gates remain scored. Do not calculate a `/12` total when a required gate is N/E. A screen, path or value failure can defer investment. Lower a Soul score only for observed treatment problems that meet that gate's rubric.
 
 Error branches are not Net-New candidates, but they are evidence for restraint. Check whether failure copy, motion, and personality preserve clarity and dignity; do not turn the error itself into a delight opportunity.
 
 ## Locate every finding
 
-Before scoring or suggesting a change, build a four-part implementation locator. Every issue, Moment, small thing, Next item, and handoff must carry the same locator:
+Use a four-part locator for every issue, opportunity, next action and handoff. Reuse an exact locator by beat number when all four fields match.
 
 1. **Screen**—the exact beat, touchpoint, message, or control.
 2. **Flow**—the named happy path or transition.
@@ -3123,15 +3452,21 @@ Before scoring or suggesting a change, build a four-part implementation locator.
 
 Use the narrowest defensible locator. `Payment notification · invoice-to-payment · successful settlement · recurring value realization` is actionable; `the ending` is not. If any locator field is not evidenced, write `not shown` and name the fastest validating check in **Coverage** or **Basis**—do not invent behavior.
 
+## Classify and create
+
+Apply the [selection guide](#source-soul-reference-moments-md) to every beat. Use frequency and significance to start the comparison. Explain the deciding evidence for the target and what should stay familiar. Record first and later encounters separately when the recommendation changes. A missing transition may be worth designing even if no current screen represents it. Locate the proposed change against a real event and label it optional. Unknown behavior needs a check.
+
+Rank zero to three Net-New moments for the whole journey. Include existing moments to preserve. Name Elevated opportunities separately, including uncommon acknowledgments and durable details on repeated actions. For the strongest open creative decision in **each** justified tier above Expected, use [treatments.md](#source-soul-reference-treatments-md) to compare Refined, Unexpected and Distinctive alternatives. Recommend one and its tradeoff. Group shared constraints once. Skip directions for settled choices and deferred investment.
+
+**Score the current experience only.** Preserve what works. Keep optional explorations separate from confirmed issues and their severity. Never deduct for a missing idea, unproven recall, a familiar convention or zero Net-New moments. Proposals cannot raise today's score.
+
 ## The three scored gates
 
 ### Gate 1—Placement *(where does expressiveness belong?)*
 
-- Judge observable treatment and consequences. The absence of internal design notes alone cannot prove lack of care. Compare what someone can understand or do with the simplest credible treatment. When expression is unwarranted, identify the quiet craft to preserve.
-- List every deliberate expressive touch and every meaningful beat kept Expected.
-- Check whether treatment follows the contextual reach × likely memory comparison rather than low implementation risk.
-- Check the selection bar, frequency and stakes constraints, and load-bearing conventions before promoting any beat. Treat Elevated as the default ceiling for every-run or high-stakes beats, with Net-New allowed only when evidence-backed utility, reassurance, records, or control justify the exception.
-- Treat zero Net-New moments as valid when the restraint receipt explains why no beat earns a rebuild.
+- Compare where attention actually goes with the user's goal, effort, expected outcome and real exposure. Check for dumping grounds such as hidden games or error mascots that get special care while a consequential result goes unexplained. Confirm reach and user impact before judging placement.
+- Check whether the treatment is justified by frequency, significance, stakes and reach. Compare the strongest alternative, including restraint. A deliberate choice to keep standard behavior deserves an explanation.
+- Identify a concrete missed need or consequence before scoring a mismatch. A new idea can be worthwhile even when the current treatment is exemplary.
 
 | Score | Criteria |
 |---|---|
@@ -3211,13 +3546,13 @@ See the [shared severity contract](#shared-severity) already included above.
 
 Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
-For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
+For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Ground repairs in observed issues. Label optional creative opportunities as proposals. Omit unused example rows.
 
 ```markdown
-**Verdict:** <authored | appropriately restrained | inconsistent | misplaced | exhausting | deferred | N/E> · <the biggest missed, misplaced, or unsupported decision>
+**Verdict:** <authored | appropriately restrained | inconsistent | misplaced | exhausting | deferred | N/E> · <the most important strength, issue or gap and release implication>
 **Environment:** <device and viewport · input · preferences · source and limitations>
 
-**Product:** <what it is, for whom> · **Path:** <N> beats, <entry> → <outcome> · **Ends feeling:** <named state or `unnamed`>
+**Product:** <what it is, for whom> · **Path:** <N> beats, <entry> → <outcome> · **Ends feeling:** <intended feeling and basis or hypothesis>
 **Readiness:** <Ready | Deferred | N/E—insufficient evidence> · <why, plus owner when Deferred>
 **Screen:** <exact touchpoint(s) or `not shown`>
 **Flow:** <named happy path or transition(s) or `not shown`>
@@ -3228,9 +3563,9 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Blocker:** <affected device and path, none observed or unverified>
 
 ## The path
-| # | Beat | Touchpoint | Frequency | Stakes | Verdict |
-|---|---|---|---|---|---|
-| 1 | <enters from…> | <surface> | <once | recurring | every-run> | <low | medium | high | not shown> | <Expected | Elevated | Net-New (Moment 1)> |
+| # | Beat · touchpoint · lifecycle | Current treatment | Frequency | Significance | Stakes | Target and reason |
+|---|---|---|---|---|---|---|
+| 1 | <action, location, occurrence> | <observed behavior or gap> | <actual cadence> | <low/moderate/high> | <low/medium/high> | <Expected/Elevated/Net-New and deciding factor> |
 
 ## Scorecard
 | Gate | Quality | Evidence strength | Why this score | What raises it one point |
@@ -3242,15 +3577,18 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
-## The moments (Net-New, up to 3, ranked by contextual reach × likely memory)
-### Moment 1—<beat>, <named feeling>
-- **At:** screen: <exact beat/touchpoint> · flow: <named happy path or transition> · state: <exact app state> · lifecycle: <exact occurrence>
-- Why here: <contextual reach × likely memory comparison, including utility, stakes, frequency, cost, and evidence>
-- Expected: <one line> · Elevated: <one line> · Net-New: <one line>
-- Constraints: <one line>
+## Net-New moments (ranked, up to three)
+- **At:** <screen · flow · state · lifecycle · device> — <preserve or propose, what changes, feeling before → after, why here over the best alternative, evidence and constraints>
 
-## The small things (Elevated)
-- **At:** screen: <exact beat/touchpoint> · flow: <named happy path or transition> · state: <exact app state> · lifecycle: <exact occurrence> · Beat <n>—<craft touch>
+## Elevated moments
+- **At:** <screen · flow · state · lifecycle · device> — <preserve or propose, specific treatment, feeling before → after and why it earns attention>
+
+## Creative directions
+**Moment:** <beat and target, baseline and common test>
+- **Refined** — <trigger, experience, benefit and cost>
+- **Unexpected** — <different mechanism, benefit and cost>
+- **Distinctive** — <product-specific mechanism, benefit and cost>
+- **Pick** — <recommendation, tradeoff, shared safeguards, test and reversal condition>
 
 ## Issues (most severe first)
 - **[P0–P3 · beat <n> | off-path restraint · <device scope> · <evidence strength>]** **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence>. <Name>—<observation and consequence>. **Fix:** <fix>.
@@ -3261,17 +3599,16 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Now**: **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence> · <first treatment—or required readiness handoff>
 - **After it lands**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <next justified treatment, or `None`>
-- **Hand off**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <screen structure → Focal; path/navigation → Compass; relationship leak → Flywheel; `None` if ready>
+- **Hand off**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <isolated screen structure → Focal; isolated path/navigation → Compass; isolated relationship leak → Flywheel; one cross-owner decision → Shape; `None` if ready>
 ```
 
-Filling it:
+### Filling the template
 
-- **The path**—one row per consequential default-path beat, including Expected beats. A beat whose first pass differs from steady state carries both frequency tags.
-- **The moments**—emit zero to three. If none clears the bar, keep the header and write `None—no beat currently earns Net-New; see Kept Expected.` Never create filler to satisfy a count.
-- **The small things**—emit only craft the beat's ceiling allows. Write `None.` when no Elevated treatment is warranted.
-- **Readiness and N/E**—Deferred does not automatically erase Soul findings. Use `N/E—insufficient evidence` for any unsupported gate, including when readiness is Ready; score supported treatment and sequence it appropriately. A missing variant alone does not make a gate N/E.
-- **Coverage and Basis**—name only states and occurrences actually observed or walked. Use `not shown` and the fastest validating check instead of awarding credit or inventing failure.
-- **Issues and suggestions**—every issue, Moment, small thing, Next item, and handoff receives a complete **Screen · Flow · State · Lifecycle** locator. If behavior is unknown, report the next evidence check rather than a defect, implementation recommendation, or score. If nothing ranks above P3, write `None above P3.` under Issues.
+- **The path** includes all consequential beats, including Expected. State actual cadence where known. Use `not shown` with the fastest check for gaps in evidence. A prospective target remains conditional where context is missing.
+- **Net-New and Elevated moments** can be empty. Keep the heading and give the strongest reason for restraint. A first encounter may deserve a different choice than the repeat. Avoid counting a single reveal across multiple screens as separate moments.
+- **Creative directions** covers the leading open opportunity per eligible tier. Reuse locators from the lists. Make the comparisons specific enough to try side by side. If all decisions are settled or deferred, say why.
+- **Issues** contains only supported P0–P3 problems. If there are none, say so. An optional experiment can belong in **Next** even for an exemplary product. For Deferred readiness, place the upstream repair first and keep further investment conditional.
+- **Coverage and Basis** name only states and occurrences actually observed or walked. An unsupported gate gets `N/E—insufficient evidence` and a check, even when readiness is Ready. A missing variant alone does not make a gate N/E.
 
 <!-- END GENERATED SOURCE: soul/reference/review.md -->
 
@@ -3282,77 +3619,90 @@ Filling it:
 
 <!-- BEGIN GENERATED SOURCE: soul/reference/moments.md -->
 
-# Moments—where the budget goes
+# Discover and classify moments
 
-A moment is a beat on the happy path that earns the Net-New tier—an entirely new experience, not a better version of the old one. This file is how you decide whether zero to three beats clear that bar, rank those that do, and sort everything else into Elevated or Expected.
+A moment is a change in the user's experience. Describe it as a short sequence of **before → action or event → after**. A familiar button can be the place where the whole sequence comes together.
 
-## The frequency classes
+## Look for changes in the journey
 
-Frequency is destiny for a treatment—it decides what a moment may carry before anything else does.
+Walk the observed path or a safe test copy. Start at the first impression, including an app launch or landing page, then inspect first useful value, effort peaks, waits, completion, milestones, handoffs and returns. For a live product, remain read-only or use an authorized sandbox and safe equivalent. Check what happens immediately before and after a transition. Where would a meaningful change be easy to miss? Where would attention slow someone down?
 
-| Class | What it is | What it may take | Why |
+Use these six prompts to discover opportunities, including those with no current UI. Several can describe the same beat. Use only those that fit.
+
+| Opportunity | Ask | Example |
+|---|---|---|
+| **Awe** | Where could the product demonstrate something the visitor thought was impossible? | Manipulate a complex scene instantly on first arrival. |
+| **Discovery** | When could a person see a connection they could not see before? | A first import reveals which source explains a surprising total. |
+| **Achievement** | What did the user earn or finish? | A learner completes their first independent project. |
+| **Transformation** | Where can someone see the distance between where they started and what they made? | Raw sketches become a working, editable prototype. |
+| **Recognition** | What effort, contribution or progress deserves acknowledgment? | Show which part of a team plan changed because of someone's contribution. |
+| **Expression** | Where could a person recognize or share something of their own? | A set of creative decisions becomes a private, downloadable print. |
+
+These prompts generate candidates. A long wait caused by the product calls for removing delay or explaining real progress. A canceled payment calls for a clear record and a safe next action. Neither needs a celebration.
+
+## Use Flywheel when it adds evidence
+
+Read available findings or infer the relevant question from the journey. A separate [Flywheel](#source-flywheel-skill-md) pass is optional. It evaluates whether the value is credible, delivered, understood and useful. Soul decides how to make a real change felt.
+
+| Flywheel play | Where to look | Soul's question |
+|---|---|---|
+| **Trust** | First encounter with an app or marketing page | Can someone experience a credible demonstration of the promise before committing? |
+| **Activation** | First useful outcome | How can the person see what they can now do? Separate setup from the benefit. |
+| **Value Realization** | A win the user can recognize and use | Which change deserves acknowledgment, explanation or an artifact? |
+| **Relationship** | Accumulated value, a return, a handoff or a confident exit | What should the person be able to pick up, keep or pass on? |
+
+Check for **functional** wins (work finished), **insight** (a pattern understood), **progress** (a milestone reached), **social** (a contribution helped), **financial** (a verified saving or settlement) and **identity** (a new sense of capability or belonging). Ask whose win it is. A signup or submission may serve only the business. A quiet receipt can be exactly right for a major win.
+
+## Eight considerations
+
+Use these as questions, without weights or a sum. Record the few facts that decide the tier. Label assumptions, including any prediction about emotion or recall. When a missing fact could change the decision, show the conditional choices and the quickest way to distinguish them.
+
+| Consideration | What to establish |
+|---|---|
+| **Frequency** | How often does this person encounter this version of the moment? Split first use, routine repeats and exceptional milestones. Use actual cadence where known. |
+| **Significance** | How much does the outcome change this person's situation? Look for capability, relief, pride, understanding or personal meaning. Evaluate the risk of getting it wrong separately. |
+| **Effort** | What time, attention, commitment or skill has the person invested across the journey? Separate work they value from avoidable friction. |
+| **Anticipation** | What are they waiting for or hoping to discover? Would a reveal answer that question? Never manufacture suspense by hiding a ready result. |
+| **Emotional transition** | What might shift, such as uncertainty → confidence, curiosity → wonder or fatigue → pride? What behavior or account would support that interpretation? |
+| **Distinctiveness** | Which specific capability, material, user input or established brand behavior makes this treatment belong here? |
+| **Shareability** | Would the result be worth keeping privately or useful to a chosen recipient? What could safely leave the product, with whose consent? A private experience can be unforgettable. |
+| **Reach** | Which people actually encounter it, and how many? A first impression can reach nearly everyone once. A daily action may reach a small expert group. Avoid inferring reach from cadence. |
+
+## Pick a starting range
+
+Use frequency **per person** and significance **to that person**. These are starting points for judgment. Where two tiers fit, identify the extra benefit that would justify the higher one.
+
+| Frequency ↓ / Significance → | Low | Moderate | High |
 |---|---|---|---|
-| `once` | first-run beats: first impression, first success, setup completion | one-shot expressive treatment—storytelling, sequence, ceremony | it plays once, so it may spend everything |
-| `recurring` | weekly-to-monthly rhythm: a report ships, an invoice is paid, a milestone lands | mid intensity, with variation—the 30th arrival must still read as alive | familiar enough to expect, rare enough to feel |
-| `every-run` | every session: open, navigate, compose, save, send | treatment whose utility, feedback, perceivability, comprehension, and control survive observed repetition | novelty may decay with repetition; durability is a hypothesis to test |
+| **Frequent** (often every run) | Expected | Expected / Elevated | Elevated |
+| **Occasional** (recurring events) | Expected | Elevated | Elevated / Net-New |
+| **Rare** (firsts, one-offs, exceptional milestones) | Expected / Elevated | Elevated / Net-New | Net-New candidate |
 
-**The 50th-viewing test:** before treating any beat, say its frequency out loud and imagine the treatment on its 50th appearance. Ask what could fail: delay, hidden status, lost control, low perceivability, or comprehension. Confetti may fail early; a faster save may hold value, but only if the response is truthful, perceivable, and recoverable under real conditions.
+Use the actual situation to resolve the range. For example, a first visit may have high reach but low personal significance until a demonstration answers the visitor's central question. If cadence or significance is unknown, leave it unknown, give the safest provisional treatment and state what would change it.
 
-## The archetypes
+## Decide what earns attention
 
-Eight places soul is usually won or lost. Skeleton positions refer to the 7-beat map in [SKILL.md](#source-soul-skill-md).
+1. **Protect the task.** State what must remain immediately recognizable, operable, reversible where possible and honest. Keep muscle memory intact. The feedback, appearance and result of a familiar action can still be original. If the path loses work or withholds the outcome, defer investment and identify the repair.
+2. **Check stakes and mood.** Separate significance from money, access, privacy, standing or other potential loss. A rare password reset may deserve pure Expected. For high stakes, start with calm confirmation, records and control. Consider an unusual treatment only where it strengthens those protections. Never celebrate unconfirmed success. Treat errors, including a high-traffic 404, as recovery.
+3. **Test the benefit above Expected.** What will the person notice, understand, feel or do that the polished conventional version misses? Choose Elevated when a tailored acknowledgment or interaction serves that need. Keep Expected when extra attention would cost more than it gives.
+4. **Challenge Net-New.** Complete “Someone could remember this product as the one where I ___.” Identify what the user experiences that even an excellent Elevated treatment would miss, why this product can deliver it and why this is the right instant. A transformed interaction, immediate proof or personal artifact can qualify. Size, animation, engineering effort, rarity and a share button are insufficient by themselves.
+5. **Run the 50th-viewing test.** On repeat use, what useful behavior remains once surprise fades? Compare comprehension, latency, control and distraction over authorized safe repetitions or existing evidence. A frequent Net-New interaction needs durable utility. Keep it conditional pending evidence. Separate a one-time reveal from the enduring result. Never replay first-use ceremony on every return.
+6. **Rank within this journey.** Compare reach, likely meaning and recall, useful life, fit, risk, accessibility, build cost and upkeep. Name the strongest alternative that loses and why. A low-risk easter egg, a flashy ending or a large audience can lose to a specific earlier win. Peak and ending effects are hypotheses. Test unprompted recall later and check whether people remember the benefit itself.
 
-| Archetype | Skeleton position | Frequency | Candidate feelings | What usually goes wrong |
-|---|---|---|---|---|
-| **The first impression** | beats 1–2 | once | curiosity, recognition, relief | generic welcome copy; a form where an experience should be |
-| **The first success** | beats 5–6, first pass | once | capability, pride | the product's biggest moment announced by a toast |
-| **The wait** | beat 5, when work takes >1s | varies | anticipation, confidence | a spinner where evidence of work should be |
-| **The effort peak** | beat 4 at its hardest | varies | momentum, control | the hardest step is also the most sterile |
-| **The ending** | beat 6 | varies | completion, relief, pride | it stops instead of landing—a surface teams often under-design |
-| **The milestone** | recurring passes | recurring | progress, accumulation | either silent, or identical the 40th time |
-| **The handoff** | the artifact that leaves the product | recurring | pride to the sender, sense to the receiver | an export nobody would show anyone |
-| **The return** | re-entry after absence | recurring | continuity, being known | a cold start where a "welcome back" state should be |
+Choose **zero to three Net-New moments** across the journey, including any worth keeping. This is a ceiling. When candidates compete, concentrate attention where it does most for the user. Downgrade or drop weaker proposals. Keep deserving Elevated work and name the Expected actions to protect. A path can be exemplary with no Net-New moment.
 
-Three boundary notes. *The first success* is the beat where first value lands—Flywheel's term for the event that changes the user's situation; if the product loses people before this beat, that is a leak, and leaks go to [Flywheel](#source-flywheel-skill-md) before treatments. *The return* is expressive treatment on re-entry: [Compass](#source-compass-skill-md) owns whether state survives the specific transition, Flywheel owns whether returning restores momentum or accumulated value, and Soul makes that working return felt. *The ending* can be a strong candidate when users reach it, the outcome matters, and evidence suggests it shapes recall; an every-run ending still takes only treatment that remains useful and comprehensible, while ceremony may fit rare endings.
+**Evidence boundary.** The [study of immediate and delayed recall in a VR experience](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01705/full) illustrates why the timing of a recall check matters. Test your own audience before making a claim about which moment they remember.
 
-## Selection—the bar a moment must clear
+## Same control, different decisions
 
-Rank candidates with **reach × likely memory** as a working hypothesis, not a fixed law. Compare how many users reach the beat, the utility and meaning of the outcome, stakes, frequency, implementation and maintenance cost, and actual recall or user-description evidence. Peak and ending cues may help when the moment is salient and reachable, but a later beat is not automatically better; if recall evidence is absent, label the comparison as a hypothesis and name the fastest delayed-recall, interview, replay, or sharing check.
+| Context | Recommended treatment | Why |
+|---|---|---|
+| Submit a routine daily status | Expected | Immediate, reliable acknowledgment keeps the next task available. |
+| Submit after a thoughtful 25-step questionnaire | Elevated | The button can gather the section motifs around a stable label, followed by a clear receipt and acknowledgment of work. |
+| Submit those 25 design choices to discover a personal style | Net-New candidate | The same button could become the origin of an inspectable, personal print made from those choices once success is confirmed. |
+| Submit 25 sensitive answers for review | Expected or calm Elevated | Explain who receives the answers, what submission means and how to retrieve the receipt. Protect privacy. Additional ceremony may increase anxiety. |
 
-One bounded reference points in both directions: a study of a rich, heterogeneous VR experience found average valence and arousal better predicted one-week remembered experience, while peak valence helped immediate recall. That limited context does not establish a product rule or disprove peak/end effects universally; Soul's placement remains a heuristic, not proof of human recall. See [From Experience to Memory](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01705/full).
-
-Then interrogate the shortlist:
-
-1. Where would a generic execution actively hurt—cost trust, utility, or the story users tell?
-2. Which beat is public-facing—screenshotted, demoed, shared, or judged by people who are not users yet?
-3. Where does effort or uncertainty matter most, and what are the stakes if treatment gets it wrong?
-4. Which beat carries the product's distinctive claim, and how often does it recur?
-5. What will it cost to build and maintain, and what user evidence supports recall or repeat value?
-6. What would marketing show? If nothing on the path is showable, that is the finding—not a reason to invent a novelty.
-
-**Take up to three as Net-New, only when they clear the bar.** Zero, one, two, or three can be correct. If more than three appear necessary, the path is probably scoped too broadly or significance is being diffused; narrow the path or review distinct journeys separately rather than filling one sweep with peaks. Everything below the line takes **Elevated** where its ceiling allows craft that pays, and **Expected** otherwise—recorded either way, because the receipt separates restraint from neglect.
-
-**Reasons a beat stays Expected** (any one suffices):
-- **Load-bearing convention**—checkout, save, undo, back. Muscle memory is the feature; novelty there costs comprehension and pays nothing.
-- **Every-run frequency with no supported repetition-proof lever available**—if speed, feel, feedback, and control are already at an acceptable ceiling, standard is correct; verify latency and failure behavior before claiming the ceiling.
-- **High stakes, calm already present**—money movement, health data, and irreversible actions want reassurance and records before anything else. Where the calm, clear version already exists, standard is the treatment; where it does not, calm *is* the treatment (see proportionality in [treatments.md](#source-soul-reference-treatments-md)). Trustworthy restraint is an emotional choice, not the absence of one.
-- **Below the line**—a fine Net-New candidate that lost to a better one; it takes Elevated craft instead, and loses nothing but the rebuild. The cap is a budget, not a quota.
-
-## The dumping grounds
-
-The canonical list. These are where delight traditionally goes—chosen because failing there is cheap, which is exactly the problem: cheap failure means no reach, and no reach means the work is unseen or seen by a frustrated user at the worst possible moment.
-
-- **404 and error pages**—reached by accident, read in annoyance. Audit them for respectful restraint and recovery, but do not select failure itself as a Net-New delight moment.
-- **Error mascots and cheerful failure copy**—wit at the moment the user is most tense reads as mockery.
-- **Easter eggs and hidden games**—found by almost nobody, by definition off every path.
-- **Release notes bits**—read by a rounding error of the user base.
-- **Splash-screen and loading-copy jokes on every-run loads**—novelty can decay into noise; if the wait is real, show the work and test the repeat experience instead.
-
-**The two moves when the sweep finds delight in a dumping ground:**
-1. **Relocate the effort.** The craft is real; the placement is wrong. Name the on-path beat that deserves it.
-2. **Fix the frequency, not the feeling.** An error state frequent enough to be worth delighting is a bug to fix, not a moment to elevate—route it to [Flywheel](#source-flywheel-skill-md) (a leak) or [Focal](#source-focal-skill-md) (a screen).
-
-One honest edge: a 404 that carries real traffic—dead links shared socially, a renamed content library—is not a dumping ground. It is an entry beat for those users. Treat it as recovery: state what happened, one clear path to the likely destination, zero jokes. The rule was never "404s don't matter"; it was "placement follows reach."
+The count alone settles none of these cases. Check whether the person wants recognition, a result to explore, reassurance or simply to be done.
 
 <!-- END GENERATED SOURCE: soul/reference/moments.md -->
 
@@ -3363,86 +3713,88 @@ One honest edge: a 404 that carries real traffic—dead links shared socially, a
 
 <!-- BEGIN GENERATED SOURCE: soul/reference/treatments.md -->
 
-# Treatments—the three tiers
+# Create and compare treatments
 
-The path sort assigns every beat a **tier**—its verdict. A build designs the **rungs**—the full range for one beat, floor to target—so the caller can land anywhere on it without re-briefing. Same three names, two uses: the tier is where a beat ends up; the rungs are the steps a build lays out getting there.
+Start with the person's job, an exact trigger, the desired change in feeling and a polished conventional baseline. Decide what people should be able to explain, do or take away afterward. Use [moments.md](#source-soul-reference-moments-md) to select the opportunity first. The smallest change can be the strongest idea.
 
-## Expected—the obvious version
+## Three creative directions
 
-The fully functional execution a competent team ships without thinking hard. Standard pattern, standard copy, standard feedback.
+For an open creative decision, propose three different mechanisms at the same moment. The tier says how much attention the moment deserves. The directions give different ways to spend that attention. **Refined, Unexpected and Distinctive can all be Elevated, or all Net-New.** Never force a one-to-one mapping.
 
-**Expected is real work, not a strawman.** It must be shippable, because the beats that must simply work—load-bearing convention, high stakes, anywhere addition taxes the task—end here as the final answer, on purpose. Getting Expected right is also the precondition for the other tiers: an Elevated treatment of a broken interaction is polish on a defect.
-
-**The test:** nothing missing, nothing added. A user relies on it without noticing it.
-
-Examples of the register: a standard signup form, a clear confirmation toast, a conventional dashboard layout, a plain progress bar, a system-default notification.
-
-## Elevated—the same moment, executed with visible care
-
-Nothing new is introduced. The existing thing, done at a grade users can feel even when they cannot say why: hierarchy sharpened, copy in the user's words, motion that explains, feedback that names what changed, an empty state that starts the work, a wait that shows the work.
-
-**Elevated is the anti-boring tier.** It spreads to beats whose ceiling allows it when the craft remains useful, perceivable, and comprehensible under their frequency. Concentration is for Net-New; distribution is for craft that earns repeat use.
-
-**The test:** describe the treatment in one sentence—if the sentence needs a new noun (a new feature, a new surface, a new mechanic), it is not Elevated, it is Net-New wearing modest clothes.
-
-Examples of the register: the confirmation that states the amount and the running total instead of "Done"; the upload that shows filenames processing instead of a spinner; the form whose labels anticipate the next question; the settle animation that gives a completed payment weight.
-
-**On `every-run` and high-stakes beats, Elevated is the default ceiling**—it can raise quality without spending novelty, if feedback stays perceivable and the user retains control. Net-New is an exception, not an entitlement: on an every-run beat it must add utility shown or explicitly tested to remain valuable on later runs; on a high-stakes beat it must strengthen reassurance, records, or control while preserving load-bearing convention. If the case depends on surprise, spectacle, or unfamiliarity, keep the target at Elevated or Expected.
-
-## Net-New—an entirely new experience
-
-An entirely new experience in place of the old one—not the same moment executed better. Elevated asks how well the moment can be executed; Net-New asks what the moment could be instead. A new mechanic, surface, or artifact that makes the moment itself a reason to talk about the product.
-
-**The test:** it could not be mistaken for a competitor—or for the moment it replaced.
-
-Examples of the register: a live visualization where a table was assumed; a personalized artifact worth keeping (a year-in-review, a printable record, a shareable result card); an interactive demo where static onboarding was assumed; a progress mechanic that accumulates something users check voluntarily.
-
-**Net-New ships on no more than three chosen moments, and zero is valid.** It spends surprise, so concentration matters—spread thinly, none may clear the threshold of memorable. A build designs the Net-New rung only when the beat's ceiling and target allow it; otherwise the rung states why it is unavailable. Two rules keep the tier honest:
-- **It must survive its frequency.** A Net-New mechanic on an every-run beat must show useful, perceivable, comprehensible behavior on later runs, not only a clever first response. If repeat value is untested, move it to a `once` or `recurring` beat or label the proposal conditional.
-- **It must be worth keeping, not just worth noticing.** The strongest Net-New treatments produce an artifact or capability the user returns to; the weakest produce a reaction and then a chore.
-
-## The levers
-
-What treatments are actually made of. Every lever carries its own failure mode—both columns matter.
-
-| Lever | Used well | The failure mode |
+| Direction | Prompt | Example for the same Elevated section completion |
 |---|---|---|
-| **Speed** | a response that feels attentive while remaining truthful and perceivable | feedback that is too fast to notice, hides failure, removes control, or creates a false sense of completion |
-| **Feel** | weight, physics, and settle that make interaction tactile | motion that delays the action it decorates |
-| **Language** | copy in the user's words, at the moment's temperature; the highest-leverage lever per hour spent | charm before clarity; a voice that jokes at tense moments |
-| **Anticipation** | the field pre-filled, the next step staged, the default that shows the product was paying attention | guessing wrong confidently; anticipation that removes control |
-| **Continuity** | picking up exactly where the user left off, visibly | claiming to know the user better than the relationship supports |
-| **Ceremony** | sequence and pacing that give a rare moment weight—reserved for `once` and milestones | ceremony on routine actions; the 12-second animated unboxing of a weekly report |
-| **Accumulation** | progress that visibly builds into something owned—streak-free, pressure-free | streaks and guilt; accumulation that punishes absence |
+| **Refined** | What would exceptional execution of the familiar idea look like? | Replace “Section complete” with the actual decision made and an Edit link. |
+| **Unexpected** | Could we subtract a step, invert a convention safely or reveal a useful connection? | Let the last answer become the review summary in place, keeping the next question immediately available. |
+| **Distinctive** | What could this product do with its own promise, material or the person's work? | Carry the chosen palette into the section marker, with its color names available as text. |
 
-**Sound is opt-in and off by default.** Meaning never depends on it.
+Always include the simplest viable comparison. It can be the Refined direction if genuinely equivalent. Hold the job, audience, realistic content, latency and failure case constant. Vary the mechanism, beyond visual styles or motion intensity. For a quick consult, a settled choice, a deferred beat or a sound Expected action, keep only what is useful.
 
-## Repetition-proof design
+### From brand to behavior
 
-Potentially repeatable levers, to verify against the actual beat and audience:
+Use documented values, actual product behavior, user language and recognizable materials. If the evidence is thin, state the assumption or work from the product's capabilities. Translate a value into something someone can experience.
 
-1. **Speed**—can reduce repeated effort when the result remains truthful, visible, and recoverable.
-2. **Feel**—may signal quality when motion is brief, legible, and optional; test whether it delays or distracts.
-3. **Anticipation**—can stay useful when its inference is accurate and reversible.
-4. **Useful variation**—content that reflects real state (this week's number, this run's result) may remain relevant; confirm comprehension and control.
-5. **Cosmetic variation**—a rotating copy pool can feel alive briefly, but its value and readability need repeat testing. Use small doses.
+| If the promise is… | Try making it tangible |
+|---|---|
+| Precision | Reveal the exact effect of one adjustment, including the original value and a way back. |
+| Playfulness | Let a person experiment safely and undo instantly. Keep mistakes free of jokes. |
+| Confidence | Show the result immediately, the evidence behind it and an unobtrusive exit. |
+| Exploration | Let a visitor test a surprising relationship in a real example before signup. |
+| Craftsmanship | Let someone examine how their own choices shaped the finished work. |
 
-Jokes, confetti, celebration sounds, surprise, mascot appearances, and sequences longer than the action may lose value with repetition; test them before assigning a recurring ceiling, and move surprise-dependent treatments to `once` or `recurring` when repeat value is absent.
+**Remove the logo.** What about the behavior, material or outcome still belongs to this product? If the strongest reason is color, a mascot or a stock flourish, look for a closer connection. A simple recognizable convention can still be exactly right.
 
-## Proportionality
+### Ways to generate ideas
 
-Feedback intensity matches the size of the moment, and high stakes reorder the sequence:
+Choose levers that address the intended change. Try different ones across directions. Pair each with the failure it could introduce.
 
-- **Routine completion**—confirm clearly, offer the next step. No more.
-- **Meaningful progress**—name what changed, show the accumulation, restrained motion.
-- **Major milestone**—ceremony earned: a designed pause, a summary, an artifact.
-- **High-stakes success**—reassurance, records, and control **before** any feeling. The user should be able to confirm what happened and what they can do next before expressive treatment. Calm often fits better where loss is possible, but check user expectations, context, and actual comprehension.
+| Lever | Try | Guard against |
+|---|---|---|
+| Subtraction and speed | Remove a redundant step or let the result itself confirm the action. | Vanishing status, loss of consent or false completion. |
+| Language | Name the actual change in the user's words. | Empty praise, forced intimacy or wit at failure. |
+| Anticipation and continuity | Stage a reversible next step, preserve the user's place or show real progress. | Guessing silently, fabricated progress or missing recovery. |
+| Physical or spatial metaphor | Let input pieces assemble into their final arrangement. | A metaphor that hides familiar controls or implies the wrong consequence. |
+| Data transformation and visualization | Reveal a pattern, a before/after comparison or a trace from input to result. | Unsupported claims, misleading scales or meaning conveyed only by color. |
+| Direct manipulation | Let a visitor change one real parameter and see its effect. | Hidden gestures, scroll capture or no keyboard equivalent. |
+| Adaptive or generative treatment | Compose a result from inputs the user knowingly supplied. | Sensitive inference, unstable results, latency or unbounded maintenance. |
+| Play and discovery | Offer a reversible experiment alongside the direct path. | A puzzle someone must solve to proceed. |
+| Narrative and ceremony | Connect the first effort to the finished outcome in one optional reveal. | Forced delay, repeated spectacle or celebration before verification. |
+| Sensory feedback | Use optional motion, tactile response or sound to reinforce a change. | Startle, distraction or meaning lost with effects off. Sound defaults off. |
+| Self-expression and personalization | Let the user choose what a result says about them. | Presumed identity, compulsory profiles or implied endorsement. |
+| Accumulation and artifacts | Give someone a useful record, a collectible, a private keepsake or a handoff a recipient can use. | Guilt, artificial scarcity, exposed data or a referral disguised as a reward. |
 
-Over-celebrating the routine reads as juvenile and burns trust in every future celebration; under-playing the milestone reads as indifference. Both are Proportion failures in the scorecard, and they are the same failure: intensity decided by habit instead of by the moment.
+**Sharing is a separate decision.** Deliver the full benefit privately first. Identify who would choose to send what to whom and why the recipient would want it. Offer preview, editing or redaction, explicit consent and an equally easy private exit. Omit the ask when there is no safe recipient benefit. Never preselect an audience, publish automatically or gate the result behind sharing.
 
-## The accessibility floor
+## Make a recommendation
 
-No rung ships below it: treatments honor `prefers-reduced-motion` with a complete non-animated equivalent, never depend on color, motion, or sound alone, preserve focus and keyboard paths, and keep copy legible at the user's reading pace across languages and assistive technology. A transient toast should carry only what can be perceived in its available time; important status must remain available for retrieval. If motion or speed changes comprehension, revise the treatment.
+For each direction describe the trigger, what the person sees or does, the intended emotional shift, why it belongs here, its original contribution and the cost to build and maintain. State shared protections once and call out exceptions per idea. Include what happens on a slow response, failure, repeat visit and with reduced motion. Give a way to test each idea against the same baseline. One concise line per idea can carry the differences.
+
+Pick one. State what it gives the user, what it costs over the simpler direction, why the runner-up loses and what result would change the decision. Choose Expected or recommend keeping the current version when the ideas fall short. For a conditional proposal, name the uncertainty and smallest comparison that could resolve it.
+
+- **Protect access.** Keep the primary action available, preserve focus and familiar keyboard, pointer and touch behavior. Supply complete static and text equivalents. Honor reduced motion. Never rely on color, sound, haptics or timing alone. Keep material status retrievable and legible across languages.
+- **Protect truth.** Keep pending distinct from success. Expose partial results, failure, preserved work and recovery. Confirm consequences before expression. Make elaborate effects optional and allow a direct path even on slow devices.
+- **Validate the benefit.** Compare the baseline and ideas on the same task. Can people explain the promise, identify the result, continue unaided or recover? If memory matters, ask what they remember later without priming. If sharing matters, check voluntary use and recipient understanding. Check later use separately. Drop or simplify the treatment if it obscures meaning, creates pressure or costs time without lasting benefit.
+
+## Explore workflow
+
+Use for open-ended ideation on a journey, landing page or single moment. This is unscored. Discover opportunities, including missing ones, then use the selection guide to choose the strongest eligible Elevated and Net-New candidates. For a broad journey, develop the leading candidate in each justified tier and summarize others briefly. For a specific moment, focus there. If nothing warrants extra expression, explain the restraint and stop after the protection and check. Keep the following headings, using `None` with a reason where needed.
+
+```markdown
+**Journey:** <person, job, entry → outcome, evidence and assumptions>
+**Protect:** <Expected actions, consequences and direct path>
+
+## Opportunities
+- <screen · flow · state · lifecycle> — <current treatment or missing transition, target and why now, feeling before → after, competing opportunity>
+
+## Creative directions
+**Moment:** <chosen opportunity, tier, product promise and simplest comparison>
+- **Refined** — <trigger, experience, intended benefit, cost, check>
+- **Unexpected** — <different mechanism, benefit, cost, check>
+- **Distinctive** — <product-specific mechanism, benefit, cost, check>
+- **Shared safeguards** — <latency, failure, repetition, access, privacy>
+
+## Recommendation
+<choice per moment, tradeoff against runner-up, what to test and when to keep the simpler version>
+```
 
 <!-- END GENERATED SOURCE: soul/reference/treatments.md -->
 
@@ -3453,145 +3805,146 @@ No rung ships below it: treatments honor `prefers-reduced-motion` with a complet
 
 <!-- BEGIN GENERATED SOURCE: soul/reference/examples.md -->
 
-# Soul Examples
+# Soul examples
 
-Two worked examples follow the locked templates—one **search**, one **build**. The search finds an invoicing product spending its expression budget in the wrong places, and the build treats the moment the search ranked first. These set the bar for length, specificity, and tone; the build route owns the workflow, state inventory, and template.
+These are fictional inputs and worked outputs for calibration. Each illustrates one standalone mode. Use the actual evidence in a real review.
 
----
+## Search — a recurring invoice workflow
 
-## Example 1—Search: an invoicing tool that "feels generic"
+**Input.** Desktop-only review. Recordings show a freelancer sending weekly invoices by keyboard and pointer, retrying after an explicit rejection and opening the matching payment record. On each successful send confetti covers the destination address for two seconds, including with reduced motion on. The address remains readable afterward. The team wants to acknowledge payment more personally. No recipient interviews or recall tests are available.
 
-**Input:** Desktop · 1366 × 768 · pointer · screenshots and walkthrough. *"Users say the product feels like every other invoicing app. Make it more delightful?"* Screenshots and a walkthrough: freelancers compose and send invoices, clients pay, payments land as OS-default notifications. The product has a mascot that appears on error dialogs saying "Whoops! Gremlins!", confetti on every invoice send, and a hidden breakout game on the 404 page that the team is proud of.
+```markdown
+**Verdict:** misplaced · fix the obscured confirmation in the next pass. No release blocker observed in the reviewed workflow.
+**Environment:** Desktop · 1366 × 768 · keyboard and pointer · normal and reduced motion · recordings. Mobile outside scope.
 
-**Soul's output:**
-
-```
-**Verdict:** misplaced · failure copy trivializes an uncertain invoice send
-**Environment:** Desktop · 1366 × 768 · pointer · screenshots and walkthrough. Preferences unverified. Mobile N/E. Check the same task there.
-
-**Product:** invoicing for freelancers · **Path:** 7 beats, bookmark → payment landed · **Ends feeling:** unnamed—relief is the obvious candidate, and nobody has chosen it
-**Readiness:** Ready · the default path reaches payment clearly enough for Soul work; failure recovery still needs a restraint fix
-**Screen:** dashboard, invoice composer, payment notification, and 404
-**Flow:** invoice-to-payment
-**State:** recurring default, invoice-send success, payment success notification, failed-send error, and invalid-route recovery
-**Lifecycle:** first run, recurring use, first value, re-entry, and accidental off-path visit
-**Coverage:** recurring default path, first-run dashboard, invoice-send success, payment success notification, failed-send error, and 404 · gaps: payment failure, notifications disabled, re-entry after lapse, and later milestones not triggered
-**Basis:** observed from a screenshot or artifact · confirm with: simulate payment and a failed send in a test account and check what is communicated
-**Blocker:** None observed. The failed-send copy is inappropriate, but the artifact does not show blocked recovery, lost work, or material harm that would justify P0.
+**Product:** invoicing for freelancers · **Path:** 3 beats, draft → recorded payment · **Ends feeling:** relief (hypothesis)
+**Readiness:** Ready · send, retry and settlement all reach clear outcomes
+**Screen:** editor, send confirmation and payment record
+**Flow:** invoice to payment
+**State:** draft, sent, rejected, retry, settled
+**Lifecycle:** weekly sending and recurring settlement
+**Coverage:** demonstrated states above. First use and reversals outside scope.
+**Basis:** recorded sessions. Check ability to verify the destination immediately after Send in a matched replay.
+**Blocker:** None observed.
 
 ## The path
-| # | Beat | Touchpoint | Frequency | Stakes | Verdict |
-|---|---|---|---|---|---|
-| 1 | Enters from bookmark | web app | every-run | low | Expected |
-| 2 | Sees dashboard—outstanding and recent | screen | every-run (first run: once) | low | Net-New (Moment 3, first run) |
-| 3 | Understands who owes what | screen | every-run | medium | Elevated |
-| 4 | Composes invoice—client, items, due date | screen | recurring | medium | Expected |
-| 5 | Sends—confirmation appears | screen | recurring | medium | Net-New (Moment 2) |
-| 6 | Payment lands—notification | push/email | recurring | high | Net-New (Moment 1) |
-| 7 | Sees dashboard updated—paid, month total | screen | recurring | medium | Elevated |
+| # | Beat · touchpoint · lifecycle | Current treatment | Frequency | Significance | Stakes | Target and reason |
+|---|---|---|---|---|---|---|
+| 1 | Edit draft · editor · weekly | Standard fields and saved status | Weekly | Low | Medium | Expected, preserve typing and review |
+| 2 | Send · confirmation · weekly | Confetti masks recipient | Weekly | Moderate | High | Expected, expose destination at once |
+| 3 | Confirm payment · record · recurring | Paid status, amount, date and invoice | Per settlement | High | High | Elevated, connect the payment to the freelancer's work |
 
 ## Scorecard
 | Gate | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
-| Placement | 2/4 | Moderate | Confetti exists on the path but is unchosen, while the strongest craft lives on a 404; expressive effort is materially misplaced away from the payment outcome and the beats with the clearest user consequence. Recall was not tested, so any peak or ending effect remains a hypothesis. | Compare payment, send, and first-run candidates on reach, utility, stakes, frequency, cost, and a delayed-recall check before moving the budget. |
-| Proportion | 2/4 | Moderate | Most of the path stays restrained, but recurring confetti overplays a routine send while the payment outcome is silent; one material mismatch keeps intensity from fitting frequency and magnitude dependably. | Remove recurring confetti, then give the payment outcome proportionate, record-first treatment and test repeat comprehension. |
-| Character | 1/4 | Moderate | A joking error after a failed send makes a consequential failure look like a playful interruption. The mismatch undermines confidence in payment status. | Give an unambiguous send result, what was retained and a safe next step. |
-| **Total** | **5/12 · 1.7/4** | — | **Significant rework; exact sum of justified component scores** | Weakest-gate ceiling applied |
+| Placement | 2/4 | Strong | The record is useful, but expressive feedback competes with verifying the recipient at send time. | Keep the recipient visible from the first confirmed frame. |
+| Proportion | 2/4 | Strong | Settlement stays calm. The two-second effect obscures the same detail on every send even with reduced motion on. | Remove the takeover in both settings. |
+| Character | 2/4 | Strong | Plain retry and receipt feedback support confidence. The distracting send response interrupts that consistency. | Use the receipt's immediate factual wording at send time. |
+| **Total** | **6/12 · 2.0/4** | — | **Significant rework · 2 + 2 + 2** | Minimum 2 allows Solid at most. |
 
-## The moments (Net-New, up to 3, ranked by contextual reach × likely memory)
-### Moment 1—Payment lands (beat 6), relief
-- **At:** screen: payment notification and dashboard · flow: invoice-to-payment · state: successful payment · lifecycle: first and recurring value realization
-- Why here: payment is the product's outcome and carries a concrete money consequence for the freelancer; the notification is currently "Invoice #1042 was paid." Its recall advantage over send or first run is a hypothesis, so compare reach and utility with a delayed-recall check.
-- Expected: notification names client, invoice, and amount · Elevated: amount-first copy, a paid-receipt block, the outstanding total visibly settling to its new value · Net-New: a Paid ledger—a year-view that fills with each payment and exports clean at tax time
-- Constraints: money moment—records and amounts precede any feeling; no sound.
+**Comparison:** Preserve the payment record and clear retry. No matched prior version. Record the same sends after removing the effect.
 
-### Moment 2—Send (beat 5), confidence
-- **At:** screen: invoice send confirmation · flow: invoice-to-payment · state: successful send · lifecycle: recurring invoice creation
-- Why here: sending is where the freelancer's effort and uncertainty concentrate; the confirmation answers a different question than "does it look professional to my client?" Compare this candidate with payment on reach, stakes, frequency, and build cost rather than assuming either is the stronger memory cue.
-- Expected: "Sent to client@" with timestamp · Elevated: preview exactly as the client sees it, then a delivered state · Net-New: a client-facing invoice page polished enough to be the freelancer's storefront
-- Constraints: nothing may delay the send action itself.
+## Net-New moments (ranked, up to three)
+None. A routinely consulted financial record already answers what was paid. No proposed reinvention adds enough control to justify its cost.
 
-### Moment 3—First-run dashboard (beat 2, first pass), possibility
-- **At:** screen: first-run dashboard · flow: invoice-to-payment · state: empty state · lifecycle: first run
-- Why here: the intended first-run dashboard reaches each new freelancer once and can carry more expression than recurring beats, subject to a test that the new onboarding improves comprehension and completion.
-- Expected: "No invoices yet" plus a button · Elevated: an empty state that starts the work—a sample invoice and "your first takes 2 minutes" · Net-New: composing the first invoice is the onboarding; the form is the tour
-- Constraints: one primary action; the sample must be deletable in one tap.
+## Elevated moments
+- **At:** Payment record · invoice to payment · settled · recurring · Desktop — optional recognition of work completed. Seeing a project name alongside the record might turn uncertainty into relief. The existing receipt is sound.
 
-## The small things (Elevated)
-- **At:** screen: dashboard outstanding summary · flow: invoice-to-payment · state: populated recurring state · lifecycle: recurring use · Beat 3—say it in the freelancer's words: "Who owes you: $4,200 across 3 invoices" instead of "Outstanding: $4,200."
-- **At:** screen: updated dashboard · flow: invoice-to-payment · state: payment-settled state · lifecycle: post-payment re-entry · Beat 7—paid rows settle to the bottom with a quiet check; the outstanding total counts down to its new value, and reduced motion gets the delta in text.
+## Creative directions
+**Moment:** Beat 3, Elevated. Compare the current receipt with the same amounts, timing and similar invoice numbers. Ask which project was paid and where to find the record.
+- **Refined** — At settlement, pair “Paid” with the freelancer's project title. Low template and localization cost.
+- **Unexpected** — Let the original invoice serve as its own receipt, preserving line items. Requires maintaining receipt and invoice states together.
+- **Distinctive** — Match each settled amount to its original deliverable in the freelancer's project timeline. Requires reliable mappings and ongoing reconciliation.
+- **Pick** — Try Refined on the private record, assuming project titles exist. It makes the connection without maintaining a second view. Keep the existing amount, date and status even if the title is missing. Never mark pending or rejected invoices paid. Use immediate text every time with or without motion. Keep today's receipt if identification is no easier or titles expose sensitive work.
 
 ## Issues (most severe first)
-- **[P1 · off-path restraint · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Invoice send · flow: invoice-to-payment · state: failed-send error · lifecycle: recurring invoice creation. Wit at failure—the mascot grins through a failed send with "Whoops! Gremlins!" while delivery is uncertain. The tone materially damages confidence at a consequential moment, but no blocked recovery or financial loss is shown, so it is not P0. **Fix:** plain error—what happened, whether the invoice is safe, and what to do next. If failed sends are frequent, hand the relationship leak to Flywheel.
-- **[P1 · beat 6 · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Payment landed notification · flow: invoice-to-payment · state: successful payment · lifecycle: first and recurring value realization. The money outcome is a system-default notification, so the user gets little record or product-specific context at a consequential point. **Fix:** treat as Moment 1; validate whether amount-first feedback improves comprehension and delayed recall before scoping the ledger.
-- **[P2 · beat 5 · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Invoice send confirmation · flow: invoice-to-payment · state: successful send with confetti · lifecycle: steady-state recurring use. Repeat value is untested, and confetti may become wallpaper while spending celebration the payment outcome does not get. **Fix:** replace with a sent-state whose preview, delivered check, and done status can be perceived and understood on later runs; validate before adding ceremony.
-- **[P2 · off-path · Desktop observed · Mobile unverified · Moderate]** **At:** screen: 404 page · flow: invoice-to-payment · state: invalid-route recovery · lifecycle: accidental off-path visit. The misdirected budget—the 404 minigame is the most-crafted surface in the product, reached by accident, in annoyance. Its reach is limited and recovery still exists, so this is misplaced effort rather than a major path failure. **Fix:** relocate the craft to Moment 2 or 3; the game itself is cut, not polished.
+- **[P2 · beat 2 · Desktop · Strong]** **At:** Send confirmation · invoice to payment · sent · weekly. Confetti hides the destination for two seconds even with reduced motion on. The address reappears, so verification is delayed but possible. **Fix:** Remove the overlay and show the confirmed address immediately.
 
 ## Kept Expected, on purpose
-Beats 1 and 4 stay standard. Beat 4 is load-bearing convention—a weekly form freelancers fill from muscle memory, where novelty costs speed. Beat 1 is an every-run entry; its observed pace is acceptable, but latency, failure feedback, and repeat comprehension still need a live check before calling speed a signature.
+Preserve editing, review and the standard Send action. A rejected send still needs its clear retry.
 
 ## Next
-- **Now**: **At:** screen: payment notification and dashboard · flow: invoice-to-payment · state: successful payment · lifecycle: first and recurring value realization · the small things and Moment 1's Elevated interim—amount-first notification, receipt block, the settling total—ship while the Net-New ledger is scoped.
-- **After it lands**: **At:** screen: Paid ledger and first-run dashboard · flow: invoice-to-payment · state: payment-settled and empty states · lifecycle: first value and first run · Moment 1's Net-New ledger, then Moment 3—the only `once` beat on the path, currently spending nothing.
-- **Hand off**: **At:** screen: invoice send error branch · flow: invoice-to-payment · state: failed-send error · lifecycle: recurring invoice creation · None. (If failed sends turn out to be frequent, route the error branch to Flywheel as a leak.)
+- **Now** — Beat 2, Desktop. Remove the overlay and replay both motion settings.
+- **After it lands** — Beat 3, Desktop. Check title availability before testing the optional change.
+- **Hand off** — None. The workflow and receipt already function.
 ```
 
----
+## Explore — a first impression on a marketing page
 
-## Example 2—Build: the payment moment
+**Input.** A diagram editor promises that large diagrams stay readable as they change. Its landing page has an accurate screenshot and a direct “Open editor” link. A working layout engine and a public example are available. Visitors want to know whether a late change would mean hours of rearranging.
 
-**Input:** "Design the payment-landed moment the search ranked first."
+```markdown
+**Journey:** A first-time visitor evaluates the editor → decides whether it fits. The page and working engine are supplied. Visitor reactions and device performance are unverified.
+**Protect:** Keep the explanation, readable static example and Open editor link immediately available. Returning visitors can go straight to work.
 
-**Soul's output:**
+## Opportunities
+- Hero · product evaluation · example loaded · first arrival — optional Net-New demonstration. Let a visitor see a late change ripple through a complex diagram. Doubt → wonder is the hypothesis. A generic welcome animation would leave their actual question unanswered.
+- Open editor · product evaluation · ready · every visit — Expected. Preserve direct entry.
 
+## Creative directions
+**Moment:** First arrival, Net-New candidate. Compare against the screenshot. Use the same public diagram, edit, device and response time. Ask what changed and what work the editor handled.
+- **Refined** — “Add a team” runs the real layout once. Highlight only the changed connections. One maintained example. Check whether visitors identify the edit.
+- **Unexpected** — Let visitors deliberately break the layout by inserting a team into a full column. Reflow it in place with Undo. More input and focus states to support. Check whether people expect to be able to reverse it.
+- **Distinctive** — Let visitors pin one team in place and add another. The diagram reorganizes around the protected team. Requires real pinning support and regression checks. Ask what remained fixed.
+- **Shared safeguards** — Keep the static proof and link visible during delay or failure. Offer keyboard buttons, a text description of the change and an instant static before/after pair. Run only on demand. Use public sample data, store no visitor input and never replay on return.
+
+## Recommendation
+Prototype Unexpected beside the screenshot and Refined. It lets a visitor try their own failure case with one reversible edit. Refined costs less but gives them less control. Pinning support is unverified. If visitors miss the point or take longer to reach the editor, use Refined or retain the screenshot. Check later whether they remember the actual capability.
 ```
-**Moment:** Payment lands—for a freelancer, on each successful payment.
-**Feeling:** relief · **Frequency:** recurring · **Stakes:** medium · **Target:** Net-New
+
+## Build — Submit after 25 creative choices
+
+**Input.** A style tool promises a personal print based on 25 visual preferences. A first-time creator can already review, submit and open a private print. Each answer maps to a visible design choice. Submission can succeed even if rendering fails. The product retains drafts and can check submission status. Explore a more memorable ending.
+
+```markdown
+**Moment:** Final Submit and confirmed print for a first-time creator.
+**Feeling:** anticipation → ownership (hypothesis) · **Frequency:** rare first result · **Significance:** high for someone making a personal print · **Stakes:** low while private · **Target:** Net-New
 
 ## Why this moment
-- On the path: beat 6, reached by a client when an invoice is paid.
-- Budget decision: payment has clear user consequence and a candidate for useful records. Its recall advantage over send or first run is untested, so the ledger remains a hypothesis to validate against reach, stakes, cost, and later use.
-- Today: an OS-default notification—"Invoice #1042 was paid."—and a dashboard that shows the change only after a manual refresh. Observed from the artifact.
+- On the path: Submit button · style questionnaire · ready → pending → confirmed · first completion. The creator has made 25 deliberate choices.
+- Budget decision: Keep typing, Back, Next and Review familiar. At section boundaries, acknowledge the finished palette with a named swatch. Save the defining moment for seeing how every choice shaped the print. This is one opportunity across button and result.
+- Today: The supplied flow opens a private print after submission. Exact timing is not shown. Replay a slow submission before committing to an effect.
 
 ## Applicable states
 | State or occurrence | Status | Applicability reason, evidence, or next check |
 |---|---|---|
-| Completion | Applicable | The paid notification and dashboard update expose the successful payment outcome. |
-| Partial failure | Not shown—walk partial settlement, chargeback, and notification failure | The artifact does not show whether a payment can settle partially or whether notification delivery can fail. |
-| Permission | Not shown—check notification and amount-visibility permissions | OS-default notifications are shown, but permission and shared-device behavior are not evidenced. |
-| Recovery / retry | Not shown—test delayed payment and notification retry | The artifact does not expose retry, revalidation, or recovery after an interrupted payment update. |
-| Cancel / exit | N/A—payment-landed is post-submit confirmation | Cancellation belongs before settlement; this beat only confirms the outcome. |
-| Repeated use | Applicable—replay later payments and inspect ledger comprehension | Payments recur, but later-run utility and comprehension still need validation. |
-| Reduced motion / low-motion | Applicable | The proposed total settle has a text delta equivalent; verify it with the user's reduced-motion setting. |
+| Completion | Applicable | Confirm submission, then show the print when ready with a text description and private download. |
+| Partial failure | Applicable | “Answers saved. Print unavailable.” Retry rendering only. |
+| Permission | N/A | Viewing the private result requires no new permission. Sharing is a separate opt-in action. |
+| Recovery / retry | Applicable | If status is unknown, check it before retry. Keep the draft and identify any rejected answers. |
+| Cancel / exit | Applicable | Allow review or exit with the draft preserved. After submission, reopen the saved result. |
+| Repeated use | Applicable | Return directly to the print. Let the creator inspect any choice again without replaying the reveal. |
+| Reduced motion / low-motion | Applicable | Present the finished composition immediately with the same selectable parts and labeled answer list. |
+
+## Alternatives
+- **Refined** — The confirmed print opens with a key to its 25 choices. One maintained mapping. Test whether creators find their choices.
+- **Unexpected** — On confirmation, turn the review grid into the print while keeping every tile inspectable. Requires maintaining both reading orders. Test whether people can still locate a specific answer.
+- **Distinctive** — As answers accumulate, their marks fill the border of the final Submit button. Once confirmed and rendered, those same marks form the print. Select any mark to see its source. Requires stable mapping, contrast tests and a text equivalent. Check whether creators recognize the connection unaided.
+- **Pick** — Try Distinctive. It connects effort to the result in the very control that ends the flow. Compare all three against the current print with identical answers, delay and a render failure. If people hesitate to submit or cannot tell what was saved, keep Refined. If the key adds no useful understanding, keep the current print.
 
 ## The rungs
-- **Expected:** notification carries client, invoice number, and amount; the dashboard row flips to Paid on next load. Shippable as-is.
-- **Elevated:** the interim ship—the notification leads with what matters: "$1,850 from Meridian Co · Invoice #1042 paid." Opening it lands on the invoice with a paid-receipt block: date, method, a record that exists somewhere. The outstanding total settles to its new value with one 400ms count-down; reduced motion gets the delta in text—"Outstanding: $4,200 → $2,350."
-- **Net-New:** the Paid ledger—each payment could land as a row in a year-view, with month totals and a clean tax-time export. It gives relief a record to build on; validate whether that utility remains clear and worth returning to on later payments.
+- **Expected:** A standard Submit button, accurate pending status, confirmation and a private link to the print.
+- **Elevated:** Give the button a border from the chosen palette. Confirm “All 25 choices saved” after acknowledgment and name the palette in the result.
+- **Net-New:** Use Distinctive. The marks the creator placed on Submit become the inspectable artwork. Everything works with a static transition.
 
 ## Held constant
-- The notification must be complete in text alone—no motion, sound, or color required to know you were paid—and its behavior under OS truncation at 60 characters still needs verification.
-- Records reachable in one tap from the notification, at every rung.
-- Nothing celebrates before the amount is stated—money moments put reassurance before feeling.
+- Submit retains its label, contrast, focus, keyboard behavior, touch target and explained consequence. A single activation submits. Pending status prevents duplicate sends. No ceremony slows the result.
+- Never reveal success on press. Keep honest status separate from rendering and expose recovery immediately.
 
 ## Constraints for the pick
-- No sound at any rung. No confetti in this proposal: recurring frequency and a money outcome make record-first feedback the safer tested choice.
-- Notifications appear on shared and locked screens; amount-first copy is the point, so a "hide amounts" preference ships alongside whichever rung is chosen.
+- Keep the result private. Offer Download first. Optional sharing previews only the artwork for a chosen recipient, with no answers or identity attached. Allow editing, cancellation and a private exit. Check whether a recipient can use the print before adding an invitation.
+- Verify that all 25 marks remain legible or simplify the border. No meaning depends on motion, color or sound.
 
 ## Gates
-- [x] On the default path—reached without hunting
-- [x] One feeling, named—"soul" and "delight" appear nowhere as specs
-- [Not shown—replay later payments and test comprehension] Survives its frequency—the ledger's repeat value is proposed, not observed
-- [x] Proportionate to the moment's magnitude
-- [Not shown—test response timing, failure feedback, and primary-action latency] Speed, comprehension, and the primary action untouched
-- [x] Honest without motion and without sound
+- [x] Visible on the default path.
+- [x] Anticipation → ownership is the intended shift.
+- [Not shown—reopen a saved print and repeat inspection] Continued usefulness.
+- [x] One reveal at the first personally meaningful outcome.
+- [Not shown—compare task time, submission confidence and recovery with the plain button] Speed, comprehension and control.
+- [x] Static print and text key preserve the same meaning.
 ```
 
----
-
-**Why these two:** the search refuses the question as asked. The user said "make it more delightful" and the answer is that expressive effort already exists—in a 404 game and a failure mascot—and the job is relocation, not addition. The verdict names a misplacement, not an absence. Note the tiers doing the restraint: three candidates clear the initial selection bar, while the recall check remains open; two small things are elevated because their ceilings allow only craft, and two beats stay standard with reasons on record. The build then shows the full range on one moment—Expected floor, Elevated interim, Net-New target—so the caller can land anywhere on the ladder, while proportionality at a money moment stays record-first and leaves repeat value to validation.
-
-Note what never appears: confetti at any tier, the mascot polished rather than cut, or a quota-driven fourth moment. The first-run empty state is the only place one-shot expressive treatment is considered because it is the only `once` beat on the path.
+If the same 25 questions collect sensitive information for someone else's review, keep the action conventional. Explain who will see the answers, what remains editable and when a response is due. A private receipt may be the whole reward.
 
 <!-- END GENERATED SOURCE: soul/reference/examples.md -->
 
@@ -3602,23 +3955,17 @@ Note what never appears: confetti at any tier, the mascot polished rather than c
 
 <!-- BEGIN GENERATED SOURCE: soul/reference/build.md -->
 
-# Soul Build—the moment spec
+# Soul Build — the Moment Spec
 
-Use this reference when the request is to build, design, or treat one beat on a working path. It is a proposal, not a score. The caller may ship the Expected floor, the Elevated rung, or the Net-New rung named by **Target**. A build must make the floor shippable, explain its budget decision, and preserve the user's ability to understand and control the task.
-
-Do not use this reference to repair a broken path. If the user cannot reach the beat, hand the issue to the relevant sibling Skill first: a screen problem to Focal, a path or state problem to Compass, or a value and return problem to Flywheel. A treatment can be drafted as a future candidate, but it is not the first fix.
+Design one moment on a working path. A build is unscored. If the underlying screen, transition or delivery of value fails, identify the repair and owner first. Keep any proposed treatment conditional on that repair.
 
 ## The five moves
 
-1. **Frame it.** Name the product, user, beat, touchpoint, state, lifecycle occurrence, frequency, stakes, and one feeling. Use a concrete feeling such as confidence, relief, curiosity, control, or pride; `delight`, `soul`, and `personality` are not feelings. If the artifact does not expose a field, write `not shown` and name the fastest check. Stakes describe what can be lost at this beat—money, work, standing, safety, access, or nothing material. High stakes put reassurance, records, and control before expression.
-
-2. **Inventory applicable states.** Review the state inventory below before choosing a treatment. Applicability depends on the beat and product: completion is relevant when the beat has an outcome, partial failure when work can divide into successes and failures, permission when an OS, device, data, or people permission is requested, recovery when interruption or retry is possible, cancel when work can be abandoned, repeated use when the beat recurs, and reduced motion or low-motion when motion or sensory feedback is present or the user preference can change it. For every row, mark `Applicable`, `N/A—<specific reason>`, or `Not shown—<fastest evidence check>`. Do not assume all listed states belong to every moment.
-
-3. **Place it.** Run the beat through the sort tree in [SKILL.md](#source-soul-skill-md). Set **Target** to Expected, Elevated, or Net-New. A Net-New target must clear the selection bar in [moments.md](#source-soul-reference-moments-md) using the available reach, utility, stakes, frequency, cost, and recall evidence. An Elevated target adds craft without a new noun. An Expected target records why convention, frequency, stakes, an already-sufficient treatment, or missing evidence makes restraint correct. If the beat is off the default path, relocate the budget.
-
-4. **Ladder it.** Write a real Expected floor first. Add Elevated only when the same moment can be executed with more care without introducing a feature, surface, or mechanic. Add Net-New only when the target and state inventory justify an entirely new experience in place of the old one. Rungs above the target must say `unavailable at this beat's ceiling` and give the reason. A proposed capability must state how it stays useful, perceivable, comprehensible, and controllable at the stated frequency; an assertion that it will be memorable or durable is a hypothesis to test.
-
-5. **Guard it and run the gates.** No rung may delay the primary action, hide failure, remove control, or make feedback too fast, subtle, or complex to perceive. High-stakes moments state the material consequence before any feeling. Every-run treatments need evidence from repeated use or an explicit validating check; a quick first-run reaction is not enough. Use the gate notation below. These gates are unscored: mark `[x]` only when the proposal satisfies one, `[ ]—<reason>` when it does not, `[N/A—<specific reason>]` when it genuinely does not apply, and `[Not shown—<check>]` when the available evidence cannot judge it.
+1. **Frame the moment.** Name the person, job, promise, touchpoint, state and lifecycle. Look back at the effort and anticipation that led here. Name the change in feeling the treatment should support. Mark assumed intent and emotion as hypotheses. Write `not shown` with a check when evidence is missing.
+2. **Check applicable states.** Use the inventory below. Say what must be true before the action, during processing and after the result. Keep an unknown outcome distinct from a failed one.
+3. **Choose a target.** Use the [selection guide](#source-soul-reference-moments-md). Start with frequency per person and significance. Resolve the range using the other considerations, stakes, access, repeat value and cost. Explain why this instant deserves attention or restraint. A Net-New proposal needs a reason to prefer it over excellent Elevated work and room in the journey's zero-to-three limit. If the rest of the journey is unknown, make the ranking provisional.
+4. **Design through the target.** Specify a shippable Expected baseline. Give a credible Elevated treatment when justified, then a Net-New treatment only if eligible. State why any higher rung is unnecessary. For an open creative choice, use [treatments.md](#source-soul-reference-treatments-md) to compare Refined, Unexpected and Distinctive mechanisms for the selected moment. The rungs describe levels of ambition. The directions explore options at the chosen level. Refer to a direction by name to avoid repeating it. Recommend one option, its cost and a condition for reverting to simpler behavior.
+5. **Check the proposal.** For each unscored gate mark `[x]` when supported, `[ ]—<reason>` for a failure, `[N/A—<reason>]` when inapplicable or `[Not shown—<check>]` for a gap. Differentiate a design commitment from a result that requires observed use.
 
 ## Applicable state inventory
 
@@ -3638,13 +3985,11 @@ When a state is applicable, the build must say what the proposed treatment does 
 
 For a repeated beat, inspect both first and later occurrences where evidence exists. Compare utility, feedback latency, perceivability, comprehension, and control. If later behavior is not shown, keep the proposed repeat treatment conditional and name the check. For reduced motion or low-motion, provide a complete non-animated equivalent; meaning cannot depend on motion, color, sound, or a timing-sensitive effect.
 
-## Rung guidance
+## Boundaries between rungs
 
-**Expected** is the obvious, fully functional version: standard conventions, clear copy, complete feedback, and a recoverable outcome. It is the final answer when novelty would tax a load-bearing convention, high stakes call for calm, frequency leaves no supported expressive lever, or the artifact already has enough authored care.
-
-**Elevated** is the same moment with visible care. It can sharpen hierarchy, use the user's words, name what changed, show work during a wait, anticipate a safe next step, or provide feedback with a perceivable settle. It does not add a new surface or mechanic. Any motion remains optional, brief enough not to delay the task, and paired with text or structure that carries the meaning.
-
-**Net-New** replaces the old treatment with an entirely new experience: a capability, mechanic, surface, or artifact that makes the moment worth choosing for this product. It is allowed only when the beat clears the selection bar and remains proportionate to stakes and frequency. State the utility that survives repeat use, the cost of building and maintaining it, and the evidence still needed. Never add a Net-New rung to fill the zero-to-three budget.
+- **Expected** protects the polished familiar behavior. Specify the cue, consequence, timely feedback and recovery. A fast repeated action or a sensitive submission can finish here.
+- **Elevated** tailors the same moment to the person's situation. Use their terms, name the progress, anticipate a reversible next step or give a transition special care. A technically complex detail can still be Elevated.
+- **Net-New** gives the person a defining experience worth describing, revisiting or keeping. It can happen entirely within a familiar button. Specify what makes that possible here, how the experience survives repetition, what it costs to maintain and what remains available without optional effects. A new feature alone does not qualify.
 
 ## Output—the Moment Spec
 
@@ -3652,10 +3997,10 @@ Every standalone build returns this structure in this order. Fill the slots and 
 
 ```markdown
 **Moment:** <the beat>—for <who>, on <the first pass | every pass | the nth pass>.
-**Feeling:** <one named emotion> · **Frequency:** <once | recurring | every-run> · **Stakes:** <low | medium | high> · **Target:** <Expected | Elevated | Net-New>
+**Feeling:** <before → intended, with basis> · **Frequency:** <cadence per person> · **Significance:** <low/moderate/high> · **Stakes:** <low/medium/high> · **Target:** <Expected/Elevated/Net-New>
 
 ## Why this moment
-- On the path: <where it sits, and who reaches it>
+- On the path: <screen · flow · state · lifecycle, who reaches it and what led here>
 - Budget decision: <why this beat earns treatment—or why Expected restraint is correct>
 - Today: <what the moment does now—observed, inferred, or `not shown` with the check>
 
@@ -3671,13 +4016,15 @@ Every standalone build returns this structure in this order. Fill the slots and 
 | Reduced motion / low-motion | <Applicable; N/A—reason; Not shown—check> | <...>
 
 ## Alternatives
-- <simplest useful treatment and, when the choice is uncertain, a different mechanism for the same moment>
-- Compare: <what stays constant, what a user should understand or do, and the observation that would change the pick>
+- **Refined** — <trigger, experience, benefit, build and upkeep, check>
+- **Unexpected** — <different mechanism, benefit, cost, check>
+- **Distinctive** — <product-specific mechanism, benefit, cost, check>
+- **Pick** — <recommendation, main tradeoff and what would reverse it>
 
 ## The rungs
-- **Expected:** <the floor—the obvious version, fully functional, shippable as-is>
-- **Elevated:** <the same moment with more craft, or `unavailable at this beat's ceiling` with the reason>
-- **Net-New:** <an entirely new experience in place of the old one, or `unavailable at this beat's ceiling` with the reason>
+- **Expected:** <shippable familiar behavior>
+- **Elevated:** <recognition or useful craft, or reason to stop at Expected>
+- **Net-New:** <defining experience and why it earns a place, or reason to stop earlier>
 
 ## Held constant
 - <what no rung may damage—speed, comprehension, control, the primary action, reversibility>
@@ -3688,13 +4035,13 @@ Every standalone build returns this structure in this order. Fill the slots and 
 
 ## Gates
 - [ ] On the default path—reached without hunting
-- [ ] One feeling, named—"soul" and "delight" appear nowhere as specs
+- [ ] Intended change in feeling is specific
 - [ ] Survives its frequency—repetition-proof only when evidence supports it
 - [ ] Proportionate to the moment's magnitude
 - [ ] Speed, comprehension, control, and the primary action untouched
 - [ ] Honest without motion and without sound
 ```
 
-Recommend a direction and its tradeoff. The final pick between rungs belongs to the caller. The Target records the result of the sort; it does not force the caller to ship Net-New. A checked gate is not a score. If a gate is inapplicable, include its `N/A` reason in the output; if evidence is missing, include the check instead of claiming that the proposal passes or fails.
+For an Expected target, a settled direction or deferred investment, keep **Alternatives** brief. State what to keep, what to avoid and why. Give a validating check where relevant. Never fill out three creative proposals just to complete the template. The user can choose any justified rung.
 
 <!-- END GENERATED SOURCE: soul/reference/build.md -->

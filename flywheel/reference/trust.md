@@ -1,8 +1,17 @@
 # Trust—the first push
 
-The wheel is at rest and inertia is highest. The user is deciding whether this is relevant, credible, and worth another minute, and they are deciding it before they have read carefully. Most of the energy you spend on attention is lost right here.
+## Test the first meaningful encounter
 
-**The job:** let a qualified person form an accurate, positive orientation almost immediately.
+Start where the person actually lands. Inspect what is available before the first commitment, including a deep link, shared result or empty state. Record what someone can reasonably infer there, then compare it with the actual experience. A later explanation may arrive too late to guide the initial choice.
+
+| Check | App | Marketing, reference or learning site |
+| --- | --- | --- |
+| Relevance and benefit | Whose task can I complete, and what improves? | Which question or decision will this help me resolve? |
+| Opportunity | What can I actually do here? | What could I learn, compare or rule out? |
+| Proof and limits | What shows this works for my situation? | What evidence, conditions or exceptions qualify the claim? |
+| Start and cost | Where can I try it, and what data, time or payment is required? | Where is the answer, and what can I access before signing up? |
+
+In a study, show the actual entry state without explaining the product. Ask “What could you get out of this?” and “Where would you start?” Let people choose, then ask what they expect to receive or give up. Compare their words and first action with the supported capability or answer. Keep a prediction based on copy distinct from an observed response. Assess what matters for this visit, without a feature tour or universal time limit.
 
 ## The trust stack
 
@@ -11,19 +20,19 @@ Five layers, in this order. A failure at a lower layer cannot be fixed by a high
 ### 1. Relevance—"is this for someone like me?"
 The user recognizes the problem, the audience, or the outcome.
 
-- **Test:** cover everything but the headline and first visual. Can a stranger name who this is for and what changes for them? If they can only name the category, relevance has failed.
+- For a page led by a headline and visual, isolate them as a quick check. Recognizing the category alone leaves the benefit unclear. On a reference page the answer itself may establish relevance.
 - Weak: *"The future of intelligent collaboration."* Strong: *"Turn customer interviews into prioritized product evidence in minutes."* The strong version gives a job, an output, and a reason to care.
 
 ### 2. Comprehension—"what is this and what do I do?"
 The user understands the mechanism and the next step.
 
-- **Test:** one dominant relationship message per viewport or state, and a clear next commitment with its consequence. A genuine binary choice or several ranked hub routes can be correct. If local visual competition obscures the next commitment, hand that screen to Focal; score Trust only when the competition disrupts relevance, comprehension, or safe agency at this stage.
+- Check that someone can identify a useful starting point or find the answer directly. Where a commitment is necessary, make its effect clear. A genuine binary choice or several ranked hub routes can be correct. Hand visual competition to Focal. Score Trust only when it disrupts relevance, comprehension or safe agency.
 - Concrete beats abstract. Product visuals that explain beat visuals that decorate. Labels in the user's language beat internal names.
 
 ### 3. Credibility—"is this promise supported?"
 Evidence proportional to the claim. A large promise requires strong proof.
 
-- **Test:** for each claim on the screen, name the evidence within one scroll of it. A claim whose proof is three sections away is an unsupported claim at the moment it is read.
+- Check that supporting evidence is available when someone must decide. For a compatibility claim, show the relevant versions, exclusions and how to verify them before requesting a trial.
 - Real screenshots, specific outcomes, named customers, transparent identity, discoverable pricing. Generic testimonials and decorative security badges are not evidence; they are the shape of evidence.
 
 ### 4. Craft—"is this maintained and intentional?"
@@ -46,7 +55,7 @@ Audit the entry points that actually carry traffic, not the one that is easiest 
 
 ## Message match
 
-When the acquisition promise and the first product state emphasize different things, the user has to reinterpret why they are there—and reinterpretation is where they leave. For each major entry path, check continuity:
+For each major entry path, check whether the first useful action or answer fulfills the promise that brought someone there. Test a mismatch as one possible explanation for departure.
 
 | Acquisition promise | Landing message | First product state | Continuity gap |
 |---|---|---|---|
@@ -68,7 +77,7 @@ An inaccessible conversion path is a growth leak and a quality failure at the sa
 
 ## What to measure
 
-Qualified landing continuation, primary-CTA click-through, signup start, invite acceptance, wallet-connect initiation, time to first meaningful interaction, and unprompted comprehension in testing ("what does this do, and who is it for?").
+Compare unprompted explanations and first choices with the actual opportunity, proof and commitment. For an informational visit, check whether the person can accurately answer their question, explain a limitation or make a defensible choice. Track continuation, signup or invite acceptance only where relevant.
 
 **Do not read bounce rate as a verdict.** A high bounce can mean poor relevance, slow performance, accidental traffic, or a question fully answered on the page.
 

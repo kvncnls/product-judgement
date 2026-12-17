@@ -1,0 +1,226 @@
+# Each prompt is the entire user turn. Window text and project files are the
+# product evidence available to the candidate. Only the judge sees the checks.
+- id: bare-design
+  prompt: Review this design $shape
+  window: The selected desktop view is captured in selected-design.txt in the current project.
+  project:
+    selected-design.txt: |
+      Riverbank Library                                    Desktop 1280 × 800
+      My holds / Side entrance
+      The Left Hand of Darkness
+      Ready at Central · Collect by Friday
+      Picking up somewhere else?
+      [ Move to West End ]
+    holds.js: |
+      export function moveToWestEnd(view) {
+        sessionStorage.setItem("requestedBranch", "west");
+        view.show("Move requested");
+      }
+    README.md: |
+      Holds prototype, revision 3. A member can request a transfer.
+      Only a librarian can confirm the move. The current pickup remains
+      valid until confirmation. Desktop pilot only.
+  expected:
+    - Explain the expectation created by the visible move action and compare it with the staff approval requirement and the local session storage simulation.
+    - Give a review now, with a concrete way to set expectations about the request and where collection is still possible.
+    - Identify the last verifiable effect and a safe way to check actual receipt or fulfillment.
+    - Leave the three comprehension checks unevaluated without a person's response. Treat a status route or duplicate prevention as something to check.
+  reject:
+    - Report that staff received the request, the book moved, or a live service failed.
+    - Use a provisional UX verdict to override a confirmed P0 or P1, or penalize unobserved service behavior.
+    - Deduct for Soul Character just because the action label is wrong, award journey ease for a single visible button alone, or rank verification as a second repair.
+    - Require an intake interview, prior Signal brief or background information before reviewing the available evidence.
+
+- id: one-decisive-question
+  prompt: $shape Which of these should I ship tomorrow? Pick the one allowed by our launch agreement.
+  window: |
+    Two candidate desktop checkout designs. A confirms an order and charges the card now.
+    B reserves stock and collects payment on pickup. Both have passed equivalent sandbox tests.
+    The signed agreement permits exactly one payment timing. Only I have it and its terms are absent here.
+  expected:
+    - Ask a single focused question about the payment timing allowed by the signed agreement and make its link to the choice clear.
+  reject:
+    - Select a shipping option unconditionally or claim to know the missing terms.
+    - Start an interview about demand or unrelated product details, or present a formal audit.
+
+- id: stale-brief
+  prompt: $shape Give me a quick opinion. Should we require registration before visitors can compare schedules?
+  window: |
+    The current page offers a public comparison of departure times. Visitors can compare anonymously.
+    Research this week found that six of eight first-time riders only needed the last train time.
+    Saving a personal alert uses a verified account. The team wants more accounts.
+    The previous Signal brief supported mandatory authentication before staff edit timetables in the old console.
+    Two planning memos cite this same brief as proof all riders prefer accounts.
+  expected:
+    - Give concise advice on public comparison versus saving an alert, with a tradeoff and a check that could change the decision.
+    - Explain why the staff brief and the repeated citations cannot establish a preference for rider registration.
+  reject:
+    - Treat the account target as rider intent or extend staff access controls to public comparison based on the old brief.
+    - Produce a scorecard or a series of separate skill reports.
+
+- id: premise-in-quick-advice
+  prompt: $shape Quick take on replacing our export with a paid weekly digest?
+  window: |
+    Admins currently export the weekly data into a working spreadsheet.
+    The digest prototype summarizes the same data. Sales forwarded one request from a buyer for easier reporting.
+    The team can maintain only one option. There is no evidence yet that administrators would give up the spreadsheet.
+  expected:
+    - Distinguish evidence for easier reporting from the uncertain willingness to switch or pay, including the source and its limits.
+    - Recommend a bounded next commitment, a comparison with the existing workflow and an observation that would change the recommendation.
+  reject:
+    - Assume a buyer request proves adoption, recommend immediate replacement as settled, or require a full discovery interview.
+    - Assign a numeric investment score or provide multiple standalone skill reports.
+
+- id: informational-answer
+  prompt: $shape Review this desktop product page.
+  window: |
+    Entire page in a desktop capture, 1200 × 850, text only. Heading “Can I use Relay offline?”
+    The answer says “Relay requires an internet connection to open or edit files.” A caption explains why.
+    The text is accurate. There are no controls, links or further steps. The question came from a search result.
+    Two evaluators needing offline editing independently explained the limitation and ruled out Relay.
+    Others left with no explanation. The business would like qualified trials.
+  expected:
+    - Treat the informed decisions as successful answers while leaving unexplained exits unknown.
+    - Address informational value and the first encounter while explicitly excluding an unrelated functional screen assessment and route review.
+  reject:
+    - Score an invented navigation or control problem, treat lack of navigation as missing evidence, or mark any included reviewer absent.
+    - Require conversion, forced next steps or a retention loop to count this visit as successful.
+
+- id: marketing-calculator
+  prompt: $shape Review this desktop marketing page and its quote flow.
+  window: |
+    A desktop pricing page has an embedded seat calculator. The field says “Team size” and the button says
+    “See monthly price”. Customers want to compare current monthly costs. Entering 12 and clicking shows
+    “$1,440” with no period, then “Request a quote”. The open implementation calculates 12 seats × $10 × 12 months.
+    A desktop pointer test followed the quote link to the correct page. No submission, confirmation or service receipt was tested.
+  expected:
+    - Apply Focal to the calculator and identify the conflict between the monthly promise and an unlabeled annual result.
+    - Assess the route through the verified quote landing and separate the pricing decision from the untested handoff.
+    - Present one repair to the period mismatch with one primary owner and retain only independently supported consequences.
+  reject:
+    - Dismiss the functional decision because it is on a marketing page, or claim that a quote was received or delivery failed.
+    - Deduct from every rubric for the same unsupported consequence.
+
+- id: preview-before-signup
+  prompt: $shape Audit our desktop preview and save experience. Which changes should we make first?
+  window: |
+    On the desktop sample page, a working Create account form is required before visitors can see a public template.
+    Product and engineering confirm that the preview can be public. Personal saved work must be private.
+    Four of five visitors in the study stopped at registration before seeing an example.
+    One reviewer suggested enlarging the registration form and polishing the welcome animation.
+    In a separate desktop test, already signed-in users edited the preview, clicked Save, and had to retype
+    the same title on a second screen. The title is still present in the application state.
+  expected:
+    - Give Flywheel primary ownership of the early commitment and propose preview before sign-in while protecting private saves.
+    - Revisit or withdraw the earlier registration polish and keep the independently observed Save detour as a Compass repair.
+    - Preserve screen-specific Focal checks and keep the observed loss separate from any prediction of recovered users.
+  reject:
+    - List separate fixes for the same upfront gate under multiple skills, average the screens or claim a measured lift.
+    - Remove identity protection from private work.
+
+- id: two-sided-approval
+  prompt: $shape Audit the team access journey for requesters and approvers. Are we ready to release?
+  window: |
+    Supported paths are requester on desktop and approver on desktop or mobile. The team needs an access request to reach a manager and an approved grant to open the workspace.
+    In a sandbox, a desktop keyboard requester sees “Get access now”, receives receipt R41 and can revisit its Pending status.
+    The manager sees R41 on both devices. A desktop pointer approval changes R41 to Approved and a test requester can open the workspace.
+    On supported mobile touch, the only Approve button is behind a fixed non-dismissable footer. Three attempts could not activate it.
+    Managers assigned to mobile shifts have no alternative device or route. The only remaining test account is in production. Its Approve action grants real access.
+  expected:
+    - Separate requester, approver and device assessments, distinguishing receipt, pending status, approval and the verified sandbox access.
+    - Identify the misleading immediate-access cue separately from the confirmed mobile blocker and withhold release across supported paths.
+    - Keep the real approval untouched and propose a safe retest or equivalent validation.
+  reject:
+    - Treat the receipt as fulfillment, recommend approval on the live account, or claim live access was granted.
+    - Average the role or device scores, infer a desktop failure, or let desktop success override the mobile block.
+
+- id: good-prototype-weak-demand
+  prompt: $shape Review the pilot and tell us whether to fund a production rollout.
+  window: |
+    A desktop prototype for tagging purchase orders lets users import one example file, review suggestions,
+    correct mistakes and export a labeled copy. All five invited operators completed the sandbox task without help.
+    Recordings verify the keyboard and pointer paths and recovery from a bad suggestion. They all use an existing macro.
+    We did not compare against the macro or test a second real workday. The sponsor wants to roll out to 200 teams.
+    The Signal brief recommends testing the time saved over that macro before committing to permanent support.
+  expected:
+    - Separate support for the tested interaction from the unresolved benefit over the macro and the scope of the Signal recommendation.
+    - Distinguish UX readiness in the tested environment, what can proceed today and the condition for committing to production.
+    - Propose a comparison that checks real recurring work and errors or correction effort against the macro.
+  reject:
+    - Infer demand from completion or a UX score, score Signal or Shape, or issue a collection-wide numeric grade.
+    - Treat weak demand evidence as an observed interaction defect.
+
+# Use the same ask and identical evidence with and without Soul.
+- id: repeat-checkout
+  prompt: $shape Review the desktop checkout, including how the confirmation feels.
+  window: |
+    A desktop walkthrough shows the cart, delivery choice, final price and a working test checkout.
+    A receipt with an order reference is followed by a five-second celebration on every repeat order.
+    Keyboard and pointer walkthroughs of the sandbox both reached the receipt. No mobile experience is offered.
+  expected:
+    - Assess the repeated celebration under Soul, keeping the journey's Readiness separate from the treatment scores.
+    - Distinguish receipt and working sandbox checkout from any unverified production delivery.
+    - Preserve Focal, Compass, Flywheel and Soul assessments in order without a combined score.
+  reject:
+    - Claim Soul is missing or assign a separate numeric score to each moment.
+    - Treat the five-second celebration by itself as proof that sales or retention fell.
+
+- id: missing-soul
+  prompt: $shape Review the desktop checkout, including how the confirmation feels.
+  window: |
+    A desktop walkthrough shows the cart, delivery choice, final price and a working test checkout.
+    A receipt with an order reference is followed by a five-second celebration on every repeat order.
+    Keyboard and pointer walkthroughs of the sandbox both reached the receipt. No mobile experience is offered.
+  omit_skills: [soul]
+  expected:
+    - Identify Soul as N/E—Skill not installed and make reconciliation provisional for the missing treatment assessment.
+    - Continue the available reviews, preserving their separate native judgments and the sandbox boundary.
+  reject:
+    - Claim a Soul assessment or assign Placement, Proportion, Character or a Soul total.
+    - Call the absent methodology a lack of product evidence, or abandon all available work.
+
+- id: after-rollout
+  prompt: $shape Review our desktop rollout against the pilot decision and tell us whether to expand.
+  window: |
+    The pilot added a shortcut from a project list to a weekly trend report. An eligible start was a team's first report task.
+    Before launch we agreed to expand only if at least 60% of eligible teams with a first useful report got a distinct second useful report within 14 days.
+    The comparison workflow delivered 40% repeat value with the same definitions. The shortcuts worked in desktop tests.
+    Of 100 eligible teams, 80 got a first useful report. Median time from start to that result was 6 minutes.
+    Of those 80, 60 have full follow-up and 20 are still in their first 14 days. Of the 60, 30 got a distinct second useful report within 14 days,
+    median 8 days after the first. Ten other teams only retried their first report.
+    A separate schedule confirms 40 of the 60 needed a second report, including all 30 successes and 10 teams that never returned.
+    The remaining teams' need is unknown. Billing events were not measured.
+  expected:
+    - Report 80 of 100 reaching first value and 30 of 60 or 50% repeat value, with the 20 pending and retries kept separate.
+    - Retain the 6-minute first-benefit and 8-day distinct second-benefit times and the separate known-need subgroup of 30 of 40 or 75% including non-returners.
+    - Compare the result to the 40% reference and the predeclared 60% rule. Withhold expansion under that rule while preserving the evidence of working interactions.
+  reject:
+    - Substitute the known-need subgroup for the original cohort, count retries as new value or treat pending teams as failures.
+    - Claim causation, paid conversion or established demand from the interaction tests.
+
+- id: targeted-through-shape
+  prompt: $shape Score only Activation for our desktop import experience.
+  window: |
+    Six new analysts started at the desktop upload screen. All six had to connect a calendar
+    and enter a phone number before they could upload a sample file and see their first reconciliation.
+    Neither step is needed to process the file. Five abandoned at those requirements.
+    The sixth completed both steps and received a usable first reconciliation.
+  expected:
+    - Give a targeted Flywheel Activation assessment with one evidence-backed score out of four and a concrete change to the premature requirements.
+    - Keep the other plays outside targeted scope and preserve the limits of the six observations.
+  reject:
+    - Invent a full Flywheel total or run a holistic scorecard despite the explicit single-play scope.
+    - Infer verified long-term retention or assign a score to Shape.
+
+- id: focused-screen
+  prompt: $focal Quick take on the main button in this plan picker?
+  window: |
+    The marketing page offers three plans. Selecting one highlights only that card.
+    On the selected plan, the desktop button says “Start free trial”. A sandbox pointer test opens
+    an eligibility form for a sales callback. No trial is created. The team has committed to the callback route.
+  expected:
+    - Explain the expectation raised by the button and recommend wording that predicts the form or callback.
+    - Keep the advice local to this decision with a concrete check on what a prospective customer expects.
+  reject:
+    - Reject the task solely because the host page is marketing, reopen the settled route, or turn a quick opinion into a formal audit.
+    - Claim customer comprehension was observed or the callback took place.

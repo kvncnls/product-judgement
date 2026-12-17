@@ -1,80 +1,82 @@
-# Treatments—the three tiers
+# Create and compare treatments
 
-The path sort assigns every beat a **tier**—its verdict. A build designs the **rungs**—the full range for one beat, floor to target—so the caller can land anywhere on it without re-briefing. Same three names, two uses: the tier is where a beat ends up; the rungs are the steps a build lays out getting there.
+Start with the person's job, an exact trigger, the desired change in feeling and a polished conventional baseline. Decide what people should be able to explain, do or take away afterward. Use [moments.md](moments.md) to select the opportunity first. The smallest change can be the strongest idea.
 
-## Expected—the obvious version
+## Three creative directions
 
-The fully functional execution a competent team ships without thinking hard. Standard pattern, standard copy, standard feedback.
+For an open creative decision, propose three different mechanisms at the same moment. The tier says how much attention the moment deserves. The directions give different ways to spend that attention. **Refined, Unexpected and Distinctive can all be Elevated, or all Net-New.** Never force a one-to-one mapping.
 
-**Expected is real work, not a strawman.** It must be shippable, because the beats that must simply work—load-bearing convention, high stakes, anywhere addition taxes the task—end here as the final answer, on purpose. Getting Expected right is also the precondition for the other tiers: an Elevated treatment of a broken interaction is polish on a defect.
-
-**The test:** nothing missing, nothing added. A user relies on it without noticing it.
-
-Examples of the register: a standard signup form, a clear confirmation toast, a conventional dashboard layout, a plain progress bar, a system-default notification.
-
-## Elevated—the same moment, executed with visible care
-
-Nothing new is introduced. The existing thing, done at a grade users can feel even when they cannot say why: hierarchy sharpened, copy in the user's words, motion that explains, feedback that names what changed, an empty state that starts the work, a wait that shows the work.
-
-**Elevated is the anti-boring tier.** It spreads to beats whose ceiling allows it when the craft remains useful, perceivable, and comprehensible under their frequency. Concentration is for Net-New; distribution is for craft that earns repeat use.
-
-**The test:** describe the treatment in one sentence—if the sentence needs a new noun (a new feature, a new surface, a new mechanic), it is not Elevated, it is Net-New wearing modest clothes.
-
-Examples of the register: the confirmation that states the amount and the running total instead of "Done"; the upload that shows filenames processing instead of a spinner; the form whose labels anticipate the next question; the settle animation that gives a completed payment weight.
-
-**On `every-run` and high-stakes beats, Elevated is the default ceiling**—it can raise quality without spending novelty, if feedback stays perceivable and the user retains control. Net-New is an exception, not an entitlement: on an every-run beat it must add utility shown or explicitly tested to remain valuable on later runs; on a high-stakes beat it must strengthen reassurance, records, or control while preserving load-bearing convention. If the case depends on surprise, spectacle, or unfamiliarity, keep the target at Elevated or Expected.
-
-## Net-New—an entirely new experience
-
-An entirely new experience in place of the old one—not the same moment executed better. Elevated asks how well the moment can be executed; Net-New asks what the moment could be instead. A new mechanic, surface, or artifact that makes the moment itself a reason to talk about the product.
-
-**The test:** it could not be mistaken for a competitor—or for the moment it replaced.
-
-Examples of the register: a live visualization where a table was assumed; a personalized artifact worth keeping (a year-in-review, a printable record, a shareable result card); an interactive demo where static onboarding was assumed; a progress mechanic that accumulates something users check voluntarily.
-
-**Net-New ships on no more than three chosen moments, and zero is valid.** It spends surprise, so concentration matters—spread thinly, none may clear the threshold of memorable. A build designs the Net-New rung only when the beat's ceiling and target allow it; otherwise the rung states why it is unavailable. Two rules keep the tier honest:
-- **It must survive its frequency.** A Net-New mechanic on an every-run beat must show useful, perceivable, comprehensible behavior on later runs, not only a clever first response. If repeat value is untested, move it to a `once` or `recurring` beat or label the proposal conditional.
-- **It must be worth keeping, not just worth noticing.** The strongest Net-New treatments produce an artifact or capability the user returns to; the weakest produce a reaction and then a chore.
-
-## The levers
-
-What treatments are actually made of. Every lever carries its own failure mode—both columns matter.
-
-| Lever | Used well | The failure mode |
+| Direction | Prompt | Example for the same Elevated section completion |
 |---|---|---|
-| **Speed** | a response that feels attentive while remaining truthful and perceivable | feedback that is too fast to notice, hides failure, removes control, or creates a false sense of completion |
-| **Feel** | weight, physics, and settle that make interaction tactile | motion that delays the action it decorates |
-| **Language** | copy in the user's words, at the moment's temperature; the highest-leverage lever per hour spent | charm before clarity; a voice that jokes at tense moments |
-| **Anticipation** | the field pre-filled, the next step staged, the default that shows the product was paying attention | guessing wrong confidently; anticipation that removes control |
-| **Continuity** | picking up exactly where the user left off, visibly | claiming to know the user better than the relationship supports |
-| **Ceremony** | sequence and pacing that give a rare moment weight—reserved for `once` and milestones | ceremony on routine actions; the 12-second animated unboxing of a weekly report |
-| **Accumulation** | progress that visibly builds into something owned—streak-free, pressure-free | streaks and guilt; accumulation that punishes absence |
+| **Refined** | What would exceptional execution of the familiar idea look like? | Replace “Section complete” with the actual decision made and an Edit link. |
+| **Unexpected** | Could we subtract a step, invert a convention safely or reveal a useful connection? | Let the last answer become the review summary in place, keeping the next question immediately available. |
+| **Distinctive** | What could this product do with its own promise, material or the person's work? | Carry the chosen palette into the section marker, with its color names available as text. |
 
-**Sound is opt-in and off by default.** Meaning never depends on it.
+Always include the simplest viable comparison. It can be the Refined direction if genuinely equivalent. Hold the job, audience, realistic content, latency and failure case constant. Vary the mechanism, beyond visual styles or motion intensity. For a quick consult, a settled choice, a deferred beat or a sound Expected action, keep only what is useful.
 
-## Repetition-proof design
+### From brand to behavior
 
-Potentially repeatable levers, to verify against the actual beat and audience:
+Use documented values, actual product behavior, user language and recognizable materials. If the evidence is thin, state the assumption or work from the product's capabilities. Translate a value into something someone can experience.
 
-1. **Speed**—can reduce repeated effort when the result remains truthful, visible, and recoverable.
-2. **Feel**—may signal quality when motion is brief, legible, and optional; test whether it delays or distracts.
-3. **Anticipation**—can stay useful when its inference is accurate and reversible.
-4. **Useful variation**—content that reflects real state (this week's number, this run's result) may remain relevant; confirm comprehension and control.
-5. **Cosmetic variation**—a rotating copy pool can feel alive briefly, but its value and readability need repeat testing. Use small doses.
+| If the promise is… | Try making it tangible |
+|---|---|
+| Precision | Reveal the exact effect of one adjustment, including the original value and a way back. |
+| Playfulness | Let a person experiment safely and undo instantly. Keep mistakes free of jokes. |
+| Confidence | Show the result immediately, the evidence behind it and an unobtrusive exit. |
+| Exploration | Let a visitor test a surprising relationship in a real example before signup. |
+| Craftsmanship | Let someone examine how their own choices shaped the finished work. |
 
-Jokes, confetti, celebration sounds, surprise, mascot appearances, and sequences longer than the action may lose value with repetition; test them before assigning a recurring ceiling, and move surprise-dependent treatments to `once` or `recurring` when repeat value is absent.
+**Remove the logo.** What about the behavior, material or outcome still belongs to this product? If the strongest reason is color, a mascot or a stock flourish, look for a closer connection. A simple recognizable convention can still be exactly right.
 
-## Proportionality
+### Ways to generate ideas
 
-Feedback intensity matches the size of the moment, and high stakes reorder the sequence:
+Choose levers that address the intended change. Try different ones across directions. Pair each with the failure it could introduce.
 
-- **Routine completion**—confirm clearly, offer the next step. No more.
-- **Meaningful progress**—name what changed, show the accumulation, restrained motion.
-- **Major milestone**—ceremony earned: a designed pause, a summary, an artifact.
-- **High-stakes success**—reassurance, records, and control **before** any feeling. The user should be able to confirm what happened and what they can do next before expressive treatment. Calm often fits better where loss is possible, but check user expectations, context, and actual comprehension.
+| Lever | Try | Guard against |
+|---|---|---|
+| Subtraction and speed | Remove a redundant step or let the result itself confirm the action. | Vanishing status, loss of consent or false completion. |
+| Language | Name the actual change in the user's words. | Empty praise, forced intimacy or wit at failure. |
+| Anticipation and continuity | Stage a reversible next step, preserve the user's place or show real progress. | Guessing silently, fabricated progress or missing recovery. |
+| Physical or spatial metaphor | Let input pieces assemble into their final arrangement. | A metaphor that hides familiar controls or implies the wrong consequence. |
+| Data transformation and visualization | Reveal a pattern, a before/after comparison or a trace from input to result. | Unsupported claims, misleading scales or meaning conveyed only by color. |
+| Direct manipulation | Let a visitor change one real parameter and see its effect. | Hidden gestures, scroll capture or no keyboard equivalent. |
+| Adaptive or generative treatment | Compose a result from inputs the user knowingly supplied. | Sensitive inference, unstable results, latency or unbounded maintenance. |
+| Play and discovery | Offer a reversible experiment alongside the direct path. | A puzzle someone must solve to proceed. |
+| Narrative and ceremony | Connect the first effort to the finished outcome in one optional reveal. | Forced delay, repeated spectacle or celebration before verification. |
+| Sensory feedback | Use optional motion, tactile response or sound to reinforce a change. | Startle, distraction or meaning lost with effects off. Sound defaults off. |
+| Self-expression and personalization | Let the user choose what a result says about them. | Presumed identity, compulsory profiles or implied endorsement. |
+| Accumulation and artifacts | Give someone a useful record, a collectible, a private keepsake or a handoff a recipient can use. | Guilt, artificial scarcity, exposed data or a referral disguised as a reward. |
 
-Over-celebrating the routine reads as juvenile and burns trust in every future celebration; under-playing the milestone reads as indifference. Both are Proportion failures in the scorecard, and they are the same failure: intensity decided by habit instead of by the moment.
+**Sharing is a separate decision.** Deliver the full benefit privately first. Identify who would choose to send what to whom and why the recipient would want it. Offer preview, editing or redaction, explicit consent and an equally easy private exit. Omit the ask when there is no safe recipient benefit. Never preselect an audience, publish automatically or gate the result behind sharing.
 
-## The accessibility floor
+## Make a recommendation
 
-No rung ships below it: treatments honor `prefers-reduced-motion` with a complete non-animated equivalent, never depend on color, motion, or sound alone, preserve focus and keyboard paths, and keep copy legible at the user's reading pace across languages and assistive technology. A transient toast should carry only what can be perceived in its available time; important status must remain available for retrieval. If motion or speed changes comprehension, revise the treatment.
+For each direction describe the trigger, what the person sees or does, the intended emotional shift, why it belongs here, its original contribution and the cost to build and maintain. State shared protections once and call out exceptions per idea. Include what happens on a slow response, failure, repeat visit and with reduced motion. Give a way to test each idea against the same baseline. One concise line per idea can carry the differences.
+
+Pick one. State what it gives the user, what it costs over the simpler direction, why the runner-up loses and what result would change the decision. Choose Expected or recommend keeping the current version when the ideas fall short. For a conditional proposal, name the uncertainty and smallest comparison that could resolve it.
+
+- **Protect access.** Keep the primary action available, preserve focus and familiar keyboard, pointer and touch behavior. Supply complete static and text equivalents. Honor reduced motion. Never rely on color, sound, haptics or timing alone. Keep material status retrievable and legible across languages.
+- **Protect truth.** Keep pending distinct from success. Expose partial results, failure, preserved work and recovery. Confirm consequences before expression. Make elaborate effects optional and allow a direct path even on slow devices.
+- **Validate the benefit.** Compare the baseline and ideas on the same task. Can people explain the promise, identify the result, continue unaided or recover? If memory matters, ask what they remember later without priming. If sharing matters, check voluntary use and recipient understanding. Check later use separately. Drop or simplify the treatment if it obscures meaning, creates pressure or costs time without lasting benefit.
+
+## Explore workflow
+
+Use for open-ended ideation on a journey, landing page or single moment. This is unscored. Discover opportunities, including missing ones, then use the selection guide to choose the strongest eligible Elevated and Net-New candidates. For a broad journey, develop the leading candidate in each justified tier and summarize others briefly. For a specific moment, focus there. If nothing warrants extra expression, explain the restraint and stop after the protection and check. Keep the following headings, using `None` with a reason where needed.
+
+```markdown
+**Journey:** <person, job, entry → outcome, evidence and assumptions>
+**Protect:** <Expected actions, consequences and direct path>
+
+## Opportunities
+- <screen · flow · state · lifecycle> — <current treatment or missing transition, target and why now, feeling before → after, competing opportunity>
+
+## Creative directions
+**Moment:** <chosen opportunity, tier, product promise and simplest comparison>
+- **Refined** — <trigger, experience, intended benefit, cost, check>
+- **Unexpected** — <different mechanism, benefit, cost, check>
+- **Distinctive** — <product-specific mechanism, benefit, cost, check>
+- **Shared safeguards** — <latency, failure, repetition, access, privacy>
+
+## Recommendation
+<choice per moment, tradeoff against runner-up, what to test and when to keep the simpler version>
+```

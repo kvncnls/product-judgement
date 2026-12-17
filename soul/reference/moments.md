@@ -1,71 +1,84 @@
-# Moments—where the budget goes
+# Discover and classify moments
 
-A moment is a beat on the happy path that earns the Net-New tier—an entirely new experience, not a better version of the old one. This file is how you decide whether zero to three beats clear that bar, rank those that do, and sort everything else into Elevated or Expected.
+A moment is a change in the user's experience. Describe it as a short sequence of **before → action or event → after**. A familiar button can be the place where the whole sequence comes together.
 
-## The frequency classes
+## Look for changes in the journey
 
-Frequency is destiny for a treatment—it decides what a moment may carry before anything else does.
+Walk the observed path or a safe test copy. Start at the first impression, including an app launch or landing page, then inspect first useful value, effort peaks, waits, completion, milestones, handoffs and returns. For a live product, remain read-only or use an authorized sandbox and safe equivalent. Check what happens immediately before and after a transition. Where would a meaningful change be easy to miss? Where would attention slow someone down?
 
-| Class | What it is | What it may take | Why |
+Use these six prompts to discover opportunities, including those with no current UI. Several can describe the same beat. Use only those that fit.
+
+| Opportunity | Ask | Example |
+|---|---|---|
+| **Awe** | Where could the product demonstrate something the visitor thought was impossible? | Manipulate a complex scene instantly on first arrival. |
+| **Discovery** | When could a person see a connection they could not see before? | A first import reveals which source explains a surprising total. |
+| **Achievement** | What did the user earn or finish? | A learner completes their first independent project. |
+| **Transformation** | Where can someone see the distance between where they started and what they made? | Raw sketches become a working, editable prototype. |
+| **Recognition** | What effort, contribution or progress deserves acknowledgment? | Show which part of a team plan changed because of someone's contribution. |
+| **Expression** | Where could a person recognize or share something of their own? | A set of creative decisions becomes a private, downloadable print. |
+
+These prompts generate candidates. A long wait caused by the product calls for removing delay or explaining real progress. A canceled payment calls for a clear record and a safe next action. Neither needs a celebration.
+
+## Use Flywheel when it adds evidence
+
+Read available findings or infer the relevant question from the journey. A separate [Flywheel](../../flywheel) pass is optional. It evaluates whether the value is credible, delivered, understood and useful. Soul decides how to make a real change felt.
+
+| Flywheel play | Where to look | Soul's question |
+|---|---|---|
+| **Trust** | First encounter with an app or marketing page | Can someone experience a credible demonstration of the promise before committing? |
+| **Activation** | First useful outcome | How can the person see what they can now do? Separate setup from the benefit. |
+| **Value Realization** | A win the user can recognize and use | Which change deserves acknowledgment, explanation or an artifact? |
+| **Relationship** | Accumulated value, a return, a handoff or a confident exit | What should the person be able to pick up, keep or pass on? |
+
+Check for **functional** wins (work finished), **insight** (a pattern understood), **progress** (a milestone reached), **social** (a contribution helped), **financial** (a verified saving or settlement) and **identity** (a new sense of capability or belonging). Ask whose win it is. A signup or submission may serve only the business. A quiet receipt can be exactly right for a major win.
+
+## Eight considerations
+
+Use these as questions, without weights or a sum. Record the few facts that decide the tier. Label assumptions, including any prediction about emotion or recall. When a missing fact could change the decision, show the conditional choices and the quickest way to distinguish them.
+
+| Consideration | What to establish |
+|---|---|
+| **Frequency** | How often does this person encounter this version of the moment? Split first use, routine repeats and exceptional milestones. Use actual cadence where known. |
+| **Significance** | How much does the outcome change this person's situation? Look for capability, relief, pride, understanding or personal meaning. Evaluate the risk of getting it wrong separately. |
+| **Effort** | What time, attention, commitment or skill has the person invested across the journey? Separate work they value from avoidable friction. |
+| **Anticipation** | What are they waiting for or hoping to discover? Would a reveal answer that question? Never manufacture suspense by hiding a ready result. |
+| **Emotional transition** | What might shift, such as uncertainty → confidence, curiosity → wonder or fatigue → pride? What behavior or account would support that interpretation? |
+| **Distinctiveness** | Which specific capability, material, user input or established brand behavior makes this treatment belong here? |
+| **Shareability** | Would the result be worth keeping privately or useful to a chosen recipient? What could safely leave the product, with whose consent? A private experience can be unforgettable. |
+| **Reach** | Which people actually encounter it, and how many? A first impression can reach nearly everyone once. A daily action may reach a small expert group. Avoid inferring reach from cadence. |
+
+## Pick a starting range
+
+Use frequency **per person** and significance **to that person**. These are starting points for judgment. Where two tiers fit, identify the extra benefit that would justify the higher one.
+
+| Frequency ↓ / Significance → | Low | Moderate | High |
 |---|---|---|---|
-| `once` | first-run beats: first impression, first success, setup completion | one-shot expressive treatment—storytelling, sequence, ceremony | it plays once, so it may spend everything |
-| `recurring` | weekly-to-monthly rhythm: a report ships, an invoice is paid, a milestone lands | mid intensity, with variation—the 30th arrival must still read as alive | familiar enough to expect, rare enough to feel |
-| `every-run` | every session: open, navigate, compose, save, send | treatment whose utility, feedback, perceivability, comprehension, and control survive observed repetition | novelty may decay with repetition; durability is a hypothesis to test |
+| **Frequent** (often every run) | Expected | Expected / Elevated | Elevated |
+| **Occasional** (recurring events) | Expected | Elevated | Elevated / Net-New |
+| **Rare** (firsts, one-offs, exceptional milestones) | Expected / Elevated | Elevated / Net-New | Net-New candidate |
 
-**The 50th-viewing test:** before treating any beat, say its frequency out loud and imagine the treatment on its 50th appearance. Ask what could fail: delay, hidden status, lost control, low perceivability, or comprehension. Confetti may fail early; a faster save may hold value, but only if the response is truthful, perceivable, and recoverable under real conditions.
+Use the actual situation to resolve the range. For example, a first visit may have high reach but low personal significance until a demonstration answers the visitor's central question. If cadence or significance is unknown, leave it unknown, give the safest provisional treatment and state what would change it.
 
-## The archetypes
+## Decide what earns attention
 
-Eight places soul is usually won or lost. Skeleton positions refer to the 7-beat map in [SKILL.md](../SKILL.md).
+1. **Protect the task.** State what must remain immediately recognizable, operable, reversible where possible and honest. Keep muscle memory intact. The feedback, appearance and result of a familiar action can still be original. If the path loses work or withholds the outcome, defer investment and identify the repair.
+2. **Check stakes and mood.** Separate significance from money, access, privacy, standing or other potential loss. A rare password reset may deserve pure Expected. For high stakes, start with calm confirmation, records and control. Consider an unusual treatment only where it strengthens those protections. Never celebrate unconfirmed success. Treat errors, including a high-traffic 404, as recovery.
+3. **Test the benefit above Expected.** What will the person notice, understand, feel or do that the polished conventional version misses? Choose Elevated when a tailored acknowledgment or interaction serves that need. Keep Expected when extra attention would cost more than it gives.
+4. **Challenge Net-New.** Complete “Someone could remember this product as the one where I ___.” Identify what the user experiences that even an excellent Elevated treatment would miss, why this product can deliver it and why this is the right instant. A transformed interaction, immediate proof or personal artifact can qualify. Size, animation, engineering effort, rarity and a share button are insufficient by themselves.
+5. **Run the 50th-viewing test.** On repeat use, what useful behavior remains once surprise fades? Compare comprehension, latency, control and distraction over authorized safe repetitions or existing evidence. A frequent Net-New interaction needs durable utility. Keep it conditional pending evidence. Separate a one-time reveal from the enduring result. Never replay first-use ceremony on every return.
+6. **Rank within this journey.** Compare reach, likely meaning and recall, useful life, fit, risk, accessibility, build cost and upkeep. Name the strongest alternative that loses and why. A low-risk easter egg, a flashy ending or a large audience can lose to a specific earlier win. Peak and ending effects are hypotheses. Test unprompted recall later and check whether people remember the benefit itself.
 
-| Archetype | Skeleton position | Frequency | Candidate feelings | What usually goes wrong |
-|---|---|---|---|---|
-| **The first impression** | beats 1–2 | once | curiosity, recognition, relief | generic welcome copy; a form where an experience should be |
-| **The first success** | beats 5–6, first pass | once | capability, pride | the product's biggest moment announced by a toast |
-| **The wait** | beat 5, when work takes >1s | varies | anticipation, confidence | a spinner where evidence of work should be |
-| **The effort peak** | beat 4 at its hardest | varies | momentum, control | the hardest step is also the most sterile |
-| **The ending** | beat 6 | varies | completion, relief, pride | it stops instead of landing—a surface teams often under-design |
-| **The milestone** | recurring passes | recurring | progress, accumulation | either silent, or identical the 40th time |
-| **The handoff** | the artifact that leaves the product | recurring | pride to the sender, sense to the receiver | an export nobody would show anyone |
-| **The return** | re-entry after absence | recurring | continuity, being known | a cold start where a "welcome back" state should be |
+Choose **zero to three Net-New moments** across the journey, including any worth keeping. This is a ceiling. When candidates compete, concentrate attention where it does most for the user. Downgrade or drop weaker proposals. Keep deserving Elevated work and name the Expected actions to protect. A path can be exemplary with no Net-New moment.
 
-Three boundary notes. *The first success* is the beat where first value lands—Flywheel's term for the event that changes the user's situation; if the product loses people before this beat, that is a leak, and leaks go to [Flywheel](../../flywheel) before treatments. *The return* is expressive treatment on re-entry: [Compass](../../compass) owns whether state survives the specific transition, Flywheel owns whether returning restores momentum or accumulated value, and Soul makes that working return felt. *The ending* can be a strong candidate when users reach it, the outcome matters, and evidence suggests it shapes recall; an every-run ending still takes only treatment that remains useful and comprehensible, while ceremony may fit rare endings.
+**Evidence boundary.** The [study of immediate and delayed recall in a VR experience](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01705/full) illustrates why the timing of a recall check matters. Test your own audience before making a claim about which moment they remember.
 
-## Selection—the bar a moment must clear
+## Same control, different decisions
 
-Rank candidates with **reach × likely memory** as a working hypothesis, not a fixed law. Compare how many users reach the beat, the utility and meaning of the outcome, stakes, frequency, implementation and maintenance cost, and actual recall or user-description evidence. Peak and ending cues may help when the moment is salient and reachable, but a later beat is not automatically better; if recall evidence is absent, label the comparison as a hypothesis and name the fastest delayed-recall, interview, replay, or sharing check.
+| Context | Recommended treatment | Why |
+|---|---|---|
+| Submit a routine daily status | Expected | Immediate, reliable acknowledgment keeps the next task available. |
+| Submit after a thoughtful 25-step questionnaire | Elevated | The button can gather the section motifs around a stable label, followed by a clear receipt and acknowledgment of work. |
+| Submit those 25 design choices to discover a personal style | Net-New candidate | The same button could become the origin of an inspectable, personal print made from those choices once success is confirmed. |
+| Submit 25 sensitive answers for review | Expected or calm Elevated | Explain who receives the answers, what submission means and how to retrieve the receipt. Protect privacy. Additional ceremony may increase anxiety. |
 
-One bounded reference points in both directions: a study of a rich, heterogeneous VR experience found average valence and arousal better predicted one-week remembered experience, while peak valence helped immediate recall. That limited context does not establish a product rule or disprove peak/end effects universally; Soul's placement remains a heuristic, not proof of human recall. See [From Experience to Memory](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01705/full).
-
-Then interrogate the shortlist:
-
-1. Where would a generic execution actively hurt—cost trust, utility, or the story users tell?
-2. Which beat is public-facing—screenshotted, demoed, shared, or judged by people who are not users yet?
-3. Where does effort or uncertainty matter most, and what are the stakes if treatment gets it wrong?
-4. Which beat carries the product's distinctive claim, and how often does it recur?
-5. What will it cost to build and maintain, and what user evidence supports recall or repeat value?
-6. What would marketing show? If nothing on the path is showable, that is the finding—not a reason to invent a novelty.
-
-**Take up to three as Net-New, only when they clear the bar.** Zero, one, two, or three can be correct. If more than three appear necessary, the path is probably scoped too broadly or significance is being diffused; narrow the path or review distinct journeys separately rather than filling one sweep with peaks. Everything below the line takes **Elevated** where its ceiling allows craft that pays, and **Expected** otherwise—recorded either way, because the receipt separates restraint from neglect.
-
-**Reasons a beat stays Expected** (any one suffices):
-- **Load-bearing convention**—checkout, save, undo, back. Muscle memory is the feature; novelty there costs comprehension and pays nothing.
-- **Every-run frequency with no supported repetition-proof lever available**—if speed, feel, feedback, and control are already at an acceptable ceiling, standard is correct; verify latency and failure behavior before claiming the ceiling.
-- **High stakes, calm already present**—money movement, health data, and irreversible actions want reassurance and records before anything else. Where the calm, clear version already exists, standard is the treatment; where it does not, calm *is* the treatment (see proportionality in [treatments.md](treatments.md)). Trustworthy restraint is an emotional choice, not the absence of one.
-- **Below the line**—a fine Net-New candidate that lost to a better one; it takes Elevated craft instead, and loses nothing but the rebuild. The cap is a budget, not a quota.
-
-## The dumping grounds
-
-The canonical list. These are where delight traditionally goes—chosen because failing there is cheap, which is exactly the problem: cheap failure means no reach, and no reach means the work is unseen or seen by a frustrated user at the worst possible moment.
-
-- **404 and error pages**—reached by accident, read in annoyance. Audit them for respectful restraint and recovery, but do not select failure itself as a Net-New delight moment.
-- **Error mascots and cheerful failure copy**—wit at the moment the user is most tense reads as mockery.
-- **Easter eggs and hidden games**—found by almost nobody, by definition off every path.
-- **Release notes bits**—read by a rounding error of the user base.
-- **Splash-screen and loading-copy jokes on every-run loads**—novelty can decay into noise; if the wait is real, show the work and test the repeat experience instead.
-
-**The two moves when the sweep finds delight in a dumping ground:**
-1. **Relocate the effort.** The craft is real; the placement is wrong. Name the on-path beat that deserves it.
-2. **Fix the frequency, not the feeling.** An error state frequent enough to be worth delighting is a bug to fix, not a moment to elevate—route it to [Flywheel](../../flywheel) (a leak) or [Focal](../../focal) (a screen).
-
-One honest edge: a 404 that carries real traffic—dead links shared socially, a renamed content library—is not a dumping ground. It is an entry beat for those users. Treat it as recovery: state what happened, one clear path to the likely destination, zero jokes. The rule was never "404s don't matter"; it was "placement follows reach."
+The count alone settles none of these cases. Check whether the person wants recognition, a result to explore, reassurance or simply to be done.

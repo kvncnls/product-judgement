@@ -19,7 +19,7 @@ Common uses include an instruction file, a rules file, or an uploaded knowledge 
 
 ---
 name: shape
-description: "Design or improve a product experience, compare alternatives, advise on a UX decision or audit an existing flow across screens, navigation, value and craft. Use when tradeoffs span multiple areas. For a single question use Signal, Focal, Compass, Flywheel or Soul directly."
+description: "Review a design, prototype or product even without a brief. Start with the visible design, check the matching code, then use relevant product context to infer goals and prioritize improvements across screens, journeys, value and craft. Also use to design an experience, compare alternatives or advise on UX tradeoffs across several areas."
 license: MIT
 argument-hint: "[consult | design | challenge | explore | audit] <product decision or flow>"
 ---
@@ -28,26 +28,67 @@ argument-hint: "[consult | design | challenge | explore | audit] <product decisi
 
 **Design and improve the whole product experience.**
 
-Start with the decision the user is making. A question about an idea, a request for options and an audit of a working product need different outputs. Describe what is known, inferred or missing. Preserve the user's scope and explicit choices.
+Shape coordinates the decision and stays **unscored**. Respect the requested scope, deliverable and settled choices. “Review this design $shape” is enough to start when the subject can be identified. A brief or previous Signal run is optional.
+
+**When reviewing an existing design, inspect the project in this order.**
+
+1. Open the selected view by itself and note the visible promise.
+2. List the project files. Follow the matching action in source to its last effect. Search by label, route, feature or handler name. An exact copy search can miss a handler in a prototype. A screenshot or text capture can have matching code beside it.
+3. Then read project notes, research or prior briefs. Compare the requirement with the promise and actual effect before deciding whether Signal or a question is needed.
+
+In the review, cite the implementation file or test and what it establishes. Use “design only” when the scope excludes implementation, access is unavailable or a targeted search found no matching source. Say which applies. Keep any context already supplied distinct from the visible cues.
 
 <a id="shared-consult"></a>
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
 **Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
 <!-- END SHARED: consult -->
 
+<a id="shared-context"></a>
+
+<!-- BEGIN SHARED: context -->
+**Shared context.** Work independently or reuse the relevant context supplied. Keep only what affects this decision. Identify the person, trigger, task, underlying goal, first benefit, observable success and current alternative. Distinguish the product's responsibility, business objective and constraints. Separate materially different roles, devices or stages. Use these as working notes. No intake form or prior review is required.
+
+**Carry evidence forward.** Preserve the source, scope and limits of a consequential claim, whether observed, required or inferred. Keep its status (Supported, Contradicted or Unknown) separate from evidence strength (Strong, Moderate, Weak or Unknown). A repeated assumption gains no support. When new evidence changes a claim, flag the conflict, what changed and which decisions need another look. Share only the relevant facts and open questions.
+
+**Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
+<!-- END SHARED: context -->
+
 **Formal audits.** Use the device and evidence rules in [the audit guide](#source-shape-reference-audit-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+
+## Understand before judging
+
+Apply the inspection order above even when a brief is supplied. Scale the investigation to the decision. Keep a quick answer short.
+
+1. **First impression.** Use the selected frame, screenshot, prototype, running view or relevant entry point. Use only the setup information necessary to open it. Who appears to benefit? What does it offer, where would someone start and what would they expect to receive? Name the cues. This interpretation cannot establish actual user comprehension.
+2. **Implementation.** Check the relevant components, handlers, routes, permissions, state changes and result or handoff. Exercise safe representative interactions where possible. Look for alternate ways to reach the goal. Preserve discrepancies, including capabilities that only became apparent in source.
+3. **Filter the evidence.** Define the requested audience, entry and endpoint. Check prior Signal briefs and other sources against that task, role, state, version and date. Carry forward only claims that apply here. Exclude other journeys from the context passed to reviewers. If a constraint crosses audiences, verify it applies to this task independently. Keep mismatched versions separate when comparing design and implementation.
+4. **Form a working understanding.** Use the shared context above. For each distinct job or role, trace the first benefit through observable success, which can include informed decline, filing a request or a successful exit. At a handoff, record what each person needs and which event transfers responsibility. For a consequential inference, consider the strongest plausible alternative. A prominent signup button establishes emphasis. It cannot establish that people came to register.
+
+If a source is unavailable, use what remains. With only a design, keep behavior unverified. With only code, try to render the relevant view first. If that is infeasible, label the walkthrough as code-based and leave first impressions untested. A new idea may have no existing experience. Never imply an inspection occurred. If the subject itself remains ambiguous after checking available context, ask which design or route to review.
+
+## Decide when more context matters
+
+After the available checks, ask for **each decision** whether another plausible answer would change the goal, route, recommendation, priority, release judgment or commitment. If the answer is no, proceed. A known blocker can be reported while demand remains unknown.
+
+- **Evidence already suffices.** Proceed when you can explain who benefits, what success means and why the recommendation holds across plausible interpretations. Scope this to the choice at hand. A missing brief alone never triggers Signal or an interview.
+- **Behavior is uncertain.** Inspect or test the specific gap. If inaccessible, name the fastest check. Leave unsupported behavior out of defects, fixes and scores.
+- **A product premise could change the choice.** When coordinating the user's request, use [Signal](https://github.com/kvncnls/product-judgement/blob/main/signal/SKILL.md) in consult mode if available, even for quick advice. Give it the single disputed claim, evidence, plausible alternative and decision at stake. This applies to uncertain need, value over the alternative, scope or competing investments. Signal cannot supply missing evidence. If unavailable, keep the premise explicit and the affected advice conditional.
+- **Only the requester can resolve a consequential fact or priority.** Ask one focused question only if the decision cannot usefully proceed without it. Explain what the answer changes. Otherwise give conditional guidance and continue with supported work. Never start an automatic interview.
+
+Pass the same filtered context to each relevant reviewer. Preserve Signal's applicable claim status, evidence strength, source, limits, decision, commitment and conditions. Show material assumptions once so the user can correct them. Ask reviewers to flag conflicting evidence and affected judgments. When a claim changes, update the shared account and revisit only dependent findings. Treat unresolved disagreements as conditional choices with a distinguishing check.
 
 ## Route by intent
 
-- **Consult** for a quick opinion, a tradeoff, or advice to another skill. Read the relevant sibling entrypoint if available. Return one concise recommendation to the caller. No interview, formal scorecard or implementation unless requested.
+- **Consult** for a quick opinion or tradeoff. If another skill requested input, answer it directly without further routing. For the user's own question, coordinate any necessary input and return one concise recommendation. No interview, formal scorecard or implementation unless requested.
 - **Challenge** only for an explicit interview or request to be grilled. Use [Signal](https://github.com/kvncnls/product-judgement/blob/main/signal/SKILL.md) and its interview guide, one question per turn. If unavailable, ask about the most consequential missing evidence, wait for the answer, and close with the remaining risk and smallest test. Never imply that a missing skill was run.
-- **Design** for a new experience or proposed change. **Explore** when the user wants alternatives or a novel interaction needs comparison. Follow [Design and exploration](#source-shape-reference-design-md). Give one proposal or comparison, without scoring ideas. A request for code still belongs to the host implementation workflow.
-- **Audit** for a holistic review, prioritization or critique of an existing experience spanning several areas, including a single complex flow. Follow [the audit contract](#source-shape-reference-audit-md). A single-area review goes straight to its owner. When invoked on an existing product without a requested mode, default to review. When only an idea is available, use Signal to assess its premise. If neither is available, ask for the decision and user goal.
+- **Design** for a new experience or proposed change, including “build” when the requested output is a design. **Explore** when the user wants alternatives or a novel interaction needs comparison. Follow [Design and exploration](#source-shape-reference-design-md). Give one proposal or comparison, without scoring ideas. A request for code still belongs to the host implementation workflow.
+- **Audit** by default for a general review of an existing design or product, including one complex flow. Follow [the audit contract](#source-shape-reference-audit-md). Send an explicitly single-area review to its owner with the relevant context. Keep the owner's scope and output rules. For example, a request to score only Flywheel Activation stays a targeted `/4` review. In a mixed request assess the existing experience separately from the proposed change.
+- **Idea only.** For a decision about whether to invest, use Signal's decision brief if available. If the user already chose to build or asked for a design, honor that request and examine only open assumptions that could change the scope.
 
 ## Who owns the decision?
 
@@ -58,6 +99,10 @@ Start with the decision the user is making. A question about an idea, a request 
 | Can they act, recover and leave with the right context and reasonable effort? | [Compass](https://github.com/kvncnls/product-judgement/blob/main/compass/SKILL.md) |
 | Does the experience deliver value, earn a commitment and support the intended outcome? | [Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md) |
 | Where does craft make a working interaction more useful or distinctive? | [Soul](https://github.com/kvncnls/product-judgement/blob/main/soul/SKILL.md) |
+
+Outside a formal audit, start with the unresolved question whose answer could invalidate the most work. Involve another owner only if its answer could change the decision or safeguard the outcome. Stop when the choice is clear. In a holistic audit consider **Focal → Compass → Flywheel → Soul** in that order and evaluate what applies. When several owners are needed, Shape reconciles their input once. Keep an explicitly local request focused even if it reveals a wider dependency.
+
+**Reconcile before recommending.** Revisit earlier advice when a later finding changes its premise. Keep, revise, defer or drop the affected change. Explain consequential reversals and check what each remaining change helps someone achieve or protects within scope. Preserve the observed problem even if its proposed fix changes.
 
 Resolve each sibling from the installed collection, its available entrypoint or an included bundle section. Read only what the task needs. For informal work use the available guidance and state material limitations. Keep one owner per problem and avoid recursive routing. In a formal audit only Focal, Compass, Flywheel and Soul supply scores. Follow the audit contract for missing reviewers. Signal is optional and unscored.
 
@@ -72,7 +117,7 @@ Resolve each sibling from the installed collection, its available entrypoint or 
 
 # Holistic audit
 
-Run the four UX reviews against one evidence map. Signal is optional context for disputed premises and never contributes a score. Keep product assumptions separate from observed UX issues.
+Shape is unscored. Consider the four UX reviewers in order against one shared understanding of the task and evidence. Signal is optional and unscored. Keep product assumptions separate from observed UX issues.
 
 ## Evidence and device coverage
 
@@ -104,13 +149,31 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 - A confirmed **P0** on any supported device or input blocks a positive release recommendation everywhere. **P1** still requires repair before release. If critical coverage is missing, report readiness as provisional unless already blocked. Never let a stronger result elsewhere override a blocker.
 <!-- END SHARED: devices -->
 
+<a id="shared-reconciliation"></a>
+
+<!-- BEGIN SHARED: reconciliation -->
+### Scope and ownership
+
+For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
+
+Ask what would remain if the underlying cause were fixed. Record one owner and one repair for that cause. A second reviewer may reflect an observed consequence in its own score if the evidence meets its rubric, even when one repair resolves both effects. Preserve each reviewer's rules against double counting within its own disciplines. Add a separate fix only for a problem that survives. Revisit or drop dependent advice when a step changes or disappears. Score the current experience throughout.
+
+Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
+
+Verify each handoff up to the last observed event. Distinguish a local message, service receipt, fulfillment and the recipient's use. Keep unverified effects in validation, without severity or score deductions.
+<!-- END SHARED: reconciliation -->
+
 ## Frame the evidence
 
-Establish the audience, user goal, product goal, stakes, intended first-value event, expected usage cadence, and constraints. Use available research, support themes, analytics, and prior experiments to explain the artifact; do not manufacture that context.
+Follow [Understand before judging](#source-shape-skill-md) before calling any reviewer. For “Review this design”, capture what the visible entry suggests first. Check relevant implementation and context next. Only then decide if Signal or a question is warranted. With limited evidence, report what could be assessed and where the interpretation might change. Do not wait for a brief.
 
-Combine evidence according to the claim. Rendered UI supports hierarchy and visible states; code exposes routes, validation, and state logic; interaction tests establish behavior; product data and user research inform outcomes. Static frames and code alone do not prove lived usability, retention, or memory. Preserve distinctions between **observed, inferred, walked, tested, and measured** claims.
+Share the filtered context from Shape with all applicable reviewers. Name each role's goal, first benefit and observable success. In an invitation flow, the sender can finish inviting while the recipient still lacks access. Track the transfer, owner of the next step and last verified event separately. Establish cadence only where it matters. Explain any conflict between the design, implementation and observed behavior. Preserve the plausible alternative that most changes the review.
 
-Map the relevant screens, ordered journeys and branches, lifecycle stages, and happy-path moments. Include consequential failure, permission, completion, interruption, and re-entry states when available. Mark missing evidence `not shown` and name the fastest check that would expose it. Missing evidence is a validation task, not proof that the product needs an implementation change.
+Match the source to the claim. Rendered UI shows hierarchy and visible states. Code exposes routes, validation and state logic. Interaction tests establish behavior in the tested environment. Product data and user research inform outcomes. Separate **observed, inferred, walked, tested and measured** claims. Record where a prototype, stub or simulated service stops. A local confirmation proves that the message appeared. To say a request was received or fulfilled, verify the corresponding handoff or result.
+
+For example, a prototype says “Request sent” after writing a local flag. Report “simulates a request” throughout, including the headline. Approval is a constraint. If the screen promises immediate fulfillment, Focal owns that misleading promise. Check for a separate supported effect before changing another reviewer's score. The same wording alone cannot establish a tone problem for Soul, a failed handoff for Compass or lost value for Flywheel. Receipt, recovery and duplicate prevention remain validation questions until observed.
+
+Map relevant screens, entries, branches, lifecycle stages and moments. Reassess the immediate goal when someone changes course, role or permissions. Include consequential failures, interruption and re-entry. Follow each material branch to the last verified result, pending handoff or deliberate exit. An informed decline may complete the job. An unexplained departure stays unknown. Mark missing evidence `not shown` and name the fastest check. Keep it out of defects and implementation recommendations.
 
 Use the narrowest defensible **Screen · Flow · State · Lifecycle** locator for findings, priorities, and handoffs. State means the rendered/system condition; lifecycle means when it occurs in use. A missing field stays `not shown`.
 
@@ -123,24 +186,28 @@ Use the narrowest defensible **Screen · Flow · State · Lifecycle** locator fo
 | Untrusted promise, excessive effort before value, invisible value, or unearned return | Flywheel |
 | Misplaced, exhausting or inconsistent treatment on a working path | Soul |
 
-A coherent but over-demanding setup can be Flywheel; a broken route through that setup is Compass. Voluntary return because value compounds is Flywheel; how that working return is authored is Soul. Fixing hierarchy is Focal even when it affects activation.
+Consider moving an account requirement from preview to Save. Flywheel owns the premature commitment. If Save still forces repeated entry, Compass owns that detour. Focal owns an inaccurate label and Soul owns a celebration that interrupts work. If signup disappears, withdraw its proposed polish. Keep protection that private data still requires.
 
-One condition may legitimately affect several local scores, but prints once in the issue ledger. For example, lost drafts on resume lower Compass Continuity and may damage Flywheel Relationship; Compass owns the state repair, and Flywheel cites its relationship consequence.
+At a handoff, distinguish a button promising approval when it only submits a request (Focal), no way to check pending status or recover (Compass), and evidence that recipients cannot use the result (Flywheel). Soul can improve how the verified outcome is recognized. Keep external fulfillment outside the product's responsibility unless the product promises it.
+
+For example, losing a draft on resume may impair both Compass Continuity and Flywheel Relationship. Compass owns the repair. To lower Relationship too, show how the loss undermines the relevant return or completion. Resolve severity from the actual consequence, reach and recovery for each affected path. When reviewers disagree, compare their evidence for the same role and state before choosing a severity.
 
 ## Run the local passes
 
-Load each relevant spine and its review contract. Follow its decision procedures and rubric, including conditionally needed references. Reuse a shared contract already in context rather than rereading identical material. This is the evidence order, not an automatic fix order:
+Consider **Focal → Compass → Flywheel → Soul** in this order. For each applicable reviewer load the available entrypoint and review contract and follow its decision procedures and rubric, including conditionally needed references. Reuse shared contracts already in context. Pass along material discoveries and conflicts. Set the repair order during reconciliation.
 
-1. **Focal:** [spine](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md) and [review](https://github.com/kvncnls/product-judgement/blob/main/focal/reference/review.md). Review the decision surfaces and representative states. Preserve the Clear Intent verdict. For multiple screens name the decision and screen behind each result. Surface the most consequential failure on the core task within each device, preserve affected screen scores separately and avoid averaging screens. Show the purpose, action and prediction checks, including any comprehension cap.
-2. **Compass:** [spine](https://github.com/kvncnls/product-judgement/blob/main/compass/SKILL.md) and [review](https://github.com/kvncnls/product-judgement/blob/main/compass/reference/review.md). Trace primary journeys, branches, entry points, retreat, interruption, and recovery. Preserve the Never Lost verdict. Cover cognitive, physical, waiting, recovery and input-access costs. A supported audience unable to complete the core path is a release blocker. Do not rescore local layout here.
-3. **Flywheel:** [spine](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md) and [review](https://github.com/kvncnls/product-judgement/blob/main/flywheel/reference/review.md). Establish first value and intended cadence. Evaluate Trust, Activation, Value Realization, and Relationship. Record the earliest evidenced relationship problem separately from the most consequential repair, and make the ordering provisional when lifecycle evidence is missing. Healthy completion or infrequent use can be the intended outcome. Preserve the separate conversion assessment for each device, including quality after the conversion event.
-4. **Soul:** [spine](https://github.com/kvncnls/product-judgement/blob/main/soul/SKILL.md) and [review](https://github.com/kvncnls/product-judgement/blob/main/soul/reference/review.md). Check unscored Readiness, then assess Placement, Proportion and Character, including justified restraint, repetition and reduced motion. Record evaluable treatment even when Readiness is Deferred; sequence expression after structural, trust, or value repairs. Zero Net-New recommendations is valid.
+Determine applicability from the task. On a marketing page, guide or lesson, Flywheel can assess an answer that supports a decision and Soul can assess the first encounter. Apply Focal to functional decisions such as a plan picker, form or calculator. Apply Compass where an actual route, navigation choice or handoff is part of the job. A purely informational answer may require neither. Record each exclusion once with the reason. Unrelated areas do not reduce confidence or make a review provisional. When only one area applies, give that focused review.
+
+1. **Focal** — [instructions](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md) and [review](https://github.com/kvncnls/product-judgement/blob/main/focal/reference/review.md). Compare needed actions with available capabilities, cues, observed interpretations and actual scope or result. Preserve Clear Intent, the three comprehension checks and any applicable cap. Without evidence from a person, mark purpose, action and prediction N/E. A label that contradicts the handler supports a design finding on its own. It cannot establish what anyone understood. Identify each decision and its screen. Preserve affected screen scores separately per device and surface the most consequential failure without averaging screens.
+2. **Compass** — [instructions](https://github.com/kvncnls/product-judgement/blob/main/compass/SKILL.md) and [review](https://github.com/kvncnls/product-judgement/blob/main/compass/reference/review.md). From each material entry, check discovery, expected versus actual destinations, viable routes, effort, retreat, interruption and recovery. Include cognitive, physical, waiting and input-access costs. At handoffs check what transferred, who acts next and how to verify progress. Preserve Never Lost. A supported audience unable to complete the core path is a release blocker.
+3. **Flywheel** — [instructions](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md) and [review](https://github.com/kvncnls/product-judgement/blob/main/flywheel/reference/review.md). Run all four plays. Distinguish promised, demonstrated, delivered, perceived and realized value where they differ. Check what earns a distinct second benefit or makes completion and exit successful. Preserve the earliest evidenced loss separately from the highest priority repair, unscored value and return evidence, and conversion quality per device. Keep ordering provisional where lifecycle evidence is missing.
+4. **Soul** — [instructions](https://github.com/kvncnls/product-judgement/blob/main/soul/SKILL.md) and [review](https://github.com/kvncnls/product-judgement/blob/main/soul/reference/review.md). Preserve unscored Readiness. Assess Placement, Proportion and Character, including first impressions, significance, repetition, reduced motion and restraint. Separate strengths, supported problems and optional creative opportunities. Record evaluable treatment even when Readiness is Deferred. Keep expressive investment conditional on repairing the underlying experience. Zero Net-New recommendations is valid.
 
 ### When a sibling Skill is not installed
 
 Check whether each methodology and its review contract are readable at the linked paths or already present in context. `bundles/all.md` contains them in one file; do not mistake absent filesystem paths for absent instructions. Never simulate a methodology you could not read.
 
-Keep unavailable rows as `N/E—Skill not installed`, name the gap in Coverage, and make reconciliation provisional. With fewer than two available scales, stop the holistic pass and offer the available local review. The complete plugin or `scripts/install.sh` installs all six skills. Consult the installation guide for the current platform.
+For a missing applicable reviewer use `N/E—Skill not installed`, name the gap in Coverage, and make reconciliation provisional. If the request spans several areas but fewer than two applicable reviewers are available, stop the holistic pass and offer the available local review. The complete plugin or `scripts/install.sh` installs all six skills. Missing Signal alone has no impact on UX coverage.
 
 ### Shared evidence and scoring
 
@@ -152,21 +219,31 @@ Use `N/E—insufficient evidence` when the available artifact cannot support a d
 Before assigning `0`, `1`, or `2`, identify the observed condition that meets the negative rubric anchor. “Not shown,” “untested,” and “unknown” cannot supply that condition. If an essential part of the dimension is unsupported, use N/E rather than a lower score as a substitute for uncertainty. Supported strengths can still be described without a number.
 <!-- END SHARED: evidence -->
 
-Preserve each evaluated component's integer and rationale: **evidence → consequence → rubric anchor → next-point change**. A next-point change can be an evidence check when the limitation is evidence; it must not assert missing functionality. Fully evaluated Focal, Compass, and Soul use `/12`; Flywheel uses `/16`. Scores are ordinal judgments within the named coverage, not percentages or measured product outcomes. Compare scores only with equivalent scope, evidence, rubric, and audience.
+Before calculating totals, remove unknowns from each score rationale and check whether the remaining evidence meets that anchor. One visible button alone cannot establish low journey effort. An unverified receipt alone cannot justify an Activation deduction. When the remaining evidence is insufficient, use N/E and omit that assessment's total. Preserve the supported dimensions.
+
+Give each integer a rationale using **evidence → consequence → rubric anchor → next-point change**. Where more evidence is needed, name the check. Fully evaluated Focal, Compass and Soul use `/12`. Full Flywheel uses `/16`. Scores express ordinal quality within the named coverage. Compare them only with equivalent scope, evidence, rubric and audience.
 
 ## Reconcile and prioritize
+
+Before ranking changes, check the premise behind each recommendation against later findings. Keep the original evidence and explain material reversals. If a premise remains contested, show which choice depends on it and the smallest check that would resolve it. Update only affected judgments when their evidence changes.
+
+For each remaining change, identify the outcome it advances or the access, choice, safety or recovery it protects. Omit unsupported fixes. A verified interaction failure can block release without fitting any numeric dimension. Keep its owner, consequence and severity, omit the dimension and apply the release rule. Assign a score consequence only where the local rubric supports it.
 
 Deduplicate conditions, assign one primary owner, preserve secondary score consequences, and record dependencies. Sort by severity first. Within one severity compare consequence, reach, recovery and confidence. For comparable benefits prefer the smaller, reversible change. Check dependencies and ongoing cost. Do not assign invented percentages or let convenience outrank harm. Do not prioritize a finding merely because its Skill ran first.
 
 Rank concrete changes: prevent material harm and loss of informed choice; repair upstream blockers to the user's outcome; clarify decision surfaces; make delivered value understandable; then consider expressive treatment. Evidence may change that sequence. A relationship problem does not outrank a state-loss defect just because retention is the business goal.
 
-For each priority give the outcome to check, the baseline or alternative, and a sign the change made things worse. Revisit the same path after implementation, including recovery. Separate a verified interaction from a measured improvement in the intended outcome. Keep uncertain claims in validation work until supported. Preserve deliberate conventions and justified restraint. Do not fill a quota or reserve a priority slot for Soul.
+For each priority give the outcome to check, the baseline or alternative, and a sign the change made things worse. Revisit the same path after implementation, including recovery. Compare observed results with the original prediction and safeguard. Distinguish working behavior, comprehension and actual benefit. A broken test leaves the claim open. Update only affected priorities and explain any reversal. Preserve deliberate conventions and justified restraint. Do not fill a quota or reserve a priority slot for Soul.
 
 ## Summarize the decision
 
-Answer whether the change is worth building, whether it is ready to ship within the reviewed scope and what would most improve the experience. State when evidence of demand is missing. Use Signal only when a premise is open. Do not infer demand from UX scores. For readiness, mark **Blocked** for P0, **Fix before release** for P1, **Provisional** for material coverage gaps or **Ready within reviewed scope** otherwise. Apply the most restrictive supported finding across devices. A high quality score never cancels a release issue.
+Lead with the decision and what to improve first. Keep these questions separate.
 
-Use one scorecard per device with one row per available reviewer, or compare them side by side. Preserve missing reviewer and N/E reasons. Report evidence strength for each claim. For the overview, name the evidence behind the principal decision without averaging confidence. Keep quality, evidence strength and issue severity independent. Never calculate a product total.
+- **Is the opportunity supported?** If investment is open, preserve the applicable Signal recommendation, claim status, evidence limits and conditions, or state the remaining uncertainty. Never infer demand from an audit.
+- **Does the experience work?** Report UX readiness for the tested scope and environment. Use the first matching verdict in priority order. **Blocked** for P0. **Fix before release** for P1. **Provisional** for material coverage gaps. Otherwise **Ready within reviewed scope**. Keep coverage gaps separate when a P0 or P1 already decides readiness. Apply the most restrictive supported finding across devices. A high quality score never cancels a release issue.
+- **What can proceed?** State the warranted commitment and the next condition for expanding it. A usable prototype can be ready for a controlled test while production remains unverified and demand is unknown. Strong demand cannot waive a blocker. Respect settled choices and preserve safe work that can proceed independently.
+
+Use a compact overview followed by the supporting assessments. For each device, repeat rows by the units below. Separate roles when the assessment changes. Keep state-specific differences under the corresponding screen or journey. Group identical evidence with explicit scope. Preserve distinct scores, verdicts, critical exceptions and reasons for omissions. Never average screens, journeys, audiences, confidence or devices, or calculate a product total.
 
 ## Holistic output
 
@@ -174,41 +251,53 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 
 ```markdown
 **Verdict:** <most consequential supported finding and affected devices>
-**Worth building:** <reason, unresolved premise or already settled>
-**Release:** <decision, blocker and device/input or outstanding coverage>
+**Opportunity:** <if open, decision, scope, conditions and evidence for the premise>
+**UX readiness:** <release verdict within the reviewed scope, affected device/input or outstanding coverage>
+**Commitment now:** <what can proceed, what must wait and what would change that>
 **Improve first:** <action, user benefit and validation>
-**Product:** <audience, user goal, business goal, first value, cadence and stakes>
+**Working understanding:** <who, trigger, desired outcome and success, product responsibility, constraints and distinct business aim if known. Mark material inferences and competing interpretations.>
+**First impression:** <what the visible cues suggested and what investigation confirmed, contradicted or left open. State if no rendered view was available.>
 **Coverage:** <device, viewport, input, preferences, task, version and gaps>
-**Basis:** <sources, confidence and limits matched to claims>
+**Basis:** <design source, matching handler, route or test inspected, then relevant context. State evidence strength, last verified event, simulations and gaps.>
 
 ## Four-scale scorecard · <device>
-| Skill | Verdict and dimensions (each /4 or N/E) | Principal finding and evidence strength | Highest severity |
-| --- | --- | --- | --- |
-| Focal | <Clear Intent, comprehension, IA, disclosure, hierarchy> | <screen and basis> | <P0–P3 or none observed> |
-| Compass | <Never Lost, orientation, path economy, continuity> | <transition and basis> | <severity> |
-| Flywheel | <earliest loss, Trust, Activation, Value Realization, Relationship> | <stage and basis> | <severity> |
-| Soul | <Readiness, placement, proportion, character> | <moment and basis> | <severity> |
+| Reviewer and scope | Unscored findings | Native dimensions (each /4 or N/E) | Principal finding and evidence strength | Highest severity |
+| --- | --- | --- | --- | --- |
+| Focal · <screen, noting material states> | <Clear Intent Yes/No/N/E, purpose, action and prediction each Pass/Fail/N/E> | <Information Architecture, Progressive Disclosure, Visual Hierarchy> | <decision and basis> | <P0–P3 or none observed> |
+| Compass · <independent journey and role> | <Never Lost Yes/No/N/E> | <Orientation, Path Economy, Continuity> | <transition and basis> | <severity> |
+| Flywheel · <audience and intended outcome> | <earliest loss, none observed or undetermined> | <Trust, Activation, Value Realization, Relationship> | <stage and basis> | <severity> |
+| Soul · <journey> | <Readiness Ready/Deferred/N/E, significant moments and tiers> | <Placement, Proportion, Character> | <moment and basis> | <severity> |
 
 ## Score rationale
 - **<device · skill · component · integer/4 or N/E · evidence strength>** <locator, evidence → consequence → anchor → next change or specific check>
-- **<device · skill>** <secondary native total, average, band and applied ceilings only for a complete review>
+- **<device · skill · assessed unit>** <secondary native total, average, band and applied ceilings including any Focal comprehension cap only for a complete assessment of that unit>
 
-## Conversion and comparison
-- <device · user outcome · business outcome · event · eligible cohort and window · baseline · downstream quality · guardrail · evidence gaps>
+## Outcomes and comparison
+- <device · role · first benefit · what was promised, demonstrated, delivered, understood and used · verified handoff or informed exit · gaps>
+- <if activation or conversion matters, eligible starters · share and time to first benefit · business event · window · baseline · downstream quality per starter · guardrail>
+- <if recurring, time to next distinct benefit · repeat recipients / eligible first-benefit recipients with full follow-up · pending windows and retries kept separate · renewed-need subgroup including non-returners if known · or a measurement plan>
 - <device differences and strengths to preserve · matched changes within each device · regressions and reason · unknowns>
 
 ## Cross-scale findings
-- **[<P0–P3 · device scope · owner · dimension · evidence strength>]** <Screen · Flow · State · Lifecycle>. <Observed behavior and consequence, fix and dependency>.
+- **[<P0–P3 · device scope · owner · dimension if applicable · evidence strength>]** <Screen · Flow · State · Lifecycle>. <Observed behavior and consequence, fix and dependency>.
 
 ## Priority changes (up to 4)
-1. **<priority · device · owner>** <Screen · Flow · State · Lifecycle>. <Change, why now, outcome versus baseline, guardrail and reversal condition>.
+1. **<priority · device · one primary owner>** <Screen · Flow · State · Lifecycle>. <Repair linked to an observed finding, why now, outcome versus baseline, guardrail and reversal condition>.
 
 ## Handoffs and validation
 - **<device · owner>** <Screen · Flow · State · Lifecycle>. <Remaining work and dependencies>.
-- **Validation** <highest-consequence uncertain claim, evidence to obtain and what would change the recommendation>.
+- **Validation** <unverified claim, evidence to obtain and what would change the recommendation. No severity or repair rank>.
+- **Optional opportunity** <only where justified, include benefit, dependency and check. Keep separate from defects.>
 ```
 
-Repeat component rationales for every evaluated device and local dimension. For a missing skill or entirely untested device, one N/E row with the next check suffices. Keep useful findings from partial coverage. Emit zero to four supported priority changes and distinguish proposed validation from completed checks.
+Even in a compact response, keep the unscored findings column. Repeat component rationales for every assessed unit, device and local dimension. Soul's gates remain journey-level. Keep moments and proposed tiers unscored. For a missing skill or entirely untested device, one N/E row with the next check suffices. Omit irrelevant measurement lines. Emit zero to four supported priority changes and distinguish proposed validation from completed checks.
+
+### Check the report against the evidence
+
+- Before calling behavior unknown, check whether the matching source is available. If it is, trace the action to its effect and cite the file or test. For design-only coverage, name the search that found no matching implementation or the specific access or scope limit. A requirement alone cannot establish behavior.
+- Trace the headline, scores and priorities back to the last verified event. If the prototype simulates a handoff, say so wherever that result matters. Keep a misleading promise as a finding. Move unknown delivery, comprehension and impact to validation. An expected wait or a required approval alone supplies no defect.
+- For each negative rating or severity, name the observed problem that warrants it under that reviewer's rules. Remove deductions inherited from another reviewer without a supported consequence here. Use N/E when the essential judgment is unsupported and recompute any affected totals. Derive the release decision once from the surviving findings and use it consistently.
+- Check that every proposed repair addresses a finding within scope. For example, a local confirmation warrants no new status or retry feature unless the evidence shows a gap. Check the handoff safely first. Keep checks out of the numbered repairs. Give each repair a single primary owner and list other affected reviewers as dependencies.
 
 <!-- END GENERATED SOURCE: shape/reference/audit.md -->
 
@@ -223,11 +312,15 @@ Repeat component rationales for every evaluated device and local dimension. For 
 
 ## Define success before proposing a surface
 
-Identify the actor, triggering moment, current alternative, user outcome and business outcome. State where they could diverge. What would an informed person be glad to have done, even if it meant declining the offer? Separate evidence, working assumptions and unknowns. Use Signal in consult mode for a contested premise or uncertain demand. Capture the one risk that could change the design. Respect a settled decision.
+Use [Shape's discovery sequence](#source-shape-skill-md) before proposing changes to an existing experience. Preserve the first impression and check it against the relevant implementation before deciding whether to consult Signal or ask for context. For a new experience, start with the supplied situation and any evidence of today's alternative.
+
+Give a short account of who needs what, why now, what the product can deliver and what success would look like. Distinguish the business aim. Would a person still have achieved their goal if they declined? Identify any assumption that changes the proposal and what would settle it. Keep an unverified opportunity separate from a demonstrated problem.
 
 ## Design
 
-Work back from first useful value to the fewest necessary commitments. Consider keeping the current path, removing a requirement or reusing a primitive. Consult only the owners needed for unresolved questions. Read a local build reference when its detail changes the proposal. Keep a single decision record, without concatenating templates.
+Work back from the first useful outcome to the fewest necessary commitments. Consider keeping the current path, removing a requirement or extending an existing behavior. Choose reviewers by dependency. For example, Flywheel can locate the first benefit before Compass designs a way to reach it. Focal can then specify the actions and cues. Consult Soul where treatment could improve understanding, recognition or lasting usefulness. If the route is settled and only the interaction is uncertain, begin there. Read a local build reference only when its detail changes the proposal.
+
+Revisit the proposal when a dependency changes. Suppose Focal suggests emphasizing “Create account”. If investigation shows people can preview a result anonymously and need an account only to save it, consider leading with the preview and moving signup to Save. If identity is required to view private data, keep that protection. A brief on restoring access for returning staff has no bearing on this first visit. Leave restoration steps and metrics outside the proposal. Drop obsolete work, including enhancements to a step that disappears.
 
 Describe what the user sees, does and gets, using realistic content. Give the critical transitions, available actions, defaults, error recovery, focus and retained state. Keep protective work. Say which detail deserves exceptional execution and what to defer. If there is no supported reason to add a feature, say so.
 
@@ -235,18 +328,24 @@ Describe what the user sees, does and gets, using realistic content. Give the cr
 
 Identify the real tension, such as speed versus recoverability. Vary the mechanism along that axis. Compare the current or minimum viable path and one or two distinct alternatives. Push the promise toward opposite limits where safe. Avoid cosmetic variants of a single idea unless the question is specifically visual.
 
-For each option describe the user behavior it assumes, its effect on the same task, what becomes harder, and the evidence that would rule it out. Hold inputs, user intent and constraints constant. If timing or handling matters, specify a side-by-side trial with normal, interrupted and repeated use. When prototyping is in scope, build only the critical interaction, using representative non-sensitive data and no live side effects. Separate a proposed test from what was actually observed.
+For each option describe the user behavior it assumes, its effect on the same task, what becomes harder, and the evidence that would rule it out. Hold inputs, user intent and constraints constant. If timing or handling matters, specify a side-by-side trial with normal, interrupted and repeated use.
+
+For advice, stop at a comparison plan. When prototyping is in scope, an available Design Lab can preserve the baseline and compare independent hypotheses in parallel. A manual comparison or isolated prototype also works. Sequence dependent tests. Use representative non-sensitive data, the same starting state and failure case, and no live side effects. Build only the critical interaction. Mark simulations and state which outcomes the prototype cannot establish.
 
 Consider a draft editor where people need both speed and control. Compare the current exit warning, recoverable local drafts where retention is permitted, and a prompt only for unsaved changes. Test accidental exit, deliberate discard and return on a shared device. Respect privacy and retention requirements in every option. Do not optimize dismissal speed at the cost of unexpected storage.
 
 ## Compare device paths
 
-Specify how the same outcome works with desktop keyboard and pointer, mobile touch and interruptions, and other relevant inputs. Name shared invariants and any differences that remove work or protect access. Include a recovery case per path and a measurable guardrail. A proposed design stays unscored.
+For devices in scope, specify how the same outcome works with desktop keyboard and pointer, mobile touch and interruptions, and other relevant inputs. Name what should stay consistent and any differences that remove work or protect access. Include a recovery case per path and a measurable guardrail. A proposed design stays unscored.
 
 ## Choose and validate
 
 Lead with the recommendation or the unresolved choice. Explain what it improves, what it costs users and maintainers, and why the next best option loses. Identify what to keep, cut and test. State which finding would reverse the decision. Give the implementer a small acceptance check, an outcome to compare with the baseline, and a safeguard to watch. For a conversion claim specify who qualifies, what counts, over what interval and which downstream result must hold. If the evidence is thin, recommend the cheapest informative test.
 
-After a change, repeat the same task and the most consequential failure case. Report separately what works, what users understood, and what the outcome data shows. Leave unmeasured effects open.
+Name the commitment the evidence warrants now, such as a direct fix, comparison, pilot or rollout. Preserve the scope of any applicable Signal decision. Separate a promising opportunity, the quality of the proposed interaction and what can responsibly proceed. A working prototype can justify a pilot while adoption remains unknown. Say what evidence would allow expansion and which protections must hold first. Keep one proposal or decision record. Avoid concatenating local templates.
+
+When results arrive, repeat the same task and most consequential failure case where possible. Compare with the original prediction, baseline, guardrail and decision rule. Distinguish a fair negative result from a broken or inconclusive test. Report separately what worked, what people understood, what outcome followed and what remains unknown. Revisit only the affected assumptions, recommendations and dependencies. Explain what changed and why.
+
+**Final scope check.** If you removed the unrelated background, which proposed steps or measures would disappear? Cut those. Briefly explain any material mismatch in audience or task.
 
 <!-- END GENERATED SOURCE: shape/reference/design.md -->

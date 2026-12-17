@@ -1,20 +1,14 @@
-# Soul Build—the moment spec
+# Soul Build — the Moment Spec
 
-Use this reference when the request is to build, design, or treat one beat on a working path. It is a proposal, not a score. The caller may ship the Expected floor, the Elevated rung, or the Net-New rung named by **Target**. A build must make the floor shippable, explain its budget decision, and preserve the user's ability to understand and control the task.
-
-Do not use this reference to repair a broken path. If the user cannot reach the beat, hand the issue to the relevant sibling Skill first: a screen problem to Focal, a path or state problem to Compass, or a value and return problem to Flywheel. A treatment can be drafted as a future candidate, but it is not the first fix.
+Design one moment on a working path. A build is unscored. If the underlying screen, transition or delivery of value fails, identify the repair and owner first. Keep any proposed treatment conditional on that repair.
 
 ## The five moves
 
-1. **Frame it.** Name the product, user, beat, touchpoint, state, lifecycle occurrence, frequency, stakes, and one feeling. Use a concrete feeling such as confidence, relief, curiosity, control, or pride; `delight`, `soul`, and `personality` are not feelings. If the artifact does not expose a field, write `not shown` and name the fastest check. Stakes describe what can be lost at this beat—money, work, standing, safety, access, or nothing material. High stakes put reassurance, records, and control before expression.
-
-2. **Inventory applicable states.** Review the state inventory below before choosing a treatment. Applicability depends on the beat and product: completion is relevant when the beat has an outcome, partial failure when work can divide into successes and failures, permission when an OS, device, data, or people permission is requested, recovery when interruption or retry is possible, cancel when work can be abandoned, repeated use when the beat recurs, and reduced motion or low-motion when motion or sensory feedback is present or the user preference can change it. For every row, mark `Applicable`, `N/A—<specific reason>`, or `Not shown—<fastest evidence check>`. Do not assume all listed states belong to every moment.
-
-3. **Place it.** Run the beat through the sort tree in [SKILL.md](../SKILL.md). Set **Target** to Expected, Elevated, or Net-New. A Net-New target must clear the selection bar in [moments.md](moments.md) using the available reach, utility, stakes, frequency, cost, and recall evidence. An Elevated target adds craft without a new noun. An Expected target records why convention, frequency, stakes, an already-sufficient treatment, or missing evidence makes restraint correct. If the beat is off the default path, relocate the budget.
-
-4. **Ladder it.** Write a real Expected floor first. Add Elevated only when the same moment can be executed with more care without introducing a feature, surface, or mechanic. Add Net-New only when the target and state inventory justify an entirely new experience in place of the old one. Rungs above the target must say `unavailable at this beat's ceiling` and give the reason. A proposed capability must state how it stays useful, perceivable, comprehensible, and controllable at the stated frequency; an assertion that it will be memorable or durable is a hypothesis to test.
-
-5. **Guard it and run the gates.** No rung may delay the primary action, hide failure, remove control, or make feedback too fast, subtle, or complex to perceive. High-stakes moments state the material consequence before any feeling. Every-run treatments need evidence from repeated use or an explicit validating check; a quick first-run reaction is not enough. Use the gate notation below. These gates are unscored: mark `[x]` only when the proposal satisfies one, `[ ]—<reason>` when it does not, `[N/A—<specific reason>]` when it genuinely does not apply, and `[Not shown—<check>]` when the available evidence cannot judge it.
+1. **Frame the moment.** Name the person, job, promise, touchpoint, state and lifecycle. Look back at the effort and anticipation that led here. Name the change in feeling the treatment should support. Mark assumed intent and emotion as hypotheses. Write `not shown` with a check when evidence is missing.
+2. **Check applicable states.** Use the inventory below. Say what must be true before the action, during processing and after the result. Keep an unknown outcome distinct from a failed one.
+3. **Choose a target.** Use the [selection guide](moments.md). Start with frequency per person and significance. Resolve the range using the other considerations, stakes, access, repeat value and cost. Explain why this instant deserves attention or restraint. A Net-New proposal needs a reason to prefer it over excellent Elevated work and room in the journey's zero-to-three limit. If the rest of the journey is unknown, make the ranking provisional.
+4. **Design through the target.** Specify a shippable Expected baseline. Give a credible Elevated treatment when justified, then a Net-New treatment only if eligible. State why any higher rung is unnecessary. For an open creative choice, use [treatments.md](treatments.md) to compare Refined, Unexpected and Distinctive mechanisms for the selected moment. The rungs describe levels of ambition. The directions explore options at the chosen level. Refer to a direction by name to avoid repeating it. Recommend one option, its cost and a condition for reverting to simpler behavior.
+5. **Check the proposal.** For each unscored gate mark `[x]` when supported, `[ ]—<reason>` for a failure, `[N/A—<reason>]` when inapplicable or `[Not shown—<check>]` for a gap. Differentiate a design commitment from a result that requires observed use.
 
 ## Applicable state inventory
 
@@ -34,13 +28,11 @@ When a state is applicable, the build must say what the proposed treatment does 
 
 For a repeated beat, inspect both first and later occurrences where evidence exists. Compare utility, feedback latency, perceivability, comprehension, and control. If later behavior is not shown, keep the proposed repeat treatment conditional and name the check. For reduced motion or low-motion, provide a complete non-animated equivalent; meaning cannot depend on motion, color, sound, or a timing-sensitive effect.
 
-## Rung guidance
+## Boundaries between rungs
 
-**Expected** is the obvious, fully functional version: standard conventions, clear copy, complete feedback, and a recoverable outcome. It is the final answer when novelty would tax a load-bearing convention, high stakes call for calm, frequency leaves no supported expressive lever, or the artifact already has enough authored care.
-
-**Elevated** is the same moment with visible care. It can sharpen hierarchy, use the user's words, name what changed, show work during a wait, anticipate a safe next step, or provide feedback with a perceivable settle. It does not add a new surface or mechanic. Any motion remains optional, brief enough not to delay the task, and paired with text or structure that carries the meaning.
-
-**Net-New** replaces the old treatment with an entirely new experience: a capability, mechanic, surface, or artifact that makes the moment worth choosing for this product. It is allowed only when the beat clears the selection bar and remains proportionate to stakes and frequency. State the utility that survives repeat use, the cost of building and maintaining it, and the evidence still needed. Never add a Net-New rung to fill the zero-to-three budget.
+- **Expected** protects the polished familiar behavior. Specify the cue, consequence, timely feedback and recovery. A fast repeated action or a sensitive submission can finish here.
+- **Elevated** tailors the same moment to the person's situation. Use their terms, name the progress, anticipate a reversible next step or give a transition special care. A technically complex detail can still be Elevated.
+- **Net-New** gives the person a defining experience worth describing, revisiting or keeping. It can happen entirely within a familiar button. Specify what makes that possible here, how the experience survives repetition, what it costs to maintain and what remains available without optional effects. A new feature alone does not qualify.
 
 ## Output—the Moment Spec
 
@@ -48,10 +40,10 @@ Every standalone build returns this structure in this order. Fill the slots and 
 
 ```markdown
 **Moment:** <the beat>—for <who>, on <the first pass | every pass | the nth pass>.
-**Feeling:** <one named emotion> · **Frequency:** <once | recurring | every-run> · **Stakes:** <low | medium | high> · **Target:** <Expected | Elevated | Net-New>
+**Feeling:** <before → intended, with basis> · **Frequency:** <cadence per person> · **Significance:** <low/moderate/high> · **Stakes:** <low/medium/high> · **Target:** <Expected/Elevated/Net-New>
 
 ## Why this moment
-- On the path: <where it sits, and who reaches it>
+- On the path: <screen · flow · state · lifecycle, who reaches it and what led here>
 - Budget decision: <why this beat earns treatment—or why Expected restraint is correct>
 - Today: <what the moment does now—observed, inferred, or `not shown` with the check>
 
@@ -67,13 +59,15 @@ Every standalone build returns this structure in this order. Fill the slots and 
 | Reduced motion / low-motion | <Applicable; N/A—reason; Not shown—check> | <...>
 
 ## Alternatives
-- <simplest useful treatment and, when the choice is uncertain, a different mechanism for the same moment>
-- Compare: <what stays constant, what a user should understand or do, and the observation that would change the pick>
+- **Refined** — <trigger, experience, benefit, build and upkeep, check>
+- **Unexpected** — <different mechanism, benefit, cost, check>
+- **Distinctive** — <product-specific mechanism, benefit, cost, check>
+- **Pick** — <recommendation, main tradeoff and what would reverse it>
 
 ## The rungs
-- **Expected:** <the floor—the obvious version, fully functional, shippable as-is>
-- **Elevated:** <the same moment with more craft, or `unavailable at this beat's ceiling` with the reason>
-- **Net-New:** <an entirely new experience in place of the old one, or `unavailable at this beat's ceiling` with the reason>
+- **Expected:** <shippable familiar behavior>
+- **Elevated:** <recognition or useful craft, or reason to stop at Expected>
+- **Net-New:** <defining experience and why it earns a place, or reason to stop earlier>
 
 ## Held constant
 - <what no rung may damage—speed, comprehension, control, the primary action, reversibility>
@@ -84,11 +78,11 @@ Every standalone build returns this structure in this order. Fill the slots and 
 
 ## Gates
 - [ ] On the default path—reached without hunting
-- [ ] One feeling, named—"soul" and "delight" appear nowhere as specs
+- [ ] Intended change in feeling is specific
 - [ ] Survives its frequency—repetition-proof only when evidence supports it
 - [ ] Proportionate to the moment's magnitude
 - [ ] Speed, comprehension, control, and the primary action untouched
 - [ ] Honest without motion and without sound
 ```
 
-Recommend a direction and its tradeoff. The final pick between rungs belongs to the caller. The Target records the result of the sort; it does not force the caller to ship Net-New. A checked gate is not a score. If a gate is inapplicable, include its `N/A` reason in the output; if evidence is missing, include the check instead of claiming that the proposal passes or fails.
+For an Expected target, a settled direction or deferred investment, keep **Alternatives** brief. State what to keep, what to avoid and why. Give a validating check where relevant. Never fill out three creative proposals just to complete the template. The user can choose any justified rung.

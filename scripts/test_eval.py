@@ -41,7 +41,7 @@ class EvaluationHelperTests(unittest.TestCase):
         actual = hashlib.sha256(EVAL.canonical_fixture_yaml(fixture).encode()).hexdigest()
         self.assertEqual(actual, "40320e8ddcab6741c29b0f83db052cde5a7289a461aa4be26e8a3c393b330004")
 
-    def test_interview_and_consult_are_distinct(self):
+    def test_signal_brief_interview_and_consult_are_distinct(self):
         for invoke in ("slash", "auto"):
             def prompt(mode):
                 return EVAL.render_candidate_prompt(
@@ -52,6 +52,9 @@ class EvaluationHelperTests(unittest.TestCase):
             self.assertNotIn("Do not ask", prompt("challenge"))
             self.assertIn("quick consultation", prompt("consult"))
             self.assertNotIn("interview", prompt("consult"))
+            self.assertIn("decision brief", prompt("brief"))
+            self.assertNotIn("first turn", prompt("brief"))
+            self.assertNotIn("quick consultation", prompt("brief"))
             with self.assertRaises(ValueError):
                 prompt("audit")
 
@@ -64,8 +67,59 @@ class EvaluationHelperTests(unittest.TestCase):
         )
         self.assertEqual(
             {row["mode"] for row in rows if row["skill"] == "signal"},
-            {"consult", "challenge", "explore"},
+            {"brief", "consult", "challenge", "explore"},
         )
+
+    def test_integration_cases_keep_the_native_prompt_and_isolate_evidence(self):
+        cases = EVAL.load_integration_fixtures(str(ROOT / "tests/integration.yml"))
+        rows = EVAL.expand_integration_rows(cases)
+        self.assertTrue(all(ok for _, ok in EVAL.candidate_prompt_leak_selftest(rows)))
+        paired = [row for row in rows if row["id"] == "bare-design"]
+        self.assertEqual([row["prompt"] for row in paired], ["Review this design $shape"] * 2)
+        self.assertEqual(len({row["integration_context_sha256"] for row in paired}), 1)
+        self.assertEqual({row["integration_arm"]["id"] for row in paired}, {"folders", "bundle"})
+        checkout = [row for row in rows if row["id"] in ("repeat-checkout", "missing-soul")]
+        self.assertEqual(len(checkout), 3)
+        self.assertEqual(EVAL.plan_control_pairs(checkout, 2), [])
+        self.assertEqual(len({row["prompt_sha256"] for row in checkout}), 1)
+        self.assertEqual(len({row["integration_context_sha256"] for row in checkout}), 1)
+        with contextlib.ExitStack() as stack:
+            EVAL.stage_integration_rows(paired + checkout, EVAL.default_options(), stack)
+            roots = [Path(row["cwd"]) for row in paired + checkout]
+            self.assertEqual(len(set(roots)), 5)
+            for row in paired + checkout:
+                root = Path(row["cwd"])
+                arm = row["integration_arm"]
+                for name, content in row["project"].items():
+                    self.assertEqual((root / name).read_text(encoding="utf-8"), content)
+                if arm["id"] == "bundle":
+                    self.assertEqual((root / arm["path"]).read_bytes(), (ROOT / arm["path"]).read_bytes())
+                    self.assertFalse(any(root.glob("*/SKILL.md")))
+                else:
+                    self.assertFalse((root / "bundles").exists())
+                    expected = set(EVAL.SKILLS)
+                    if row["id"] == "missing-soul":
+                        expected.remove("soul")
+                    self.assertEqual({p.parent.name for p in root.glob("*/SKILL.md")}, expected)
+        self.assertFalse(any(root.exists() for root in roots))
+
+    def test_integration_rejects_unsafe_or_contaminated_cases(self):
+        case = {"id": "one", "prompt": "Review the selection.", "window": "Desktop.",
+                "expected": ["Hidden test criterion."], "reject": ["Invent a result."]}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "cases.yml"
+            for override in (
+                {"id": "../invalid"}, {"omit_skills": ["unrelated"]},
+                {"project": {"../file": "x"}}, {"project": {"/file": "x"}},
+                {"project": {"soul/SKILL.md": "x"}}, {"project": {"test": 3}},
+            ):
+                with self.subTest(override=override):
+                    path.write_text(json.dumps([{**case, **override}]), encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        EVAL.load_integration_fixtures(str(path))
+        for field in ({"window": case["expected"][0]}, {"project": {"file": case["reject"][0]}}):
+            rows = EVAL.expand_integration_rows([{**case, **field}])
+            self.assertTrue(all(not ok for _, ok in EVAL.candidate_prompt_leak_selftest(rows)))
 
     def test_shape_uses_the_collection_plugin_namespace(self):
         rows = EVAL.expand_rows(

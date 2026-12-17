@@ -1,8 +1,6 @@
 # Activation — reaching first value
 
-The push landed and the wheel is turning, but effort is stealing it. This play is where most activation is won or lost.
-
-**The job is not zero friction. It is useful momentum.** A bearing with no friction is a bearing that has come out of the wheel—some effort is what keeps the thing safe, understood, and worth having done.
+Start with the job and the person's current alternative, including waiting or doing nothing. Compare the outcome and the effort, risk, cost and dependencies required on each path. Identify any work transferred to a teammate, recipient or support team. Keep protective steps and effort that improves the result.
 
 ## The six kinds of friction
 
@@ -45,6 +43,10 @@ Onboarding is not a set of introductory screens. It is the path from expectation
 | Completed the tutorial | Completed the first successful transaction |
 | Reached the dashboard | Imported data and received an actionable insight |
 | Enabled notifications | Invited a collaborator who participated |
+| Opened a documentation page | Used the example to resolve the error |
+| Clicked “Check compatibility” | Identified a documented constraint that rules out the proposed migration |
+
+Choose the earliest useful change for the specific job. A buyer may decide from a sample whether the tool is suitable. A practitioner seeking a diagnosis needs a result about their own data. When the benefit arrives later, identify any genuine intermediate benefit and follow the handoff separately. Treat a request, page view or generated file as a proxy until it establishes the intended outcome.
 
 **Validate it.** If people who complete the proposed activation event do not reach the product's intended success outcome more often than comparable people who do not, the event is weak evidence of value and the definition should be revisited. For recurring products, that outcome may be return; for finite or infrequent services, it may be completion, handoff, or safe exit. The cohort comparison shows association, not causation; control for acquisition, intent, and survivorship, and use experiments or research before claiming the event caused retention or completion.
 
@@ -59,7 +61,7 @@ Onboarding is not a set of introductory screens. It is the path from expectation
 7. **Preserve progress.** Can they leave and resume?
 8. **Make completion visible.** Do they recognize that value occurred?
 
-Step 8 is the handoff to the Value Realization play. Value the user does not notice did not land.
+At step 8, distinguish delivery from recognition. An automated check may prevent an error before anyone sees feedback. Verify the prevention separately from whether the person understands it.
 
 ## Progressive disclosure across the stage
 
@@ -77,9 +79,7 @@ Sequence setup so only prerequisites for the next value-bearing step are require
 
 ## What to measure
 
-Onboarding completion, step-level abandonment, time to first value, error rate, backtracking, repeated attempts, support contact during activation, and activation rate by acquisition source. For recurring products add meaningful return; for finite or infrequent services add completion, handoff, or safe exit.
-
-**Use distributions, not averages.** A median hides the tail of people who are stuck, and the tail is the leak.
+Measure **time to first value** from a defined eligible start to the first verified benefit. Include waiting and handoff time. If only generation time is known, label it accordingly. Pair the distribution for successful starters with the share reaching value within the window. Separate pending cases from elapsed windows with no observed benefit. Use errors, backtracking, setup and support contact to investigate delays.
 
 Compare the intended success outcome for comparable activated and non-activated cohorts as one validation signal: retention or meaningful return when recurring, completion, handoff, or safe exit when finite or infrequent. Report the result as association unless an experiment or stronger causal design isolates the activation event.
 

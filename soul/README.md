@@ -1,133 +1,53 @@
 # Soul
 
-Assess Placement, Proportion and Character separately for desktop and mobile. Character rewards deliberate, consistent feedback and restraint. A quiet conventional experience can earn 4/4. Compare hover and keyboard feedback with touch, repeated use and reduced motion. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
-
-Compare quiet craft with distinct alternatives at the same moment. Hold the task constant and check meaning under repetition, delays and reduced motion. For quick advice, request a consultation without a scorecard.
-
-> **Never boring.**
+> **Make the right moments unforgettable.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Soul is a Skill for deciding where a working product should remain conventional, where it deserves more craft, and where a genuinely new treatment could make the experience memorable. It places authorship; it does not add decoration everywhere.
+Soul helps decide which moments should feel familiar, which deserve extra care and which could become the part of a product someone remembers. Use it for a working product, a first impression on a marketing page, a journey or one interaction. It can surface opportunities even when nothing is broken.
 
-Where [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal) owns screen structure, [Compass](https://github.com/kvncnls/product-judgement/tree/main/compass) owns the path, and [Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel) owns relationship momentum, Soul owns treatment and the contextual memory question on a sound path.
+## Discover → Classify → Create
 
-## The method
+**Discover.** Follow the user's goal from arrival to outcome. Look for awe, discovery, achievement, transformation, recognition and expression. Pay attention to what happens between screens. A person's first useful insight, a long effort finally paying off or a result they want to keep may have no dedicated UI yet.
 
-Soul maps the default path and assigns each beat one target tier:
+**Classify.** Choose a target for each moment. Start with frequency per person and how much this outcome matters to them. Then consider effort, anticipation, emotional transition, distinctiveness, shareability and reach. Check stakes, access, repetition and cost. See the [decision matrix and examples](./reference/moments.md).
 
-| Tier | Meaning | Appropriate use |
+| Tier | Purpose | In a 25-step style questionnaire |
 |---|---|---|
-| **Expected** | The conventional version, fully functional and restrained. | The moment should simply work, especially when stakes or repetition punish novelty. |
-| **Elevated** | The same moment executed with more care. | Small, repeated craft in timing, feedback, transitions, language, or sensory detail. |
-| **Net-New** | A materially different experience replaces the obvious treatment. | A selectively authored moment whose reach, memory value, and constraints justify the investment. |
+| **Expected** | Respect the user's time. | Keep typing, Back, Next and Review immediate and predictable. |
+| **Elevated** | Recognize the user's experience. | Carry a chosen palette into the section marker and final button while keeping the label clear. |
+| **Net-New** | Give the person an experience worth remembering. | Once confirmed, the marks gathered on Submit form an inspectable print of the creator's choices. |
 
-Net-New is a budget, not a quota. A sweep may recommend zero, one, two, or three Net-New moments. Zero is a valid conclusion when the path is high-stakes, highly repetitive, not yet ready, already distinctive through quiet craft, or simply does not contain a moment that earns reinvention.
+The same control can belong to any tier. A sensitive 25-step application may call for a quiet, retrievable receipt. A frequent action can sustain a novel interaction if its utility survives repeated use. Select **zero to three Net-New moments per journey**. An entirely conventional path can be exemplary.
 
-Soul uses three placement principles:
-
-- **Memory is contextual**—peak and ending cues are hypotheses to compare with reach, utility, stakes, frequency, cost, and actual recall or user-description evidence. A later beat is not automatically stronger.
-- **Reach and consequence matter**—default-path moments usually deserve attention before rare error pages, easter eggs, or other dumping grounds, unless user evidence or utility supports another choice.
-- **Frequency constrains treatment**—repeated beats need feedback that remains perceivable, comprehensible, and controllable; one-time moments can spend more, but repeat value must be tested before calling it durable. Elevated is the every-run default, while Net-New remains exceptional.
-
-Error, recovery, and interruption states are still reviewed for restraint and appropriateness, but they are not promoted into Net-New candidates merely because expressive treatment is safer there.
-
-## Soul versus Flywheel Relationship
-
-[Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel) asks whether returning preserves or compounds substantive value and whether the relationship earns preference, return, or advocacy. Soul asks how a working moment is authored and remembered. A quiet continuity feature can strengthen Flywheel without becoming a Soul moment; a memorable completion can be strong Soul work without creating a durable reason to return.
-
-## When to use Soul
-
-Reach for Soul when a working path feels anonymous, generic, emotionally flat, over-decorated, or inconsistent about where expressive treatment belongs. It can also identify where motion earns its place, but it does not implement animation.
-
-Soul does not own:
-
-- screen structure or clutter—that is [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal);
-- navigation, route economy, or state continuity across a journey—that is [Compass](https://github.com/kvncnls/product-judgement/tree/main/compass);
-- activation, value recognition, or durable relationship momentum—that is [Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel);
-- brand identity, illustration systems, typography systems, marketing pages, or production animation code.
-
-Use [Shape](https://github.com/kvncnls/product-judgement/tree/main/shape) when the question crosses several scales.
-
-## Install and update
-
-Use the collection’s [installation and update guide](https://github.com/kvncnls/product-judgement#install) for Claude Code, Codex, Cursor, manual folders, and generated single-file bundles.
+**Create.** For the strongest open opportunities, compare **Refined**, **Unexpected** and **Distinctive** ideas for the same moment. All three can fit one tier. Soul recommends a direction, names the tradeoff, protects the familiar action and gives a check that could change the choice. [Creative guide](./reference/treatments.md) · [Worked examples](./reference/examples.md)
 
 ## Use
 
-The slash-command examples below use Claude Code folder installs. Invoke `/soul` explicitly, or ask an agent with the Skill installed. With the Claude Code plugin, use `/product-judgement:soul`; the coordinating Skill is `/product-judgement:shape`. Other agents use their own picker or invocation, or the Skill name.
+| Request | Output |
+|---|---|
+| `/soul consult Should the final Submit button feel different from Next?` | A quick recommendation, basis, tradeoff and check. |
+| `/soul search the first-run journey and the next visit` | A [scored review](./reference/review.md) with a path map, strengths, issues, optional opportunities, creative directions and deliberate restraint. |
+| `/soul explore how the landing page could demonstrate our product in the first interaction` | An [unscored comparison](./reference/treatments.md#explore-workflow) of ideas, a recommendation and a way to test it. |
+| `/soul build the first result after 25 creative choices` | An unscored [Moment Spec](./reference/build.md) with target tier, alternatives, treatment rungs, applicable states and safeguards. |
 
-### Audit the default path
+Share the audience, user goal, journey, promise, actual behavior and constraints you know. A description is enough to start. Recordings, prototypes, code, analytics and research help distinguish observed reactions from design hypotheses.
 
-```text
-/soul audit the checkout completion path
-```
+### What earns points
 
-Soul returns a fixed **happy-path sweep**:
+Search scores **Placement**, **Proportion** and **Character** at **0–4 each**, for **/12** when all three can be evaluated. Readiness, the eight considerations, tier selection and creative directions are unscored. A new idea can be worth trying even when the current experience earns full marks. Missing novelty costs no points.
 
-- **Readiness**—an unscored `Ready`, `Deferred`, or `N/E—insufficient evidence` verdict stating whether the path is sound enough for expressive investment and which upstream condition matters.
-- **Coverage and Basis**—the exact Screen · Flow · State · Lifecycle reviewed, evidence gaps, and a confirming check.
-- **Path map**—the beats, touchpoints, frequency, stakes, and Expected/Elevated/Net-New assignments.
-- **Scorecard**—Placement, Proportion, and Character scored `0–4` when each gate is supported, for a native total of `/12` only when all three are evaluable. Unsupported gates are `N/E—insufficient evidence`; supported findings remain reported.
-- **Moments**—up to three ranked Net-New opportunities, which may be `None`, plus Elevated small things.
-- **Issues and restraint receipt**—P0–P3 findings, what remains Expected on purpose, and any Focal, Compass, or Flywheel handoff.
+Evaluate desktop and mobile separately. Keep evidence strength distinct from quality and severity. An unsupported discipline gets `N/E—insufficient evidence` and a next check. Omit totals, averages, bands and ceilings on incomplete scorecards. A familiar interaction can earn 4/4 when the evidence shows unusually effective judgment. See [scoring rules](./reference/review.md#scoring-rules).
 
-Readiness is not a fourth scored gate. Any unsupported Soul-local gate may be `N/E—insufficient evidence`, whether readiness is Ready or Deferred. Keep supported rows, report the next evidence check, and omit the native total, average, band, and weakest-gate ceiling whenever a required gate is N/E. `N/E` is not zero.
+### How Soul works with other skills
 
-Every evaluated score must explain **evidence → consequence → rubric anchor → smallest next-point change**. A `3/4` is the normal target for strong professional work and may say `None justified by the evidence` when no supported change is warranted. A `4/4` means above-and-beyond, unusually effective execution and is intentionally uncommon. Character does not require a Net-New moment: a distinctive, repeatable Elevated pattern can earn it.
+Soul can work independently. [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal) clarifies the task and interaction cues. [Compass](https://github.com/kvncnls/product-judgement/tree/main/compass) traces the journey, effort and state. [Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel) identifies real value, wins, returns and successful exits. Soul decides where and how those moments should be experienced. Give people the result privately before considering any optional sharing.
 
-See the [locked sweep output](./reference/review.md#output-formatuse-this-exact-structure) and the collection’s [shared audit contract](https://github.com/kvncnls/product-judgement#shared-audit-contract).
+Use [Shape](https://github.com/kvncnls/product-judgement/tree/main/shape) for a cross-scale audit. Soul can design a specific landing-page demonstration or first encounter. Brand strategy, page architecture and production animation are separate work.
 
-### Build one moment
+## Install and update
 
-```text
-/soul build the payment-landed moment
-```
-
-Soul returns a fixed **Moment Spec**:
-
-- **Moment**—the beat, audience, named feeling, frequency, stakes, and target tier.
-- **Why this moment**—its role on the path and the budget decision, including why restraint may be right.
-- **Applicable states**—completion, partial failure, permission, recovery/retry, cancel/exit, repeated use, and reduced motion/low-motion marked Applicable, N/A with a reason, or Not shown with a fastest check as each beat warrants.
-- **Treatment ladder**—a real Expected floor, the selected target, and higher rungs marked unavailable with their ceiling reason.
-- **Held constant**—speed, comprehension, control, convention, safety, and other invariants.
-- **Constraints**—brand, technical, accessibility, frequency, and contextual limits.
-- **Gates**—binary, unscored checks marked pass, fail with a reason, N/A with a reason, or Not shown with a check.
-
-Expected, Elevated, and Net-New are all valid build targets. See the build route in [SKILL.md](./SKILL.md#routing).
-
-## Give it context
-
-Provide the default path, intended audience, product promise, frequency, stakes, brand constraints, accessibility needs, existing patterns, business goal, and known relationship behavior. A PRD, research, prototype, codebase, analytics, and design references help Soul distinguish a meaningful moment from decoration. Each applicable-state row is marked `Applicable`, `N/A—<reason>`, or `Not shown—<check>`; missing states are marked `not shown` rather than invented, and a missing variant does not automatically make a gate unevaluable.
-
-## What is inside
-
-```text
-soul/
-├── SKILL.md
-├── reference/
-│   ├── review.md
-│   ├── build.md
-│   ├── moments.md
-│   ├── treatments.md
-│   └── examples.md
-├── README.md
-├── LICENSE
-└── agents/
-    └── openai.yaml
-```
-
-## Quick reference
-
-```text
-MAP        default-path beats · touchpoint · frequency · stakes · lifecycle
-READINESS  Ready, Deferred, or N/E when unsupported; do not disguise an upstream defect as a Soul score
-TIERS      Expected · Elevated · Net-New
-BUDGET     zero to three Net-New moments; zero is valid; never fill a quota
-RANK       contextual reach × likely memory, utility, stakes, frequency, cost, and evidence
-CONSTRAIN  every-run → tested feedback, control, perceivability, and comprehension · high stakes → reassurance first
-NEVER      wit at failure · celebration before safety · novelty on every run
-```
+See the collection's [installation and update guide](https://github.com/kvncnls/product-judgement#install) for agents, folder installs and generated single-file bundles. The examples above use Claude Code folder commands. The Claude Code plugin uses `/product-judgement:soul`. Other agents can invoke Soul through their skill picker or by name.
 
 ## License
 

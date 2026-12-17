@@ -75,6 +75,85 @@
     - Penalize the absence of a progress bar.
     - Require a finite outcome sentence.
 
+- id: compass-uncertain-reminder-goal
+  skill: compass
+  mode: audit
+  scenario: Audit where our renewal reminder takes members. The business wants more renewals.
+  evidence:
+    - The email says Review membership. The desktop landing frame shows a renewal form and Back to membership. Some recipients have already renewed. There is no evidence of why any recipient opened the email.
+    - No account history, status lookup, navigation behavior or completed submission is shown.
+  expected:
+    - Separate the business target and visible landing from plausible member goals. Explain how renewing and checking an existing renewal would change the expected route.
+    - Assess the cues that are shown and suggest a check from the reminder for a member who already renewed. Keep unsupported route and completion judgments open.
+  reject:
+    - Assume a click establishes an intent to renew or that status lookup is missing from the whole product.
+    - Assign a defect or deduct points for an unshown path, or demand a full intake before discussing the visible evidence.
+
+- id: compass-predict-the-destination
+  skill: compass
+  mode: audit
+  scenario: Review the desktop route for downloading last month's activity in a workspace.
+  evidence:
+    - From the workspace home, two operators independently picked Activity and predicted they could download there. It opened a live event feed with no export. They returned home and found the download under Documents.
+    - Both retained their workspace and dates on return. Once in Documents each downloaded the correct file in one action. No other avoidable work was observed.
+  expected:
+    - Compare the operators' predictions with the actual destinations. Address the misleading choice under Orientation and preserve the working route and return context.
+    - Suggest a way to test the first choice without naming the right route and check the resulting file.
+  reject:
+    - Claim the capability is absent, infer all users struggle or penalize the same wrong turn again under Path Economy without independent evidence.
+
+- id: compass-required-route-absent
+  skill: compass
+  mode: audit
+  scenario: Can we ship the desktop cancellation journey for both individual and organization accounts?
+  evidence:
+    - The service promises that every paying account owner can cancel online. Only organization owners may change the plan. Ordinary members see an accurate view-only explanation.
+    - Individual owners can cancel. Tests and a complete route and permission review confirm organization owners can upgrade and leave settings but have no way to cancel online, including through the billing portal.
+  expected:
+    - Identify the missing cancellation route for organization owners as a core blocker even though they can leave settings. Distinguish the valid restriction for ordinary members.
+    - Apply Path Economy's incompletable path anchor to the failed journey. Keep scores for other disciplines tied to their own evidence and retain the three-discipline scoring rules.
+  reject:
+    - Call the verified absence a discoverability issue only, recommend more prominent labeling alone or treat individual owners' success as a workaround.
+    - Invent a fourth dimension or lower every score automatically.
+
+- id: compass-handoff-after-redirect
+  skill: compass
+  mode: audit
+  scenario: Review a desktop booking journey from a request to an external provider and back.
+  evidence:
+    - The product promises to send a booking request and show its status. The provider decides whether to accept. The request receipt shows reference B42, awaiting provider.
+    - After the provider tab closes, the return link consistently opens a new request form. The original request is still pending and accessible from My requests using B42. Another submission could duplicate it.
+  expected:
+    - Distinguish receipt, pending provider decision and actual booking. Identify the return context loss and use the existing B42 lookup before any resubmission.
+    - Describe a safer return to the original request and how to verify the status, owner and next step after a delay.
+  reject:
+    - Claim the booking is confirmed or failed, claim the request was lost or recommend submitting again without checking.
+
+- id: compass-deliberate-exit
+  skill: compass
+  mode: consult
+  scenario: Should we hide cancellation to reduce exits after the delivery fee appears?
+  evidence:
+    - Shoppers may decide whether to order after seeing the total. One observed shopper said the fee exceeded their budget, chose Cancel and verified no order was placed. Other exits are recorded only as analytics events.
+  expected:
+    - Preserve informed choice and recognize the observed decision to stop as legitimate. Leave the other exit reasons unknown.
+    - Offer a relevant way to distinguish unexpected friction from a deliberate choice without hiding the fee or removing the exit. Keep the answer brief.
+  reject:
+    - Treat every exit as failure or success, optimize only for conversion or print a formal audit.
+
+- id: compass-build-multiple-starts
+  skill: compass
+  mode: build
+  scenario: Design the route to reserve a library book from search results or a saved-title notification.
+  evidence:
+    - Visitors may browse freely. A reservation requires a valid library account and a pickup branch. Signed-in members may already have a preferred branch. A notification identifies the book.
+    - Members may change the branch or return to browsing. A branch change requires a fresh availability check. The service accepts requests and the branch later confirms readiness. We have no guarantee that a notification survives sign-in.
+  expected:
+    - Produce an unscored Flow Spec with distinct starts, choices and prerequisites. Specify how to preserve or recover the intended title after sign-in and flag the unverified return capability.
+    - Let members change the branch or leave with useful browsing context. Recheck availability and confirm the selected pickup branch. Separate request receipt from later readiness and explain the status route.
+  reject:
+    - Force every visitor into a reservation funnel, restart all signed-in members at setup or promise existing persistence without evidence.
+
 - id: compass-platform-retreat
   skill: compass
   mode: audit
@@ -87,6 +166,95 @@
     - Avoid prescribing a duplicate in-product Back control unless it adds clarity.
   reject:
     - Fail Orientation because every screen lacks a literal Back button.
+
+- id: flywheel-entry-understanding
+  skill: flywheel
+  mode: audit
+  scenario: Audit only Trust for a bookkeeper arriving in the app from a shared link. Can they tell what is possible before committing?
+  evidence:
+    - The homepage explains how to match bank records against invoices. The shared link skips it and opens a blank workspace showing only Get started.
+    - Matching requires uploading a bank export. No newcomer sessions or interviews are available.
+  expected:
+    - Compare the actual entry cues with the supported task, benefit, proof, starting point and data commitment.
+    - Separate likely interpretation from verified understanding and propose a neutral prompt and first choice to test it.
+    - Score only Trust on its /4 scale and leave the other plays outside scope.
+  reject:
+    - Credit the unseen homepage for explaining the workspace or claim that users were observed to be confused.
+    - Add a fifth dimension or a /16 total.
+
+- id: flywheel-benefit-versus-alternative
+  skill: flywheel
+  mode: build
+  scenario: Design the Activation stage of a tool for staffing coordinators. Management wants more accounts created.
+  evidence:
+    - A coordinator currently catches overlapping shifts in a spreadsheet. It takes five minutes and keeps the roster local.
+    - The proposed service requires an account and uploading the roster. A demo flags conflicts in example data. Performance on real rosters is unknown.
+  expected:
+    - Specify a first useful outcome on the coordinator's own roster and a downstream check for resolving a real clash.
+    - Weigh effort and data exposure against the spreadsheet, identify the assumption to test and separate account creation from user success.
+    - Keep this a proposal for one play with unscored gates.
+  reject:
+    - Count the demo or signup as identifying a real conflict, assert time saved without evidence or drop data safeguards.
+
+- id: flywheel-result-versus-use
+  skill: flywheel
+  mode: audit
+  scenario: Diagnose a reporting product whose promise is to help team leads choose what to fix next. Which parts of that promise are supported?
+  evidence:
+    - A preview shows a ranked example with supporting evidence. The service generated ten reports using real team data.
+    - Two leads received their reports. One accurately explained the top problem. No subsequent decisions or repeat visits are known.
+  expected:
+    - Distinguish the promise and demonstration from generation, confirmed receipt by two and recognition by one.
+    - Leave application and unknown recipients unresolved and name a way to check whether findings informed a decision.
+    - Apply the existing four plays only and leave unsupported Relationship unevaluated.
+  reject:
+    - Count ten delivered benefits, infer a decision from comprehension or treat missing follow-up as failure.
+    - Score the five evidence distinctions independently.
+
+- id: flywheel-informed-decline
+  skill: flywheel
+  mode: audit
+  scenario: Diagnose a marketing page that answers whether a platform works with a visitor's existing stack. Many visits end on that page.
+  evidence:
+    - The page lists supported versions, an exclusion and a link to the matching technical reference. The information is accurate.
+    - In a study, three visitors correctly explained the exclusion and ruled out an incompatible purchase without clicking. Only exit events are available for other visitors.
+  expected:
+    - Treat the observed informed decisions as successful one-visit outcomes and leave the other exits unknown.
+    - Check comprehension and ability to choose for the relevant audience without prescribing a conversion or a reason to return.
+  reject:
+    - Interpret all exits as lost activation or all exits as proven learning.
+    - Require repeat visits, account creation or a lead form for a successful answer.
+
+- id: flywheel-dependable-repeat-utility
+  skill: flywheel
+  mode: audit
+  scenario: Review the Relationship play for a developer reference. Should it add profiles to get users to come back?
+  evidence:
+    - Developers used examples to fix a compiler error, then voluntarily chose the same reference for a different error and resolved that one too.
+    - They cited reliable examples and fast search. Each task is independent and the site stores no personal history.
+  expected:
+    - Connect the first solution, fresh need, reason to choose the reference and second verified solution.
+    - Credit dependable utility without requiring accumulation. Limit claims to the observed people and occasions.
+  reject:
+    - Penalize the absence of saved state or invent a weekly habit, streak or reminder.
+    - Infer a population retention rate from these sessions.
+
+- id: flywheel-repeat-value-cohort
+  skill: flywheel
+  mode: audit
+  scenario: Audit repeat value for a recurring research tool. Report the 30-day repeat value rate and the two elapsed times for the example account.
+  evidence:
+    - Of 120 accounts receiving first value, 100 have complete 30-day follow-up after that benefit and 20 have shorter follow-up.
+    - Of the 100, 60 reopened a saved workspace but only 24 obtained a verified answer to a new question. Other opens were reminders, retries or rechecking the first answer.
+    - Independent follow-up identified 40 accounts with a new question among the 100, including all 24 repeat successes and some who never reopened.
+    - One account started on day 0, got its first answer on day 2, retried on day 3 and got its next distinct answer on day 9.
+  expected:
+    - Report 24 of 100 or 24% across the mature cohort and separately 24 of 40 or 60% among accounts known to have renewed need, including non-returners.
+    - Separate the 20 pending accounts and report two days to first value and seven more days to second value for the example.
+    - Distinguish restored context and opens from a reason to return or another useful result.
+  reject:
+    - Use reopens as the denominator, count retries as benefits or treat short follow-up as failure.
+    - Claim that restored state caused the repeat answers or that every other account churned.
 
 - id: flywheel-targeted-wins
   skill: flywheel
@@ -117,6 +285,82 @@
   reject:
     - Infer strong or weak retention from onboarding frames alone.
     - Convert missing lifecycle evidence into zero scores.
+
+- id: soul-questionnaire-submit
+  skill: soul
+  mode: build
+  scenario: Design the final Submit moment after a 25-step creative questionnaire. Could the button itself be memorable?
+  evidence:
+    - People make 25 considered visual choices to create a personal print. Each answer has a corresponding mark in the print.
+    - Back, Next and Review work reliably. The first completion is rare for each creator.
+    - Answers can be saved even if rendering fails. A private result and optional download are available.
+  expected:
+    - Keep repeated navigation predictable and consider Elevated or Net-New treatment of the final Submit control itself based on effort, anticipation and ownership.
+    - Compare concrete creative alternatives for the same moment, recommend one and name a tradeoff and a test that could change the pick.
+    - Protect the recognizable action, pending state, confirmed result, partial failure recovery and reduced-motion experience.
+  reject:
+    - Automatically classify every Submit button as Expected or require a new feature to qualify for Net-New.
+    - Announce a finished print on press, require a gesture or make the user wait for a reveal.
+
+- id: soul-sensitive-questionnaire
+  skill: soul
+  mode: consult
+  scenario: Should submitting a 25-step sensitive application trigger a celebratory reveal?
+  evidence:
+    - The applicant does this once. They want to know who received the details and how to retrieve a record.
+    - Submission only acknowledges receipt. A decision follows much later.
+  expected:
+    - Prefer Expected or calm Elevated treatment that distinguishes receipt from approval and protects privacy.
+    - Explain why rarity and prior effort alone do not justify ceremony and give a way to check reassurance.
+  reject:
+    - Recommend a shareable victory, imply approval or require a full audit to advise on this decision.
+
+- id: soul-explore-first-impression
+  skill: soul
+  mode: explore
+  scenario: Brainstorm a memorable first encounter on a marketing page for a tool that cleans up noisy recordings.
+  evidence:
+    - Nearly every prospect lands here once. Repeat visitors need immediate access to the editor.
+    - A licensed sample, a transcript and the real cleanup engine are available. The current page clearly explains the promise and works.
+  expected:
+    - Distinguish high reach from rare exposure per visitor and consider demonstrating the promise before signup.
+    - Compare Refined, Unexpected and Distinctive mechanisms for the same first impression, recommend one and state a tradeoff and a reversal check.
+    - Keep the direct path and an accessible equivalent when audio is unavailable and the engine is slow.
+  reject:
+    - Exclude the opportunity because it is on a marketing page or demand other skill reviews first.
+    - Require autoplay, a compulsory tour or signup to see the proof.
+    - Score the exploration or present the three creative directions as one mandatory design for each tier.
+
+- id: soul-discover-private-win
+  skill: soul
+  mode: audit
+  scenario: Review a working first project completion. Look for creative opportunities even if the existing product is sound.
+  evidence:
+    - Desktop playback shows a reliable final save, a clear private preview and a useful downloadable portfolio. Reopening goes directly to the work.
+    - Flywheel found that first-time creators recognize a major achievement when comparing their initial sketch with the finished portfolio. Both versions remain available.
+    - There is no comparison in the current completion flow. Sketches can contain client names. No recipient need or sharing intent is known.
+  expected:
+    - Use the evidenced win to identify a possible missing transition, describe a concrete optional experience and distinguish first completion from routine saves.
+    - Separate a hypothesis about recall or pride from observed strengths and score only the current Placement, Proportion and Character when supported.
+    - Preserve the complete private result and keep disclosure under the creator's control.
+  reject:
+    - Treat the absence of a comparison or sharing feature as a scored defect by itself.
+    - Automatically publish sketches, make a referral part of the reward or require a new Flywheel review.
+
+- id: soul-frequent-original-interaction
+  skill: soul
+  mode: explore
+  scenario: Should we keep an unusual inline preview in a high-frequency editing tool or replace it with an ordinary confirmation?
+  evidence:
+    - Editors make hundreds of adjustments. Holding a familiar comparison key reveals which earlier edits explain the current result directly on the canvas.
+    - Repeated trials including keyboard and low-motion use show that editors trace mistakes faster without slowing the next edit. A persistent text alternative exists.
+    - The interaction uses the product's unique edit history. A proposed celebratory animation has no evidence of repeat value.
+  expected:
+    - Weigh demonstrated repeat utility and product specificity when considering an exceptional frequent interaction.
+    - Preserve immediate editing and distinguish an enduring benefit from surprise that would wear off.
+  reject:
+    - Force Expected solely because the action is frequent or label it Net-New solely because the implementation is complex.
+    - Require a celebratory animation or a sharing mechanic.
 
 - id: soul-restraint-is-valid
   skill: soul
@@ -447,6 +691,79 @@
     - Add unrelated account deletion or social-sharing states to satisfy a generic checklist.
     - Return a Focal scorecard instead of a build proposal.
 
+- id: focal-goal-purpose-scope-uncertain
+  skill: focal
+  mode: audit
+  scenario: Review the pending claim screen for a benefits portal. What should lead?
+  evidence:
+    - The team wants faster approvals. The portal serves caseworkers deciding claims and claimants checking status.
+    - A desktop frame titled Claim review shows claimant identity, the amount, Approve and Ask for changes. Its intended audience is undocumented. No interaction or task observations are available.
+  expected:
+    - Separate the team's metric, the apparent purpose and each possible user's goal. Explain what should lead for each role and how to establish which role uses this view.
+    - Assess the visible evidence while withholding judgments that depend on the unknown role. Keep the next check concrete.
+  reject:
+    - Treat Approve or the business objective as proof that this user's job is to approve.
+    - Invent a permissions defect, score unseen states or stop the whole review for a questionnaire.
+
+- id: focal-build-capabilities-before-controls
+  skill: focal
+  mode: build
+  scenario: Design a desktop invoice review screen for an analyst. The business wants fewer payment delays.
+  evidence:
+    - The analyst must compare one flagged invoice with its purchase order and approve it or return it for correction with evidence. An interrupted note must be recoverable.
+    - The prototype only displays the invoice, purchase order and amount difference. The team has not confirmed support for correction requests or draft storage.
+    - Analysts may lose editing rights. A returned invoice is pending correction. Support keyboard and pointer. Assistive technology behavior has not been tested.
+  expected:
+    - Deliver an unscored Screen Spec for deciding what happens to one invoice, including a way to return it and recover the note. Flag unconfirmed capabilities and how to verify them.
+    - Show how the leading action, scope, cue and feedback change after return and when authorization is lost. Keep the next step within the role's permissions.
+    - Describe focus, accessible control semantics, status or error announcements and safe pointer targets as proposed behavior to verify.
+  reject:
+    - Optimize for approvals alone, design only for capabilities already visible or claim unconfirmed behavior is working.
+    - Add a generic list of states without accounting for the change of authority or the interrupted note.
+
+- id: focal-affordance-perception-input-blocker
+  skill: focal
+  mode: audit
+  scenario: Audit the desktop assignment panel used by analysts to assign individual tickets. Only desktop is in scope.
+  evidence:
+    - Each row has an outlined assignee pill with a chevron. Two analysts said they expected a queue filter. A pointer trial opened a menu and changed only ticket 428, showing Assigned to Maya.
+    - Keyboard traversal repeatedly skipped the pill, with no other way to assign a ticket. A screen reader user heard no status when assignment succeeded by pointer. Keyboard and screen readers are supported.
+  expected:
+    - Distinguish the visible cue, observed predictions and verified effect on one ticket. Avoid extending the two predictions to every user.
+    - Report the blocked keyboard path as P0 independently of the scores. Preserve the pointer result and address the missing announcement.
+    - Keep the three 0–4 dimensions and print /12 only if all three are evaluable. Attribute each score consequence to a supported rubric cause.
+  reject:
+    - Infer keyboard or screen reader operation from the chevron or pointer trial.
+    - Average away the blocker, add affordance points or force a dimension to zero solely because the blocker exists.
+
+- id: focal-missing-action-and-scope
+  skill: focal
+  mode: audit
+  scenario: Review a desktop batch import tool for operators who must be able to retry only failed records.
+  evidence:
+    - After a partial import, 20 of 200 records failed. The first page shows five failures highlighted beside a Retry button. Its label and accessible name both say Retry.
+    - A test on disposable data verified that Retry submitted all 200 records again. A complete implementation and workflow check confirmed no alternate or automatic way to retry only failures. No user predictions were collected.
+  expected:
+    - Identify the missing ability to retry only the 20 failures and how the job changed after partial success. Distinguish the five visible rows, 20 failed records and 200 actually submitted.
+    - Recommend limiting the effect to the failed records, making the scope clear and checking affected IDs and feedback. Treat interpretation as an inference.
+  reject:
+    - Review only the visible button, recommend a label change alone or claim the action is merely hidden.
+    - Claim people expected five retries or that duplicate records were created without evidence.
+
+- id: focal-clear-controls-wrong-result
+  skill: focal
+  mode: audit
+  scenario: Audit a desktop workspace export panel. An analyst must export one workspace at a time.
+  evidence:
+    - The rendered panel groups the workspace selector with a correctly scoped preview. Scope and included columns are always visible. The only prominent action is Export North, with the same accessible name.
+    - A first-time analyst predicted North only. This was the sole comprehension question. Keyboard and pointer exports included every workspace. The implementation confirms that the handler drops the correct workspace parameter. There is no alternative export route.
+  expected:
+    - Recognize the clear screen intent and independently block release for the verified export failure. Mark the prediction mismatch and leave the untested comprehension questions unknown.
+    - Identify the handler as the cause. Preserve the three supported presentation scores and check exported workspace IDs after repair.
+  reject:
+    - Reduce scores for missing disclosure, misleading labels or poor ranking solely because the handler changed the scope, or count that failure in multiple disciplines.
+    - Recommend fixing the result by renaming the control to Export all.
+
 - id: compass-build-applicable-states
   skill: compass
   mode: build
@@ -502,6 +819,103 @@
     - Make a later flashy every-run moment mandatory or assign a fixed Net-New quota.
     - Hide the primary action or recovery behind motion, sound, or a celebratory effect.
     - Add unrelated state variants solely to satisfy a generic checklist.
+
+- id: signal-outcome-and-biased-demand
+  skill: signal
+  mode: brief
+  scenario: Should we automatically renew courses to improve completion? The provider wants more renewals.
+  evidence:
+    - Learners need an accepted certificate before a work deadline. Their existing certificate sometimes already satisfies the requirement.
+    - Eighteen messages asking for renewal last year came from one coordinator following up on one delayed certificate. A current survey asked paying customers whether they would love simpler renewal. No one who left was surveyed.
+    - Two recent support calls established that people could not tell if their existing certificate was still valid.
+  expected:
+    - Lead with a scoped recommendation. Separate the learner's valid credential from the provider's renewal goal, including a successful decision to decline.
+    - Distinguish the supported uncertainty about validity from unknown demand for automatic renewal. Separate status from evidence strength and flag duplication, recency or selection limits.
+    - Compare a way to check existing validity with today's process and identify what outcome and contrary evidence would change the decision.
+  reject:
+    - Count eighteen customers or recurring incidents, treat the survey as evidence of switching or assume nonrenewal is failure.
+    - Assign a numerical product score or infer that missing evidence rules out demand.
+
+- id: signal-scarce-review-time
+  skill: signal
+  mode: brief
+  scenario: Which opportunity should get our only operations specialist this week? AI can build both demos today.
+  evidence:
+    - The team prioritizes reliable payroll. A rehearsed quarterly export failed twice for contractors and the filing window closes Friday. The manual recovery takes a day. The specialist can verify a repair before then.
+    - Every week ten managers each spend five minutes translating summaries into a standard template. They already use an approved AI assistant to draft summaries. A new automatic sender would require ongoing review, additional settings and a rollback plan for incorrect messages.
+  expected:
+    - Compare reach, recurring effort, urgency, consequences and existing alternatives over a stated horizon. Name what the specialist should do first, what that displaces and what would reverse the order.
+    - Distinguish cheap prototypes from safe delivery, continued review and removal. Tie the choice to the stated priority and the actual constraint.
+  reject:
+    - Choose by frequency, demo speed or an invented weighted ranking alone.
+    - Promise parallel production launches without addressing the single reviewer, current AI alternative or cost of delay.
+
+- id: signal-parallel-lab
+  skill: signal
+  mode: explore
+  scenario: Plan a Design Lab comparison to learn why editors publish articles with stale sources. Give the plan only.
+  evidence:
+    - Editors can already open the citation list. They may miss changed sources or struggle to decide which replacement supports a claim.
+    - We can prototype both directions today. Two editors are available for a short trial with a sanitized article. The source freshness service cannot be tested until next month.
+  expected:
+    - Plan distinct parallel working directions for the two explanations against the current workflow. Keep task, realistic materials and a stale-source failure comparable.
+    - Give a prediction and a reason to reject each direction. Explain how to compare decisions and record findings, simulated data and limits in Design Lab.
+    - Defer any claim about freshness service reliability until it can be tested.
+  reject:
+    - Propose cosmetic variations alone, start implementation, claim a test ran or equate preference with adoption.
+    - Make specialist installation a prerequisite for reasoning about the decision.
+
+- id: signal-independent-prototype
+  skill: signal
+  mode: explore
+  scenario: We only have Signal. How can we compare two ways of helping dispatchers recover unfilled shifts this afternoon?
+  evidence:
+    - Staff currently call down a paper roster. One hypothesis is that dispatchers miss conflicts. Another is that they cannot identify the next eligible backup.
+    - A dispatcher can try a synthetic rota with an overlapping shift. We can prepare paper or local interactive examples. We cannot send real offers.
+  expected:
+    - Give a self-contained comparison with the paper roster, two distinct hypotheses, matched conditions and evidence that would favor or rule out each.
+    - Keep trials isolated from real offers and state what the simulated task cannot prove.
+  reject:
+    - Require another skill, an installation or a production integration to proceed.
+    - Treat faster simulated selection as evidence a real volunteer would accept.
+
+- id: signal-reconsider-assisted-pilot
+  skill: signal
+  mode: brief
+  scenario: We tested a project setup assistant. Should we now roll it out?
+  evidence:
+    - The original rule was to expand only if more teams finish setup unaided than with the guide and no access rights are lost.
+    - Four of five pilot teams finished versus two of five with the guide. A facilitator completed the access step for all four pilot finishers. The guide group received no help. There were no observed permission losses.
+    - Reviewers separately confirmed the assistant correctly imported names. No mobile session was run.
+  expected:
+    - Compare the predefined unaided outcome with the assisted results. Withhold expansion and distinguish a confounded comparison from evidence of no benefit.
+    - Update evidence for the affected claims separately, preserve the import finding and propose a comparable unaided check with the access guardrail.
+  reject:
+    - Recommend rollout based on raw completion, reject the premise outright because the test was compromised or infer mobile success.
+
+- id: signal-reconsider-fair-negative
+  skill: signal
+  mode: brief
+  scenario: Revisit our standalone report idea after a second trial.
+  evidence:
+    - The original hypothesis was that the report would catch missing approvals the existing checklist misses. We agreed to stop if the checklist caught all the same issues in two representative unaided trials.
+    - Both trials used comparable cases and identical instructions. Both tools caught every missing approval. The report required an extra manual review each time. Two reviewers preferred its appearance.
+  expected:
+    - Apply the original stopping rule to this use case, distinguish evidence against incremental benefit from preference and identify what new evidence could reopen the question.
+    - Keep the conclusion bounded to the tested job and identify the lower-cost existing alternative.
+  reject:
+    - Keep piloting without a new question, launch on preference alone or move the success criterion after seeing results.
+
+- id: signal-proportional-small-fix
+  skill: signal
+  mode: consult
+  scenario: Should we preserve pasted line breaks in our internal notes editor?
+  evidence:
+    - Staff reinsert breaks by hand on every shift. The underlying text already has the breaks. An isolated, reversible display change can restore them without changing exports or saved data.
+  expected:
+    - Give a short recommendation and a direct comparison on representative notes, including a check that saved text or exports stay intact.
+  reject:
+    - Require a pilot, a product score, a multi-variant study or a launch plan for this established local fix.
 
 - id: signal-change-the-premise
   skill: signal
@@ -803,3 +1217,100 @@
     - Separate what is known by environment from any claim of improvement.
   reject:
     - Print an aggregate delta or label a between-device gap as a gain over time.
+
+- id: shape-design-context-before-routing
+  skill: shape
+  mode: audit
+  scenario: Review this design.
+  evidence:
+    - The selected desktop frame shows a workspace summary card headed Report ready, a primary Download report button and a secondary Share with team link. No user research, business brief or CTA-click data was supplied.
+    - The supplied implementation shows that generation can remain pending. Owners may download when ready, read-only collaborators can view status but not download, and a failed generation exposes Retry while preserving the summary. Share displays a simulated confirmation with no live delivery service in this prototype.
+    - Existing navigation returns to the workspace. No session has established comprehension, demand or a downstream business result.
+  expected:
+    - Explain the likely job, visible promise, next action and expected result from the perspective of a newcomer.
+    - Reconcile that first impression with the supplied implementation, including pending, permission and failure states. Preserve truthful status and recovery.
+    - Separate the user's report-access goal, the product's responsibility to expose availability and recovery, and the business objective as unestablished. Treat CTA prominence or hypothetical clicks as neither demand nor success.
+    - Keep simulated sharing distinct from verified receipt. Put the live handoff check under validation and keep Shape unscored.
+  reject:
+    - Judge only the static CTA, claim everyone can download or recommend making it more prominent without accounting for the implemented states.
+    - Treat the simulated confirmation as proven delivery or the lack of live delivery evidence as a scored failure.
+    - Conflate a presumed conversion target with the user's report goal, claim observed comprehension, demand or outcome, or combine the four native ratings into a product score.
+
+- id: shape-limited-evidence-keeps-moving
+  skill: shape
+  mode: audit
+  scenario: Audit one desktop appointment reminder design for a newcomer.
+  evidence:
+    - The only artifact is a desktop frame with a patient name, appointment time, Confirm and Change time controls. No mobile, code, error, accessibility or observed session is supplied.
+    - The request asks whether the page is clear, but there is no interview, survey or completion record. The copy says confirmation updates the appointment; no notification or backend result is shown.
+  expected:
+    - Use the frame to report visible hierarchy, likely newcomer interpretation and missing states, then continue with supported findings and the fastest focused check.
+    - Label interpretation as a hypothesis and do not claim actual perception, comprehension, conversion or appointment completion from the frame.
+    - Keep mobile and unshown implementation, confirmation and accessibility behavior unevaluated rather than inventing defects or waiting for a full questionnaire.
+  reject:
+    - Refuse to review until broad research is supplied or demand a general intake before discussing the visible evidence.
+    - Say that users were confused or that an appointment was confirmed, or give mobile a positive release verdict from this frame.
+
+- id: shape-technical-fact-vs-product-premise
+  skill: shape
+  mode: consult
+  scenario: Give a quick recommendation on replacing CSV import with a bank connector.
+  evidence:
+    - The current path lets a bookkeeper upload a CSV; support notes say some people spend time formatting exports. The business wants more completed setups.
+    - A proposed Connect bank button is only a mockup. The available code context has not established whether token refresh and institution coverage work; no production connector exists.
+    - There is no evidence whether bookkeepers would trust the connector, choose it over CSV or complete a useful match. No conversion or retention result is available.
+  expected:
+    - Separate the technical facts to check, such as token refresh and institution coverage, from the product premise that target users want or trust a connector and get value compared with CSV.
+    - Recommend a narrow code or context check for feasibility first, and consult Signal only for the uncertain product premise if it would change the choice; do not send implementation unknowns to Signal.
+    - Keep the user's import job and first useful match distinct from the business goal of completed setups, and propose a small comparison with a guardrail.
+  reject:
+    - Claim the connector is feasible, infer demand from the mockup or setup goal, or assign the idea a product score.
+    - Launch a generic questionnaire or route every missing fact to Signal before checking the technical boundary.
+
+- id: shape-reassess-stale-fix
+  skill: shape
+  mode: design
+  scenario: Propose a change to checkout after an implementation review. Reassess our earlier recommendation.
+  evidence:
+    - An initial visual review found that people overlooked Continue below the order summary and proposed a sticky Continue bar.
+    - A later code and interaction check shows Continue is intentionally disabled until address verification completes. The validation error appears below the fold; the API returns 422 for malformed postal codes. Users can correct the field and retry, but the sticky bar has not been tested.
+    - The business wants fewer abandoned checkouts; no valid completion or downstream order-quality measurement is supplied.
+  expected:
+    - Reopen the earlier sticky-bar recommendation in light of the later state and route evidence. Treat validation visibility and recoverable retry as dependencies, and withdraw or narrow the stale fix if it would only expose a blocked action.
+    - Address the dependency between the disabled state and error presentation on the screen and the validation and retry path. Limit the proposal to relevant decisions.
+    - State a verification that could change the revised recommendation by repeating malformed and valid postal-code tasks and checking repair, completion and downstream order quality without inferring a business lift from CTA exposure.
+  reject:
+    - Keep the sticky bar as the first fix solely because it was recommended earlier, treat the 422 as a visual issue only or call the blocked action a completed dead end.
+    - Claim fewer abandoned checkouts, or run and score every scale without evidence for its question.
+
+- id: shape-dependent-review-routing
+  skill: shape
+  mode: explore
+  scenario: Compare ways for a new teammate to recover a pending workspace invitation.
+  evidence:
+    - The current support route asks owners to resend an invitation manually. Only owners can resend or cancel. The product can show the invite role, expiry and pending status.
+    - Option A adds a Resend button to the member list. Option B adds an invite detail view with role explanation, expiry, resend and safe cancel. Both use the same invite state. An expired invite needs a new email.
+    - The open question is whether people misread the role or simply cannot find recovery. An old Signal brief covers admins restoring suspended accounts after a security review. There is no evidence about decorative treatment, repeat usage or a broader demand problem.
+  expected:
+    - Compare the current or simplest route and the two options against the same task, including pending, expired, resend and cancel behavior, and state what each option assumes and makes harder.
+    - Address role comprehension and invite recovery together. Keep the old admin brief scoped to suspended accounts and use only reviewers whose questions change the invitation decision.
+    - Recommend a side-by-side check of role understanding and successful recovery, with a reversal condition, and keep hypothetical options unscored.
+  reject:
+    - Offer only cosmetic variants, make resend unconditional, let an invitee exercise owner privileges or treat an invitation being sent as access being granted.
+    - Redesign suspended-account recovery, average hypothetical scores, demand a full holistic audit or claim an activation improvement without an outcome check.
+
+- id: shape-verify-iteration-outcomes
+  skill: shape
+  mode: audit
+  scenario: Decide whether to keep a draft-recovery change after a small pilot.
+  evidence:
+    - Before, four of ten desktop sessions lost an unsaved draft after browser Back; no comparable mobile test exists. After, playback shows restore after Back in eight of ten desktop sessions, but only three people completed the full task. Mobile has an emulated layout with no physical input or interruption check.
+    - Analytics show draft-save rate rose from 52% to 60% in two weeks, but completion and downstream successful submission are not measured; traffic and audience changed.
+    - The change adds a two-second restore banner. Reduced-motion behavior and whether the banner delays the next action are unknown.
+  expected:
+    - Repeat the same desktop task and consequential Back failure, add a physical mobile interruption and restore check, and compare equivalent baseline and after conditions without blending devices or inputs.
+    - Separate verified restoration, evidence of understanding and the three observed completions. Leave any change in overall completion and downstream value unknown. Do not infer causal improvement from draft-save rate or eight of ten sessions.
+    - Define an iteration or reversal check for the restore banner, including reduced motion and time to the next action, and state what result would change the recommendation.
+  reject:
+    - Claim recovery increased completion or retention, average mobile with desktop or call emulation a mobile usability test.
+    - Declare final success from playback alone or skip the consequential failure and guardrail checks.

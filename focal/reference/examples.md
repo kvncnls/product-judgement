@@ -6,15 +6,16 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 
 ## Example 1—Review: a CRM contact detail screen
 
-**Input:** Desktop · 1440 × 900 · pointer · described layout. A CRM contact record for reps who primarily check recent activity and the open deal during calls. The description shows name/photo/title; six editable fields; 40 activity entries expanded with no grouping or filter; open “Log a call” and “Send email” composers; Deals, Notes, and Files panels; eight similar contacts in a right rail; and Save, Convert to Deal, and Delete styled as identical filled buttons. Every panel header has equal weight. The supplied workflow says prospecting happens in the search view. No empty state, autosave, confirmation, or responsive behavior is supplied.
+**Input:** Desktop · 1440 × 900 · pointer · described layout. Sales wants more conversions. The supplied workflow says reps check recent activity and the open deal during calls and prospect in search. The contact record shows a name, photo and title, six editable fields, 40 ungrouped activity entries without filters, open “Log a call” and “Send email” composers, Deals, Notes and Files panels, and eight similar contacts in a right rail. Save, Convert to Deal and Delete are identical filled buttons. Every panel header has equal weight. One rep predicted Delete would remove the open deal. No activation, empty state, autosave, confirmation or responsive behavior is supplied.
 
 **Focal's output:**
 
 ```text
-**Verdict:** No · the record’s read-first purpose competes with two open composers
+**Verdict:** No for One Screen, One Clear Intent · the record’s read-first purpose competes with two open composers
 **Environment:** Desktop · 1440 × 900 · pointer · described layout. Preferences unverified. Mobile N/E. Check the same task there.
 
-**Screen:** CRM Contact detail · register: task-overloaded · audience: mixed
+**Screen:** CRM Contact detail mixes record review with composing and prospecting · register: task-overloaded · audience: mixed
+**Goal:** During a call, a rep needs to identify the last interaction and current deal before responding. The supplied workflow establishes this job. Sales' conversion target alone gives no reason to prioritize Convert here.
 **Sections:** Reps scan activity entries for the last interaction and check the open deal before responding. The call and email composers support follow-up. The supplied workflow puts prospecting in search.
 **Flow:** screen-local
 **State:** full/default only
@@ -24,7 +25,7 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 **Basis:** walked from a description · confirm with: observe a rep locating the last interaction and open deal, then inspect save and Delete behavior
 **Blocker:** None observed. Delete’s consequence and reversibility are not shown.
 
-**Comprehension:** Purpose N/E · Action N/E · Result N/E. The description shows competing actions. Ask a rep to name the task, choose a control and predict its result before activation.
+**Comprehension:** Purpose N/E · Action N/E · Predicted result N/E. One rep expected Delete to remove the deal. Its actual target is unverified.
 
 ## Scorecard
 | Discipline | Quality | Evidence strength | Why this score | What raises it one point |
@@ -35,7 +36,8 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 | **Total** | **4/12 · 1.3/4** | — | **Broken** | The average sets the band. The weakest-discipline ceiling does not lower it. |
 
 ## Affordances
-- Desktop · Save, Convert to Deal and Delete · Identical styling suggests equal priority. See the action bar issue below. The effect of Delete is unverified. Check it on a disposable test record.
+- Desktop · Find the latest interaction · All 40 entries are exposed. See Activity timeline below.
+- Desktop · Save, Convert to Deal and Delete · Identical styling suggests equal priority. See the action bar issue below. Compare the rep's prediction with what Delete actually removes on a disposable contact and linked deal before judging the label.
 
 ## Issues (most severe first)
 - **[P1 · IA · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Contact detail body · flow: screen-local · state: full/default · lifecycle: recurring record review. Open composers and prospecting content compete with the supplied activity-and-deal task. **Fix:** use a record hub with explicitly selected call/email composers and move prospecting to search. Keep editing available; verify save semantics before changing persistence or retiring Save.
@@ -56,56 +58,59 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 
 ## Example 2—Build: the "Log a call" screen
 
-**Input:** "Build the Log a call screen launched from the contact record."
+**Input:** "Build the Log a call screen launched from the contact record. Sales wants more follow-ups."
 
 **Proposal assumptions:** a dialer can supply call context; authorized users may access an existing recording; follow-up scheduling and deal association are optional. Confirm these capabilities before implementation. The state handling below specifies intended behavior rather than claiming it already exists.
 
 **Focal's output:**
 
 ```
-**Screen:** Log a call—organized around recording what happened on a call the user just made. **Action model:** one primary: Log call.
+**Goal:** After a call, the rep can verify a saved outcome on the right contact. Sales wants more follow-ups, but a wrong number can be logged successfully without scheduling one.
+**Screen:** Log a call captures a call and its outcome. **Action model:** one primary action, Log call.
 **Register:** task   ·   **Audience:** mixed
 
 ## Information
 - The call context identifies the right record. The rep records the outcome and notes, then uses the optional follow-up section to schedule a task tied to this call.
 - Call context strip (contact name, photo, number dialed, timestamp, prefilled)—co-locates the decision with its inputs so the rep never has to remember who they called or when; read-only, no fields to re-enter.
-- Outcome selector: Connected / Voicemail / No answer / Wrong number—the one fact every logged call must carry. The four supplied outcomes form one recognizable decision; verify labels and selection behavior with reps.
+- Outcome selector: propose Connected / Voicemail / No answer / Wrong number as a single choice. Confirm the categories and labels with reps.
 - Duration—prefilled from the dialer, editable. Sits beside Outcome because the two are read together as one "what happened" chunk.
 - Notes—the reason the rep is on this screen thirty seconds after hanging up. Given the most vertical space of anything on the screen.
 - “Schedule follow-up” checkbox. After a connected call, a rep may want to plan the next contact. Check how often this happens with reps.
-- "Add to deal (3)"—one quiet control, with the count, because a call that moves a deal must be attributable to it.
+- “Choose deal (3)” opens three available deals. A rep can link the call to one deal or leave it unlinked.
 - Last call line ("Last call: Jul 2, voicemail")—one ambient line, so the rep knows whether this is a first attempt or a fifth without leaving for the timeline.
 - Moved off: the six editable contact fields → Contact detail hub, edited using the record’s verified save model.
 - Moved off: the full 40+ activity timeline → Contact detail hub, grouped and filterable; only the relevant last-call summary stays here.
 - Moved off: Send email composer → its own compose screen, launched from the Contact detail header.
-- Moved off: Deals, Notes, and Files panels → Contact detail hub; this screen reaches Deals only through "Add to deal (3)".
+- Moved off: Deals, Notes, and Files panels → Contact detail hub. The picker here only links this call to a deal.
 - Moved off: the 8 similar contacts → search and list views, where comparing people is the actual job.
 
 ## Disclosure
 - Now: call context strip, Outcome (4 options), Duration, Notes, last-call line, "Log call". Busiest decision point holds 4 chunks—context, outcome, duration, notes.
 - On-demand: follow-up date and task title → shown when the rep checks “Schedule follow-up”.
-- On-demand: deal association picker → behind "Add to deal (3)", with the count shown so the deferral reads as depth, not absence.
+- On-demand: deal picker → “Choose deal (3)” shows how many are available.
 - On-demand: call recording and transcript → behind a "Recording" link in the context strip, present for the rare dispute, absent from the fast path.
 - Cut: lifecycle stage and lead source editors—a call log is not where a rep re-classifies a contact, and offering it invites a wrong edit under time pressure.
 - Cut: the similar-contacts rail. Nobody logging a call needs eight other people.
 - Exit: Discard names that unsaved notes will be lost; offer the safe draft option when supported. No extra confirmation is needed when there is no unsaved work.
 
 ## Decision
-- Controls: a labeled “Schedule follow-up” checkbox exposes its checked state and reveals the date and title when selected. Support Space, click and tap. Use a visible focus indicator.
-- Before acting: show who the call belongs to and whether logging it will also create a follow-up.
-- After acting: report the saved call and the follow-up result separately. If scheduling fails, retry only that task.
-- Stress case: tab through an expanded follow-up with a long title at a narrow width. Keep its date and validation message readable.
+- Controls: “Schedule follow-up” uses a native checkbox with a visible checkmark and focus ring. Space or a click or tap on the box or label reveals the related date and title fields next in focus order. Expose the checked state and associate validation errors with their fields.
+- Controls: the deal picker shows one radio group. Selecting a deal stages a link for this call. Cancel or Escape leaves the prior choice intact and returns focus to the trigger. Keep Discard outside the Log call hit area.
+- Before acting: show the contact, optional selected deal and whether logging will also create a follow-up.
+- After acting: display and announce the saved call and follow-up results separately. Name the affected contact and linked deal.
+- Stress case: ask a rep to log a call against one of three deals without naming the picker. Check their prediction, keyboard selection, cancellation and the saved record. Try a long follow-up title at a narrow width and verify the error is announced.
 
 ## Hierarchy
 - Primary: "Log call"—the only filled button on the screen, at the form’s completion point, with placement tested against the viewport, keyboard, and product conventions.
 - Secondary: the Outcome selector (four clearly labeled targets; focus follows the supported input method), the Notes field (largest area, quiet-bordered), Duration.
-- Ambient: the call context strip and last-call line (muted, read-only), "Schedule follow-up", "Add to deal (3)", "Recording", and "Discard" as a plain text link. Space and weight carry the whole ranking; the single accent color is spent only on "Log call".
+- Ambient: call context and last-call line (muted, read-only), “Schedule follow-up”, “Choose deal (3)”, “Recording” and the quiet “Discard” button. Reserve the strongest accent for “Log call”.
 
 ## States
 - Empty: a first-ever call shows "First call with Ana" in place of the last-call line.
-- Loading: context strip skeletons while the dialer record resolves; the form is interactive immediately.
+- Loading: allow notes while the dialer record resolves. Explain why logging is unavailable until the rep can verify the contact.
 - Partial: if the dialer returns the contact but not duration or timestamp, show the available context, mark missing values as unavailable, and let the rep edit them before logging.
-- Permission denied: if access to an existing recording is denied, explain that it is unavailable while keeping call logging available. Do not request microphone access merely to play a stored recording.
+- Permission denied: reps without playback rights see “Recording restricted” in place of the link. They can still log the call. Do not request microphone access to play a stored recording.
+- Partial success: if the call saves but scheduling fails, keep the saved call receipt and proposed date. Announce the failure. “Retry follow-up” becomes primary and retries only that task.
 - Error: a save failure states the verified result and retains the current input while the screen is open. Say “Saved locally” only if that storage succeeded and the service permits it.
 - Recovery: retry preserves the entered notes and avoids duplicate call logs. Specify draft storage, expiry, appropriate access control, and revalidation only if the service safely supports return; otherwise explain the loss before exit.
 - Success: after "Log call," show the new last-call line. Confirm a scheduled follow-up separately or offer "Schedule follow-up" if none was requested.
@@ -114,12 +119,12 @@ Three worked examples, shown in the locked output templates: a **review**, a **b
 Scope note: all listed variants apply because dialer data, recording access, save completion, and interruption are part of this task’s possible states.
 
 ## Gates
-- [x] One-sentence organizing intent; no unrelated second outcome
+- [x] A rep can record a call without having to schedule a follow-up
 - [x] Action model matches the register; any co-equal actions are inherent to the same intent
 - [x] Grouped + labeled; no orphans; no memory bridge
 - [x] Decision load fits the audience and stakes; nothing essential deferred
 - [x] One element or region is materially heaviest and expresses the action model; any primary action reads as actionable
-- [x] The visible “Log call” label and accessible name match the proposed saved record. A separate status confirms the optional follow-up.
+- [x] The named controls identify the affected contact and deal. The proposal covers selection, cancellation and separate accessible feedback for each result.
 - [x] Every applicable state is specified, including success, partial, permission, and recovery modes when relevant; irrelevant modes have a reason
 ```
 
@@ -132,11 +137,12 @@ Scope note: all listed variants apply because dialer data, recording access, sav
 **Focal’s output:**
 
 ```text
-**Verdict:** Yes · the described local intent is clear. Visual hierarchy is unevaluable.
+**Verdict:** Yes for One Screen, One Clear Intent · the described local intent is clear. Visual hierarchy is unevaluable.
 **Environment:** Unverified · content inventory only. Desktop and mobile layouts are N/E. Inspect the rendered preview on each.
 
-**Screen:** Import preview · register: task · audience: mixed
-**Sections:** Choose the source, then compare rows against the three required fields to decide whether to import. Optional mapping lets the user correct a mismatch.
+**Screen:** Import preview leads from source verification to import · register: task · audience: mixed
+**Goal:** The brief requires checking the source and importing it. Success means the intended records arrive with the verified field values.
+**Sections:** Choose the source, then compare rows against the three required fields. “Edit mapping” suggests a way to correct a mismatch. Test the reveal.
 **Flow:** screen-local
 **State:** described default contents only
 **Lifecycle:** before import
@@ -154,8 +160,8 @@ Scope note: all listed variants apply because dialer data, recording access, sav
 | Visual Hierarchy | N/E—insufficient evidence | Unknown | The inventory contains no rendered order, weight, spacing, or control styling, so it cannot support this rubric. | Obtain a rendered view or the relevant styles before scoring. |
 
 ## Affordances
-- Unverified device · Edit mapping · The inventory names the control. Reveal behavior is unverified. Activate it in a preview and check that the mapping fields open with a clear expanded state.
-- Unverified device · Import · Completion feedback is not shown. Try a sample file and check which records the receipt says were imported.
+- Unverified device · Correct mismapped columns · “Edit mapping” is named. Open it and check the expanded state, fields and keyboard access.
+- Unverified device · Import the intended records · Scope and completion are unverified. Ask which rows will import, then compare the prediction and receipt with the saved sample records, including rows outside the preview.
 
 ## Issues (most severe first)
 None observed in the supplied inventory.
@@ -172,3 +178,8 @@ None. The next step is to inspect the missing evidence.
 Missing visual evidence prevents a hierarchy score. Missing interaction variants
 remain coverage gaps for otherwise supported dimensions. No native total,
 average, band, or weakest-dimension ceiling is reported.
+
+**How additional evidence changes this case.** Consider these independently.
+
+- If operators must exclude invalid rows before importing, the inventory alone leaves that capability unknown. Check validation, automatic exclusions and alternative routes. If a complete test and the implementation confirm that every route imports invalid rows, report the unmet requirement even without a control to point to. The fix must let operators import only valid rows. A checkbox is one option.
+- If the editor opens by pointer but a keyboard test confirms there is no way to correct a required mismatch, record a blocker for that supported path. With no evidence of a labeling, disclosure or hierarchy failure, the issue takes no discipline tag. Preserve the supported scores.

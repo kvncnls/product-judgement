@@ -51,6 +51,15 @@ class ToolingTests(unittest.TestCase):
         result = self.run_tool("verify.py")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_holistic_audit_rejects_reordered_reviewers(self):
+        self.check_rejected_edit(
+            "shape/reference/audit.md",
+            lambda text: text.replace("1. **Focal**", "1. **Compass**").replace(
+                "2. **Compass**", "2. **Focal**"
+            ),
+            "expected holistic order",
+        )
+
     def test_signal_is_required_in_the_package(self):
         self.check_rejected_edit(
             "package.json",
@@ -102,20 +111,50 @@ class ToolingTests(unittest.TestCase):
             target.write_bytes(original)
 
     def test_contract_check_is_read_only_and_sync_repairs_it(self):
-        target = self.checkout / "focal/reference/review.md"
+        for name, path, other in (
+            ("evidence", "focal/reference/review.md", "compass/reference/review.md"),
+            ("context", "focal/SKILL.md", "shape/SKILL.md"),
+            ("reconciliation", "focal/reference/review.md", "shape/reference/audit.md"),
+        ):
+            with self.subTest(fragment=name):
+                self.check_contract_repair(path, name, other)
+
+    def check_contract_repair(self, path, fragment, untouched_path):
+        target = self.checkout / path
         original = target.read_bytes()
-        stale = original.replace(b"<!-- BEGIN SHARED: evidence -->\n", b"<!-- BEGIN SHARED: evidence -->\nStale fragment.\n", 1)
+        untouched = self.checkout / untouched_path
+        untouched_original = untouched.read_bytes()
+        begin = f"<!-- BEGIN SHARED: {fragment} -->\n".encode("utf-8")
+        stale = original.replace(begin, begin + b"Stale fragment.\n", 1)
         self.assertNotEqual(stale, original)
         try:
             target.write_bytes(stale)
+
             result = self.run_tool("sync_contracts.py", "--check")
             self.assertNotEqual(result.returncode, 0)
+            self.assertIn(f"Shared contracts are stale: {path}", result.stderr)
             self.assertEqual(target.read_bytes(), stale)
+            self.assertEqual(untouched.read_bytes(), untouched_original)
+
             result = self.run_tool("sync_contracts.py")
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(target.read_bytes(), original)
+            self.assertEqual(untouched.read_bytes(), untouched_original)
         finally:
             target.write_bytes(original)
+
+    def test_empty_canonical_contract_never_erases_installed_guidance(self):
+        contract = self.checkout / "contracts/context.md"
+        skill = self.checkout / "shape/SKILL.md"
+        original, installed = contract.read_bytes(), skill.read_bytes()
+        try:
+            contract.write_bytes(b"  \n")
+            result = self.run_tool("sync_contracts.py")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("contracts/context.md: must not be empty", result.stderr)
+            self.assertEqual(skill.read_bytes(), installed)
+        finally:
+            contract.write_bytes(original)
 
     def test_duplicate_contract_marker_prevents_partial_writes(self):
         target = self.checkout / "focal/reference/review.md"

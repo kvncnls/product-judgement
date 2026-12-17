@@ -1,6 +1,10 @@
 # Product Judgement
 
-Product Judgement is a collection of six skills for deciding what to build and improving how it works. Each gives you a recommendation, the reasoning behind it and a way to check it. You can use any skill on its own. Each folder works with no runtime build step.
+Product Judgement helps you decide what to build, review an existing experience and choose what to improve first. Use any of the six skills independently. Each folder works with no runtime build step.
+
+**Have a design?** Select a frame or open the project and ask `Review this design $shape`. Shape starts with what a person can see, then checks what the code does when it’s available. You can start without a brief.
+
+**Still deciding whether to build it?** Use Signal to weigh the evidence, compare alternatives and choose the smallest useful next step.
 
 [Quick install](#quick-install) · [What each skill returns](#what-each-skill-returns) · [How to use](#how-to-use) · [Scoring and evidence](#shared-audit-contract)
 
@@ -8,16 +12,16 @@ Product Judgement is a collection of six skills for deciding what to build and i
 
 | Skill | What it does | When to use it |
 | --- | --- | --- |
-| [**Signal**](./signal) | Separates evidence from assumptions and identifies what to test first. | You're deciding whether an idea is worth building. |
-| [**Shape**](./shape) | Combines Focal, Compass, Flywheel and Soul into one design or UX review. | You're planning a new experience, comparing approaches, prioritizing fixes or reviewing designs. |
-| [**Focal**](./focal) | Checks what each section shows, what stands out and whether controls are clear. | A screen feels crowded or people miss the next step or don't know what to focus on. |
-| [**Compass**](./compass) | Traces how people navigate, keep their place and recover from errors. | People get lost in the user journey, repeat steps or lose work in apps due to improper navigation. |
-| [**Flywheel**](./flywheel) | Identifies where people struggle to get value from a product and what to measure. | People don't understand the value of the app/site, hesitate to start, drop off or stop coming back. |
-| [**Soul**](./soul) | Identifies where feedback, motion and polish can improve an interaction. | A flow works but feels generic or overdesigned. |
+| [**Signal**](./signal) | Tests the case for investing against what people do today. | Should we build this, run a smaller test or spend the time elsewhere? |
+| [**Shape**](./shape) | Reviews the design, traces the matching code and recommends what to change first. | How well does this experience work? Which design should we try? |
+| [**Focal**](./focal) | Checks whether people can see what matters, recognize an action and predict its effect. | Does this button do what its label promises? |
+| [**Compass**](./compass) | Follows the path from the starting point to the outcome, including wrong turns and recovery. | Can someone finish, check the result or safely pick up where they left off? |
+| [**Flywheel**](./flywheel) | Checks what people gain, how soon they get it and whether another visit is useful. | Can visitors tell if this is for them? What would bring them back? |
+| [**Soul**](./soul) | Identifies moments that deserve special attention and where familiar feedback works best. | Will this detail help on the first visit and the fiftieth? |
 
 **What counts as a good experience?**
 
-A full **Shape** audit reports four separate scorecards per device. **Focal**, **Compass** and **Soul** each award up to 12 points. **Flywheel** awards up to 16. You can also run each review independently. Signal, quick consultations and design proposals are unscored.
+A holistic audit considers **Focal → Compass → Flywheel → Soul** in that order. Shape assesses the areas that apply, reports the findings separately for each device and ranks fixes by their consequences. **Signal and Shape are unscored.** Focal, Compass and Soul each score up to **12**. Flywheel scores up to **16**, or **4** for one targeted play. There’s no combined product score.
 
 **Aim for 3/4 (Strong) on every criterion.** On the 0–4 scale, a review earns **Solid** or better with an average of at least 2.5 and no score below 2. Fix critical (P0) and major (P1) issues before release, regardless of the total.
 
@@ -93,9 +97,13 @@ Using Claude Desktop, Claude.ai, ChatGPT, or another agent? See [Install](#insta
 
 ## Why this collection exists
 
-It's easy to build a recommendation engine before finding out why people struggle to choose a game. Maybe they can find multiplayer games but can't tell which ones let them invite a friend. A clearer description might solve the problem.
+Suppose a game directory has a **Play now** button that opens a details page. A visitor wants to find a game they can play with a friend. The team is considering personalized recommendations.
 
-The skills help you identify that uncertainty, compare options and decide what to test. A design system can tell you how a button should look. Product Judgement helps you decide which action belongs there and what the person needs to know before using it.
+- **Signal** compares that investment with a simpler alternative, such as showing which games support inviting friends. The decision depends on whether the problem is finding a game or judging fit.
+- **Shape** starts at the card and traces the click. **Focal** owns the misleading label. If returning from the details page also clears the visitor’s filters, **Compass** owns that separate problem.
+- **Flywheel** checks whether the visitor learned enough to choose. An outbound click alone cannot establish that both friends started playing. **Soul** checks whether details such as save feedback help without interrupting the next choice.
+
+Shape can recommend fixing the label now while leaving the investment decision open. It gives each cause one owner, preserves consequences supported by evidence and drops recommendations that no longer apply.
 
 ## Scope
 
@@ -104,7 +112,7 @@ Bring the task, constraints and any evidence you have. The skills distinguish ob
 - **Focal** checks the purpose of each section and compares **affordances** (what people can do) with **signifiers** (the cues that tell them how). A button labeled “Play now” promises to start a game. If it opens a description, “View details” sets the right expectation.
 - **Compass** checks where people are, how much effort the journey takes and what carries over between steps. Reapplying a filter wastes effort. A confirmation before permanently deleting a saved list adds useful friction by giving someone a chance to catch a mistake.
 - **Flywheel** checks whether people can trust the experience, reach their goal and recognize the result. For a directory, a successful handoff to a game can be the goal.
-- **Soul** helps you decide where to invest in craft. Keep familiar controls predictable and check whether a distinctive touch still feels useful after repeated use.
+- **Soul** helps you decide where to invest in craft. Use Explore to compare creative directions for the same moment and check what remains useful on repeat visits.
 
 ## What each Skill returns
 
@@ -113,19 +121,31 @@ Use **Consult** for a short recommendation. Each of the four UX reviewers also s
 | Skill | Build output | Audit-style output | Local conclusion |
 |---|---|---|---|
 | [**Signal**](./signal) | Decision brief or opt-in interview | Unscored assumptions and next test | What deserves investment? |
-| [**Shape**](./shape) | Integrated design or comparison | **Holistic audit**—four native scorecards with evidence-backed component rationales, shared coverage, deduplicated cross-scale findings, and a prioritized list of changes with Screen · Flow · State · Lifecycle locators | Are the four scales coherent, and what should be fixed first? |
+| [**Shape**](./shape) | Integrated proposal in Design or comparison in Explore | **Holistic audit** with a decision summary, applicable native scorecards, shared coverage, one owner per issue and prioritized changes with Screen · Flow · State · Lifecycle locators | What can proceed and what should be improved first? |
 | [**Focal**](./focal) | **Screen Spec** with section goals, information, disclosure, control cues, feedback, hierarchy, states and unscored checks | **Screen review** with a rationale for Information Architecture, Progressive Disclosure and Visual Hierarchy. Total `/12` when all three are supported. Standalone reviews group control findings and verification steps alongside prioritized fixes. | Does the screen satisfy **One Screen, One Clear Intent**? |
 | [**Compass**](./compass) | **Flow Spec**—finite outcome or open-ended anchor, steps, cuts, orientation, continuity, and gates | **Flow review**—three-discipline `/12` scorecard with per-discipline rationales, issues, up to three top moves, and structural/executional next steps, all located by Screen · Flow · State · Lifecycle | Is the user **Never Lost**? |
-| [**Flywheel**](./flywheel) | **Stage Spec**—first value, cadence, success outcome, relationship leak, design, applicable states and exits, friction kept, ask placement or refusal, and gates | **Diagnosis**—a full four-play scan with `/16` only when every play is evaluable, or one targeted `/4` stage review, with rationales, issues, the earliest evidenced relationship stage to fix, and what follows, all located by Screen · Flow · State · Lifecycle | Where does progress toward the intended outcome break down, if an evidenced leak exists? |
-| [**Soul**](./soul) | **Moment Spec**—feeling, frequency, Expected/Elevated/Net-New target, applicable states, treatment ladder through that target, constraints, and gates | **Happy-path sweep**—an unscored Readiness verdict plus a three-gate `/12` scorecard, path map, up to three ranked Net-New moments, small things, and restraint receipt, all located by Screen · Flow · State · Lifecycle | Is the working path ready for authorship, and is its treatment memorable without becoming misplaced or exhausting? |
+| [**Flywheel**](./flywheel) | **Stage Spec**—first value, cadence, success outcome, applicable states, asks and exits | **Diagnosis**—a full four-play scan with `/16` only when every play is evaluable, or one targeted `/4` stage review. It identifies the earliest supported loss separately from the most important repair. | Where does progress toward the intended outcome break down, if an evidenced leak exists? |
+| [**Soul**](./soul) | **Moment Spec** with feeling, frequency, significance, tier, creative alternatives, applicable states and safeguards. **Explore** compares ideas and recommends one. | **Journey review** with unscored Readiness, three disciplines scored out of 12 in total, a path map, deliberate restraint, Elevated opportunities and up to three ranked Net-New moments, located by Screen · Flow · State · Lifecycle | Where should the experience stay familiar, recognize effort or create something worth remembering? |
 
 For Flywheel, a **leak** is an evidenced loss of progress toward the intended outcome: people may leave before reaching value, fail to recognize value, or stop returning when recurring use serves their goal. Judge this against the product's cadence. A finite or infrequent service can succeed through safe completion, handoff, and exit; lack of return alone is not a leak.
 
 ## Shared audit contract
 
+### How the skills work together
+
+Use a specialist for a focused question. Shape brings in other reviewers only when they can change the decision or protect the user’s outcome. It checks prior research against the current audience, task and version. If a product assumption still matters, Shape can consult Signal for that question. It asks you only for a missing fact that would prevent useful advice.
+
+The reviewers share the user’s goal, current alternative, first benefit, observable success and constraints. They preserve the source and limits of each claim. Repeating a hypothesis adds no evidence. A single fix can improve several aspects of the experience. Each score still needs its own supporting evidence.
+
+Shape separates three decisions. Is the opportunity worth pursuing? Is the experience ready for the intended use? What can proceed now? A working prototype might justify a pilot while demand for a production rollout remains uncertain.
+
+A review starts with observation. Use test data or a sandbox for consequential actions. A review alone does not authorize a purchase, submission, invitation, deletion or access change. Separate a local confirmation from service receipt, fulfillment and the recipient’s actual use.
+
+Focal reviews each screen, Compass each independent journey, Flywheel each audience and outcome, and Soul each journey with its individual moments. Preserve separate findings for roles when their outcomes differ. A sent invitation and a teammate receiving access are distinct outcomes.
+
 ### Desktop and mobile are separate assessments
 
-Lead with the decision and its evidence. Show one set of dimensions per device, then any valid totals. Never blend devices or add the four skills together. Include tablet when relevant. Respect a single-device brief. A desktop screenshot can establish layout at the shown size while mobile remains unverified.
+Lead with the decision and its evidence. Show the dimensions for each assessed screen, journey or outcome per device, then any valid totals. Never blend devices or add the four skills together. Include tablet when relevant. Respect a single-device brief. A desktop screenshot can establish layout at the shown size while mobile remains unverified.
 
 Report **quality** (0–4 or N/E), **evidence strength** (Strong, Moderate, Weak or Unknown) and **severity** (P0–P3 for issues) independently. A serious, repeatable keyboard trap has strong evidence even when the number of people affected is unknown. Record viewport, input, preferences, source and gaps. A physically tested phone, an emulated viewport and a static frame support different claims.
 
@@ -167,7 +187,7 @@ When all required dimensions are evaluable, the scorecard keeps each foundationa
 
 For complete scorecards, the weakest dimension then caps the overall quality band: a lowest score of `0` caps it at **Broken**, `1` at **Significant rework**, `2` at **Solid**, and `3–4` adds no ceiling. A consequential comprehension failure also caps Focal at Solid. For example, a total of 8/12 from (4, 4, 0) is Broken, (4, 3, 1) requires Significant rework and (3, 3, 2) is Solid. Calculate bands before rounding the displayed average.
 
-`N/E` means **not evaluated**, not zero. Any dimension whose rubric cannot be supported by the available evidence uses `N/E—insufficient evidence`. A missing variant does not automatically invalidate an otherwise supported dimension. Targeted reviews may mark other plays `N/E—outside targeted scope`; a scale whose Skill is not installed alongside Shape uses `N/E—Skill not installed`. When any required dimension is unevaluable, report supported findings and the evidence check, but no native total, average, common band, or weakest-dimension ceiling. Do not turn unknown behavior into a defect or an implementation recommendation.
+`N/E` means **not evaluated**, not zero. Use `Outside scope` for an unrelated area and `N/E—insufficient evidence` for an applicable judgment the evidence cannot support. A missing variant does not automatically invalidate a dimension. Targeted Flywheel reviews may mark other plays `N/E—outside targeted scope`. For an applicable review, a scale whose Skill is not installed alongside Shape uses `N/E—Skill not installed`. When a required dimension is unevaluable, report supported findings and the evidence check. Omit the native total, average, common band and weakest-dimension ceiling for that assessment. Keep unknown behavior in validation.
 
 ### Scores must explain themselves
 
@@ -209,7 +229,7 @@ Every audit also states its evidence **Basis** and the fastest test, behavior, o
 
 ## How to use
 
-Give the agent a goal and a product description, a design, a prototype or a codebase. Ask one focused question or request a formal audit.
+Ask for a quick opinion for one decision, a design proposal for a change, or an audit for a review with scores. To compare alternatives, ask to explore them against the same task. Consultations, proposals and comparisons are unscored.
 
 The slash-command examples below use **Claude Code folder installs**. With the Claude Code plugin, prefix the Skill name with `product-judgement:`, for example `/product-judgement:focal` or `/product-judgement:shape`. In other agents, ask for the Skill by name or use the agent's own picker or invocation syntax.
 
@@ -225,7 +245,7 @@ The slash-command examples below use **Claude Code folder installs**. With the C
 
 ### From Figma or Paper
 
-Give Focal one screen. For Compass, provide the screens in order and include any branches or recovery states. Flywheel can identify gaps in the path to a useful outcome. Soul can help you decide where a detail deserves more care.
+Select the relevant view. If you have the other screens, branches or recovery states, include them for a journey review. With a static frame, the reviewer can explain the visible cues and identify what to test.
 
 ```text
 /focal Audit the game cards. Can visitors spot multiplayer games and tell what each button does?
@@ -238,7 +258,7 @@ A frame can show a button's label and selected state. Use a working version to c
 
 ### From the codebase (recommended)
 
-Point to the routes and components for the task. Ask the agent to trace what the code does and flag behavior that still needs a live check.
+Open the project or point to the relevant route. Shape checks the visible design, follows the matching implementation to its last verifiable effect, then checks project notes and earlier briefs. A quick question can go straight to the relevant specialist.
 
 ```text
 /focal Check whether “Play now” starts a game or opens another page.
@@ -251,9 +271,10 @@ For a review across the whole experience, give Shape the task and the devices in
 
 ```text
 /shape Audit finding a multiplayer game, checking its details and starting it. Compare desktop and mobile.
+/shape Revisit our pilot. Which changes helped people choose a game, and what evidence would justify a rollout?
 ```
 
-A full Shape audit keeps each reviewer's scores and combines overlapping findings. It recommends what to change first, explains dependencies and gives you a validation plan. With two or three reviewers installed, Shape marks the missing ones `N/E—Skill not installed` and treats its priorities as provisional. With only one, it offers that focused review.
+Shape distinguishes `Outside scope` from missing evidence and an unavailable reviewer. On a page that answers a product question, Flywheel can assess the answer and Soul the first impression. A working calculator brings Focal into scope. Compass applies where there is a route to follow. A missing applicable reviewer gets `N/E—Skill not installed` and makes the combined recommendation provisional. With fewer than two applicable reviewers available for a cross-area request, Shape offers the available focused review.
 
 Share the context that could change the recommendation. A product brief, support requests, usability observations, analytics or a technical constraint can explain why a design works the way it does. The skills flag assumptions when evidence is missing.
 
@@ -320,7 +341,7 @@ Claude.ai takes a Skill as a `.zip` whose root is the Skill folder. Follow the [
 
 The published `v1.0.0` ZIPs predate the frontmatter compatibility fix. Do not use those archives for uploads. A newer release must pass the archive checks before replacing this source-build recommendation.
 
-Enable **Code execution and file creation** in Settings → Capabilities, then upload the `.zip` under Settings → Capabilities → Skills. Repeat for each Skill you want. A holistic `/shape` audit uses Shape and its four UX reviewers. Add Signal for discovery.
+Enable **Code execution and file creation** in Settings → Capabilities, then upload the `.zip` under Settings → Capabilities → Skills. Repeat for each Skill you want. Install Shape and all four UX reviewers for full audit coverage. Add Signal for discovery.
 
 ### ChatGPT, custom GPTs, and other single-file environments
 

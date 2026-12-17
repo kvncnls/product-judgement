@@ -1,100 +1,118 @@
 # Flywheel Examples
 
-Two worked examples in the locked output templates—one incomplete full diagnosis, one relationship-stage design. Each input states the supplied facts; proposed changes and assumptions are labeled so the output does not invent analytics or unshown states.
+The diagnosis and Stage Spec below use the same product. The evidence is illustrative. Each input establishes what the reviewer knows.
 
----
+## Example 1—Diagnose a retention complaint
 
-## Example 1—Diagnose: a team analytics product with a retention complaint
+**Input:** “People sign up and never come back. We think we need better re-engagement emails.” A support lead reviews exported tickets manually each week to decide what to fix. The product promises to prioritize themes. The business wants more teams to activate.
 
-**Input:** Desktop · 1280 × 800 · keyboard and pointer · described flow. *"People sign up and never come back. We think we need better re-engagement emails."* The product turns support tickets into themed insight reports for support and product teams. The complete landing-page copy contains the headline "Turn support tickets into prioritized themes" and a "Get started" CTA, with no report example or indication that a CSV export is required. Signup is email plus a 6-field workspace setup, then a required CSV upload with no sample data, then an empty dashboard reading "No reports yet." A first report takes about 4 minutes to generate and completes with a toast reading "Done." The working first-value event is a user reading a prioritized report. The intended cadence is recurring weekly. No analytics beyond signup counts are supplied. The re-engagement email is a proposed intervention, not an observed state; no returning-user, lapse, or advocacy state is supplied.
+The desktop session used a 1280 × 800 viewport, keyboard and pointer. Mobile is supported but untested. The landing page says “Turn support tickets into prioritized themes” and “Get started.” It shows no example or CSV requirement. Email signup and six required workspace fields precede CSV upload. No sample is available. The empty dashboard says “No reports yet.” Analysis takes about four minutes. A toast says “Done.” In one observed session the lead missed the result until a moderator directed them to the report. They then identified a recurring issue and showed the supporting tickets. No follow-up decisions, return states or cohort data are available.
 
 **Flywheel's output:**
 
 ```
-**Verdict:** Trust is the earliest gap. Activation is the first repair · setup precedes any chance to inspect a report
-**Environment:** Desktop · 1280 × 800 · keyboard and pointer · described flow. Preferences unverified. Mobile N/E. Check the same task there.
+**Verdict:** Trust is the earliest gap. Repair Activation first because every lead must configure a workspace and export data before seeing any evidence of usefulness. Resolve both major issues before release.
+**Environment:** Desktop · 1280 × 800 · keyboard and pointer · flow description and one session · preferences unverified
 
-**Product:** support-ticket analytics for support and product teams · first value: a user reads a prioritized report · cadence: recurring weekly · success outcome: repeated weekly analysis that informs a support or product decision · stakes: low
+**Product:** ticket analysis for support leads · first value: identify a recurring issue in the team's own tickets with supporting evidence · cadence: recurring weekly · success outcome: use a weekly finding to decide what to fix · stakes: medium given customer data
 **Scope:** full relationship diagnosis
-**Screen:** landing promise, workspace setup, report result, and empty dashboard
-**Flow:** signup-to-first-report
-**State:** first encounter, required setup, empty dashboard, report loading, and report success
-**Lifecycle:** arrival, activation before first value, and first value
-**Coverage:** landing promise, signup, pre-value setup, CSV upload, empty dashboard, report loading/success · gaps: measured activation cohorts, returning-user state, lapse timing, re-engagement, and advocacy not shown
-**Basis:** walked from a description · confirm with: compare report use within seven days per eligible signup with the existing path, deduplicating retries. Check CSV availability as a rival explanation and weekly repeat analysis as a guardrail
-**Blocker:** None.
+**Screen:** landing page, workspace setup, upload, dashboard and report
+**Flow:** signup to first report
+**State:** first encounter, required setup, empty dashboard, processing and completion
+**Lifecycle:** arrival through first value
+**Coverage:** desktop through assisted recognition · gaps: unassisted comprehension at entry, decision, weekly return and population rates
+**Basis:** walked from a description and one observed session · confirm with: compare leads with and without an available export to distinguish missing data from reluctance to configure
+**Blocker:** No P0 observed. Mobile readiness unverified.
+
+## Value and return (unscored)
+- First encounter: the headline promises prioritization. “Get started” hides the work ahead and there is no example. Ask a new lead what they expect to get, where they would start and what they would need.
+- Benefit: compared with manual review, analysis might save effort at the cost of setup and sharing data. No preview demonstrates the promise. One lead received a report and explained a finding after help. Time saved and use in a decision remain unknown.
+- Return or exit: next week's tickets create a fresh need. Comparing a new issue with last week's priorities could save work. Check whether leads actually make a second evidence-backed assessment.
 
 ## Conversion assessment
-- The team needs an actionable report. The business wants qualified activation. Count each eligible workspace reading its first prioritized report within seven days once.
-- Baseline and actual downstream use are unknown. Compare the decisions enabled per eligible workspace. Check acquisition mix, support burden and consent before attributing effects.
+- Count a workspace once when a lead independently identifies a supported issue in its own data. Attribute to the first lead's signup device where linked. Track assisted outcomes separately.
+- Start at signup initiation per eligible workspace. Compare the seven-day share and time to first value with the current path. Four minutes measures processing alone. Baseline unknown.
+- Measure elapsed time to a fresh assessment and the share completing it within seven days of first value among all first-value workspaces with full follow-up. Exclude duplicate reads. Report pending and unlinked cases separately.
+- Check decisions informed per eligible starter. Reconsider if faster setup increases unsafe uploads or fewer teams can act on the findings.
 
 ## Scorecard
 | Play | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
-| Trust | 2/4 | Moderate | The landing headline names the audience problem and output, but the supplied page omits a report example and the required CSV commitment; the category is functional while credibility and the next commitment remain partial. | Show a real or clearly labeled sample report beside the promise and expose the next commitment and its consequence. |
-| Activation | 1/4 | Moderate | Six setup fields and a required CSV upload block any first report; the outcome remains technically reachable, but commitment effort is seriously misplaced before value. | Generate a real report from sample data in one click and defer fields that are unnecessary for safe processing until after first value. |
-| Value Realization | 1/4 | Moderate | The supplied 4-minute generation ends in a generic "Done" toast, so the user is not shown what changed or why the result matters; value arrives but is largely invisible. | Replace the toast with the report result, what was analyzed, and one next action that extends the win. |
-| Relationship | N/E—insufficient evidence | Unknown | The supplied description contains no returning-user, lapse, re-entry, accumulated-value, or advocacy state; no recurring relationship judgment is supportable from this artifact. | N/E—confirm the intended weekly return state and inspect successful re-entry after a first report. |
+| Trust | 2/4 | Moderate | The output is clear, but leads cannot assess it or anticipate the CSV requirement. | Show an example beside the promise and explain the import requirement. |
+| Activation | 1/4 | Moderate | Every lead must complete six fields and supply data before seeing what a report contains. One reached the result, so access is possible. | Preview the output and defer fields with no processing or safety purpose. |
+| Value Realization | 1/4 | Moderate | “Done” leaves the result hard to find. One lead needed help to inspect an otherwise useful finding. Prevalence unknown. | Reveal the top theme and its supporting tickets on completion. |
+| Relationship | N/E—insufficient evidence | Unknown | Weekly intent is known. No return experience or repeated result is shown. | N/E—inspect the next week's analysis. |
+
+| Environment | Quality | Evidence gap and next check |
+|---|---|---|
+| Mobile | N/E | Observe the same task from landing through opening the completed report. |
+
+**Comparison:** Preserve the specific headline and links to source tickets. No comparable revision or mobile observation.
 
 ## Issues (most severe first)
-- **[P1 · Activation · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Workspace setup → CSV upload · flow: signup-to-first-report · state: required configuration with no sample · lifecycle: activation before first value. The setup wall—6 workspace fields and a CSV upload sit before any output. The upload requires an export before someone can inspect the output; the purpose and processing dependency of the six fields need verification. This is commitment friction placed before value. **Fix:** ship a sample dataset that generates a real report in one click; verify which fields are unnecessary for safe processing and defer those until after the first report exists.
-- **[P1 · Value Realization · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Report generation → result · flow: signup-to-first-report · state: success after a 4-minute loading wait · lifecycle: first value. The silent power stroke—the product's whole value arrives after a 4-minute wait and is announced by a toast reading "Done." The supplied artifact does not show what was found, how many tickets were read, or what changed. **Fix:** replace the toast with the result—themes found, tickets analyzed, the top theme stated in one line—and a next action that extends it.
-- **[P2 · Trust · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Landing promise · flow: signup-to-first-report · state: first encounter with no report example or CSV requirement in the supplied page · lifecycle: arrival before signup. The headline is specific, but the complete supplied landing-page copy omits a report example and the CSV requirement. **Fix:** put an actual or clearly labeled sample output beside the promise and verify the first commitment's consequence.
+- **[P1 · Activation · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Workspace setup → CSV upload · flow: signup to first report · state: six required fields and no preview · lifecycle: before first value. Leads must commit time and data without knowing if the output is useful. **Fix:** show a labeled sample and defer any setup verified unnecessary for safe processing.
+- **[P1 · Value Realization · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Dashboard · flow: signup to first report · state: “Done” after processing · lifecycle: first value. The observed lead missed the result until prompted. **Fix:** surface the top theme with source tickets and access to the full report.
+- **[P2 · Trust · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Landing page · flow: signup to first report · state: promise without proof or prerequisites · lifecycle: arrival. Leads cannot assess the output or required data. **Fix:** show the sample beside the claim and disclose the CSV requirement.
 
 ## Fix this first
-**At:** screen: Workspace setup and Reports dashboard · flow: signup-to-first-report · state: required setup and empty dashboard · lifecycle: activation before first value
-Activation. Repair the effort before the first report first; the downstream retention hypothesis remains unverified. The Relationship play is N/E because no recurring return state was supplied, so validate it after first value rather than inventing a re-engagement intervention.
+**At:** screen: Workspace setup → CSV upload · flow: signup to first report · state: required setup · lifecycle: before first value
+Activation on desktop. Every lead faces the setup burden. Trust appears earlier, and the frequency of the missed result is unknown. Revisit that priority if further sessions show widespread failure to find reports.
 
 ## Next
-- **Now**: **At:** screen: Workspace setup and Reports dashboard · flow: signup-to-first-report · state: required setup and empty dashboard · lifecycle: activation before first value · cut the path to first report to one click on sample data; defer fields confirmed unnecessary for safe processing; turn the empty state into the entry point.
-- **After it moves**: **At:** screen: Report result · flow: signup-to-first-report · state: success after processing · lifecycle: first value · replace the "Done" toast with the result and a next action; test a related upgrade or weekly return prompt only if that outcome is part of the supplied product goal.
-- **Hand off**: **At:** screen: Workspace setup form · flow: signup-to-first-report · state: required pre-value setup · lifecycle: activation before first value · the 6-field setup form is a single-screen structure problem once it is repositioned—Focal.
+- **Now**: **At:** screen: Workspace setup · flow: signup to first report · state: configuration · lifecycle: before first value · desktop · offer a sample, then ask only for essential information.
+- **After it moves**: **At:** screen: Dashboard · flow: signup to first report · state: completion · lifecycle: first value · desktop · test independent recognition and a decision before investing in reminders.
+- **Hand off**: **At:** screen: Dashboard · flow: signup to first report · state: completion · lifecycle: first value · desktop · Focal can review how the finding and supporting evidence appear together.
 ```
 
----
+## Example 2—Design the first-report stage
 
-## Example 2—Stage design: the first-report stage
-
-**Input:** *"Design the first-report experience the diagnosis called for."* Supplied facts: the product turns support tickets into themed reports; signup has email plus 6 workspace fields; a required CSV upload precedes an empty dashboard; the first report takes about 4 minutes and ends with a "Done" toast. The product is intended for recurring weekly use by support leads. The sample dataset, generated report, deferred fields, and state behavior below are proposal assumptions; no implementation is supplied.
+**Input:** “Design the first-report experience the diagnosis called for.” Use the same supplied evidence. A sample, deferred fields and all proposed state behavior still need verification.
 
 **Flywheel's output:**
 
 ```
-**Stage:** First report—the activation play, for a support lead evaluating the product in their first session.
-**First value:** a themed report generated from real tickets, read and understood   ·   **Success outcome:** a weekly analysis that informs a support or product decision   ·   **Cadence:** recurring
-**Stakes:** low
+**Stage:** First report—the Activation play, for a support lead evaluating the product.
+**User goal:** Find a recurring problem with less effort than reading an export manually, while keeping customer data under control.
+**First value:** independently identify an issue in the team's tickets and verify it against the source   ·   **Success outcome:** use weekly findings to choose what to fix   ·   **Cadence:** recurring
+**Stakes:** medium
 
 ## Evidence / assumptions
-- Evidence: email signup, 6 workspace fields, required CSV upload, empty dashboard, 4-minute report generation, and a "Done" toast.
-- Proposal assumptions: a safe sample dataset can be shown, a generated report can render before real upload, and deferred workspace fields can be saved after first value.
+- Evidence: six fields and a CSV precede any output. Analysis takes four minutes. One lead found an issue only after help locating the report.
+- Proposal assumptions: a synthetic example can be shown before signup and some fields can be deferred. Confirm processing requirements, deletion rules and safe recovery before launch.
 
 ## The leak
-- Today: 6 workspace fields and a required CSV upload stand between signup and any output, and the empty state offers no path. Nobody can see a report without exporting data first.
-- Hypothesis: commitment friction is asked before the user has evidence that the report is useful.
-- Confirm with: share of signups generating a first report within 24 hours, then weekly return among those who read it.
+- Today: leads cannot inspect the output before configuring a workspace and supplying their own data.
+- Hypothesis: uncertainty about usefulness makes this effort hard to justify.
+- Alternative: the lead may lack a usable export regardless of the demonstration. Inspect export availability separately.
+- Confirm with: compare independent identification within seven days and subsequent decisions per eligible workspace against the existing path.
+- Reconsider if: fewer teams act on a finding or an upload exposes data outside its authorized use.
 
 ## The design
-- Signup asks for email only. Proposal assumption: infer the workspace name from the domain, show it as editable text, and defer nonessential fields.
-- Show a generated sample report after signup so the user reads an actual output before doing work. Label the data as sample and explain what will change when real tickets replace it.
-- One primary action: "Run this on your tickets." It opens the upload after value has been demonstrated.
-- Show the 4-minute generation state with tickets read and themes forming instead of an indeterminate spinner. This is a proposed progress treatment, not a claim about current behavior.
-- Completion states the result: themes found, tickets analyzed, the top theme in one sentence, and the report itself. Replace the current "Done" toast with the result.
+- First encounter: show “Find recurring problems in your support tickets” and a labeled sample with a theme linked to example tickets. Explain that personal analysis requires an account, authorized CSV and about four minutes of processing. Ask new leads what they expect to get and where they would start.
+- Let visitors inspect the sample without supplying data. “Analyze your tickets” begins signup. Request email and essential fields only. Explain what will be processed, who can see it and how long it stays before upload.
+- During analysis, show actual progress when available, otherwise state that processing continues. On completion show the top theme, its source tickets and the full report.
+- Value: a sample helps assess fit. Check whether the lead can explain an issue in their own report unaided. Follow up on the decision it informed.
+- Return or exit: next week's tickets may justify another analysis. Test whether a comparison with prior themes helps identify a new priority. Keep any history under team control.
 
 ## State / applicability inventory
-- Applicable states: completion, partial upload or generation failure, recovery/retry, cancellation/abandonment, and no ask.
-- Completion: proposed report summary and saved result; the user can inspect the report or run it on real tickets.
-- Partial/failure: preserve uploaded work where safe, identify what failed, and offer retry or a clear recovery path.
-- Recovery/retry: return to the failed step with context intact; proposal assumption pending implementation evidence.
-- Cancellation/abandonment: explain what is retained or discarded and how to return safely; do not promise persistence until verified.
-- N/A states or gates: permission—N/A—no permission request is supplied; decline—N/A—there is no ask on this stage.
-- Unknown behavior: report persistence, upload recovery, and generation failure behavior require an implementation check; they are not observed facts.
+- Applicable states: completion, partial failure, recovery, cancellation and no ask.
+- Completion: display the result and retention terms. Allow inspection, authorized saving or exit.
+- Partial failure: identify rejected rows and the scope of any partial analysis. Let the lead correct the file before relying on results.
+- Recovery: preserve safe settings, retry failed work once per request and prevent duplicate reports. Request the file again if it cannot safely be retained.
+- Cancellation: show what will be discarded and what remains. Offer a return to the sample without uploading.
+- No ask: the lead can leave with the result without an upgrade or invitation.
+- N/A states or gates: no additional platform permission or commercial ask is proposed, so permission and decline prompts do not apply.
+- Unknown behavior: verify cancellation, retention, deletion and recovery against the implementation.
 
 ## Conversion assessment
-Compare first useful reports read per eligible starter in seven days with the existing flow, split by device. Check whether teams acted on an insight. Watch sensitive data exposure and failed imports. No measured change yet.
+- Desktop and mobile measurement plan. Attribute linked journeys by signup device and check coverage separately.
+- Qualified activation requires an independent finding in real data. Track sample engagement separately and check whether the team acts on the finding.
+- Compare eligible workspaces starting signup against the current flow. Count each once within seven days, measure elapsed time from start and check decisions per starter. Also track all eligible entrants because the sample could change who starts signup.
+- Measure time from first finding to another from a fresh analysis. Divide workspaces receiving that benefit within seven days by all first-value workspaces with a complete window. Deduplicate retries and report pending or missing follow-up.
+- Investigate any decline in decisions per entrant or unsafe handling of customer data before rollout.
 
 ## Friction kept
-- The upload step itself. It is procedural—the product cannot analyze tickets it does not have—and it now sits after the user has seen what the analysis produces.
-- Naming the report before saving it. Productive friction: a named report is easier to find for the intended weekly return, and the cost is a few seconds against a durable gain.
+- Review the scope and data terms before upload. Real analysis needs authorized source tickets.
 
 ## The ask
 - Ask: None—no ask on this stage
@@ -102,13 +120,13 @@ Compare first useful reports read per eligible starter in seven days with the ex
 - Declining changes: N/A—no ask
 
 ## Gates
-- [x] First value, intended cadence, and success outcome are named; a finite or infrequent stage is not given a fabricated recurring target
-- [x] The leak and diagnostic hypothesis are grounded in supplied evidence, and the confirming metric is named
+- [x] The person can discover what they can do or learn and assess the commitment
+- [x] The plan distinguishes demonstrating the benefit, delivering it and verifying its use
+- [x] First value and success fit the cadence, including a reason for repeat use or a confident exit
+- [x] The leak and diagnostic hypothesis are grounded in evidence or labeled as assumptions, and the confirming metric or behavior is named
 - [x] Every required step has a purpose the user could be told
 - [x] Applicable states and exits are inventoried only where relevant; N/A reasons and unknown behavior are explicit
 - [x] Protective and productive friction preserved
 - [x] Any ask lands after the value it extends; declining preserves value already earned and any foregone benefit is explicit and noncoercive; a no-ask path is stated when relevant
-- [x] Nothing here hides cost, consequence, permission, reversibility, cancellation, or recovery
+- [ ] Nothing here hides cost, consequence, permission, reversibility, cancellation, or recovery — confirm actual data and cancellation terms before marking this complete.
 ```
-
-The first diagnosis does not turn the proposed email into a lapsed-user state or score a missing recurring behavior as a defect. It identifies the supported Activation and Value Realization evidence, leaves Relationship N/E, and puts the fastest validation before a re-engagement intervention. The stage design then makes its sample report and state handling explicit proposal assumptions, while preserving the upload as procedural friction.

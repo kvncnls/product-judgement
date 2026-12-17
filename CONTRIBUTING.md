@@ -16,7 +16,7 @@ CI checks Python 3.11 and 3.14 on Linux and macOS. The shell installer continues
 
 ## Updating sources and bundles
 
-Shared consultation guidance, evidence rules, score anchors, and severity definitions live in `contracts/` and are copied into each standalone Skill. Edit the canonical fragment, then regenerate its inline copies and the bundles:
+Shared guidance lives in `contracts/`. All six entrypoints include consultation, common context and safe verification. The four review guides and Shape's audit guide share reconciliation, device and evidence rules. Preserve the native scoring anchors and severity definitions in the four reviewers. Edit the canonical fragment, then regenerate its inline copies and bundles.
 
 ```bash
 uv run scripts/sync_contracts.py
@@ -49,6 +49,7 @@ The [behavioral fixtures](./tests/README.md) have an opt-in evaluation harness. 
 
 ```bash
 uv run scripts/eval.py --dry-run
+uv run scripts/eval.py --integration-file tests/integration.yml --dry-run
 ```
 
 Real evaluations spend model tokens and never run in CI. Read the fixture guide before running them.

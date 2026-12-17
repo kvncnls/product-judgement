@@ -1,8 +1,8 @@
 # Flywheel
 
-Report separate desktop and mobile dimensions for Trust, Activation, Value Realization and Relationship. For each device distinguish the user outcome, business outcome and conversion event, then compare downstream quality per eligible starter and check for harm. A one-time service can earn full marks with a confident exit. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
+Can a newcomer tell what they can do in the app or learn on the site? What changes for them, and why would they choose it again? Flywheel checks those questions from first encounter through useful return or a confident exit.
 
-Separate a symptom from its possible causes. Define qualified conversion, a comparison group and a safeguard before recommending a change. For quick advice, request a consultation without a scorecard.
+Report desktop and mobile separately, with evidence strength distinct from quality and severity. Compare revisions within each device against a matched baseline. For conversion work, separate the user outcome from the business goal and check downstream results per eligible starter and potential harm. For quick advice, request a consultation without a scorecard.
 
 > **Earn the next valuable step.**
 
@@ -14,14 +14,18 @@ Where [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal) owns
 
 ## The method
 
-A funnel ends. A recurring product relationship can feed useful return and recommendation back into itself; a finite service can end successfully after completion, handoff, and safe exit. Flywheel checks four ordered plays:
+Start where someone actually lands. Compare what the product supports with what it communicates and what people can explain unprompted. Define the useful change relative to the person's current alternative, including effort, cost and risk. Apply the same four plays to an app, a marketing site, documentation or a lesson.
 
 | Play | Relationship question | Typical loss |
 |---|---|---|
-| **Trust** | Is this relevant, credible, and worth continuing? | People leave before meaningful engagement. |
-| **Activation** | Can I reach value without avoidable effort, confusion, or exposure? | People engage but do not reach first value. |
-| **Value Realization** | Did value happen, can I recognize it, and is the intended next step earned? | People reach value but do not recognize it, complete, continue, or convert when that outcome is intended. |
-| **Relationship** | Can I finish with confidence or return with useful context? | A recurring relationship drifts, or a finite service ends without confidence or control. |
+| **Trust** | Can I tell what I can do or learn, why it matters, what supports it and where to begin? | The opportunity or commitment is unclear. |
+| **Activation** | Can I reach a useful result at a reasonable cost? | Setup or a demonstration is mistaken for the first benefit. |
+| **Value Realization** | Can I recognize and use the result? | The right answer arrives but the recipient cannot act on it. |
+| **Relationship** | What makes another visit useful, or lets me finish with confidence? | People return to retry the same failure, or leave unsure of the outcome. |
+
+Trace what was **promised, demonstrated, delivered, perceived and realized**. These distinctions carry no points. A sample can help a buyer decide whether a service fits. A practitioner may still need results from their own data. On a marketing page, a visitor who correctly rules out an incompatible product can succeed without clicking. An unexplained exit remains unknown.
+
+For recurring work, connect the first benefit to what remains useful, the next need, the reason to return and a distinct second benefit. Dependable fresh answers can suffice without stored history. Measure time from eligible start to first benefit, then from first to second. The [repeat value rate](reference/emotion.md) counts unique repeat successes among eligible first-value recipients with a complete observation window. Show pending cases separately. A one-time service can earn full marks with a confident exit.
 
 Scan upstream to downstream, distinguishing successful exits from lost value. Report the earliest supported loss separately from the highest-priority repair. Prioritize safety and severity, then compare consequences, reach, recovery, confidence, dependencies and cost. Stage order breaks ties.
 
@@ -73,6 +77,8 @@ A full diagnosis returns:
 
 - **Verdict**—the earliest evidenced relationship leak, `No leak observed`, or the evidence gap that prevents ordering, plus one stage to fix first when needed.
 - **Coverage and Basis**—the exact Screen · Flow · State · Lifecycle reviewed, evidence gaps, and a confirming behavior or metric.
+- **Value and return**—an unscored account of the first encounter, evidence of the benefit and the reason for another use or a successful exit.
+- **Conversion assessment**—how to verify the user outcome and, where relevant, qualified conversion and repeat value.
 - **Scorecard**—Trust, Activation, Value Realization, and Relationship scored `0–4` when supported, for a native total of `/16` only when all four are evaluable.
 - **Issues**—P0–P3 findings ordered by severity and impact, with stage order breaking remaining ties, with exact locators and concrete fixes.
 - **Fix this first**—one stage, or `None—no leak observed; validate <check>`, with no invented intervention.
@@ -82,7 +88,7 @@ A targeted stage review scores only the selected play `/4`. The other three rows
 
 Every evaluated score must explain **evidence → consequence → rubric anchor → smallest next-point change**. A `3/4` is the normal target for strong professional work and may say `None justified by the evidence` when no supported change is warranted. A `4/4` means above-and-beyond, unusually effective execution and is intentionally uncommon.
 
-See the [locked diagnosis output](./reference/review.md#output-formatuse-this-exact-structure) and the collection’s [shared audit contract](https://github.com/kvncnls/product-judgement#shared-audit-contract).
+See the [locked diagnosis output](./reference/review.md#output-format) and the collection’s [shared audit contract](https://github.com/kvncnls/product-judgement#shared-audit-contract).
 
 ### Build a relationship stage
 
@@ -95,8 +101,9 @@ Flywheel returns the fixed **Stage Spec** in [reference/build.md](reference/buil
 - **Stage**—one play, audience, first value, intended cadence, success outcome, stakes, and relationship transition; finite services may define success through completion, handoff, and safe exit.
 - **Evidence / assumptions**—supplied facts separated from proposal assumptions.
 - **The leak**—what is being lost, the diagnostic hypothesis, and the fastest confirming metric or behavior.
-- **The design**—the proposed intervention at that relationship stage.
+- **The design**—the first encounter, the useful change and a reason to return or finish, scoped to the selected play.
 - **State / applicability inventory**—only relevant completion, partial completion/failure, permission, recovery/retry, cancellation/abandonment, decline, and no-ask states, with N/A reasons for inapplicable states or gates and unknown behavior labeled.
+- **Conversion assessment**—how to check the user outcome, timing, repeat benefit where appropriate and potential harm.
 - **Friction kept**—productive or protective effort retained deliberately.
 - **The ask**—what value precedes a commercial or social request; declining preserves already-earned value, and any foregone benefit is explicit and noncoercive.
 - **Gates**—binary, unscored checks marked pass, fail with a reason, or N/A with a reason.
@@ -129,6 +136,9 @@ flywheel/
 ## Quick reference
 
 ```text
+ENTRY     check what a newcomer can do or learn and what they understand without prompting
+VALUE     compare promise, demonstration, receipt, recognition and actual use against the job
+RETURN    trace the next need, reason to choose this product and second benefit, or verify exit
 DIAGNOSE  define success, compare rival explanations and identify a distinguishing test
 MEASURE   eligible starters, unique completion, window, baseline, downstream quality and guardrail
 PRIORITY  repair by severity, then impact and feasibility, using stage order for ties

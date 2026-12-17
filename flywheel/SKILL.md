@@ -1,6 +1,6 @@
 ---
 name: flywheel
-description: "Diagnose conversion, activation, retention or value delivery. Assess trust, activation, value realization and the relationship. Use for drop-off, onboarding, upgrades, commitment timing, handoffs, re-entry and quality of completion."
+description: "Design or diagnose how people understand, receive and return for value in apps, marketing sites, documentation and learning experiences. Use for first impressions, onboarding, conversion, activation, retention, upgrades, handoffs and successful exits."
 license: MIT
 argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 ---
@@ -8,24 +8,54 @@ argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 # Flywheel
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
 **Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
 <!-- END SHARED: consult -->
 
+<!-- BEGIN SHARED: context -->
+**Shared context.** Work independently or reuse the relevant context supplied. Keep only what affects this decision. Identify the person, trigger, task, underlying goal, first benefit, observable success and current alternative. Distinguish the product's responsibility, business objective and constraints. Separate materially different roles, devices or stages. Use these as working notes. No intake form or prior review is required.
+
+**Carry evidence forward.** Preserve the source, scope and limits of a consequential claim, whether observed, required or inferred. Keep its status (Supported, Contradicted or Unknown) separate from evidence strength (Strong, Moderate, Weak or Unknown). A repeated assumption gains no support. When new evidence changes a claim, flag the conflict, what changed and which decisions need another look. Share only the relevant facts and open questions.
+
+**Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
+<!-- END SHARED: context -->
+
 **Formal audits.** Use the device and evidence rules in [the review guide](reference/review.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
-**Quick decision.** Name the intended outcome, the observed symptom, a rival explanation and a check that distinguishes them. For conversion include the eligible group, time window, downstream quality and a guardrail. For a consult, stop here. Full builds and reviews follow below.
+**Quick decision.** What did this person come to do or learn? Compare the benefit and cost with their current alternative. Identify the observed symptom, a rival explanation and a check that distinguishes them. For arrival, compare the actual entry with what a newcomer can explain unprompted. For value, distinguish a demonstration from a result someone can use. An informed decision to leave can be success. For return, name the next need, why they would choose this product again and what counts as another useful result. For conversion include the eligible group, time window, downstream quality and a guardrail. For a consult, stop here. Full builds and reviews follow below.
 
 **Earn the next valuable step.**
 
-## Diagnose the loss
+## Establish value before diagnosing a loss
 
 The four plays are **Trust**, **Activation**, **Value Realization** and **Relationship**. Accept older requests for Friction, Wins and Emotion as aliases for the last three, respectively. Use the current labels in the report. Reassess old examples under the current rubric before comparing scores.
 
-Name the audience, first useful outcome, cadence and intended success first. A recurring tool may support return. A one-off or infrequent service can succeed through completion, a safe handoff and exit. In a shared workflow separate the buyer's conversion from what the daily user receives. Use a working definition when necessary and label unknowns.
+**First encounter.** At the actual entry point, can someone tell who this is for, what they can do or learn here, why it matters, what supports the promise, where to begin and what it will cost them? Separate what the product supports, what the surface communicates and what people understood without prompting. A frame can show a cue. Test understanding by asking a newcomer to explain the opportunity and choose a starting point in their own words.
+
+**User outcome.** Name the person, their situation, the alternative they use today and the useful change they seek. What effort, time, money or exposure does each option require? Define the earliest observable benefit and what would count as success for the whole job. Separate these from a business goal or buyer's conversion. Label assumptions and name the quickest consequential check.
+
+For marketing sites, documentation and education, identify the question someone brought and what a credible answer enables. Correctly ruling out a product, resolving uncertainty or applying a lesson can complete the job on the first page. A click, signup or second visit needs its own justification.
+
+**Check the evidence for value.** Use these distinctions within the four plays. They can coincide or occur in a different order. They carry no points.
+
+| Value | Evidence to look for |
+| --- | --- |
+| Promised | The specific improvement someone is offered and any conditions. |
+| Demonstrated | A credible example, preview or explanation that shows how it works. |
+| Delivered | The person actually receives a relevant, usable result or answer. |
+| Perceived | The person recognizes what changed, shown by their explanation or behavior. |
+| Realized | They use the result to accomplish the intended job or make an informed decision. |
+
+Verify each consequential claim separately. A sample can help a buyer evaluate fit while the daily user's own task remains undone. A generated output alone cannot establish receipt, understanding or use. Follow delayed benefits to the recipient where possible. Leave unknowns explicit.
+
+**Follow the value loop.** For recurring use, trace the first benefit → what stays useful → the next real need and its timing → why choose this product again → the next distinct benefit. A dependable answer to a fresh question can earn return without saved state. Where work accumulates, show how using it improves the next outcome and who controls it. Distinguish a proposed reason to return from verified repeat value.
+
+For finite, one-off or infrequent jobs, check completion, handoff, control and safe exit. Include later use only when the job calls for it. For unknown cadence, check whether the need recurs before recommending retention work.
+
+## Diagnose the loss
 
 Scan Trust, Activation, Value Realization and Relationship for a full diagnosis. A targeted request examines one play. Treat each symptom as a starting point. Locate the earliest supported loss, then prioritize repairs separately.
 
@@ -35,6 +65,7 @@ Scan Trust, Activation, Value Realization and Relationship for a full diagnosis.
 | Starts but stops before value | Missing prerequisite, reluctance to share data, blocked input, competing task | Observe the last successful action and compare completion after recovery for similar users. |
 | Receives a result without continuing | Goal met, result missed, unsuitable follow-up | Check understanding, actual use of the result and whether any next action is needed. |
 | Returns less frequently | Need ended, cadence changed, context lost, better alternative | Compare similar users with a continuing need and inspect re-entry. |
+| Visits increase | Fresh value, retry, unresolved problem, reminder or required check | Link visits to distinct needs and completed outcomes. Check support burden and rework. |
 
 Separate the observation, a proposed mechanism and a credible rival. Use a check whose results distinguish them. Do not infer motivation from an exit or call a missing event a loss without checking measurement coverage. Report `No leak observed` if the intended outcome is met with no supported loss, or `undetermined` when the evidence cannot tell. An artifact can expose a concrete barrier without establishing its prevalence or effect on conversion.
 
@@ -59,7 +90,7 @@ Each play has its own reference file. The review contract scans all four; read a
 ### 1. Trust—the first push
 *Read [reference/trust.md](reference/trust.md).*
 
-The user is deciding whether this is relevant, credible, and worth continuing. Check five layers in order: **relevance**, **comprehension**, **credibility**, **craft**, and **safety/control**.
+The user is deciding whether this is relevant, credible and worth continuing. Check **relevance**, **comprehension**, **credibility**, **craft** and **safety/control** at the first meaningful encounter.
 
 Craft is not a substitute for truth. Its job is to make the product's real quality legible.
 
@@ -70,19 +101,19 @@ The goal is **useful momentum**, not zero friction. Remove accidental drag, redu
 
 Define first value before redesigning onboarding: activation is experiencing value, not completing setup.
 
-### 3. Value Realization — recognizing the result
+### 3. Value Realization — recognizing and using the result
 *Read [reference/wins.md](reference/wins.md).*
 
-Find the moments the user's situation measurably improves, make them visible, match feedback to magnitude, and place every ask *after* the value it extends.
+Check whether the promised improvement reached the intended person, how they recognize it and whether they can apply it. Match feedback to magnitude and place each growth ask after the value it extends.
 
 An ask before value converts momentum into resistance.
 
 ### 4. Relationship — continued value or a confident exit
 *Read [reference/emotion.md](reference/emotion.md).*
 
-For recurring products, assess whether returning is easier or more valuable. For finite services, assess confidence, control, handoff and exit. Name the state and success behavior—confidence, control, momentum, or mastery—and test it. Restore context on re-entry only when re-entry is intended.
+Assess what makes another use worthwhile or completion trustworthy. Test the connection between a state such as confidence or mastery and an observable outcome. Where recurrence matters, measure the time to first and second value and the share receiving value again at the natural cadence.
 
-Flywheel owns relationship value and intended return, preference, or advocacy; Soul owns expressive treatment. Quiet continuity can create mass, while a finite service can earn trust through a complete, controlled ending without creating a habit.
+Flywheel owns the reason to return, preference and advocacy. Soul owns expressive treatment.
 
 ---
 
@@ -90,12 +121,15 @@ Flywheel owns relationship value and intended return, preference, or advocacy; S
 
 For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](../shape/SKILL.md) loads this Skill for a cross-scale audit, take this paragraph and skip the rest of this section. Treat the pass as `diagnose` over the evidence Shape supplies: never ask a framing question and never stall—write `not shown` and name the fastest validating check instead. Never hand a cross-scale request back to Shape, and send a sibling-owned finding to its **Handoffs** section rather than invoking that Skill. Run the whole contract in [reference/review.md](reference/review.md)—every gate, score, rationale, band, ceiling, severity, and locator—but do not print the locked template, do not read [reference/examples.md](reference/examples.md), and do not apply this Skill's **Voice**, opening-line, or re-run instructions: Shape owns the emitted response, and prints this template only when the user asks for the detailed passes. When its wrapper has no slot for something this contract produces, hand that to Shape in working notes—never append a line after its output. Run the full four-play diagnosis; read an individual play's reference file only when a next-point change cannot be grounded without it.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](../shape/SKILL.md) loads Flywheel for a cross-scale audit, run the full four-play diagnosis in [reference/review.md](reference/review.md) on the evidence supplied. Never ask a framing question or stall. For a gap, write `not shown` and name the fastest check. Never hand a cross-scale request back to Shape. Put sibling-owned findings in its **Handoffs** section. Do not read [reference/examples.md](reference/examples.md), apply Flywheel's Voice, opening or re-run instructions, or print the local template. Shape owns the response and any detailed passes requested.
+
+For each audience, outcome and device, preserve the native scores, rationales, totals or N/E rules, ceilings, severity and locators. Include the earliest evidenced loss, value and return evidence, conversion quality and any successful finite exit. Keep material details that do not fit Shape's wrapper in the working notes. Read a play's reference only when needed to ground the next change.
 
 - **No argument** → explain the wheel and the four plays briefly, then ask: diagnosing an existing product, or designing a relationship stage?
-- **A whole-app or cross-scale audit request** → hand off to [Shape](../shape/SKILL.md), which runs Flywheel with Focal, Compass, and Soul and reconciles the results.
+- **Single-stage or single-outcome diagnosis** → keep the value question in Flywheel and flag wider dependencies.
+- **Whole-app or cross-scale request** → hand off once to [Shape](../shape/SKILL.md) when several owners must decide together.
 - **`diagnose` / `audit` / `review` of the product or relationship** → load and follow [reference/review.md](reference/review.md). A full diagnosis evaluates all four plays, scores every supported play 0–4, reports `/16` only when all four are evaluable, and selects the earliest evidenced leak. A request explicitly limited to one stage uses the same rubric but reports that play `/4` with no fabricated `/16` total. Both modes require evidence-based rationales, P0–P3 issues, and exact **Screen · Flow · State · Lifecycle** locators.
-- **`build` (a relationship stage to design)** → name first value, intended cadence, and success outcome; compare explanations to identify the relevant stage; then read that play's reference and [reference/build.md](reference/build.md). That order is fixed: define first value and the intended endpoint before selecting a stage.
+- **`build` (a relationship stage to design)** → establish the user outcome, first value and cadence, then select the stage and read its playbook and [reference/build.md](reference/build.md).
 - **A question about one play** → read that play's reference file.
 
 Before emitting either output, read [reference/examples.md](reference/examples.md). It is the calibration for length, tone, and how the locked templates look when filled well. The orchestrated pass skips that read as stated above.
@@ -129,8 +163,9 @@ Match-and-refuse. These are ways a wheel is damaged while appearing to spin fast
 ## References
 
 - [reference/review.md](reference/review.md)—audit rubric, scorecard, severity, and output format.
+- [reference/build.md](reference/build.md)—stage design, evidence and unscored checks.
 - [reference/trust.md](reference/trust.md)—trust stack and first-impression checks.
 - [reference/friction.md](reference/friction.md)—friction taxonomy and first-value checks.
 - [reference/wins.md](reference/wins.md)—win map, visibility, endings, asks, and shareable artifacts.
-- [reference/emotion.md](reference/emotion.md)—relationship state, continuity, accumulation, and re-entry.
+- [reference/emotion.md](reference/emotion.md)—reasons to return, repeat value rate, continuity and successful exit.
 - [reference/examples.md](reference/examples.md)—worked diagnosis and stage design.

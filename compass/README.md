@@ -1,30 +1,24 @@
 # Compass
 
-Evaluate desktop and mobile independently. Compare typing, switching, waits, recovery and accessibility. A supported audience unable to finish by keyboard or touch has a P0 blocker even if another path works. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
-
-Compare effort across typing, reaching, waiting, input switching and recovery. Include uncertain outcomes such as a lost response after submission. For quick advice, request a consultation without a scorecard.
-
 > **Never lost.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Compass is a Skill for designing and reviewing journeys across screens: how people move, know where they are, preserve safe context, and recover or leave. It covers onboarding, checkout, setup, finite task-list services, hub-and-spoke work, drill downs, search, and discovery.
+Compass designs and reviews journeys across screens. It checks whether someone can find a viable route to their goal, change course, recover and tell what actually happened. Use it for navigation, onboarding, checkout, forms, search, discovery and handoffs between services.
 
 Where [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal) owns structure inside one screen, Compass owns the path and seams between screens. [Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel) owns relationship momentum, and [Soul](https://github.com/kvncnls/product-judgement/tree/main/soul) owns expressive treatment and memory.
 
 ## The method
 
-Compass asks three questions at every applicable point:
+Start with the person's goal. A team may want more renewals. Someone opening a reminder might need to apply, resume a draft or check an existing application. Compass distinguishes the business target from the person's job and the part the service can deliver. It labels inferred goals and suggests a check when a different interpretation would change the route.
 
-- **Where am I?** Position in the journey or space.
-- **What remains?** Meaningful remaining work when the journey has a finite outcome.
-- **How do I retreat, get home, or leave?** A platform-appropriate route that does not trap the user.
+| Discipline | What Compass checks |
+|---|---|
+| **Orientation** | Can people find the right starting point, predict the destination from the cues, tell where they are and find a way back, home or out? |
+| **Path Economy** | Is there a usable route for this role, starting point and input? What effort could be saved while preserving informed choice and essential checks? |
+| **Continuity** | When people change their minds, resume or move to another service, does the right context survive? Can they verify the result, see who acts next and recover? |
 
-Its three native disciplines are equal in numeric weight:
-
-- **Orientation**—position, outcome based progress or location, and retreat/home/exit.
-- **Path Economy**—fewest honest steps, with safe visible defaults, correctable inference, and protection for consequential choices.
-- **Continuity**—context across seams and state handling that is safe, permitted, time bounded, revalidated, and recoverable.
+Compass checks the journey in both directions. It starts with each required outcome and looks for a route, then checks which goal or protection each step serves. A missing route, a route people struggle to find and a route outside the available evidence call for different responses.
 
 A named three stage stepper can show “Tasks → Review → Submit” without a numeric counter. A finite task list can show task statuses and a final completion condition while letting users choose task order. Open ended exploration needs location and home, not a progress bar.
 
@@ -51,24 +45,26 @@ The examples below use `/compass build <journey>` or `/compass review <journey>`
 ## Build a journey
 
 ```text
-/compass build the license renewal service
+/compass build a license renewal journey for first-time and returning applicants. The city decides after submission.
 ```
 
-For a build, provide the intended outcome or home anchor, audience and stakes, entry points, journey type, screens or task list, and applicable states and transitions. For a task list, include user chosen order, task statuses, final review/submit, and applicable Save and return, permission, expiry, revalidation, and recovery behavior. Save and return is conditional: retain only data the service may safely and permissibly store, with expiry, appropriate re-entry authorization, revalidation, and recovery; otherwise explain what is lost and provide a safe re-entry or restart. The build reference returns a Flow Spec with an explicit state/transition inventory.
+Share the user goal, starting points, constraints and known service capabilities when available. The unscored Flow Spec proposes routes, effort, alternatives, transitions and recovery. It distinguishes confirmed receipt from a later decision and flags dependencies to verify. Saving a draft depends on safe, permitted storage, expiry, authorized re-entry and revalidation.
 
 Read the conditional [Flow Spec](./reference/build.md) and [build patterns](./reference/patterns.md).
 
 ## Audit a journey
 
 ```text
-/compass review the license renewal flow
+/compass review how applicants find out whether their renewal was received after a connection loss.
 ```
 
-Provide ordered screens or routes and the states actually available: default, loading, validation/error, retry, permission, Back, refresh, branch changes, task order, interruption, Save and return, re entry, deep link, review, and submit as applicable. Screens do not prove behavior they do not show.
+Provide the screens, routes or observations you have. Compass compares **information scent** (what the available choices suggest) with the actual landing. It separates a person's observed expectations from an interpretation of a screenshot. An unexplained exit alone cannot distinguish a failed journey from an informed choice to stop.
+
+Desktop and mobile receive separate assessments. Compass compares decisions, typing, reach, input switching, waits, recovery and accessibility. A verified inability to complete a core task with a supported input blocks release even if another input works. For one question, request a quick consultation without a scorecard.
 
 The audit returns a **Never Lost** verdict, exact Screen · Flow · State · Lifecycle coverage, a `0–4` score for each evaluable discipline, evidence based issues, and ranked next moves. A missing variant does not automatically make a dimension unevaluable. Use `N/E—insufficient evidence` when the artifact cannot support that rubric; report the next evidence check and do not invent an issue or implementation. If any dimension is N/E, the native total, average, band, and weakest dimension ceiling are omitted.
 
-Read the [locked review output](./reference/review.md#output-format-use-this-exact-structure) and [review examples](./reference/examples.md). The review uses the shared score anchors and severity definitions in its own contract.
+Read the [review format](./reference/review.md#output-format) and [worked examples](./reference/examples.md). The same three equally weighted disciplines add up to `/12` when all are evaluable. Goal and route checks provide evidence for those scores.
 
 ## Evidence anchors
 
@@ -93,10 +89,10 @@ compass/
 ## Quick reference
 
 ```text
-FRAME      finite: entry → outcome · task-list: tasks → hub → final submit · open-ended: intent + home
-ORIENT     outcome based cue or location · retreat/home · exit · no widget quota
-ECONOMY    fewest honest steps · safe visible defaults · correctable inference · confirmed consequence
-CARRY      context across seams · conditional state · expiry and revalidation · recoverable re entry
+FRAME      person, trigger, goal and evidence · product responsibility or home anchor
+ORIENT     entry cue → destination · position · remaining work when bounded · retreat/home/exit
+ECONOMY    viable routes · prerequisites · effort for the same task · protection
+CARRY      change of mind · permitted state · revalidation · result, handoff and recovery
 NEVER      dead ends, traps, silent resets, hidden consequence, or invented behavior
 ```
 

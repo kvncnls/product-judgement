@@ -1,4 +1,4 @@
 interface:
   display_name: "Signal"
-  short_description: "Decide what to build and what to test first"
-  default_prompt: "Use $signal to identify who needs this idea, why they would switch and the smallest test that could change our decision."
+  short_description: "Decide what deserves investment now and how to test it"
+  default_prompt: "Use $signal to compare this idea with what people do today, weigh what it would take to deliver and recommend what to try or commit to next."
