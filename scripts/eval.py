@@ -24,6 +24,7 @@ import sys
 import tempfile
 import threading
 import time
+from contextlib import ExitStack
 from pathlib import Path
 from queue import Empty, Queue
 from typing import Any
@@ -273,6 +274,8 @@ def render_candidate_prompt(
         instruction = "Challenge this idea. Conduct the first turn of the interview and wait."
     elif mode == "consult":
         instruction = "Give a quick consultation on this decision using the evidence below."
+    elif mode == "brief":
+        instruction = "Give a decision brief using the evidence below."
     else:
         instruction = f"{mode.capitalize()} this. Produce your normal output from the evidence below."
     lines = [prefix + instruction]
@@ -541,6 +544,9 @@ def candidate_prompt_leak_selftest(rows: list[dict[str, Any]]) -> list[tuple[str
     results: list[tuple[str, bool]] = []
     for row in rows:
         prompts = [row.get("prompt"), row.get("ablation_prompt")]
+        if "integration_arm" in row:
+            prompts.extend(row["project"].keys())
+            prompts.extend(row["project"].values())
         leaked = [
             assertion
             for assertion in row["assertions"]
@@ -1129,6 +1135,125 @@ def load_fixtures(path: str) -> list[dict[str, Any]]:
     return fixtures
 
 
+def load_integration_fixtures(path: str) -> list[dict[str, Any]]:
+    """Validate native requests and the project evidence supplied alongside them."""
+    cases = load_yaml(path)
+    if not isinstance(cases, list) or not cases:
+        raise ValueError(f"{path}: expected a non-empty list of integration cases")
+
+    seen: set[str] = set()
+    for index, case in enumerate(cases, 1):
+        if not isinstance(case, dict):
+            raise ValueError(f"{path}: integration case {index} must be a mapping")
+        unknown = set(case) - {"id", "prompt", "window", "project", "omit_skills", "expected", "reject"}
+        if unknown:
+            raise ValueError(f"{path}: unexpected fields for integration case {index}: {unknown}")
+        for key in ("id", "prompt", "window"):
+            if not isinstance(case.get(key), str) or not case[key].strip():
+                raise ValueError(f"{path}: integration case {index} needs {key}")
+        case_id = case["id"]
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", case_id) or case_id in seen:
+            raise ValueError(f"{path}: invalid or duplicate integration id {case_id!r}")
+        seen.add(case_id)
+        for key in ("expected", "reject"):
+            items = case.get(key)
+            if not isinstance(items, list) or not items or not all(
+                isinstance(item, str) and item.strip() for item in items
+            ):
+                raise ValueError(f"{path}: {case_id} needs a non-empty {key} list")
+
+        omitted = case.get("omit_skills", [])
+        if (
+            not isinstance(omitted, list)
+            or not all(name in SKILLS for name in omitted)
+            or len(set(omitted)) != len(omitted)
+            or len(omitted) == len(SKILLS)
+        ):
+            raise ValueError(f"{path}: {case_id} has an invalid omit_skills list")
+        project = case.get("project", {})
+        if not isinstance(project, dict):
+            raise ValueError(f"{path}: {case_id} project must map relative paths to text")
+        for name, content in project.items():
+            if not isinstance(name, str) or not isinstance(content, str):
+                raise ValueError(f"{path}: {case_id} needs text paths and contents")
+            file = Path(name)
+            if (
+                not file.parts or file.is_absolute() or ".." in file.parts
+                or name != file.as_posix() or file.parts[0].startswith(".")
+                or file.parts[0].casefold() in {*SKILLS, "bundles", "context.md"}
+            ):
+                raise ValueError(f"{path}: {case_id} invalid or reserved project path {name!r}")
+    return cases
+
+
+def expand_integration_rows(fixtures: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Use identical native prompts and evidence for folders and the single file."""
+    rows = []
+    for case in fixtures:
+        omitted = case.get("omit_skills", [])
+        available = [name for name in SKILLS if name not in omitted]
+        arms = [{"id": "folders", "skills": available}]
+        if not omitted:
+            arms.append({"id": "bundle", "path": "bundles/all.md"})
+        project = {"context.md": case["window"], **case.get("project", {})}
+        for arm in arms:
+            rows.append({
+                "id": case["id"],
+                "label": f"{case['id']} [{arm['id']}]",
+                "slug": f"{case['id']}.{arm['id']}",
+                "declared_skill": "collection",
+                "skill": "collection",
+                "mode": "integration",
+                "assertions": build_assertions(case),
+                "fixture_sha256": _sha256_text(canonical_fixture_yaml(case)),
+                "prompt": case["prompt"],
+                "prompt_sha256": _sha256_text(case["prompt"]),
+                "integration_arm": arm,
+                "project": project,
+                "integration_context_sha256": _sha256_text(_json_generate(project)),
+            })
+    return rows
+
+
+def stage_integration_rows(
+    rows: list[dict[str, Any]], opts: dict[str, Any], stack: ExitStack
+) -> None:
+    """Give each row an isolated, read-only candidate view with no installed plugins."""
+    for row in rows:
+        root = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="pj-integration-")))
+        arm = row["integration_arm"]
+        if arm["id"] == "folders":
+            for name in arm["skills"]:
+                shutil.copytree(Path(ROOT) / name, root / name)
+            source = "<name>/SKILL.md files and their references"
+        else:
+            bundle = root / arm["path"]
+            bundle.parent.mkdir()
+            shutil.copyfile(Path(ROOT) / arm["path"], bundle)
+            source = arm["path"]
+
+        # Fingerprint the actual staged instructions, including uncommitted edits.
+        digest = hashlib.sha256()
+        for file in sorted(root.rglob("*")):
+            if file.is_file():
+                digest.update(file.relative_to(root).as_posix().encode("utf-8"))
+                digest.update(hashlib.sha256(file.read_bytes()).digest())
+        row["instructions_sha256"] = digest.hexdigest()
+        for name, content in row["project"].items():
+            file = root / name
+            file.parent.mkdir(parents=True, exist_ok=True)
+            with file.open("x", encoding="utf-8") as output:
+                output.write(content)
+
+        # Safe mode disables local and global skill discovery, including a
+        # globally installed copy of a reviewer deliberately left out here.
+        row["cwd"] = str(root)
+        row["candidate_argv"] = ablation_argv(opts) + [
+            "--append-system-prompt",
+            f"Use the staged {source} here for named skills. Read the staged project context in context.md.",
+        ]
+
+
 def build_assertions(fixture: dict[str, Any]) -> list[dict[str, Any]]:
     assertions = [
         {"kind": "expected", "text": text} for text in fixture["expected"]
@@ -1281,6 +1406,7 @@ def default_options() -> dict[str, Any]:
         "runner": "claude",
         "allow_ci": False,
         "verbose": False,
+        "integration_file": None,
     }
 
 
@@ -1355,6 +1481,12 @@ def option_parser() -> argparse.ArgumentParser:
         "--calibrate",
         action="store_true",
         help="Grade tests/judge-calibration/*.yml instead of the fixtures",
+    )
+    parser.add_argument(
+        "--integration-file",
+        dest="integration_file",
+        metavar="PATH",
+        help="Run collection cases with native prompts and isolated skill sources. Filter with --id.",
     )
     parser.add_argument(
         "--json",
@@ -1435,6 +1567,8 @@ def option_parser() -> argparse.ArgumentParser:
 def parse_options(argv: list[str] | None = None) -> dict[str, Any]:
     namespace = option_parser().parse_args(argv)
     opts = vars(namespace)
+    if opts["integration_file"]:
+        opts["invoke"] = "native"
     opts["control_given"] = opts["control"] is not None
     opts["jobs"] = 1 if opts["jobs"] < 1 else 8 if opts["jobs"] > 8 else opts["jobs"]
     opts["repeat"] = 1 if opts["repeat"] < 1 else opts["repeat"]
@@ -1555,6 +1689,8 @@ def plan_control_pairs(
                 other
                 for other in by_skill[row["skill"]]
                 if other["slug"] != row["slug"]
+                # A second format of the same case is not a decoy transcript.
+                and ("integration_arm" not in row or other["prompt"] != row["prompt"])
             ),
             None,
         )
@@ -1727,25 +1863,29 @@ def aggregate_report_rows(
                 }
             )
 
-        report_rows.append(
-            {
-                "id": row["id"],
-                "label": row["label"],
-                "skill": row["skill"],
-                "mode": row["mode"],
-                "arm": "with-skill",
-                "fixture_sha256": row["fixture_sha256"],
-                "prompt_sha256": row["prompt_sha256"],
-                "status": status.lower().replace(" ", "_"),
-                "status_label": status,
-                "attempted": attempted,
-                "judged": judged,
-                "with_rate": _ruby_round(with_rate),
-                "without_rate": without_rate,
-                "assertions": assertion_rows,
-                "runs": runs,
-            }
-        )
+        report_entry = {
+            "id": row["id"],
+            "label": row["label"],
+            "skill": row["skill"],
+            "mode": row["mode"],
+            "arm": "with-skill",
+            "fixture_sha256": row["fixture_sha256"],
+            "prompt_sha256": row["prompt_sha256"],
+            "status": status.lower().replace(" ", "_"),
+            "status_label": status,
+            "attempted": attempted,
+            "judged": judged,
+            "with_rate": _ruby_round(with_rate),
+            "without_rate": without_rate,
+            "assertions": assertion_rows,
+            "runs": runs,
+        }
+        if "integration_arm" in row:
+            report_entry["collection_arm"] = row["integration_arm"]
+            report_entry["integration_context_sha256"] = row["integration_context_sha256"]
+            report_entry["instructions_sha256"] = row["instructions_sha256"]
+            report_entry["candidate_argv"] = row["candidate_argv"]
+        report_rows.append(report_entry)
     return report_rows
 
 
@@ -1782,7 +1922,7 @@ def run_dry_run(
     )
     dirty_note = " (dirty)" if git_dirty else ""
     print(
-        f"fixtures {_root_relative(FIXTURE_PATH)} sha {fixtures_sha[:8]} - "
+        f"fixtures {opts['fixtures_path']} sha {fixtures_sha[:8]} - "
         f"git {git_sha}{dirty_note}"
     )
     print()
@@ -1816,8 +1956,18 @@ def run_dry_run(
     print()
 
     judge_system_path = os.path.join(out_dir, "judge-system-prompt.txt")
-    print("CANDIDATE ARGV (prompt on stdin, cwd = a fresh empty scratch dir)")
-    print(f"  {display_argv(candidate_argv(opts))}")
+    if opts["integration_file"]:
+        print("COLLECTION ARMS (each uses a separate temporary root)")
+        for row in rows:
+            arm = row["integration_arm"]
+            source = (
+                "skills=" + ",".join(arm["skills"]) if "skills" in arm else "bundle=" + arm["path"]
+            )
+            print(f"  {row['label']} {source} - context sha {row['integration_context_sha256'][:12]}")
+            print(f"    {display_argv(row['candidate_argv'])}")
+    else:
+        print("CANDIDATE ARGV (prompt on stdin, cwd = a fresh empty scratch dir)")
+        print(f"  {display_argv(candidate_argv(opts))}")
     print()
     if opts["ablation"]:
         print("ABLATION ARGV")
@@ -2052,11 +2202,11 @@ def run_live(
         return os.path.join("runs", name)
 
     def call_candidate(
-        argv: list[str], prompt: str, slug: str
+        argv: list[str], prompt: str, slug: str, chdir: str | None = None
     ) -> dict[str, Any]:
         try:
             stdout, stderr, status, state = spawn_capture(
-                argv, prompt, opts["timeout"], scratch_dir
+                argv, prompt, opts["timeout"], chdir or scratch_dir
             )
         except RunnerError as error:
             return {
@@ -2278,7 +2428,7 @@ def run_live(
         arms = [
             (
                 "with-skill",
-                candidate_argv(opts),
+                row.get("candidate_argv") or candidate_argv(opts),
                 row["prompt"],
                 row["prompt_sha256"],
             )
@@ -2301,6 +2451,7 @@ def run_live(
                         "argv": argv,
                         "prompt": prompt,
                         "prompt_sha256": prompt_sha,
+                        "cwd": row.get("cwd"),
                         "run": index + 1,
                     }
                 )
@@ -2332,7 +2483,7 @@ def run_live(
                 row = unit["row"]
                 slug = f"{row['slug']}.{unit['arm']}.{unit['run']}"
                 candidate = call_candidate(
-                    unit["argv"], unit["prompt"], slug
+                    unit["argv"], unit["prompt"], slug, unit.get("cwd")
                 )
                 if candidate.get("error"):
                     note_harness_error(
@@ -2684,7 +2835,8 @@ def run_live(
             "candidate_model": opts["model"],
             "judge_model": opts["judge_model"],
             "invoke": opts["invoke"],
-            "argv_template": candidate_argv(opts),
+            # The two staged formats have different source pointers, recorded per row.
+            "argv_template": None if opts["integration_file"] else candidate_argv(opts),
             "ablation_argv_template": (
                 ablation_argv(opts) if opts["ablation"] else None
             ),
@@ -2704,7 +2856,7 @@ def run_live(
             "ids": opts["ids"],
         },
         "fixtures_file": {
-            "path": "tests/behavioral-contracts.yml",
+            "path": opts["fixtures_path"],
             "sha256": fixtures_sha,
         },
         "provenance": provenance_plans,
@@ -2860,6 +3012,14 @@ def main(argv: list[str] | None = None) -> int:
         (git_fact(["status", "--porcelain"]) or "").strip()
     )
 
+    if opts["integration_file"] and (opts["calibrate"] or opts["ablation"] or opts["skills"]):
+        print(
+            "scripts/eval.py: --integration-file uses isolated collection variants. "
+            "Filter cases with --id and run --calibrate, --skill or --ablation separately.",
+            file=sys.stderr,
+        )
+        return EXIT_HARNESS
+
     # Calibration mode has an explicit no-cases result before fixture loading,
     # matching the Ruby harness's early quality gate.
     if opts["calibrate"]:
@@ -2907,14 +3067,20 @@ def main(argv: list[str] | None = None) -> int:
             print(file=sys.stderr)
             return EXIT_NO_MATCH
 
+    fixture_path = _expand_path(opts["integration_file"]) if opts["integration_file"] else FIXTURE_PATH
+    opts["fixtures_path"] = _root_relative(os.path.realpath(fixture_path))
     try:
-        fixtures = load_fixtures(FIXTURE_PATH)
+        if opts["integration_file"]:
+            fixtures = load_integration_fixtures(fixture_path)
+            all_rows = expand_integration_rows(fixtures)
+        else:
+            fixtures = load_fixtures(fixture_path)
+            all_rows = expand_rows(fixtures, opts, plugin_name)
     except Exception as error:
         print(f"scripts/eval.py: {error}", file=sys.stderr)
         return EXIT_HARNESS
 
-    fixtures_sha = _sha256_text(_read_utf8_file(FIXTURE_PATH))
-    all_rows = expand_rows(fixtures, opts, plugin_name)
+    fixtures_sha = _sha256_text(_read_utf8_file(fixture_path))
     rows = filter_rows(all_rows, opts)
     if opts["calibrate"]:
         rows = []
@@ -2935,14 +3101,22 @@ def main(argv: list[str] | None = None) -> int:
             print(f"scripts/eval.py: {error}", file=sys.stderr)
             return EXIT_HARNESS
 
-    provenance_plans = [
-        build_provenance_plan(skill_name)
-        for skill_name in sorted({row["skill"] for row in rows})
-    ]
-    control_pairs = plan_control_pairs(rows, opts["control"])
-
-    if opts["dry_run"]:
-        return run_dry_run(
+    with ExitStack() as stack:
+        if opts["integration_file"]:
+            try:
+                stage_integration_rows(rows, opts, stack)
+            except (OSError, ValueError) as error:
+                print(f"scripts/eval.py: cannot stage integration cases: {error}", file=sys.stderr)
+                return EXIT_HARNESS
+            provenance_plans = []
+        else:
+            provenance_plans = [
+                build_provenance_plan(skill_name)
+                for skill_name in sorted({row["skill"] for row in rows})
+            ]
+        control_pairs = plan_control_pairs(rows, opts["control"])
+        run = run_dry_run if opts["dry_run"] else run_live
+        return run(
             opts,
             plugin_name,
             cli_version,
@@ -2959,23 +3133,6 @@ def main(argv: list[str] | None = None) -> int:
             control_pairs,
             calibration_cases,
         )
-    return run_live(
-        opts,
-        plugin_name,
-        cli_version,
-        started_at,
-        out_dir,
-        json_path,
-        git_sha,
-        git_dirty,
-        fixtures_sha,
-        fixtures,
-        all_rows,
-        rows,
-        provenance_plans,
-        control_pairs,
-        calibration_cases,
-    )
 
 
 if __name__ == "__main__":

@@ -139,7 +139,7 @@ def combined_header() -> str:
         "\n"
         f"{COMBINED['summary']}\n"
         "\n"
-        "Use just the relevant sections for a consultation, idea challenge, design or comparison. A holistic audit uses all four reviewers. Common uses include a ChatGPT Project or custom GPT knowledge file, a Claude Project, or a single rules file. If your agent supports multi-file Skills, install the Skill folders instead so references load on demand.\n"
+        "Use just the relevant sections for a consultation, idea challenge, design or comparison. In a holistic audit consider Focal → Compass → Flywheel → Soul in order and assess the applicable areas. Common uses include a ChatGPT Project or custom GPT knowledge file, a Claude Project, or a single rules file. If your agent supports multi-file Skills, install the Skill folders instead so references load on demand.\n"
         "\n"
         "---\n"
     )

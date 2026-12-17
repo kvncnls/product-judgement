@@ -44,9 +44,19 @@ Audience, expertise, stakes, device, and frequency change what “clear” requi
 
 ## Sections and controls
 
-Focal checks what someone needs to do in each meaningful section and how that helps them finish the job. On an approval screen, someone might browse recent changes to decide whether to approve. Focal treats repeated history rows as a group and flags any exceptions. It labels inferred goals and suggests a quick check if the answer could change the review.
+Focal starts with the person's goal and what success looks like. A business might want faster approvals. The screen supports invoice review. The analyst needs to decide whether to pay, including how to return an incorrect invoice. The brief can establish that requirement. A prominent Approve button alone cannot.
 
-An **affordance** is what a control lets someone do. A **signifier** is the cue that tells them how. A handle may suggest a row can move. A screenshot shows the handle. To verify reordering, move a row in a working preview and check its new position. Check keyboard, pointer and touch separately where supported.
+Focal derives the facts and actions each section needs, checks for a way to accomplish them, then asks which goal each existing control serves. It can flag a verified missing capability even when there's no control to point to. It distinguishes missing evidence from a deliberate permission boundary or an action that's hard to find. If a different interpretation would change a recommendation, Focal explains how to check it.
+
+Consider a table with 20 visible invoices and 63 matches.
+
+| Question | Example evidence |
+|---|---|
+| What suggests an action? **Signifier** | A header checkbox says “Select all”. |
+| What does someone believe they can do? **Perceived affordance** | One analyst predicts it will select the 20 invoices on this page. |
+| What can they do? **Actual affordance** | A keyboard test in the analyst role confirms that it selects all 63 matches. |
+
+The mismatch matters before any bulk action. A screenshot establishes the visible cue alone. Focal checks the affected records, input methods, accessibility and feedback, revisiting the action when a role or state changes.
 
 For one control, try “Quick consult. This button emails a link later. Is Download the right label?” A short answer can recommend “Email me a link” and a check of the confirmation message.
 
@@ -59,7 +69,7 @@ Focal does not own:
 - the route across multiple screens—that is [Compass](https://github.com/kvncnls/product-judgement/tree/main/compass);
 - activation, value recognition, return, or relationship momentum—that is [Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel);
 - the placement of memorable or expressive moments—that is [Soul](https://github.com/kvncnls/product-judgement/tree/main/soul);
-- typography, color, spacing systems, animation implementation, marketing pages, or backend work.
+- typography, color, spacing systems, animation implementation, purely editorial page architecture, or backend work. Functional decisions inside a marketing, guide or documentation page—such as a calculator, form or plan picker—remain in scope.
 
 Use [Shape](https://github.com/kvncnls/product-judgement/tree/main/shape) when the question crosses several of those scales.
 
@@ -79,10 +89,11 @@ The examples below use `/focal` for a Claude Code folder install. With the Claud
 
 Focal returns a fixed **Screen Spec**:
 
+- **Goal** names the person, situation, desired outcome and evidence or assumptions.
 - **Screen**—organizing intent, register, audience, and action model.
-- **Information** includes the job, actions and facts in each relevant section.
+- **Information** connects each section's necessary facts and actions to a way to meet the need or a dependency to verify.
 - **Disclosure**—what appears Now, On-demand, or Never.
-- **Decision** describes how to recognize and operate the controls, what to expect and how to tell what happened.
+- **Decision** describes how to discover and operate controls, what they affect and how to tell what happened.
 - **Hierarchy**—the intended attention order and focusing mechanism.
 - **States**—the variants this screen can actually enter, including success, partial, permission, and recovery behavior when relevant.
 - **Gates**—an unscored check of the proposal, with a reason when a gate is not applicable.
@@ -98,10 +109,10 @@ See the [locked Screen Spec](./reference/build.md#screen-spec).
 Point the agent at a frame, screenshot, component, route, prototype, or running product. Focal returns:
 
 - **Verdict**—Yes or No for One Screen, One Clear Intent when intent is evidenced; `N/E—insufficient evidence` when it cannot be assessed, plus the largest supported local problem.
-- **Coverage and Basis**—the exact Screen · Flow · State · Lifecycle reviewed, missing evidence, and a confirming check.
+- **Goal, Coverage and Basis** explain whose job is being assessed, the scope of the evidence, material gaps and a confirming check.
 - **Comprehension** checks purpose, action and predicted result independently for each device.
 - **Scorecard**—Information Architecture, Progressive Disclosure, and Visual Hierarchy scored `0–4`, with the native `/12` total only when all three dimensions are evaluable.
-- **Affordances** groups the relevant controls, findings and fixes or verification steps in a standalone audit. Each issue counts once under its underlying discipline. Shape uses its own combined report.
+- **Affordances** groups unmet needs, cues, interpretations and verified outcomes in a standalone audit. Each cause affects at most one discipline. A verified interaction failure can block release even if it falls outside all three rubrics. Shape uses its own combined report.
 - **Issues**—P0–P3 findings with exact locators and concrete fixes.
 - **Top moves**—up to three high-leverage changes; fewer when fewer are justified.
 - **Next**—structural-before-executional sequencing and any Compass, Flywheel, or Soul handoff.
@@ -135,7 +146,8 @@ focal/
 ## Quick reference
 
 ```text
-INTENT     “This screen exists so the user can ___.”
+INTENT     Whose goal, in what situation, with what evidence of success?
+CONTROLS   required action → cue → interpretation → operation → affected scope and result
 REGISTER   task: focused action · hub: ranked routes · exploration: content leads
 IA         include what supports the intent · group meaningfully · label plainly
 DISCLOSE   Now / On-demand / Never · fit decision load to audience and stakes

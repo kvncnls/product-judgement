@@ -1,6 +1,6 @@
 ---
 name: focal
-description: "Design or review a functional screen, form or dashboard. Check section intent, information architecture, disclosure, visual hierarchy, affordances and signifiers. Use for confusing controls, dense content and unclear next steps."
+description: "Design or review a functional screen, form or dashboard. Check user and section intent, information architecture, disclosure, visual hierarchy, affordances and signifiers. Use for dense content, unclear next steps, missing actions or controls whose effect is hard to predict."
 license: MIT
 argument-hint: "[consult | build | review] <screen, file, or description>"
 ---
@@ -8,16 +8,24 @@ argument-hint: "[consult | build | review] <screen, file, or description>"
 # Focal
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
 **Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
 <!-- END SHARED: consult -->
 
+<!-- BEGIN SHARED: context -->
+**Shared context.** Work independently or reuse the relevant context supplied. Keep only what affects this decision. Identify the person, trigger, task, underlying goal, first benefit, observable success and current alternative. Distinguish the product's responsibility, business objective and constraints. Separate materially different roles, devices or stages. Use these as working notes. No intake form or prior review is required.
+
+**Carry evidence forward.** Preserve the source, scope and limits of a consequential claim, whether observed, required or inferred. Keep its status (Supported, Contradicted or Unknown) separate from evidence strength (Strong, Moderate, Weak or Unknown). A repeated assumption gains no support. When new evidence changes a claim, flag the conflict, what changed and which decisions need another look. Share only the relevant facts and open questions.
+
+**Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
+<!-- END SHARED: context -->
+
 **Formal audits.** Use the device and evidence rules in [the review guide](reference/review.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
-**Quick decision.** Focus on the section or control in question. What is the person trying to do? What fact or cue do they need here? Compare the visible label, accessible name and result where known. A screenshot shows cues only. If behavior is unverified, give the quickest check. For a consult, stop here. No inventory or scorecard.
+**Quick decision.** For the section or control in question, what does this person need to achieve in their current role and state? Is there a usable way to do it? Compare the visible cue, accessible name, expected target and actual effect where known. A screenshot shows visible cues only. Label assumptions about intent or perception and give the quickest check for a consequential unknown. For a consult, stop here. No inventory or scorecard.
 
 **One screen, one clear intent.**
 
@@ -53,15 +61,31 @@ or other functional interface. Dense expert tools are in scope. Density is
 judged against audience expertise, stakes, device, and frequency; it is not a
 defect by item count alone.
 
-Focal owns the local structure and attention of one screen. It does not own
-typography, color or spacing systems, motion implementation, research,
-marketing pages, backend work, or the path across screens. Hand cross-screen
-navigation to [Compass](../compass), activation/value/return leaks to
-[Flywheel](../flywheel), memorable treatment to [Soul](../soul), and
-cross-scale audits to [Shape](../shape).
+Focal owns the local structure and attention of one screen. Functional
+decisions embedded in a marketing, guide or documentation page—such as a
+calculator, form or plan picker—are in scope. Focal does not own typography,
+color or spacing systems, motion implementation, research, purely editorial
+page architecture, backend work, or the path across screens. Hand
+cross-screen navigation to [Compass](../compass), activation/value/return
+leaks to [Flywheel](../flywheel), memorable treatment to [Soul](../soul),
+and cross-scale audits to [Shape](../shape).
 
-Classify before judging. Walk this tree top to bottom and answer what the user
-came to do, not what the current layout happens to resemble:
+**Establish the goal before classifying.** Identify who arrived, why now,
+and what observable result would count as success. Separate that outcome
+from the screen's job and any stated business objective. For example, a
+business may want faster approvals. The screen supports invoice review.
+The reviewer needs to decide whether the invoice should be paid, including
+what to do when the amount is wrong.
+
+Use the supplied task to scope the work. Distinguish a requirement from
+observed user behavior and your own inference. Use available briefs,
+research, task observations and product evidence. A prominent button or a
+conversion target alone cannot establish intent. If a plausible alternative
+would change which action matters, state the difference and the quickest
+check. Ask only if the answer is needed to proceed. Continue with supported
+judgments.
+
+Classify by what the person came to do. Walk this tree top to bottom:
 
 ```text
 Did the user come here to complete one specific job?
@@ -72,7 +96,7 @@ Did the user come here to complete one specific job?
     └── Did they come to browse content, with no particular endpoint?
         ├── Yes → EXPLORATION
         └── Neither is clearly true
-            └── CLASSIFY TENTATIVELY; verify intent before scoring
+            └── CLASSIFY TENTATIVELY and withhold judgments that depend on it
 ```
 
 - **Task** completes one coherent job. One primary action usually wins; an
@@ -85,29 +109,28 @@ Did the user come here to complete one specific job?
 A record/detail screen is a hub when its job is to show state and route
 onward, and a task when its job is editing. Search results are exploration
 when the user is discovering and task when they are finding one known item to
-act on. Use a supplied task intent unless observed behavior contradicts it.
-A queue or table is not automatically a hub: processing an active item is a
-task; routing to other destinations is a hub. If the answer is unclear, record the tentative classification and the
-fastest intent check; use `task-overloaded` and flag IA only when competing
-outcomes are evidenced.
+act on. In a queue or table, processing an active item is a task.
+Routing to other destinations makes it a hub. If intent is unclear, record
+the tentative classification and the fastest intent check. Reserve
+`task-overloaded` for evidence of competing outcomes.
 
 ## Decision procedures
 
 ### 1. Name the intent and action model
 
-Finish: *“This screen exists so the user can ___.”* An “and” is a problem only
-when it joins outcomes that can succeed independently. Review and approve an
-invoice can remain one intent when review is necessary to approval. Name the
-action model after the sentence: one primary action, an inherent co-equal set,
-ranked routes, or a content field that leads.
+Finish *“This screen exists so the user can ___.”* An “and” is a problem only
+when it joins outcomes that can succeed independently. Name the action model
+that fits the goal (one primary action, an inherent co-equal set, ranked
+routes or a content field that leads). When a role, permission or state
+changes the immediate job, revisit the needed actions, cues and priority.
+Keep the screen's broader purpose in view.
 
-**Section intent.** For each meaningful section in scope, connect the person's
-local goal, the information and actions they need, and how these serve the
-screen's purpose. A task can include a browsable history. Group equivalent
-rows or cards, keeping meaningful exceptions. Skip decorative or irrelevant
-regions. Use the supplied context and evidence. Label inferred intent and
-give the fastest way to confirm it before scoring anything that depends on it.
-No brief or section-by-section interview is required.
+**Section intent.** Derive the necessary facts and actions from the local
+goal before inventorying controls. Include material exceptions and recovery.
+For each need, find a way to meet it, even if there is no dedicated button.
+Then work back from each offered action to the goal it serves. A task can
+include a browsable history. Group equivalent rows or cards, keeping meaningful
+exceptions. Skip decorative regions unless they interfere.
 
 ### 2. Architect the information
 
@@ -152,16 +175,22 @@ with a useful summary or comparison while retaining exact values as evidence.
 
 Before an action, can someone say what changes, for whom, what they get and whether they can undo it? Afterward, can they tell what actually happened? Compare the promise in the label with the result, especially for request versus fulfillment, preview versus publish and save versus submit. A more prominent button cannot repair a misleading promise.
 
-**Affordances and signifiers.** An affordance is what someone can do. A
-signifier is the cue that tells them how. Compare the two for relevant
-controls, including secondary actions. Can people recognize the control,
-operate it, predict the result, tell its current state and see whether it
-worked? Check similar elements for inconsistent, missing or misleading cues.
-For drag, resize or scroll interactions, check how people discover and use
-them with each supported input. See [patterns](reference/patterns.md) for
-examples when needed.
+**Affordances and signifiers.** An actual affordance is what this person
+can do in this role and state with their input method. A signifier is a cue
+to that possibility. A perceived affordance is what the person believes
+they can do. Separate the three. A cue supports a hypothesis about perception.
+Use people's predictions or observed attempts to check it.
 
-Test the busiest decision with a novice and the repeat path with an expert where possible. Use realistic data, missing values, long labels, narrow layouts, keyboard focus order and the accessible name. In a review distinguish a proposed test from evidence of actual comprehension. Count each cause in one score row. A second row needs an independent problem that survives the first fix.
+Trace each consequential action, including secondary actions, from discovery
+through operation to feedback. What can someone activate, which object or
+set will change, and does the result satisfy the original goal? Compare
+similar controls for inconsistent cues and check for static lookalikes.
+Distinguish a missing capability, an undiscoverable one, a deliberate
+restriction and an untested path. Check supported inputs, including how to
+discover and operate drag, resize and scroll interactions. See
+[patterns](reference/patterns.md) for examples.
+
+Test the busiest decision with a novice and the repeat path with an expert where possible. Use realistic data, missing values, long labels, narrow layouts and relevant assistive technology. Check control semantics, focus, target boundaries and feedback as applicable. Keep proposed tests separate from observations. Score each cause at most once. A verified interaction failure can block release independently of the three scores.
 
 ### 6. Route state and evidence
 
@@ -193,14 +222,15 @@ wants to build a new screen or review an existing one.
   review.
 - **Technique or anti-pattern question:** read the relevant section of
   [reference/patterns.md](reference/patterns.md).
-- **Multi-screen flow or navigation:** hand off to Compass. If the issue is
-  activation, first value, value recognition, or return, also hand off to
-  Flywheel. Do not turn a path problem into a screen-local fix.
-- **Whole-app or cross-scale audit:** hand off to Shape.
+- **Single-screen task:** keep local decisions in Focal, including those inside
+  a marketing page. An isolated navigation question belongs to Compass.
+- **Whole-app or cross-scale request:** hand off once to Shape when the
+  decision depends on several owners. Keep a focused review local and flag
+  any wider dependency.
 
 **Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](../shape/SKILL.md) loads Focal for a cross-scale audit, treat the pass as review over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Shape during this pass. Do not read [reference/examples.md](reference/examples.md) in this mode.
 
-Pass section and control findings to Shape within its existing evidence, issues and coverage notes. Only a full standalone review prints Focal's Affordances section.
+For each screen and device, include the unscored purpose, action and prediction checks with any comprehension cap. Pass intent assumptions, missing capabilities, control findings and interaction blockers through Shape's existing evidence, issues and coverage notes. Only a full standalone review prints Focal's Affordances section.
 
 Before a direct build or review, read [reference/examples.md](reference/examples.md)
 for calibration. This calibration read is skipped in the orchestrated pass.

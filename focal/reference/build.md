@@ -12,19 +12,22 @@ calibration read.
 
 Write the answers in the Screen Spec below, in order.
 
-1. **Name the intent and action model.** Finish *“This screen exists so the
-   user can ___.”* Reject an “and” only when it joins independently
-   completable outcomes. Classify the register, then name one primary action,
-   an inherent co-equal set, ranked routes, or the content field that leads.
-   For each meaningful section, connect the local job to that purpose in
-   Information. Name the facts and actions it needs. Group repeated items.
-   Flag material assumptions and how to check them. For one simple decision,
-   the screen intent can do this work.
-2. **Architect the information.** Keep elements that support the intent,
-   group related items, label them in the user’s words, infer recognizable
-   input before asking for classification, and keep decision-critical context
-   beside the action. Move an independent outcome to its own focused screen or
-   make the current screen an explicit hub.
+1. **Name the intent and action model.** Start with the Goal line. State who
+   needs what outcome, when, and how they will know they succeeded. If a
+   business objective is supplied, show how it relates to user success and
+   where the two could diverge. State the screen's part in the job. Flag
+   assumptions that change the design and give the quickest check. Classify
+   the register and name the corresponding action model.
+2. **Architect the information.** Derive the facts and capabilities each
+   meaningful section needs, including ways to handle a consequential
+   exception. Map each need to an existing or proposed action or automatic
+   behavior. Flag any unconfirmed dependency and how to verify it. Respect
+   the role's permissions. Leave out speculative features and redundant
+   controls. Check what purpose each offered action serves. Group related
+   items and label them in the user’s words. Infer recognizable input before
+   asking for classification. Keep decision-critical context beside the
+   action. Move an independent outcome to a focused screen or make the
+   current screen an explicit hub.
 3. **Triage disclosure.** Minimize decisions without withholding evidence.
    Judge the local decision load in context of audience, familiarity, stakes,
    device, frequency, and grouping. Sort every relevant element into Now,
@@ -37,20 +40,29 @@ Write the answers in the Screen Spec below, in order.
    product’s design system and verify against content, viewport, input method,
    reachability, and task frequency. When the dominant element is an action,
    name its control signifier. For each relevant control family, including
-   secondary actions, pair the intended action with a consistent cue.
-   Show how someone would discover and operate it by keyboard, pointer or
-   touch as applicable. Give hidden gestures and draggable, resizable or
-   scrollable areas a discoverable route to the same result. Use a summary,
-   comparison or preview when it makes a consequence easier to understand.
+   secondary actions, pair a consistent cue with the intended interpretation
+   and a way to test it. Specify the active area and which object, selection
+   or account the action changes. Show scope before commitment and confirm
+   the actual effect afterward. Use a summary, comparison or preview where
+   helpful. Give gestures and draggable, resizable or scrollable areas a
+   discoverable route to the same result.
 5. **Map applicable states and run the gates.** Enumerate the states this
    screen can actually enter. Include success/completion, partial data or
    failure, permission denial, and interruption/recovery when the screen has
-   those modes. For each applicable state, specify visible status, action
-   availability, retained work or context, and recovery. Distinguish enabled,
-   disabled and selected states where relevant. Show how someone knows the
-   action succeeded or failed. Describe proposed behavior as a design.
-   Mark an impossible mode `N/A—<reason>` only when that reason matters. Do not add irrelevant
-   variants to satisfy a universal checklist.
+   those modes. When a role or state changes the job, show what now leads,
+   which actions or targets change, how constraints are explained and what
+   remains recoverable. Describe just the differences. Specify how someone
+   knows the action succeeded or failed. Mark an impossible mode
+   `N/A—<reason>` only when that reason matters.
+
+For the interactions that matter, specify operation by supported inputs
+(keyboard, pointer, touch or assistive technology). Include relevant
+accessible names, roles, relationships, states and values. Make focus,
+selection and disabled states discernible without color alone. For dynamic
+changes, specify focus placement and return, linked errors and status
+announcements. For adjacent or destructive targets, specify how to avoid
+accidental activation, cancel or recover. Keep this guidance in Decision
+or States. Predictions and proposed behavior still need verification.
 
 ## Screen Spec
 
@@ -59,11 +71,12 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 `None.` when it has no entries.
 
 ```text
+**Goal:** <role and situation, desired outcome, observable success and basis. Distinguish any stated business aim.>
 **Screen:** <name>—organized around <one clear intent; no unrelated second outcome>. **Action model:** <one primary | inherent co-equal set | ranked routes | content-led>: <name the action, set, routes, or content field>.
 **Register:** <task | hub | exploration | task-overloaded>   ·   **Audience:** <novice | mixed | expert>
 
 ## Information
-- <section or group> · <local goal, necessary facts and actions, connection to screen intent, any material assumption and check>
+- <section or group> · <local goal, required facts and capabilities, how each need is met or what remains unresolved>
 - Moved off: <element> → <where it goes instead>
 
 ## Disclosure
@@ -72,10 +85,10 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 - Cut: <removed, or unsafe affordance replaced with what>
 
 ## Decision
-- Controls: <action or family, cue, supported ways to operate it, current state and result feedback>
+- Controls: <action or family, cue and expected interpretation, active area and affected scope, operation and feedback by relevant input>
 - Before acting: <what is promised, the decisive fact and how the user can check it>
 - After acting: <the actual outcome and how it is conveyed>
-- Stress case: <long or incomplete real content, narrow layout or keyboard sequence that could break understanding>
+- Stress case: <use representative data and a failure from the brief. How would you check discovery, predicted scope and actual outcome with a relevant input?>
 
 ## Hierarchy
 - Primary: <the visual entry point—the task action, read-first content, leading hub route/group, or exploration content field; when it is an action, say what makes it read as actionable>
@@ -83,16 +96,16 @@ bullets when the screen needs more than one item. Leave a labeled bullet as
 - Ambient: <the muted rest>
 
 ## States
-- <applicable state or mode>: <visible status, available action, retained work/context, and recovery>
+- <applicable state or role>: <immediate job, leading action and cue, status, retained work and recovery as applicable>
 - Scope note: <why the listed variants apply; name any material impossible mode as `N/A—<reason>`>
 
 ## Gates
-- [ ] One-sentence organizing intent; no unrelated second outcome
+- [ ] The screen serves the stated user outcome and has one clear purpose
 - [ ] Action model matches the register; any co-equal actions are inherent to the same intent
 - [ ] Grouped + labeled; no orphans; no memory bridge
 - [ ] Decision load fits the audience and stakes; nothing essential deferred
 - [ ] One element or region is materially heaviest and expresses the action model; any primary action reads as actionable
-- [ ] The next action, accessible name and result agree in meaning with realistic inputs
+- [ ] Required actions have a usable route. Cues, accessible semantics, scope and feedback agree for supported inputs
 - [ ] Every applicable state is specified, including success, partial, permission, and recovery modes when relevant; irrelevant modes have a reason
 ```
 

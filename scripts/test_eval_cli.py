@@ -26,6 +26,11 @@ mode = os.environ["PJ_FAKE_MODE"]
 judge = "--json-schema" in args
 provenance = "PROVENANCE CHECK" in prompt
 record = {"role": "judge" if judge else "provenance" if provenance else "candidate", "args": args, "prompt": prompt}
+if "--append-system-prompt" in args and not judge:
+    record["skills"] = sorted(p.parent.name for p in Path.cwd().glob("*/SKILL.md"))
+    record["bundle"] = Path("bundles/all.md").is_file()
+    record["context"] = Path("context.md").read_text(encoding="utf-8")
+    record["project"] = sorted(p.name for p in Path.cwd().glob("*") if p.is_file())
 with open(os.environ["PJ_FAKE_LOG"], "a", encoding="utf-8") as log:
     log.write(json.dumps(record) + "\n")
 envelope = {"is_error": False, "subtype": "success", "total_cost_usd": 0.02, "session_id": "offline", "num_turns": 1, "duration_ms": 1}
@@ -68,13 +73,17 @@ class EvaluationCLITests(unittest.TestCase):
     def tearDownClass(cls):
         cls.temporary.cleanup()
 
-    def run_evaluation(self, mode="pass", arguments=(), *, allow_ci=True):
+    def run_evaluation(self, mode="pass", arguments=(), *, allow_ci=True, integration_case=None):
         run_directory = Path(tempfile.mkdtemp(prefix="run-", dir=self.directory))
         log = run_directory / "calls.jsonl"
         # PATH contains only our fake runner, so a test can never fall through
         # to a signed-in model CLI. The shebang uses this test's absolute Python.
         environment = dict(os.environ, PATH=str(self.fake_bin), PJ_FAKE_MODE=mode, PJ_FAKE_LOG=str(log), CI="true")
-        command = [sys.executable, str(self.checkout / "scripts/eval.py"), "--id", "focal-expert-hub", "--repeat", "1", "--jobs", "1", "--out", str(run_directory / "output")]
+        command = [sys.executable, str(self.checkout / "scripts/eval.py"),
+                   "--id", integration_case or "focal-expert-hub", "--repeat", "1",
+                   "--jobs", "1", "--out", str(run_directory / "output")]
+        if integration_case:
+            command.extend(["--integration-file", str(self.checkout / "tests/integration.yml")])
         if allow_ci:
             command.append("--allow-ci")
         command.extend(arguments)
@@ -177,6 +186,54 @@ class EvaluationCLITests(unittest.TestCase):
             self.assertEqual(calibration["rate"], 1.0)
         finally:
             case.unlink()
+
+    def test_integration_dry_run_stages_real_folder_and_bundle_arms(self):
+        result, artifact, calls = self.run_evaluation(arguments=("--dry-run",), integration_case="bare-design")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIsNone(artifact)
+        self.assertEqual(calls, [])
+        self.assertIn("each uses a separate temporary root", result.stdout)
+        self.assertIn("bare-design [folders]", result.stdout)
+        self.assertIn("bare-design [bundle]", result.stdout)
+        self.assertIn("skills=focal,compass,flywheel,soul,signal,shape", result.stdout)
+        self.assertIn("bundle=bundles/all.md", result.stdout)
+        self.assertNotIn("Explain the expectation created", result.stdout)
+
+    def test_integration_runner_keeps_native_prompt_and_isolates_sources(self):
+        result, artifact, calls = self.run_evaluation(integration_case="bare-design")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(artifact["fixtures_file"]["path"].endswith("tests/integration.yml"))
+        self.assertEqual(artifact["totals"]["rows"], 2)
+        self.assertEqual({row["collection_arm"]["id"] for row in artifact["results"]}, {"folders", "bundle"})
+        candidates = [call for call in calls if call["role"] == "candidate"]
+        judges = [call for call in calls if call["role"] == "judge"]
+        self.assertEqual(len(candidates), 2)
+        self.assertEqual(len(judges), 2)
+        self.assertEqual(artifact["runner"]["invoke"], "native")
+        self.assertEqual({call["bundle"] for call in candidates}, {False, True})
+        self.assertEqual(len({call["context"] for call in candidates}), 1)
+        for candidate in candidates:
+            self.assertEqual(len(candidate["skills"]), 0 if candidate["bundle"] else 6)
+            self.assertIn("holds.js", candidate["project"])
+            self.assertIn("selected-design.txt", candidate["project"])
+            self.assertNotIn("--plugin-dir", candidate["args"])
+            self.assertIn("--safe-mode", candidate["args"])
+            self.assertEqual(candidate["prompt"], "Review this design $shape")
+            self.assertNotIn("Explain the expectation created", candidate["prompt"])
+        self.assertTrue(any("bundles/all.md" in arg for call in candidates for arg in call["args"]))
+        self.assertTrue(all("Explain the expectation created" in judge["prompt"] for judge in judges))
+
+
+    def test_missing_reviewer_is_absent_from_the_runner_project(self):
+        result, artifact, calls = self.run_evaluation(integration_case="missing-soul")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(artifact["totals"]["rows"], 1)
+        candidate = next(call for call in calls if call["role"] == "candidate")
+        self.assertEqual(candidate["skills"], ["compass", "flywheel", "focal", "shape", "signal"])
+        self.assertFalse(candidate["bundle"])
+        self.assertNotIn("missing-soul", candidate["prompt"])
+        self.assertNotIn("Soul", candidate["context"])
+        self.assertIn("--safe-mode", candidate["args"])
 
 
 if __name__ == "__main__":

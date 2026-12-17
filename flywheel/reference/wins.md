@@ -1,8 +1,18 @@
-# Value Realization — recognizing the result
+# Value Realization — recognizing and using the result
 
-Energy enters the system here. The user's situation actually improved, and this play decides whether they notice, whether it accumulates, and what they are invited to do next.
+## Verify the benefit
 
-**The job:** find the moments the product genuinely improves someone's situation, make them unmistakable, and place every ask after the value it extends.
+Work backward from the user's goal. Compare the promised change, demonstration, delivered result, recognition and application. Locate the earliest gap supported by evidence. The examples below describe evidence one could collect.
+
+| Value | Ticket analysis tool | Compatibility guide |
+| --- | --- | --- |
+| Promised | Find the issues worth fixing first. | Determine whether a project can migrate. |
+| Demonstrated | A labeled sample links a theme to source tickets. | An example shows how to check a dependency. |
+| Delivered | The lead receives a relevant analysis grounded in their team's tickets. | The reader finds the applicable version rule and its exceptions. |
+| Perceived | The lead explains which issue recurs and why. | The reader correctly describes the constraint. |
+| Realized | The team uses the finding to choose a fix. | The reader rules out an incompatible version and avoids wasted work. |
+
+These distinctions isolate different repairs. If an output is irrelevant, check source coverage and usefulness before changing feedback. If the benefit arrived unnoticed, show the change. If someone understands it but cannot use it, identify the missing access, context or next action. When learning is the job, an accurate explanation may itself fulfill it. A later business conversion or downstream improvement needs separate evidence.
 
 ## What counts as a win
 
@@ -23,13 +33,13 @@ Identity wins can be durable when they reflect a useful change the user voluntar
 
 Map the core journey and record every candidate:
 
-| Journey moment | User goal | Evidence of success | Likely emotion | Current feedback | Appropriate next action |
+| Journey moment | User goal | Evidence of success | Unverified benefit | Current feedback | Appropriate next action |
 |---|---|---|---|---|---|
-| first analysis completes | understand a theme | prioritized themes appear | relief, clarity | generic "Done" toast | save, share, or analyze another source |
+| First analysis | Choose which issue to fix | The lead explains a newly discovered pattern | Whether it informed a decision | Generic “Done” toast | Inspect the supporting tickets |
 
 Then rank each on **magnitude** (how meaningful), **frequency** (how often, when repeat use is intended), **distinctiveness** (does this product create it in a way others do not), **visibility** (does the user recognize it), **shareability** (is there a natural artifact), and **commercial relevance** (does it support an authorized deeper use or payment). For a finite or infrequent service, rank completion quality, handoff, and safe exit instead of inventing a recurring frequency or next ask.
 
-Work the highest magnitude × visibility gap first: a large win the user does not notice is the cheapest fix available anywhere in the wheel.
+Prioritize consequential gaps by the repair rules in [Flywheel](../SKILL.md). A large, verified benefit that goes unnoticed is a candidate for clearer feedback.
 
 ## Make value visible
 
@@ -54,7 +64,7 @@ Over-celebrating routine actions reads as juvenile or manipulative. Under-playin
 
 Teams invest in starting tasks and abandon what happens after. A strong ending answers: did it work, what changed, where is the result, is anything still processing, what should I do next, and can I undo, export, share, or continue.
 
-**Closure without a dead end.** The end of a workflow is the highest-energy moment in the whole wheel; leaving the user there with nothing to do wastes it.
+**Closure.** If the person can act on the result independently or their question is answered, a clear ending may be enough. Offer another action when it serves an outstanding need.
 
 ## Time asks after value
 
@@ -82,7 +92,7 @@ A shareable artifact is useful or expressive to the sender, makes sense to the r
 
 Completion of the core value event, then the product's intended success outcome: repeat use, conversion, or advocacy for a recurring relationship; completion, handoff, or safe exit for a finite or infrequent service. Measure upgrade, invite, and share behavior only when that ask is part of the stated outcome, and measure both initiation and completion. Use time from first win to second win only when a second win is intended.
 
-The comparison that matters: users prompted **after a meaningful win** versus users prompted at arbitrary or time-based moments. That single test settles most arguments about placement.
+Where an ask is justified, compare its timing with a later or no-ask alternative. Check use of the result, informed refusal and harm alongside acceptance. A higher response rate alone cannot verify the original benefit.
 
 ## Anti-patterns
 

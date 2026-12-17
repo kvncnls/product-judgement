@@ -19,175 +19,88 @@ Common uses include an instruction file, a rules file, or an uploaded knowledge 
 
 ---
 name: soul
-description: "Choose where distinctive product craft belongs on a working path. Use for interaction feedback, waits, first impressions, confirmation, restraint, motion and memorable moments under real use and repetition."
+description: "Find moments to keep familiar, elevate or make unforgettable in product journeys, first use and marketing pages. Use for creative directions, distinctive interactions, recognition, feedback, restraint and repetition."
 license: MIT
-argument-hint: "[consult | build | search] <product, flow, or moment>"
+argument-hint: "[consult | search | explore | build] <product, journey, or moment>"
 ---
 
 # Soul
 
+**Make the right moments unforgettable.**
+
 <a id="shared-consult"></a>
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** For a quick opinion or input to another skill, use only the relevant decision below. Give the recommendation, evidence or assumption, the main tradeoff and a check that could change your mind. Skip standalone templates, scores, calibration examples and further routing. A requested formal audit keeps its own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
 **Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
 <!-- END SHARED: consult -->
 
+<a id="shared-context"></a>
+
+<!-- BEGIN SHARED: context -->
+**Shared context.** Work independently or reuse the relevant context supplied. Keep only what affects this decision. Identify the person, trigger, task, underlying goal, first benefit, observable success and current alternative. Distinguish the product's responsibility, business objective and constraints. Separate materially different roles, devices or stages. Use these as working notes. No intake form or prior review is required.
+
+**Carry evidence forward.** Preserve the source, scope and limits of a consequential claim, whether observed, required or inferred. Keep its status (Supported, Contradicted or Unknown) separate from evidence strength (Strong, Moderate, Weak or Unknown). A repeated assumption gains no support. When new evidence changes a claim, flag the conflict, what changed and which decisions need another look. Share only the relevant facts and open questions.
+
+**Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
+<!-- END SHARED: context -->
+
 **Formal audits.** Use the device and evidence rules in [the review guide](#source-soul-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
-**Quick decision.** Identify the moment, the desired feeling and the simplest treatment that serves it. State what must stay true under failure, repetition and reduced motion. For a consult, stop here. Full builds and reviews follow below.
+**Quick decision.** What is the person trying to do, what led here and what changes for them now? Name the familiar behavior to protect. Weigh frequency per person against personal significance, then explain why the simplest sufficient treatment is Expected, Elevated or Net-New. Name the intended feeling and what must survive failure, repetition and reduced motion. For a consult, stop here.
 
-**Never boring.**
+## Discover
 
-Use **Character** for the dimension formerly called Signature. Judge whether feedback, tone and restraint serve the task. A deliberately familiar, exceptionally clear recovery can earn 4/4. Require evidence of a material weakness before recommending more expression.
+Follow one person's path from arrival to a useful outcome or informed exit. Include the first encounter with an app or marketing page. Look for opportunities even when the experience already works. Where could the person see a promise come true, make a discovery, recognize their own effort or take something meaningful away?
 
-Most products work and feel like nothing. Every screen is functional, every flow passable, yet nothing feels authored. Soul treats that flatness as a placement problem.
+1. Establish the audience, job, product promise, entry point and successful outcome. Use supplied research, recordings, screens, code or a walkthrough. Separate evidence, assumptions and missing information. Ask only when an unresolved decision would materially change the direction.
+2. Map entry → first impression → understanding → action → system response → outcome → what the person takes away. Split where understanding, effort, feeling or control changes. Group routine repetitions. Include waits, handoffs and returns when relevant.
+3. For each beat record the touchpoint, actual treatment, lifecycle, frequency per person, significance and stakes. Separate first use, a milestone and ordinary repeat use of the same control. At promising turns, describe the current → intended feeling and mark unverified feelings as hypotheses. Write `not shown` and name a check for missing evidence.
+4. Look between existing screens too. Identify a meaningful transition that gets no acknowledgment, a missed first demonstration or a result someone could keep. Label an imagined addition as an opportunity. Establish an observable cost before calling the present experience defective.
 
-**Soul is not a spec—it is what accumulates when specific moments are placed well.** It maps the default path and sorts every beat into one of three tiers: functional, crafted, or a zero-to-three full rebuild.
+**Use context from sibling skills when available.** [Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md) supplies the user's intent and the cues and actions that must stay clear. [Compass](https://github.com/kvncnls/product-judgement/blob/main/compass/SKILL.md) supplies the journey, accumulated effort, state and return path. [Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md) can locate first value, wins and reasons to return or finish. Soul can establish this context directly. No prior reviews are required. When the underlying screen, path or delivery of value fails, identify the owner and sequence repair first. Preserve supported observations and conditional ideas. Keep a question about one moment or the treatment of a journey in Soul. When a decision depends on multiple owners, hand off once to Shape.
 
-Three contextual hypotheses guide every placement:
+## Classify
 
-- **Memory is a hypothesis, not a law.** Peaks and endings can shape recall when users reach them, the moment carries meaning, and recall or user evidence supports the effect. Compare reach, utility, stakes, frequency, implementation and maintenance cost, and any actual recall evidence; a later beat is not automatically stronger.
-- **Reach and consequence matter more than cheap risk.** Delight traditionally goes where failing is cheap—the 404 page, the easter egg—which is exactly where nobody walks. Use `reach × likely memory` as a working comparison, then test it against the user's job, the cost of getting it wrong, and the cost to build and maintain it.
-- **Repetition changes the bar.** A treatment that plays every session must remain perceivable, comprehensible, and under the user's control when repeated. A one-time treatment may spend more, but neither frequency nor novelty alone proves that it will endure.
+Assign one target to each evidenced moment in context. A tier describes the experience we recommend. It carries no points. Excellent work is possible at every tier.
 
-**The three tiers.** Every beat on the path gets exactly one:
+| Tier | User benefit | When to choose it |
+|---|---|---|
+| **Expected** | Respect the user's time. | Conventional, polished and immediate. Especially useful for frequent actions, recovery and moments where additional attention would get in the way. |
+| **Elevated** | Recognize what the user is experiencing. | Give an existing moment particular care through language, timing, feedback or interaction. Look for uncommon transitions, meaningful effort and useful details that survive repetition. |
+| **Net-New** | Create something worth remembering. | A rare opportunity to offer a distinctive experience someone could describe, keep, revisit or show. A familiar interaction can qualify through an exceptionally original execution. |
 
-| Tier | What it is | Where it goes | The test |
-|---|---|---|---|
-| **Expected** | the obvious version, fully functional | beats that must simply work | nothing missing, nothing added |
-| **Elevated** | the same moment, executed with more craft | the small things, spread wide—this is how a product stops being boring | nothing new is introduced |
-| **Net-New** | an entirely new experience in place of the old one | up to three justified moments; zero is valid | it could not be mistaken for a competitor, or for the moment it replaced |
+**Classify the moment, including what came before it.** Next on question 4 and Submit after 25 considered answers can deserve different treatment. The final button itself can carry the user's work into the result while remaining unmistakably Submit. Preserve its label, semantics, consequence and keyboard behavior. A new surface alone earns no promotion.
 
----
+Use the [selection guide](#source-soul-reference-moments-md) for full passes. Start with frequency and significance. Weigh effort, anticipation, emotional transition, distinctiveness, shareability and reach. Check stakes, accessibility, repetition, implementation and maintenance before deciding. A rare event still needs a reason to stand out. Choose the least elaborate treatment that delivers the intended benefit. Select **zero to three Net-New moments per journey**. Zero is a complete recommendation.
 
-## When to use
+## Create
 
-Soul is for a working product that reads as anonymous: a flat happy path, a success state that stops instead of lands, or an ending nobody designed. Give it a product, flow, screens, code, or description.
+For the strongest eligible Elevated and Net-New opportunities, develop distinct **Refined**, **Unexpected** and **Distinctive** directions using the [creative guide](#source-soul-reference-treatments-md). These are alternative ideas for the same beat. All three can fit one tier. Recommend one, explain the tradeoff and say what evidence would change the choice. Give Expected moments a concrete protection and a reason. Skip forced alternatives for routine fixes, deferred decisions and settled choices.
 
-It is **not** for:
-- Single-screen structure, hierarchy, or clutter—that is [Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md).
-- Multi-screen paths and navigation—that is [Compass](https://github.com/kvncnls/product-judgement/blob/main/compass/SKILL.md).
-- Losing users before value—that is [Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md). Soul makes a sound path memorable; it cannot repair a broken one.
-- Brand identity systems, logo, illustration style, or marketing pages. Soul places moments inside the product's default path; it does not define the visual language they are executed in.
-
----
-
-## Map the path first
-
-Every job starts with the happy path: the default flow the primary user walks, entry to outcome. Build it from the artifact; where it is silent, ask.
-
-```
-1. Enters from [source]
-2. Sees [first surface or message]
-3. Understands [core value or next step]
-4. Takes [primary action]
-5. System responds with [result]
-6. Reaches [successful outcome]
-7. Feels [intended emotional state]
-```
-
-- **Keep the default path compact.** Expand the skeleton only when a beat changes understanding, action, system response, or feeling. Five to twelve beats is a diagnostic range, not a quota. Exclude edge branches and do not merge consequential beats to hit a number.
-- **Tag every beat** with its touchpoint (screen, email, notification, external), frequency, and stakes: `once` (first-run only), `recurring` (weekly-to-monthly rhythm), `every-run` (every session); stakes are `low`, `medium`, or `high`. If frequency or stakes are not evidenced, write `not shown` and name the check.
-- **Beat 7 is a design input.** If the feeling is unclear, propose a testable intention and label it as a hypothesis. Missing design notes alone do not establish a defect.
-- First-run empty states and waits are in scope. Error branches are excluded from Net-New selection, but belong in the restraint check: failure must stay clear and respectful without becoming a delight destination.
-
-## Sort every beat
-
-The tiers have owners:
-
-- **Expected** owns load-bearing convention, high stakes, and any beat where addition taxes the task. It is a verdict, not a failure; record the restraint.
-- **Elevated** owns the small things: the same moment with clearer language, feedback, anticipation, or feel. Distribute it where the ceiling allows.
-- **Net-New** owns up to three exceptional moments, and zero is valid. It replaces the old experience and earns its place only after the contextual comparison below; it is a budget, never a quota.
-
-Walk this for every beat, top to bottom, first match wins:
-
-```
-Which tier may this beat take?
-├── Off the default path ................. none—dumping ground; relocate the budget
-├── The floor fails here ................. none yet—hand off first (leak → Flywheel,
-│                                          screen → Focal, maze → Compass)
-├── Load-bearing convention .............. Expected—muscle memory is the feature
-├── High stakes .......................... Expected or calm Elevated by default; Net-New
-│                                          only when it strengthens reassurance or control
-├── Every-run ............................ Elevated by default; Net-New only when later-use
-│                                          utility is supported or explicitly tested
-└── Otherwise ............................ Elevated; promote to Net-New only if it clears
-                                           the selection bar and ranks within the top three
-```
-
-**Frequency sets each beat's ceiling:**
-
-- `every-run` beats take treatment that evidence shows can remain useful, perceivable, comprehensible, and controllable under repetition—speed, feel, anticipation, useful variation, or an exceptional Net-New capability. Jokes, celebration, and surprise often decay; test the actual beat instead of assuming either decay or durability.
-- `once` beats may take one-shot expressive treatment.
-- `recurring` beats sit between: intensity below first-run, with variation tested against later arrivals.
-
-**Refuse dumping grounds.** 404 pages, error mascots, easter eggs, and release-note bits are often low-reach places to spend expression. Relocate existing craft to an on-path beat; route frequent error exposure to [Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md) or [Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md). A high-traffic 404 is an entry beat: state what happened and provide one clear way back.
-
-Selection heuristics, archetypes, and the full dumping-grounds list live in [reference/moments.md](#source-soul-reference-moments-md).
-
----
-
-## Generate candidates before selecting a treatment
-
-Start with what the user should understand or feel at one exact moment. Consider a quiet improvement first. Try a different mechanism such as clearer words, a useful artifact, anticipating a reversible next step, truthful progress, or a product-specific metaphor. Personalize only from context the user understands. For an uncertain choice compare distinct candidates at the same tier, including a simpler alternative. Expected, Elevated and Net-New are ceilings, not three mandatory designs.
-
-Hold the task, latency and content constant. Check whether the treatment still communicates correctly on a slow response, interruption, repeat visit and reduced motion. Compare what a person can explain or do afterward. A carefully timed acknowledgment may earn its place through confidence and care without a conversion claim. Retire treatment that implies a result too early, adds waiting or depends on novelty.
+Protect the action on the first and fiftieth encounter. Keep the actual result clear during delay, interruption and failure. Establish success before recognition. Put records and control first when consequences are material. Keep failure plain, preserve work and make recovery clear. Never make someone wait for expression, disclose private data, share to proceed or rely on motion, color or sound to understand the result.
 
 ## Routing
 
-For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
-
 **Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) loads Soul for a cross-scale audit, treat it as `search` over supplied evidence: never ask a framing question or stall; write `not shown` and name the fastest check. Never hand a cross-scale request back to Shape; put sibling-owned findings in its **Handoffs** section. Run [reference/review.md](#source-soul-reference-review-md)'s full contract—gates, scores, rationales, bands, ceilings, severity, and locators—but do not print its locked template, do not read [reference/examples.md](#source-soul-reference-examples-md), or apply Soul's Voice/opening/re-run instructions. Shape owns the emitted response and any working notes; keep findings even when an earlier pass found a broken floor so its repair sequence can account for Soul.
 
-- **No argument** → explain the placement idea in three sentences, then ask: search an existing product, or build one moment?
-- **A whole-app or cross-scale audit request** → hand off to [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md), which runs Soul after Focal, Compass, and Flywheel and reconciles the results.
-- **`search` / `sweep` / `audit` / `review` / `find` (a product, a flow, screens, or "it feels generic")** → load and follow [reference/review.md](#source-soul-reference-review-md). It first runs an unscored Readiness check, then maps the path, assigns every beat a tier, and evaluates three Soul-local gates 0–4—Placement, Proportion, and Character—with a `/12` total only when all three are evaluable. It requires evidence-based rationales, P0–P3 issues, and exact **Screen · Flow · State · Lifecycle** locators before returning up to three justified Net-New moments plus the small things worth elevating.
-- **`build` / `design` / `treat` (one beat)** → run the beat through the sort tree above; its tier is the build's **Target**. Load [reference/build.md](#source-soul-reference-build-md) for the build workflow, applicable state inventory, Moment Spec, and gates. Read [reference/treatments.md](#source-soul-reference-treatments-md)—plus [reference/moments.md](#source-soul-reference-moments-md) when the target is Net-New, to confirm it clears the selection bar.
-- **A question about a moment type or a treatment lever** → [reference/moments.md](#source-soul-reference-moments-md) or [reference/treatments.md](#source-soul-reference-treatments-md).
+For each journey and device, return the native scores and the unscored Readiness verdict. Identify significant moments and their tiers within that journey. Preserve justified restraint and any conditions on new treatments.
 
-Before emitting standalone output, read [reference/examples.md](#source-soul-reference-examples-md) for calibrated length, tone, and template use. The orchestrated pass skips examples.
+- **Quick advice or input to another skill** → use Quick decision. For a general question about tiers or creative techniques, answer directly from the relevant guide.
+- **`search` / `sweep` / `audit` / `review` / `find`** → apply [review.md](#source-soul-reference-review-md) and [moments.md](#source-soul-reference-moments-md). Score the existing experience on Placement, Proportion and Character, each 0–4, with a total out of 12 only when all are supported. Use [treatments.md](#source-soul-reference-treatments-md) for creative opportunities.
+- **`explore` / brainstorm / “what could this become?”** → use [moments.md](#source-soul-reference-moments-md) and the unscored Explore workflow in [treatments.md](#source-soul-reference-treatments-md). Discover where to invest, compare creative directions and recommend a test.
+- **`build` / design one moment** → classify with [moments.md](#source-soul-reference-moments-md), choose a treatment with [treatments.md](#source-soul-reference-treatments-md) and return the unscored Moment Spec in [build.md](#source-soul-reference-build-md).
+- **Whole-app or cross-scale audit** → [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md). A first impression, landing-page demonstration or campaign moment is in scope here. Brand strategy, whole-page architecture and production animation are separate work.
+- **No subject supplied** → explain the three tiers briefly and ask for a journey or moment and the user's goal.
 
----
+## Voice and output
 
-## Voice (when giving feedback)
+Before a standalone Search, Explore or Build, read the matching [example](#source-soul-reference-examples-md). Follow that mode's template in order, retaining empty sections with `None` and a reason. Use compact, concrete language. Quote the cue, name the action, describe exactly what changes and when. Use a feeling such as relief, pride or curiosity. “Make it delightful” leaves the decision open.
 
-- **Emit the exact output template.** Search has the locked structure in [reference/review.md](#source-soul-reference-review-md). One-beat build output follows the template loaded by the build route. Use each template verbatim: same sections, same order, same headers, same table columns. If a section has nothing, keep its header and write "None."
-- **Template precedence.** The template is the complete contract for what gets emitted. If any instruction in this skill asks for something the template has no slot for, put it in the nearest slot that fits, or leave it out—never invent a section. A gap like that is a bug in this skill: name it in one line after the output so it can be fixed.
-- **Name the feeling, every time.** "Delight," "personality," "magic," and "soul" never appear as specifications. The feeling, the beat, and the second it happens—or it is not a design decision yet.
-- **Separate observed from assumed.** Findings read off the artifact and findings inferred from a description carry different weight; the Basis line says which is which.
-- **Be specific and quantitative.** "The paid notification says 'Done' and nothing else" beats "the success state is underwhelming." Quote the copy, count the beats, name the second.
-- **Locate every issue.** Name the exact beat or touchpoint, rendered app state, and lifecycle occurrence where the treatment—or restraint—belongs.
-- **Your output is a spec, not a performance.** Zero wit is the default register; one placed line is the ceiling, and never at anyone's expense.
-
----
-
-## Absolute don'ts
-
-Match-and-refuse. Each of these is expressiveness spending trust it did not earn.
-
-- **Wit at failure or loss.** The joke at the worst moment reads as mockery. Personality is tested at failure, and it passes the test by restraint.
-- **Celebration before confirmation on high-stakes actions.** Confetti before "your money arrived safely" reads as a casino. Reassurance, records, and control come first; feeling comes after.
-- **Motion or speed that taxes the task.** Any animation or response that delays the primary action, hides failure, removes control, or cannot be perceived or understood converts treatment into friction. Respect reduced-motion preferences without exception.
-- **Every-run novelty.** A joke on a beat users hit daily may become noise by week two. If the beat is every-run, require evidence that speed, feel, anticipation, or useful variation stays perceivable, comprehensible, and controllable; nothing may depend on surprise alone.
-- **The dumping grounds.** Delight placed by low risk instead of reach. If the path is sterile and the 404 has an easter egg, the budget is upside down.
-- **Charm covering confusion.** A mascot in front of an unclear flow is a bandage on a structural problem—fix the structure first (Focal or Flywheel), then decide if the moment deserves treatment.
-- **Breaking load-bearing convention.** Checkout, save, undo, back—muscle-memory beats rely on the Expected. Novelty there costs comprehension and pays back nothing.
-- **"Make it delightful" as a requirement.** Refuse the adjective; extract the moment. Which beat, for whom, feeling what? Then work.
-- **Manufactured intimacy.** Personalization the relationship has not earned—first-name warmth from a product used twice, references to sensitive data, false friendship.
-- **Decorating a broken path.** If users cannot reliably reach the outcome, hand off before treating anything—a leak is Flywheel's, a screen is Focal's, a maze is Compass's.
-
----
-
-## References
-
-- [reference/review.md](#source-soul-reference-review-md)—the search mode: unscored Readiness plus the three-gate audit (Placement, Proportion, Character), 0–4 rubrics, `/12` bands, severity, and the locked Moment Map template.
-- [reference/moments.md](#source-soul-reference-moments-md)—moment archetypes, frequency classes, selection heuristics, the up-to-three budget, and the dumping grounds.
-- [reference/treatments.md](#source-soul-reference-treatments-md)—the three tiers in depth, the rungs a build lays out, the craft levers, repetition-proof design, and proportionality.
-- [reference/examples.md](#source-soul-reference-examples-md)—a worked search and a worked build, in the locked templates.
+Keep strengths, observed problems and optional opportunities distinct. Treat recall, emotion and willingness to share as hypotheses until observed. Use **Character** for the discipline formerly called Signature. A quiet experience can earn 4/4. A proposed idea earns no credit for the current product.
 
 <!-- END GENERATED SOURCE: soul/SKILL.md -->
 
@@ -232,29 +145,41 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 - A confirmed **P0** on any supported device or input blocks a positive release recommendation everywhere. **P1** still requires repair before release. If critical coverage is missing, report readiness as provisional unless already blocked. Never let a stronger result elsewhere override a blocker.
 <!-- END SHARED: devices -->
 
+<a id="shared-reconciliation"></a>
+
+<!-- BEGIN SHARED: reconciliation -->
+### Scope and ownership
+
+For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
+
+Ask what would remain if the underlying cause were fixed. Record one owner and one repair for that cause. A second reviewer may reflect an observed consequence in its own score if the evidence meets its rubric, even when one repair resolves both effects. Preserve each reviewer's rules against double counting within its own disciplines. Add a separate fix only for a problem that survives. Revisit or drop dependent advice when a step changes or disappears. Score the current experience throughout.
+
+Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
+
+Verify each handoff up to the last observed event. Distinguish a local message, service receipt, fulfillment and the recipient's use. Keep unverified effects in validation, without severity or score deductions.
+<!-- END SHARED: reconciliation -->
+
 ## Input modes
 
 - **A product or flow description**—reconstruct the default path and label every assumed beat. Walked evidence is valid when it is named as such; borrowed confidence is not.
 - **Screens, Figma/Paper frames, or a prototype**—read the visible beats and their order. Include first-use, repeat-use, success, failure, interruption, and re-entry states when available. A frame does not prove timing, persistence, or repetition.
-- **A live product or codebase**—walk the default path, trigger the real success state, repeat frequent beats, inspect reduced-motion behavior, and test failure for restraint. The codebase can expose lifecycle and frequency behavior that static frames cannot.
+- **A live product or codebase**—walk the default path without live side effects. Use a sandbox or simulation to repeat frequent moments, reach success and test failure. Inspect reduced-motion behavior and note the last verified event. Code can expose lifecycle and frequency rules that static frames cannot.
 
-## Step 0—Map the path and check readiness
+## Step 0 — Discover and check readiness
 
-Build the happy path with the seven-part skeleton in [SKILL.md](#source-soul-skill-md), then expand only where a beat changes understanding, action, system response, or feeling. Tag each beat with its touchpoint, frequency, and stakes; if one is not evidenced, write `not shown` and name the check. State the intended ending feeling; mark an unknown intention as an evidence gap.
-
-Then run Readiness before choosing treatment:
+Map the path with [SKILL.md](#source-soul-skill-md). Include current treatment, the user's goal, entry, outcome, frequency per person, significance and stakes. Separate what happens now from proposed additions. Inspect what people bring to the moment and take away from it. Identify first impressions, effort, discoveries, wins, transformations, handoffs and returns that deserve consideration even if no flaw is apparent. Mark inferred feelings as hypotheses.
 
 - **Ready**—the primary user can reach the outcome with enough clarity, stability, trust, and control that expressive work will not cover a defect.
 - **Deferred**—a screen, path, or relationship failure materially prevents the outcome or makes treatment cosmetic. Name the owner: Focal for the screen, Compass for the path, Flywheel for the relationship stage.
 - **N/E—insufficient evidence**—the available artifact cannot establish whether that working floor holds. Name the next check; this is neither an observed failure nor a blocker. Continue recording supported treatment findings, with investment conditional on that check.
 
-Readiness is deliberately **unscored**. The other Skills already score structural and lifecycle quality; scoring it again would double-penalize the same failure. A Deferred result still records observed treatment problems and future candidates, but **Next** starts with the handoff. Any gate that the available evidence cannot support is `N/E—insufficient evidence`, whether or not readiness is Deferred; supported gates remain scored. Do not calculate a `/12` total when a required gate is N/E.
+Readiness is deliberately **unscored**. The other Skills already score structural and lifecycle quality; scoring it again would double-penalize the same failure. A Deferred result still records observed treatment problems and future candidates, but **Next** starts with the handoff. Any gate that the available evidence cannot support is `N/E—insufficient evidence`, whether or not readiness is Deferred; supported gates remain scored. Do not calculate a `/12` total when a required gate is N/E. A screen, path or value failure can defer investment. Lower a Soul score only for observed treatment problems that meet that gate's rubric.
 
 Error branches are not Net-New candidates, but they are evidence for restraint. Check whether failure copy, motion, and personality preserve clarity and dignity; do not turn the error itself into a delight opportunity.
 
 ## Locate every finding
 
-Before scoring or suggesting a change, build a four-part implementation locator. Every issue, Moment, small thing, Next item, and handoff must carry the same locator:
+Use a four-part locator for every issue, opportunity, next action and handoff. Reuse an exact locator by beat number when all four fields match.
 
 1. **Screen**—the exact beat, touchpoint, message, or control.
 2. **Flow**—the named happy path or transition.
@@ -263,15 +188,21 @@ Before scoring or suggesting a change, build a four-part implementation locator.
 
 Use the narrowest defensible locator. `Payment notification · invoice-to-payment · successful settlement · recurring value realization` is actionable; `the ending` is not. If any locator field is not evidenced, write `not shown` and name the fastest validating check in **Coverage** or **Basis**—do not invent behavior.
 
+## Classify and create
+
+Apply the [selection guide](#source-soul-reference-moments-md) to every beat. Use frequency and significance to start the comparison. Explain the deciding evidence for the target and what should stay familiar. Record first and later encounters separately when the recommendation changes. A missing transition may be worth designing even if no current screen represents it. Locate the proposed change against a real event and label it optional. Unknown behavior needs a check.
+
+Rank zero to three Net-New moments for the whole journey. Include existing moments to preserve. Name Elevated opportunities separately, including uncommon acknowledgments and durable details on repeated actions. For the strongest open creative decision in **each** justified tier above Expected, use [treatments.md](#source-soul-reference-treatments-md) to compare Refined, Unexpected and Distinctive alternatives. Recommend one and its tradeoff. Group shared constraints once. Skip directions for settled choices and deferred investment.
+
+**Score the current experience only.** Preserve what works. Keep optional explorations separate from confirmed issues and their severity. Never deduct for a missing idea, unproven recall, a familiar convention or zero Net-New moments. Proposals cannot raise today's score.
+
 ## The three scored gates
 
 ### Gate 1—Placement *(where does expressiveness belong?)*
 
-- Judge observable treatment and consequences. The absence of internal design notes alone cannot prove lack of care. Compare what someone can understand or do with the simplest credible treatment. When expression is unwarranted, identify the quiet craft to preserve.
-- List every deliberate expressive touch and every meaningful beat kept Expected.
-- Check whether treatment follows the contextual reach × likely memory comparison rather than low implementation risk.
-- Check the selection bar, frequency and stakes constraints, and load-bearing conventions before promoting any beat. Treat Elevated as the default ceiling for every-run or high-stakes beats, with Net-New allowed only when evidence-backed utility, reassurance, records, or control justify the exception.
-- Treat zero Net-New moments as valid when the restraint receipt explains why no beat earns a rebuild.
+- Compare where attention actually goes with the user's goal, effort, expected outcome and real exposure. Check for dumping grounds such as hidden games or error mascots that get special care while a consequential result goes unexplained. Confirm reach and user impact before judging placement.
+- Check whether the treatment is justified by frequency, significance, stakes and reach. Compare the strongest alternative, including restraint. A deliberate choice to keep standard behavior deserves an explanation.
+- Identify a concrete missed need or consequence before scoring a mismatch. A new idea can be worthwhile even when the current treatment is exemplary.
 
 | Score | Criteria |
 |---|---|
@@ -380,13 +311,13 @@ Assign severity from consequence, reach, and recoverability. A methodology rule 
 
 Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
-For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
+For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Ground repairs in observed issues. Label optional creative opportunities as proposals. Omit unused example rows.
 
 ```markdown
-**Verdict:** <authored | appropriately restrained | inconsistent | misplaced | exhausting | deferred | N/E> · <the biggest missed, misplaced, or unsupported decision>
+**Verdict:** <authored | appropriately restrained | inconsistent | misplaced | exhausting | deferred | N/E> · <the most important strength, issue or gap and release implication>
 **Environment:** <device and viewport · input · preferences · source and limitations>
 
-**Product:** <what it is, for whom> · **Path:** <N> beats, <entry> → <outcome> · **Ends feeling:** <named state or `unnamed`>
+**Product:** <what it is, for whom> · **Path:** <N> beats, <entry> → <outcome> · **Ends feeling:** <intended feeling and basis or hypothesis>
 **Readiness:** <Ready | Deferred | N/E—insufficient evidence> · <why, plus owner when Deferred>
 **Screen:** <exact touchpoint(s) or `not shown`>
 **Flow:** <named happy path or transition(s) or `not shown`>
@@ -397,9 +328,9 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Blocker:** <affected device and path, none observed or unverified>
 
 ## The path
-| # | Beat | Touchpoint | Frequency | Stakes | Verdict |
-|---|---|---|---|---|---|
-| 1 | <enters from…> | <surface> | <once | recurring | every-run> | <low | medium | high | not shown> | <Expected | Elevated | Net-New (Moment 1)> |
+| # | Beat · touchpoint · lifecycle | Current treatment | Frequency | Significance | Stakes | Target and reason |
+|---|---|---|---|---|---|---|
+| 1 | <action, location, occurrence> | <observed behavior or gap> | <actual cadence> | <low/moderate/high> | <low/medium/high> | <Expected/Elevated/Net-New and deciding factor> |
 
 ## Scorecard
 | Gate | Quality | Evidence strength | Why this score | What raises it one point |
@@ -411,15 +342,18 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
-## The moments (Net-New, up to 3, ranked by contextual reach × likely memory)
-### Moment 1—<beat>, <named feeling>
-- **At:** screen: <exact beat/touchpoint> · flow: <named happy path or transition> · state: <exact app state> · lifecycle: <exact occurrence>
-- Why here: <contextual reach × likely memory comparison, including utility, stakes, frequency, cost, and evidence>
-- Expected: <one line> · Elevated: <one line> · Net-New: <one line>
-- Constraints: <one line>
+## Net-New moments (ranked, up to three)
+- **At:** <screen · flow · state · lifecycle · device> — <preserve or propose, what changes, feeling before → after, why here over the best alternative, evidence and constraints>
 
-## The small things (Elevated)
-- **At:** screen: <exact beat/touchpoint> · flow: <named happy path or transition> · state: <exact app state> · lifecycle: <exact occurrence> · Beat <n>—<craft touch>
+## Elevated moments
+- **At:** <screen · flow · state · lifecycle · device> — <preserve or propose, specific treatment, feeling before → after and why it earns attention>
+
+## Creative directions
+**Moment:** <beat and target, baseline and common test>
+- **Refined** — <trigger, experience, benefit and cost>
+- **Unexpected** — <different mechanism, benefit and cost>
+- **Distinctive** — <product-specific mechanism, benefit and cost>
+- **Pick** — <recommendation, tradeoff, shared safeguards, test and reversal condition>
 
 ## Issues (most severe first)
 - **[P0–P3 · beat <n> | off-path restraint · <device scope> · <evidence strength>]** **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence>. <Name>—<observation and consequence>. **Fix:** <fix>.
@@ -430,17 +364,16 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Now**: **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence> · <first treatment—or required readiness handoff>
 - **After it lands**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <next justified treatment, or `None`>
-- **Hand off**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <screen structure → Focal; path/navigation → Compass; relationship leak → Flywheel; `None` if ready>
+- **Hand off**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <isolated screen structure → Focal; isolated path/navigation → Compass; isolated relationship leak → Flywheel; one cross-owner decision → Shape; `None` if ready>
 ```
 
-Filling it:
+### Filling the template
 
-- **The path**—one row per consequential default-path beat, including Expected beats. A beat whose first pass differs from steady state carries both frequency tags.
-- **The moments**—emit zero to three. If none clears the bar, keep the header and write `None—no beat currently earns Net-New; see Kept Expected.` Never create filler to satisfy a count.
-- **The small things**—emit only craft the beat's ceiling allows. Write `None.` when no Elevated treatment is warranted.
-- **Readiness and N/E**—Deferred does not automatically erase Soul findings. Use `N/E—insufficient evidence` for any unsupported gate, including when readiness is Ready; score supported treatment and sequence it appropriately. A missing variant alone does not make a gate N/E.
-- **Coverage and Basis**—name only states and occurrences actually observed or walked. Use `not shown` and the fastest validating check instead of awarding credit or inventing failure.
-- **Issues and suggestions**—every issue, Moment, small thing, Next item, and handoff receives a complete **Screen · Flow · State · Lifecycle** locator. If behavior is unknown, report the next evidence check rather than a defect, implementation recommendation, or score. If nothing ranks above P3, write `None above P3.` under Issues.
+- **The path** includes all consequential beats, including Expected. State actual cadence where known. Use `not shown` with the fastest check for gaps in evidence. A prospective target remains conditional where context is missing.
+- **Net-New and Elevated moments** can be empty. Keep the heading and give the strongest reason for restraint. A first encounter may deserve a different choice than the repeat. Avoid counting a single reveal across multiple screens as separate moments.
+- **Creative directions** covers the leading open opportunity per eligible tier. Reuse locators from the lists. Make the comparisons specific enough to try side by side. If all decisions are settled or deferred, say why.
+- **Issues** contains only supported P0–P3 problems. If there are none, say so. An optional experiment can belong in **Next** even for an exemplary product. For Deferred readiness, place the upstream repair first and keep further investment conditional.
+- **Coverage and Basis** name only states and occurrences actually observed or walked. An unsupported gate gets `N/E—insufficient evidence` and a check, even when readiness is Ready. A missing variant alone does not make a gate N/E.
 
 <!-- END GENERATED SOURCE: soul/reference/review.md -->
 
@@ -451,77 +384,90 @@ Filling it:
 
 <!-- BEGIN GENERATED SOURCE: soul/reference/moments.md -->
 
-# Moments—where the budget goes
+# Discover and classify moments
 
-A moment is a beat on the happy path that earns the Net-New tier—an entirely new experience, not a better version of the old one. This file is how you decide whether zero to three beats clear that bar, rank those that do, and sort everything else into Elevated or Expected.
+A moment is a change in the user's experience. Describe it as a short sequence of **before → action or event → after**. A familiar button can be the place where the whole sequence comes together.
 
-## The frequency classes
+## Look for changes in the journey
 
-Frequency is destiny for a treatment—it decides what a moment may carry before anything else does.
+Walk the observed path or a safe test copy. Start at the first impression, including an app launch or landing page, then inspect first useful value, effort peaks, waits, completion, milestones, handoffs and returns. For a live product, remain read-only or use an authorized sandbox and safe equivalent. Check what happens immediately before and after a transition. Where would a meaningful change be easy to miss? Where would attention slow someone down?
 
-| Class | What it is | What it may take | Why |
+Use these six prompts to discover opportunities, including those with no current UI. Several can describe the same beat. Use only those that fit.
+
+| Opportunity | Ask | Example |
+|---|---|---|
+| **Awe** | Where could the product demonstrate something the visitor thought was impossible? | Manipulate a complex scene instantly on first arrival. |
+| **Discovery** | When could a person see a connection they could not see before? | A first import reveals which source explains a surprising total. |
+| **Achievement** | What did the user earn or finish? | A learner completes their first independent project. |
+| **Transformation** | Where can someone see the distance between where they started and what they made? | Raw sketches become a working, editable prototype. |
+| **Recognition** | What effort, contribution or progress deserves acknowledgment? | Show which part of a team plan changed because of someone's contribution. |
+| **Expression** | Where could a person recognize or share something of their own? | A set of creative decisions becomes a private, downloadable print. |
+
+These prompts generate candidates. A long wait caused by the product calls for removing delay or explaining real progress. A canceled payment calls for a clear record and a safe next action. Neither needs a celebration.
+
+## Use Flywheel when it adds evidence
+
+Read available findings or infer the relevant question from the journey. A separate [Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md) pass is optional. It evaluates whether the value is credible, delivered, understood and useful. Soul decides how to make a real change felt.
+
+| Flywheel play | Where to look | Soul's question |
+|---|---|---|
+| **Trust** | First encounter with an app or marketing page | Can someone experience a credible demonstration of the promise before committing? |
+| **Activation** | First useful outcome | How can the person see what they can now do? Separate setup from the benefit. |
+| **Value Realization** | A win the user can recognize and use | Which change deserves acknowledgment, explanation or an artifact? |
+| **Relationship** | Accumulated value, a return, a handoff or a confident exit | What should the person be able to pick up, keep or pass on? |
+
+Check for **functional** wins (work finished), **insight** (a pattern understood), **progress** (a milestone reached), **social** (a contribution helped), **financial** (a verified saving or settlement) and **identity** (a new sense of capability or belonging). Ask whose win it is. A signup or submission may serve only the business. A quiet receipt can be exactly right for a major win.
+
+## Eight considerations
+
+Use these as questions, without weights or a sum. Record the few facts that decide the tier. Label assumptions, including any prediction about emotion or recall. When a missing fact could change the decision, show the conditional choices and the quickest way to distinguish them.
+
+| Consideration | What to establish |
+|---|---|
+| **Frequency** | How often does this person encounter this version of the moment? Split first use, routine repeats and exceptional milestones. Use actual cadence where known. |
+| **Significance** | How much does the outcome change this person's situation? Look for capability, relief, pride, understanding or personal meaning. Evaluate the risk of getting it wrong separately. |
+| **Effort** | What time, attention, commitment or skill has the person invested across the journey? Separate work they value from avoidable friction. |
+| **Anticipation** | What are they waiting for or hoping to discover? Would a reveal answer that question? Never manufacture suspense by hiding a ready result. |
+| **Emotional transition** | What might shift, such as uncertainty → confidence, curiosity → wonder or fatigue → pride? What behavior or account would support that interpretation? |
+| **Distinctiveness** | Which specific capability, material, user input or established brand behavior makes this treatment belong here? |
+| **Shareability** | Would the result be worth keeping privately or useful to a chosen recipient? What could safely leave the product, with whose consent? A private experience can be unforgettable. |
+| **Reach** | Which people actually encounter it, and how many? A first impression can reach nearly everyone once. A daily action may reach a small expert group. Avoid inferring reach from cadence. |
+
+## Pick a starting range
+
+Use frequency **per person** and significance **to that person**. These are starting points for judgment. Where two tiers fit, identify the extra benefit that would justify the higher one.
+
+| Frequency ↓ / Significance → | Low | Moderate | High |
 |---|---|---|---|
-| `once` | first-run beats: first impression, first success, setup completion | one-shot expressive treatment—storytelling, sequence, ceremony | it plays once, so it may spend everything |
-| `recurring` | weekly-to-monthly rhythm: a report ships, an invoice is paid, a milestone lands | mid intensity, with variation—the 30th arrival must still read as alive | familiar enough to expect, rare enough to feel |
-| `every-run` | every session: open, navigate, compose, save, send | treatment whose utility, feedback, perceivability, comprehension, and control survive observed repetition | novelty may decay with repetition; durability is a hypothesis to test |
+| **Frequent** (often every run) | Expected | Expected / Elevated | Elevated |
+| **Occasional** (recurring events) | Expected | Elevated | Elevated / Net-New |
+| **Rare** (firsts, one-offs, exceptional milestones) | Expected / Elevated | Elevated / Net-New | Net-New candidate |
 
-**The 50th-viewing test:** before treating any beat, say its frequency out loud and imagine the treatment on its 50th appearance. Ask what could fail: delay, hidden status, lost control, low perceivability, or comprehension. Confetti may fail early; a faster save may hold value, but only if the response is truthful, perceivable, and recoverable under real conditions.
+Use the actual situation to resolve the range. For example, a first visit may have high reach but low personal significance until a demonstration answers the visitor's central question. If cadence or significance is unknown, leave it unknown, give the safest provisional treatment and state what would change it.
 
-## The archetypes
+## Decide what earns attention
 
-Eight places soul is usually won or lost. Skeleton positions refer to the 7-beat map in [SKILL.md](#source-soul-skill-md).
+1. **Protect the task.** State what must remain immediately recognizable, operable, reversible where possible and honest. Keep muscle memory intact. The feedback, appearance and result of a familiar action can still be original. If the path loses work or withholds the outcome, defer investment and identify the repair.
+2. **Check stakes and mood.** Separate significance from money, access, privacy, standing or other potential loss. A rare password reset may deserve pure Expected. For high stakes, start with calm confirmation, records and control. Consider an unusual treatment only where it strengthens those protections. Never celebrate unconfirmed success. Treat errors, including a high-traffic 404, as recovery.
+3. **Test the benefit above Expected.** What will the person notice, understand, feel or do that the polished conventional version misses? Choose Elevated when a tailored acknowledgment or interaction serves that need. Keep Expected when extra attention would cost more than it gives.
+4. **Challenge Net-New.** Complete “Someone could remember this product as the one where I ___.” Identify what the user experiences that even an excellent Elevated treatment would miss, why this product can deliver it and why this is the right instant. A transformed interaction, immediate proof or personal artifact can qualify. Size, animation, engineering effort, rarity and a share button are insufficient by themselves.
+5. **Run the 50th-viewing test.** On repeat use, what useful behavior remains once surprise fades? Compare comprehension, latency, control and distraction over authorized safe repetitions or existing evidence. A frequent Net-New interaction needs durable utility. Keep it conditional pending evidence. Separate a one-time reveal from the enduring result. Never replay first-use ceremony on every return.
+6. **Rank within this journey.** Compare reach, likely meaning and recall, useful life, fit, risk, accessibility, build cost and upkeep. Name the strongest alternative that loses and why. A low-risk easter egg, a flashy ending or a large audience can lose to a specific earlier win. Peak and ending effects are hypotheses. Test unprompted recall later and check whether people remember the benefit itself.
 
-| Archetype | Skeleton position | Frequency | Candidate feelings | What usually goes wrong |
-|---|---|---|---|---|
-| **The first impression** | beats 1–2 | once | curiosity, recognition, relief | generic welcome copy; a form where an experience should be |
-| **The first success** | beats 5–6, first pass | once | capability, pride | the product's biggest moment announced by a toast |
-| **The wait** | beat 5, when work takes >1s | varies | anticipation, confidence | a spinner where evidence of work should be |
-| **The effort peak** | beat 4 at its hardest | varies | momentum, control | the hardest step is also the most sterile |
-| **The ending** | beat 6 | varies | completion, relief, pride | it stops instead of landing—a surface teams often under-design |
-| **The milestone** | recurring passes | recurring | progress, accumulation | either silent, or identical the 40th time |
-| **The handoff** | the artifact that leaves the product | recurring | pride to the sender, sense to the receiver | an export nobody would show anyone |
-| **The return** | re-entry after absence | recurring | continuity, being known | a cold start where a "welcome back" state should be |
+Choose **zero to three Net-New moments** across the journey, including any worth keeping. This is a ceiling. When candidates compete, concentrate attention where it does most for the user. Downgrade or drop weaker proposals. Keep deserving Elevated work and name the Expected actions to protect. A path can be exemplary with no Net-New moment.
 
-Three boundary notes. *The first success* is the beat where first value lands—Flywheel's term for the event that changes the user's situation; if the product loses people before this beat, that is a leak, and leaks go to [Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md) before treatments. *The return* is expressive treatment on re-entry: [Compass](https://github.com/kvncnls/product-judgement/blob/main/compass/SKILL.md) owns whether state survives the specific transition, Flywheel owns whether returning restores momentum or accumulated value, and Soul makes that working return felt. *The ending* can be a strong candidate when users reach it, the outcome matters, and evidence suggests it shapes recall; an every-run ending still takes only treatment that remains useful and comprehensible, while ceremony may fit rare endings.
+**Evidence boundary.** The [study of immediate and delayed recall in a VR experience](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01705/full) illustrates why the timing of a recall check matters. Test your own audience before making a claim about which moment they remember.
 
-## Selection—the bar a moment must clear
+## Same control, different decisions
 
-Rank candidates with **reach × likely memory** as a working hypothesis, not a fixed law. Compare how many users reach the beat, the utility and meaning of the outcome, stakes, frequency, implementation and maintenance cost, and actual recall or user-description evidence. Peak and ending cues may help when the moment is salient and reachable, but a later beat is not automatically better; if recall evidence is absent, label the comparison as a hypothesis and name the fastest delayed-recall, interview, replay, or sharing check.
+| Context | Recommended treatment | Why |
+|---|---|---|
+| Submit a routine daily status | Expected | Immediate, reliable acknowledgment keeps the next task available. |
+| Submit after a thoughtful 25-step questionnaire | Elevated | The button can gather the section motifs around a stable label, followed by a clear receipt and acknowledgment of work. |
+| Submit those 25 design choices to discover a personal style | Net-New candidate | The same button could become the origin of an inspectable, personal print made from those choices once success is confirmed. |
+| Submit 25 sensitive answers for review | Expected or calm Elevated | Explain who receives the answers, what submission means and how to retrieve the receipt. Protect privacy. Additional ceremony may increase anxiety. |
 
-One bounded reference points in both directions: a study of a rich, heterogeneous VR experience found average valence and arousal better predicted one-week remembered experience, while peak valence helped immediate recall. That limited context does not establish a product rule or disprove peak/end effects universally; Soul's placement remains a heuristic, not proof of human recall. See [From Experience to Memory](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01705/full).
-
-Then interrogate the shortlist:
-
-1. Where would a generic execution actively hurt—cost trust, utility, or the story users tell?
-2. Which beat is public-facing—screenshotted, demoed, shared, or judged by people who are not users yet?
-3. Where does effort or uncertainty matter most, and what are the stakes if treatment gets it wrong?
-4. Which beat carries the product's distinctive claim, and how often does it recur?
-5. What will it cost to build and maintain, and what user evidence supports recall or repeat value?
-6. What would marketing show? If nothing on the path is showable, that is the finding—not a reason to invent a novelty.
-
-**Take up to three as Net-New, only when they clear the bar.** Zero, one, two, or three can be correct. If more than three appear necessary, the path is probably scoped too broadly or significance is being diffused; narrow the path or review distinct journeys separately rather than filling one sweep with peaks. Everything below the line takes **Elevated** where its ceiling allows craft that pays, and **Expected** otherwise—recorded either way, because the receipt separates restraint from neglect.
-
-**Reasons a beat stays Expected** (any one suffices):
-- **Load-bearing convention**—checkout, save, undo, back. Muscle memory is the feature; novelty there costs comprehension and pays nothing.
-- **Every-run frequency with no supported repetition-proof lever available**—if speed, feel, feedback, and control are already at an acceptable ceiling, standard is correct; verify latency and failure behavior before claiming the ceiling.
-- **High stakes, calm already present**—money movement, health data, and irreversible actions want reassurance and records before anything else. Where the calm, clear version already exists, standard is the treatment; where it does not, calm *is* the treatment (see proportionality in [treatments.md](#source-soul-reference-treatments-md)). Trustworthy restraint is an emotional choice, not the absence of one.
-- **Below the line**—a fine Net-New candidate that lost to a better one; it takes Elevated craft instead, and loses nothing but the rebuild. The cap is a budget, not a quota.
-
-## The dumping grounds
-
-The canonical list. These are where delight traditionally goes—chosen because failing there is cheap, which is exactly the problem: cheap failure means no reach, and no reach means the work is unseen or seen by a frustrated user at the worst possible moment.
-
-- **404 and error pages**—reached by accident, read in annoyance. Audit them for respectful restraint and recovery, but do not select failure itself as a Net-New delight moment.
-- **Error mascots and cheerful failure copy**—wit at the moment the user is most tense reads as mockery.
-- **Easter eggs and hidden games**—found by almost nobody, by definition off every path.
-- **Release notes bits**—read by a rounding error of the user base.
-- **Splash-screen and loading-copy jokes on every-run loads**—novelty can decay into noise; if the wait is real, show the work and test the repeat experience instead.
-
-**The two moves when the sweep finds delight in a dumping ground:**
-1. **Relocate the effort.** The craft is real; the placement is wrong. Name the on-path beat that deserves it.
-2. **Fix the frequency, not the feeling.** An error state frequent enough to be worth delighting is a bug to fix, not a moment to elevate—route it to [Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md) (a leak) or [Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md) (a screen).
-
-One honest edge: a 404 that carries real traffic—dead links shared socially, a renamed content library—is not a dumping ground. It is an entry beat for those users. Treat it as recovery: state what happened, one clear path to the likely destination, zero jokes. The rule was never "404s don't matter"; it was "placement follows reach."
+The count alone settles none of these cases. Check whether the person wants recognition, a result to explore, reassurance or simply to be done.
 
 <!-- END GENERATED SOURCE: soul/reference/moments.md -->
 
@@ -532,86 +478,88 @@ One honest edge: a 404 that carries real traffic—dead links shared socially, a
 
 <!-- BEGIN GENERATED SOURCE: soul/reference/treatments.md -->
 
-# Treatments—the three tiers
+# Create and compare treatments
 
-The path sort assigns every beat a **tier**—its verdict. A build designs the **rungs**—the full range for one beat, floor to target—so the caller can land anywhere on it without re-briefing. Same three names, two uses: the tier is where a beat ends up; the rungs are the steps a build lays out getting there.
+Start with the person's job, an exact trigger, the desired change in feeling and a polished conventional baseline. Decide what people should be able to explain, do or take away afterward. Use [moments.md](#source-soul-reference-moments-md) to select the opportunity first. The smallest change can be the strongest idea.
 
-## Expected—the obvious version
+## Three creative directions
 
-The fully functional execution a competent team ships without thinking hard. Standard pattern, standard copy, standard feedback.
+For an open creative decision, propose three different mechanisms at the same moment. The tier says how much attention the moment deserves. The directions give different ways to spend that attention. **Refined, Unexpected and Distinctive can all be Elevated, or all Net-New.** Never force a one-to-one mapping.
 
-**Expected is real work, not a strawman.** It must be shippable, because the beats that must simply work—load-bearing convention, high stakes, anywhere addition taxes the task—end here as the final answer, on purpose. Getting Expected right is also the precondition for the other tiers: an Elevated treatment of a broken interaction is polish on a defect.
-
-**The test:** nothing missing, nothing added. A user relies on it without noticing it.
-
-Examples of the register: a standard signup form, a clear confirmation toast, a conventional dashboard layout, a plain progress bar, a system-default notification.
-
-## Elevated—the same moment, executed with visible care
-
-Nothing new is introduced. The existing thing, done at a grade users can feel even when they cannot say why: hierarchy sharpened, copy in the user's words, motion that explains, feedback that names what changed, an empty state that starts the work, a wait that shows the work.
-
-**Elevated is the anti-boring tier.** It spreads to beats whose ceiling allows it when the craft remains useful, perceivable, and comprehensible under their frequency. Concentration is for Net-New; distribution is for craft that earns repeat use.
-
-**The test:** describe the treatment in one sentence—if the sentence needs a new noun (a new feature, a new surface, a new mechanic), it is not Elevated, it is Net-New wearing modest clothes.
-
-Examples of the register: the confirmation that states the amount and the running total instead of "Done"; the upload that shows filenames processing instead of a spinner; the form whose labels anticipate the next question; the settle animation that gives a completed payment weight.
-
-**On `every-run` and high-stakes beats, Elevated is the default ceiling**—it can raise quality without spending novelty, if feedback stays perceivable and the user retains control. Net-New is an exception, not an entitlement: on an every-run beat it must add utility shown or explicitly tested to remain valuable on later runs; on a high-stakes beat it must strengthen reassurance, records, or control while preserving load-bearing convention. If the case depends on surprise, spectacle, or unfamiliarity, keep the target at Elevated or Expected.
-
-## Net-New—an entirely new experience
-
-An entirely new experience in place of the old one—not the same moment executed better. Elevated asks how well the moment can be executed; Net-New asks what the moment could be instead. A new mechanic, surface, or artifact that makes the moment itself a reason to talk about the product.
-
-**The test:** it could not be mistaken for a competitor—or for the moment it replaced.
-
-Examples of the register: a live visualization where a table was assumed; a personalized artifact worth keeping (a year-in-review, a printable record, a shareable result card); an interactive demo where static onboarding was assumed; a progress mechanic that accumulates something users check voluntarily.
-
-**Net-New ships on no more than three chosen moments, and zero is valid.** It spends surprise, so concentration matters—spread thinly, none may clear the threshold of memorable. A build designs the Net-New rung only when the beat's ceiling and target allow it; otherwise the rung states why it is unavailable. Two rules keep the tier honest:
-- **It must survive its frequency.** A Net-New mechanic on an every-run beat must show useful, perceivable, comprehensible behavior on later runs, not only a clever first response. If repeat value is untested, move it to a `once` or `recurring` beat or label the proposal conditional.
-- **It must be worth keeping, not just worth noticing.** The strongest Net-New treatments produce an artifact or capability the user returns to; the weakest produce a reaction and then a chore.
-
-## The levers
-
-What treatments are actually made of. Every lever carries its own failure mode—both columns matter.
-
-| Lever | Used well | The failure mode |
+| Direction | Prompt | Example for the same Elevated section completion |
 |---|---|---|
-| **Speed** | a response that feels attentive while remaining truthful and perceivable | feedback that is too fast to notice, hides failure, removes control, or creates a false sense of completion |
-| **Feel** | weight, physics, and settle that make interaction tactile | motion that delays the action it decorates |
-| **Language** | copy in the user's words, at the moment's temperature; the highest-leverage lever per hour spent | charm before clarity; a voice that jokes at tense moments |
-| **Anticipation** | the field pre-filled, the next step staged, the default that shows the product was paying attention | guessing wrong confidently; anticipation that removes control |
-| **Continuity** | picking up exactly where the user left off, visibly | claiming to know the user better than the relationship supports |
-| **Ceremony** | sequence and pacing that give a rare moment weight—reserved for `once` and milestones | ceremony on routine actions; the 12-second animated unboxing of a weekly report |
-| **Accumulation** | progress that visibly builds into something owned—streak-free, pressure-free | streaks and guilt; accumulation that punishes absence |
+| **Refined** | What would exceptional execution of the familiar idea look like? | Replace “Section complete” with the actual decision made and an Edit link. |
+| **Unexpected** | Could we subtract a step, invert a convention safely or reveal a useful connection? | Let the last answer become the review summary in place, keeping the next question immediately available. |
+| **Distinctive** | What could this product do with its own promise, material or the person's work? | Carry the chosen palette into the section marker, with its color names available as text. |
 
-**Sound is opt-in and off by default.** Meaning never depends on it.
+Always include the simplest viable comparison. It can be the Refined direction if genuinely equivalent. Hold the job, audience, realistic content, latency and failure case constant. Vary the mechanism, beyond visual styles or motion intensity. For a quick consult, a settled choice, a deferred beat or a sound Expected action, keep only what is useful.
 
-## Repetition-proof design
+### From brand to behavior
 
-Potentially repeatable levers, to verify against the actual beat and audience:
+Use documented values, actual product behavior, user language and recognizable materials. If the evidence is thin, state the assumption or work from the product's capabilities. Translate a value into something someone can experience.
 
-1. **Speed**—can reduce repeated effort when the result remains truthful, visible, and recoverable.
-2. **Feel**—may signal quality when motion is brief, legible, and optional; test whether it delays or distracts.
-3. **Anticipation**—can stay useful when its inference is accurate and reversible.
-4. **Useful variation**—content that reflects real state (this week's number, this run's result) may remain relevant; confirm comprehension and control.
-5. **Cosmetic variation**—a rotating copy pool can feel alive briefly, but its value and readability need repeat testing. Use small doses.
+| If the promise is… | Try making it tangible |
+|---|---|
+| Precision | Reveal the exact effect of one adjustment, including the original value and a way back. |
+| Playfulness | Let a person experiment safely and undo instantly. Keep mistakes free of jokes. |
+| Confidence | Show the result immediately, the evidence behind it and an unobtrusive exit. |
+| Exploration | Let a visitor test a surprising relationship in a real example before signup. |
+| Craftsmanship | Let someone examine how their own choices shaped the finished work. |
 
-Jokes, confetti, celebration sounds, surprise, mascot appearances, and sequences longer than the action may lose value with repetition; test them before assigning a recurring ceiling, and move surprise-dependent treatments to `once` or `recurring` when repeat value is absent.
+**Remove the logo.** What about the behavior, material or outcome still belongs to this product? If the strongest reason is color, a mascot or a stock flourish, look for a closer connection. A simple recognizable convention can still be exactly right.
 
-## Proportionality
+### Ways to generate ideas
 
-Feedback intensity matches the size of the moment, and high stakes reorder the sequence:
+Choose levers that address the intended change. Try different ones across directions. Pair each with the failure it could introduce.
 
-- **Routine completion**—confirm clearly, offer the next step. No more.
-- **Meaningful progress**—name what changed, show the accumulation, restrained motion.
-- **Major milestone**—ceremony earned: a designed pause, a summary, an artifact.
-- **High-stakes success**—reassurance, records, and control **before** any feeling. The user should be able to confirm what happened and what they can do next before expressive treatment. Calm often fits better where loss is possible, but check user expectations, context, and actual comprehension.
+| Lever | Try | Guard against |
+|---|---|---|
+| Subtraction and speed | Remove a redundant step or let the result itself confirm the action. | Vanishing status, loss of consent or false completion. |
+| Language | Name the actual change in the user's words. | Empty praise, forced intimacy or wit at failure. |
+| Anticipation and continuity | Stage a reversible next step, preserve the user's place or show real progress. | Guessing silently, fabricated progress or missing recovery. |
+| Physical or spatial metaphor | Let input pieces assemble into their final arrangement. | A metaphor that hides familiar controls or implies the wrong consequence. |
+| Data transformation and visualization | Reveal a pattern, a before/after comparison or a trace from input to result. | Unsupported claims, misleading scales or meaning conveyed only by color. |
+| Direct manipulation | Let a visitor change one real parameter and see its effect. | Hidden gestures, scroll capture or no keyboard equivalent. |
+| Adaptive or generative treatment | Compose a result from inputs the user knowingly supplied. | Sensitive inference, unstable results, latency or unbounded maintenance. |
+| Play and discovery | Offer a reversible experiment alongside the direct path. | A puzzle someone must solve to proceed. |
+| Narrative and ceremony | Connect the first effort to the finished outcome in one optional reveal. | Forced delay, repeated spectacle or celebration before verification. |
+| Sensory feedback | Use optional motion, tactile response or sound to reinforce a change. | Startle, distraction or meaning lost with effects off. Sound defaults off. |
+| Self-expression and personalization | Let the user choose what a result says about them. | Presumed identity, compulsory profiles or implied endorsement. |
+| Accumulation and artifacts | Give someone a useful record, a collectible, a private keepsake or a handoff a recipient can use. | Guilt, artificial scarcity, exposed data or a referral disguised as a reward. |
 
-Over-celebrating the routine reads as juvenile and burns trust in every future celebration; under-playing the milestone reads as indifference. Both are Proportion failures in the scorecard, and they are the same failure: intensity decided by habit instead of by the moment.
+**Sharing is a separate decision.** Deliver the full benefit privately first. Identify who would choose to send what to whom and why the recipient would want it. Offer preview, editing or redaction, explicit consent and an equally easy private exit. Omit the ask when there is no safe recipient benefit. Never preselect an audience, publish automatically or gate the result behind sharing.
 
-## The accessibility floor
+## Make a recommendation
 
-No rung ships below it: treatments honor `prefers-reduced-motion` with a complete non-animated equivalent, never depend on color, motion, or sound alone, preserve focus and keyboard paths, and keep copy legible at the user's reading pace across languages and assistive technology. A transient toast should carry only what can be perceived in its available time; important status must remain available for retrieval. If motion or speed changes comprehension, revise the treatment.
+For each direction describe the trigger, what the person sees or does, the intended emotional shift, why it belongs here, its original contribution and the cost to build and maintain. State shared protections once and call out exceptions per idea. Include what happens on a slow response, failure, repeat visit and with reduced motion. Give a way to test each idea against the same baseline. One concise line per idea can carry the differences.
+
+Pick one. State what it gives the user, what it costs over the simpler direction, why the runner-up loses and what result would change the decision. Choose Expected or recommend keeping the current version when the ideas fall short. For a conditional proposal, name the uncertainty and smallest comparison that could resolve it.
+
+- **Protect access.** Keep the primary action available, preserve focus and familiar keyboard, pointer and touch behavior. Supply complete static and text equivalents. Honor reduced motion. Never rely on color, sound, haptics or timing alone. Keep material status retrievable and legible across languages.
+- **Protect truth.** Keep pending distinct from success. Expose partial results, failure, preserved work and recovery. Confirm consequences before expression. Make elaborate effects optional and allow a direct path even on slow devices.
+- **Validate the benefit.** Compare the baseline and ideas on the same task. Can people explain the promise, identify the result, continue unaided or recover? If memory matters, ask what they remember later without priming. If sharing matters, check voluntary use and recipient understanding. Check later use separately. Drop or simplify the treatment if it obscures meaning, creates pressure or costs time without lasting benefit.
+
+## Explore workflow
+
+Use for open-ended ideation on a journey, landing page or single moment. This is unscored. Discover opportunities, including missing ones, then use the selection guide to choose the strongest eligible Elevated and Net-New candidates. For a broad journey, develop the leading candidate in each justified tier and summarize others briefly. For a specific moment, focus there. If nothing warrants extra expression, explain the restraint and stop after the protection and check. Keep the following headings, using `None` with a reason where needed.
+
+```markdown
+**Journey:** <person, job, entry → outcome, evidence and assumptions>
+**Protect:** <Expected actions, consequences and direct path>
+
+## Opportunities
+- <screen · flow · state · lifecycle> — <current treatment or missing transition, target and why now, feeling before → after, competing opportunity>
+
+## Creative directions
+**Moment:** <chosen opportunity, tier, product promise and simplest comparison>
+- **Refined** — <trigger, experience, intended benefit, cost, check>
+- **Unexpected** — <different mechanism, benefit, cost, check>
+- **Distinctive** — <product-specific mechanism, benefit, cost, check>
+- **Shared safeguards** — <latency, failure, repetition, access, privacy>
+
+## Recommendation
+<choice per moment, tradeoff against runner-up, what to test and when to keep the simpler version>
+```
 
 <!-- END GENERATED SOURCE: soul/reference/treatments.md -->
 
@@ -622,145 +570,146 @@ No rung ships below it: treatments honor `prefers-reduced-motion` with a complet
 
 <!-- BEGIN GENERATED SOURCE: soul/reference/examples.md -->
 
-# Soul Examples
+# Soul examples
 
-Two worked examples follow the locked templates—one **search**, one **build**. The search finds an invoicing product spending its expression budget in the wrong places, and the build treats the moment the search ranked first. These set the bar for length, specificity, and tone; the build route owns the workflow, state inventory, and template.
+These are fictional inputs and worked outputs for calibration. Each illustrates one standalone mode. Use the actual evidence in a real review.
 
----
+## Search — a recurring invoice workflow
 
-## Example 1—Search: an invoicing tool that "feels generic"
+**Input.** Desktop-only review. Recordings show a freelancer sending weekly invoices by keyboard and pointer, retrying after an explicit rejection and opening the matching payment record. On each successful send confetti covers the destination address for two seconds, including with reduced motion on. The address remains readable afterward. The team wants to acknowledge payment more personally. No recipient interviews or recall tests are available.
 
-**Input:** Desktop · 1366 × 768 · pointer · screenshots and walkthrough. *"Users say the product feels like every other invoicing app. Make it more delightful?"* Screenshots and a walkthrough: freelancers compose and send invoices, clients pay, payments land as OS-default notifications. The product has a mascot that appears on error dialogs saying "Whoops! Gremlins!", confetti on every invoice send, and a hidden breakout game on the 404 page that the team is proud of.
+```markdown
+**Verdict:** misplaced · fix the obscured confirmation in the next pass. No release blocker observed in the reviewed workflow.
+**Environment:** Desktop · 1366 × 768 · keyboard and pointer · normal and reduced motion · recordings. Mobile outside scope.
 
-**Soul's output:**
-
-```
-**Verdict:** misplaced · failure copy trivializes an uncertain invoice send
-**Environment:** Desktop · 1366 × 768 · pointer · screenshots and walkthrough. Preferences unverified. Mobile N/E. Check the same task there.
-
-**Product:** invoicing for freelancers · **Path:** 7 beats, bookmark → payment landed · **Ends feeling:** unnamed—relief is the obvious candidate, and nobody has chosen it
-**Readiness:** Ready · the default path reaches payment clearly enough for Soul work; failure recovery still needs a restraint fix
-**Screen:** dashboard, invoice composer, payment notification, and 404
-**Flow:** invoice-to-payment
-**State:** recurring default, invoice-send success, payment success notification, failed-send error, and invalid-route recovery
-**Lifecycle:** first run, recurring use, first value, re-entry, and accidental off-path visit
-**Coverage:** recurring default path, first-run dashboard, invoice-send success, payment success notification, failed-send error, and 404 · gaps: payment failure, notifications disabled, re-entry after lapse, and later milestones not triggered
-**Basis:** observed from a screenshot or artifact · confirm with: simulate payment and a failed send in a test account and check what is communicated
-**Blocker:** None observed. The failed-send copy is inappropriate, but the artifact does not show blocked recovery, lost work, or material harm that would justify P0.
+**Product:** invoicing for freelancers · **Path:** 3 beats, draft → recorded payment · **Ends feeling:** relief (hypothesis)
+**Readiness:** Ready · send, retry and settlement all reach clear outcomes
+**Screen:** editor, send confirmation and payment record
+**Flow:** invoice to payment
+**State:** draft, sent, rejected, retry, settled
+**Lifecycle:** weekly sending and recurring settlement
+**Coverage:** demonstrated states above. First use and reversals outside scope.
+**Basis:** recorded sessions. Check ability to verify the destination immediately after Send in a matched replay.
+**Blocker:** None observed.
 
 ## The path
-| # | Beat | Touchpoint | Frequency | Stakes | Verdict |
-|---|---|---|---|---|---|
-| 1 | Enters from bookmark | web app | every-run | low | Expected |
-| 2 | Sees dashboard—outstanding and recent | screen | every-run (first run: once) | low | Net-New (Moment 3, first run) |
-| 3 | Understands who owes what | screen | every-run | medium | Elevated |
-| 4 | Composes invoice—client, items, due date | screen | recurring | medium | Expected |
-| 5 | Sends—confirmation appears | screen | recurring | medium | Net-New (Moment 2) |
-| 6 | Payment lands—notification | push/email | recurring | high | Net-New (Moment 1) |
-| 7 | Sees dashboard updated—paid, month total | screen | recurring | medium | Elevated |
+| # | Beat · touchpoint · lifecycle | Current treatment | Frequency | Significance | Stakes | Target and reason |
+|---|---|---|---|---|---|---|
+| 1 | Edit draft · editor · weekly | Standard fields and saved status | Weekly | Low | Medium | Expected, preserve typing and review |
+| 2 | Send · confirmation · weekly | Confetti masks recipient | Weekly | Moderate | High | Expected, expose destination at once |
+| 3 | Confirm payment · record · recurring | Paid status, amount, date and invoice | Per settlement | High | High | Elevated, connect the payment to the freelancer's work |
 
 ## Scorecard
 | Gate | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
-| Placement | 2/4 | Moderate | Confetti exists on the path but is unchosen, while the strongest craft lives on a 404; expressive effort is materially misplaced away from the payment outcome and the beats with the clearest user consequence. Recall was not tested, so any peak or ending effect remains a hypothesis. | Compare payment, send, and first-run candidates on reach, utility, stakes, frequency, cost, and a delayed-recall check before moving the budget. |
-| Proportion | 2/4 | Moderate | Most of the path stays restrained, but recurring confetti overplays a routine send while the payment outcome is silent; one material mismatch keeps intensity from fitting frequency and magnitude dependably. | Remove recurring confetti, then give the payment outcome proportionate, record-first treatment and test repeat comprehension. |
-| Character | 1/4 | Moderate | A joking error after a failed send makes a consequential failure look like a playful interruption. The mismatch undermines confidence in payment status. | Give an unambiguous send result, what was retained and a safe next step. |
-| **Total** | **5/12 · 1.7/4** | — | **Significant rework; exact sum of justified component scores** | Weakest-gate ceiling applied |
+| Placement | 2/4 | Strong | The record is useful, but expressive feedback competes with verifying the recipient at send time. | Keep the recipient visible from the first confirmed frame. |
+| Proportion | 2/4 | Strong | Settlement stays calm. The two-second effect obscures the same detail on every send even with reduced motion on. | Remove the takeover in both settings. |
+| Character | 2/4 | Strong | Plain retry and receipt feedback support confidence. The distracting send response interrupts that consistency. | Use the receipt's immediate factual wording at send time. |
+| **Total** | **6/12 · 2.0/4** | — | **Significant rework · 2 + 2 + 2** | Minimum 2 allows Solid at most. |
 
-## The moments (Net-New, up to 3, ranked by contextual reach × likely memory)
-### Moment 1—Payment lands (beat 6), relief
-- **At:** screen: payment notification and dashboard · flow: invoice-to-payment · state: successful payment · lifecycle: first and recurring value realization
-- Why here: payment is the product's outcome and carries a concrete money consequence for the freelancer; the notification is currently "Invoice #1042 was paid." Its recall advantage over send or first run is a hypothesis, so compare reach and utility with a delayed-recall check.
-- Expected: notification names client, invoice, and amount · Elevated: amount-first copy, a paid-receipt block, the outstanding total visibly settling to its new value · Net-New: a Paid ledger—a year-view that fills with each payment and exports clean at tax time
-- Constraints: money moment—records and amounts precede any feeling; no sound.
+**Comparison:** Preserve the payment record and clear retry. No matched prior version. Record the same sends after removing the effect.
 
-### Moment 2—Send (beat 5), confidence
-- **At:** screen: invoice send confirmation · flow: invoice-to-payment · state: successful send · lifecycle: recurring invoice creation
-- Why here: sending is where the freelancer's effort and uncertainty concentrate; the confirmation answers a different question than "does it look professional to my client?" Compare this candidate with payment on reach, stakes, frequency, and build cost rather than assuming either is the stronger memory cue.
-- Expected: "Sent to client@" with timestamp · Elevated: preview exactly as the client sees it, then a delivered state · Net-New: a client-facing invoice page polished enough to be the freelancer's storefront
-- Constraints: nothing may delay the send action itself.
+## Net-New moments (ranked, up to three)
+None. A routinely consulted financial record already answers what was paid. No proposed reinvention adds enough control to justify its cost.
 
-### Moment 3—First-run dashboard (beat 2, first pass), possibility
-- **At:** screen: first-run dashboard · flow: invoice-to-payment · state: empty state · lifecycle: first run
-- Why here: the intended first-run dashboard reaches each new freelancer once and can carry more expression than recurring beats, subject to a test that the new onboarding improves comprehension and completion.
-- Expected: "No invoices yet" plus a button · Elevated: an empty state that starts the work—a sample invoice and "your first takes 2 minutes" · Net-New: composing the first invoice is the onboarding; the form is the tour
-- Constraints: one primary action; the sample must be deletable in one tap.
+## Elevated moments
+- **At:** Payment record · invoice to payment · settled · recurring · Desktop — optional recognition of work completed. Seeing a project name alongside the record might turn uncertainty into relief. The existing receipt is sound.
 
-## The small things (Elevated)
-- **At:** screen: dashboard outstanding summary · flow: invoice-to-payment · state: populated recurring state · lifecycle: recurring use · Beat 3—say it in the freelancer's words: "Who owes you: $4,200 across 3 invoices" instead of "Outstanding: $4,200."
-- **At:** screen: updated dashboard · flow: invoice-to-payment · state: payment-settled state · lifecycle: post-payment re-entry · Beat 7—paid rows settle to the bottom with a quiet check; the outstanding total counts down to its new value, and reduced motion gets the delta in text.
+## Creative directions
+**Moment:** Beat 3, Elevated. Compare the current receipt with the same amounts, timing and similar invoice numbers. Ask which project was paid and where to find the record.
+- **Refined** — At settlement, pair “Paid” with the freelancer's project title. Low template and localization cost.
+- **Unexpected** — Let the original invoice serve as its own receipt, preserving line items. Requires maintaining receipt and invoice states together.
+- **Distinctive** — Match each settled amount to its original deliverable in the freelancer's project timeline. Requires reliable mappings and ongoing reconciliation.
+- **Pick** — Try Refined on the private record, assuming project titles exist. It makes the connection without maintaining a second view. Keep the existing amount, date and status even if the title is missing. Never mark pending or rejected invoices paid. Use immediate text every time with or without motion. Keep today's receipt if identification is no easier or titles expose sensitive work.
 
 ## Issues (most severe first)
-- **[P1 · off-path restraint · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Invoice send · flow: invoice-to-payment · state: failed-send error · lifecycle: recurring invoice creation. Wit at failure—the mascot grins through a failed send with "Whoops! Gremlins!" while delivery is uncertain. The tone materially damages confidence at a consequential moment, but no blocked recovery or financial loss is shown, so it is not P0. **Fix:** plain error—what happened, whether the invoice is safe, and what to do next. If failed sends are frequent, hand the relationship leak to Flywheel.
-- **[P1 · beat 6 · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Payment landed notification · flow: invoice-to-payment · state: successful payment · lifecycle: first and recurring value realization. The money outcome is a system-default notification, so the user gets little record or product-specific context at a consequential point. **Fix:** treat as Moment 1; validate whether amount-first feedback improves comprehension and delayed recall before scoping the ledger.
-- **[P2 · beat 5 · Desktop observed · Mobile unverified · Moderate]** **At:** screen: Invoice send confirmation · flow: invoice-to-payment · state: successful send with confetti · lifecycle: steady-state recurring use. Repeat value is untested, and confetti may become wallpaper while spending celebration the payment outcome does not get. **Fix:** replace with a sent-state whose preview, delivered check, and done status can be perceived and understood on later runs; validate before adding ceremony.
-- **[P2 · off-path · Desktop observed · Mobile unverified · Moderate]** **At:** screen: 404 page · flow: invoice-to-payment · state: invalid-route recovery · lifecycle: accidental off-path visit. The misdirected budget—the 404 minigame is the most-crafted surface in the product, reached by accident, in annoyance. Its reach is limited and recovery still exists, so this is misplaced effort rather than a major path failure. **Fix:** relocate the craft to Moment 2 or 3; the game itself is cut, not polished.
+- **[P2 · beat 2 · Desktop · Strong]** **At:** Send confirmation · invoice to payment · sent · weekly. Confetti hides the destination for two seconds even with reduced motion on. The address reappears, so verification is delayed but possible. **Fix:** Remove the overlay and show the confirmed address immediately.
 
 ## Kept Expected, on purpose
-Beats 1 and 4 stay standard. Beat 4 is load-bearing convention—a weekly form freelancers fill from muscle memory, where novelty costs speed. Beat 1 is an every-run entry; its observed pace is acceptable, but latency, failure feedback, and repeat comprehension still need a live check before calling speed a signature.
+Preserve editing, review and the standard Send action. A rejected send still needs its clear retry.
 
 ## Next
-- **Now**: **At:** screen: payment notification and dashboard · flow: invoice-to-payment · state: successful payment · lifecycle: first and recurring value realization · the small things and Moment 1's Elevated interim—amount-first notification, receipt block, the settling total—ship while the Net-New ledger is scoped.
-- **After it lands**: **At:** screen: Paid ledger and first-run dashboard · flow: invoice-to-payment · state: payment-settled and empty states · lifecycle: first value and first run · Moment 1's Net-New ledger, then Moment 3—the only `once` beat on the path, currently spending nothing.
-- **Hand off**: **At:** screen: invoice send error branch · flow: invoice-to-payment · state: failed-send error · lifecycle: recurring invoice creation · None. (If failed sends turn out to be frequent, route the error branch to Flywheel as a leak.)
+- **Now** — Beat 2, Desktop. Remove the overlay and replay both motion settings.
+- **After it lands** — Beat 3, Desktop. Check title availability before testing the optional change.
+- **Hand off** — None. The workflow and receipt already function.
 ```
 
----
+## Explore — a first impression on a marketing page
 
-## Example 2—Build: the payment moment
+**Input.** A diagram editor promises that large diagrams stay readable as they change. Its landing page has an accurate screenshot and a direct “Open editor” link. A working layout engine and a public example are available. Visitors want to know whether a late change would mean hours of rearranging.
 
-**Input:** "Design the payment-landed moment the search ranked first."
+```markdown
+**Journey:** A first-time visitor evaluates the editor → decides whether it fits. The page and working engine are supplied. Visitor reactions and device performance are unverified.
+**Protect:** Keep the explanation, readable static example and Open editor link immediately available. Returning visitors can go straight to work.
 
-**Soul's output:**
+## Opportunities
+- Hero · product evaluation · example loaded · first arrival — optional Net-New demonstration. Let a visitor see a late change ripple through a complex diagram. Doubt → wonder is the hypothesis. A generic welcome animation would leave their actual question unanswered.
+- Open editor · product evaluation · ready · every visit — Expected. Preserve direct entry.
 
+## Creative directions
+**Moment:** First arrival, Net-New candidate. Compare against the screenshot. Use the same public diagram, edit, device and response time. Ask what changed and what work the editor handled.
+- **Refined** — “Add a team” runs the real layout once. Highlight only the changed connections. One maintained example. Check whether visitors identify the edit.
+- **Unexpected** — Let visitors deliberately break the layout by inserting a team into a full column. Reflow it in place with Undo. More input and focus states to support. Check whether people expect to be able to reverse it.
+- **Distinctive** — Let visitors pin one team in place and add another. The diagram reorganizes around the protected team. Requires real pinning support and regression checks. Ask what remained fixed.
+- **Shared safeguards** — Keep the static proof and link visible during delay or failure. Offer keyboard buttons, a text description of the change and an instant static before/after pair. Run only on demand. Use public sample data, store no visitor input and never replay on return.
+
+## Recommendation
+Prototype Unexpected beside the screenshot and Refined. It lets a visitor try their own failure case with one reversible edit. Refined costs less but gives them less control. Pinning support is unverified. If visitors miss the point or take longer to reach the editor, use Refined or retain the screenshot. Check later whether they remember the actual capability.
 ```
-**Moment:** Payment lands—for a freelancer, on each successful payment.
-**Feeling:** relief · **Frequency:** recurring · **Stakes:** medium · **Target:** Net-New
+
+## Build — Submit after 25 creative choices
+
+**Input.** A style tool promises a personal print based on 25 visual preferences. A first-time creator can already review, submit and open a private print. Each answer maps to a visible design choice. Submission can succeed even if rendering fails. The product retains drafts and can check submission status. Explore a more memorable ending.
+
+```markdown
+**Moment:** Final Submit and confirmed print for a first-time creator.
+**Feeling:** anticipation → ownership (hypothesis) · **Frequency:** rare first result · **Significance:** high for someone making a personal print · **Stakes:** low while private · **Target:** Net-New
 
 ## Why this moment
-- On the path: beat 6, reached by a client when an invoice is paid.
-- Budget decision: payment has clear user consequence and a candidate for useful records. Its recall advantage over send or first run is untested, so the ledger remains a hypothesis to validate against reach, stakes, cost, and later use.
-- Today: an OS-default notification—"Invoice #1042 was paid."—and a dashboard that shows the change only after a manual refresh. Observed from the artifact.
+- On the path: Submit button · style questionnaire · ready → pending → confirmed · first completion. The creator has made 25 deliberate choices.
+- Budget decision: Keep typing, Back, Next and Review familiar. At section boundaries, acknowledge the finished palette with a named swatch. Save the defining moment for seeing how every choice shaped the print. This is one opportunity across button and result.
+- Today: The supplied flow opens a private print after submission. Exact timing is not shown. Replay a slow submission before committing to an effect.
 
 ## Applicable states
 | State or occurrence | Status | Applicability reason, evidence, or next check |
 |---|---|---|
-| Completion | Applicable | The paid notification and dashboard update expose the successful payment outcome. |
-| Partial failure | Not shown—walk partial settlement, chargeback, and notification failure | The artifact does not show whether a payment can settle partially or whether notification delivery can fail. |
-| Permission | Not shown—check notification and amount-visibility permissions | OS-default notifications are shown, but permission and shared-device behavior are not evidenced. |
-| Recovery / retry | Not shown—test delayed payment and notification retry | The artifact does not expose retry, revalidation, or recovery after an interrupted payment update. |
-| Cancel / exit | N/A—payment-landed is post-submit confirmation | Cancellation belongs before settlement; this beat only confirms the outcome. |
-| Repeated use | Applicable—replay later payments and inspect ledger comprehension | Payments recur, but later-run utility and comprehension still need validation. |
-| Reduced motion / low-motion | Applicable | The proposed total settle has a text delta equivalent; verify it with the user's reduced-motion setting. |
+| Completion | Applicable | Confirm submission, then show the print when ready with a text description and private download. |
+| Partial failure | Applicable | “Answers saved. Print unavailable.” Retry rendering only. |
+| Permission | N/A | Viewing the private result requires no new permission. Sharing is a separate opt-in action. |
+| Recovery / retry | Applicable | If status is unknown, check it before retry. Keep the draft and identify any rejected answers. |
+| Cancel / exit | Applicable | Allow review or exit with the draft preserved. After submission, reopen the saved result. |
+| Repeated use | Applicable | Return directly to the print. Let the creator inspect any choice again without replaying the reveal. |
+| Reduced motion / low-motion | Applicable | Present the finished composition immediately with the same selectable parts and labeled answer list. |
+
+## Alternatives
+- **Refined** — The confirmed print opens with a key to its 25 choices. One maintained mapping. Test whether creators find their choices.
+- **Unexpected** — On confirmation, turn the review grid into the print while keeping every tile inspectable. Requires maintaining both reading orders. Test whether people can still locate a specific answer.
+- **Distinctive** — As answers accumulate, their marks fill the border of the final Submit button. Once confirmed and rendered, those same marks form the print. Select any mark to see its source. Requires stable mapping, contrast tests and a text equivalent. Check whether creators recognize the connection unaided.
+- **Pick** — Try Distinctive. It connects effort to the result in the very control that ends the flow. Compare all three against the current print with identical answers, delay and a render failure. If people hesitate to submit or cannot tell what was saved, keep Refined. If the key adds no useful understanding, keep the current print.
 
 ## The rungs
-- **Expected:** notification carries client, invoice number, and amount; the dashboard row flips to Paid on next load. Shippable as-is.
-- **Elevated:** the interim ship—the notification leads with what matters: "$1,850 from Meridian Co · Invoice #1042 paid." Opening it lands on the invoice with a paid-receipt block: date, method, a record that exists somewhere. The outstanding total settles to its new value with one 400ms count-down; reduced motion gets the delta in text—"Outstanding: $4,200 → $2,350."
-- **Net-New:** the Paid ledger—each payment could land as a row in a year-view, with month totals and a clean tax-time export. It gives relief a record to build on; validate whether that utility remains clear and worth returning to on later payments.
+- **Expected:** A standard Submit button, accurate pending status, confirmation and a private link to the print.
+- **Elevated:** Give the button a border from the chosen palette. Confirm “All 25 choices saved” after acknowledgment and name the palette in the result.
+- **Net-New:** Use Distinctive. The marks the creator placed on Submit become the inspectable artwork. Everything works with a static transition.
 
 ## Held constant
-- The notification must be complete in text alone—no motion, sound, or color required to know you were paid—and its behavior under OS truncation at 60 characters still needs verification.
-- Records reachable in one tap from the notification, at every rung.
-- Nothing celebrates before the amount is stated—money moments put reassurance before feeling.
+- Submit retains its label, contrast, focus, keyboard behavior, touch target and explained consequence. A single activation submits. Pending status prevents duplicate sends. No ceremony slows the result.
+- Never reveal success on press. Keep honest status separate from rendering and expose recovery immediately.
 
 ## Constraints for the pick
-- No sound at any rung. No confetti in this proposal: recurring frequency and a money outcome make record-first feedback the safer tested choice.
-- Notifications appear on shared and locked screens; amount-first copy is the point, so a "hide amounts" preference ships alongside whichever rung is chosen.
+- Keep the result private. Offer Download first. Optional sharing previews only the artwork for a chosen recipient, with no answers or identity attached. Allow editing, cancellation and a private exit. Check whether a recipient can use the print before adding an invitation.
+- Verify that all 25 marks remain legible or simplify the border. No meaning depends on motion, color or sound.
 
 ## Gates
-- [x] On the default path—reached without hunting
-- [x] One feeling, named—"soul" and "delight" appear nowhere as specs
-- [Not shown—replay later payments and test comprehension] Survives its frequency—the ledger's repeat value is proposed, not observed
-- [x] Proportionate to the moment's magnitude
-- [Not shown—test response timing, failure feedback, and primary-action latency] Speed, comprehension, and the primary action untouched
-- [x] Honest without motion and without sound
+- [x] Visible on the default path.
+- [x] Anticipation → ownership is the intended shift.
+- [Not shown—reopen a saved print and repeat inspection] Continued usefulness.
+- [x] One reveal at the first personally meaningful outcome.
+- [Not shown—compare task time, submission confidence and recovery with the plain button] Speed, comprehension and control.
+- [x] Static print and text key preserve the same meaning.
 ```
 
----
-
-**Why these two:** the search refuses the question as asked. The user said "make it more delightful" and the answer is that expressive effort already exists—in a 404 game and a failure mascot—and the job is relocation, not addition. The verdict names a misplacement, not an absence. Note the tiers doing the restraint: three candidates clear the initial selection bar, while the recall check remains open; two small things are elevated because their ceilings allow only craft, and two beats stay standard with reasons on record. The build then shows the full range on one moment—Expected floor, Elevated interim, Net-New target—so the caller can land anywhere on the ladder, while proportionality at a money moment stays record-first and leaves repeat value to validation.
-
-Note what never appears: confetti at any tier, the mascot polished rather than cut, or a quota-driven fourth moment. The first-run empty state is the only place one-shot expressive treatment is considered because it is the only `once` beat on the path.
+If the same 25 questions collect sensitive information for someone else's review, keep the action conventional. Explain who will see the answers, what remains editable and when a response is due. A private receipt may be the whole reward.
 
 <!-- END GENERATED SOURCE: soul/reference/examples.md -->
 
@@ -771,23 +720,17 @@ Note what never appears: confetti at any tier, the mascot polished rather than c
 
 <!-- BEGIN GENERATED SOURCE: soul/reference/build.md -->
 
-# Soul Build—the moment spec
+# Soul Build — the Moment Spec
 
-Use this reference when the request is to build, design, or treat one beat on a working path. It is a proposal, not a score. The caller may ship the Expected floor, the Elevated rung, or the Net-New rung named by **Target**. A build must make the floor shippable, explain its budget decision, and preserve the user's ability to understand and control the task.
-
-Do not use this reference to repair a broken path. If the user cannot reach the beat, hand the issue to the relevant sibling Skill first: a screen problem to Focal, a path or state problem to Compass, or a value and return problem to Flywheel. A treatment can be drafted as a future candidate, but it is not the first fix.
+Design one moment on a working path. A build is unscored. If the underlying screen, transition or delivery of value fails, identify the repair and owner first. Keep any proposed treatment conditional on that repair.
 
 ## The five moves
 
-1. **Frame it.** Name the product, user, beat, touchpoint, state, lifecycle occurrence, frequency, stakes, and one feeling. Use a concrete feeling such as confidence, relief, curiosity, control, or pride; `delight`, `soul`, and `personality` are not feelings. If the artifact does not expose a field, write `not shown` and name the fastest check. Stakes describe what can be lost at this beat—money, work, standing, safety, access, or nothing material. High stakes put reassurance, records, and control before expression.
-
-2. **Inventory applicable states.** Review the state inventory below before choosing a treatment. Applicability depends on the beat and product: completion is relevant when the beat has an outcome, partial failure when work can divide into successes and failures, permission when an OS, device, data, or people permission is requested, recovery when interruption or retry is possible, cancel when work can be abandoned, repeated use when the beat recurs, and reduced motion or low-motion when motion or sensory feedback is present or the user preference can change it. For every row, mark `Applicable`, `N/A—<specific reason>`, or `Not shown—<fastest evidence check>`. Do not assume all listed states belong to every moment.
-
-3. **Place it.** Run the beat through the sort tree in [SKILL.md](#source-soul-skill-md). Set **Target** to Expected, Elevated, or Net-New. A Net-New target must clear the selection bar in [moments.md](#source-soul-reference-moments-md) using the available reach, utility, stakes, frequency, cost, and recall evidence. An Elevated target adds craft without a new noun. An Expected target records why convention, frequency, stakes, an already-sufficient treatment, or missing evidence makes restraint correct. If the beat is off the default path, relocate the budget.
-
-4. **Ladder it.** Write a real Expected floor first. Add Elevated only when the same moment can be executed with more care without introducing a feature, surface, or mechanic. Add Net-New only when the target and state inventory justify an entirely new experience in place of the old one. Rungs above the target must say `unavailable at this beat's ceiling` and give the reason. A proposed capability must state how it stays useful, perceivable, comprehensible, and controllable at the stated frequency; an assertion that it will be memorable or durable is a hypothesis to test.
-
-5. **Guard it and run the gates.** No rung may delay the primary action, hide failure, remove control, or make feedback too fast, subtle, or complex to perceive. High-stakes moments state the material consequence before any feeling. Every-run treatments need evidence from repeated use or an explicit validating check; a quick first-run reaction is not enough. Use the gate notation below. These gates are unscored: mark `[x]` only when the proposal satisfies one, `[ ]—<reason>` when it does not, `[N/A—<specific reason>]` when it genuinely does not apply, and `[Not shown—<check>]` when the available evidence cannot judge it.
+1. **Frame the moment.** Name the person, job, promise, touchpoint, state and lifecycle. Look back at the effort and anticipation that led here. Name the change in feeling the treatment should support. Mark assumed intent and emotion as hypotheses. Write `not shown` with a check when evidence is missing.
+2. **Check applicable states.** Use the inventory below. Say what must be true before the action, during processing and after the result. Keep an unknown outcome distinct from a failed one.
+3. **Choose a target.** Use the [selection guide](#source-soul-reference-moments-md). Start with frequency per person and significance. Resolve the range using the other considerations, stakes, access, repeat value and cost. Explain why this instant deserves attention or restraint. A Net-New proposal needs a reason to prefer it over excellent Elevated work and room in the journey's zero-to-three limit. If the rest of the journey is unknown, make the ranking provisional.
+4. **Design through the target.** Specify a shippable Expected baseline. Give a credible Elevated treatment when justified, then a Net-New treatment only if eligible. State why any higher rung is unnecessary. For an open creative choice, use [treatments.md](#source-soul-reference-treatments-md) to compare Refined, Unexpected and Distinctive mechanisms for the selected moment. The rungs describe levels of ambition. The directions explore options at the chosen level. Refer to a direction by name to avoid repeating it. Recommend one option, its cost and a condition for reverting to simpler behavior.
+5. **Check the proposal.** For each unscored gate mark `[x]` when supported, `[ ]—<reason>` for a failure, `[N/A—<reason>]` when inapplicable or `[Not shown—<check>]` for a gap. Differentiate a design commitment from a result that requires observed use.
 
 ## Applicable state inventory
 
@@ -807,13 +750,11 @@ When a state is applicable, the build must say what the proposed treatment does 
 
 For a repeated beat, inspect both first and later occurrences where evidence exists. Compare utility, feedback latency, perceivability, comprehension, and control. If later behavior is not shown, keep the proposed repeat treatment conditional and name the check. For reduced motion or low-motion, provide a complete non-animated equivalent; meaning cannot depend on motion, color, sound, or a timing-sensitive effect.
 
-## Rung guidance
+## Boundaries between rungs
 
-**Expected** is the obvious, fully functional version: standard conventions, clear copy, complete feedback, and a recoverable outcome. It is the final answer when novelty would tax a load-bearing convention, high stakes call for calm, frequency leaves no supported expressive lever, or the artifact already has enough authored care.
-
-**Elevated** is the same moment with visible care. It can sharpen hierarchy, use the user's words, name what changed, show work during a wait, anticipate a safe next step, or provide feedback with a perceivable settle. It does not add a new surface or mechanic. Any motion remains optional, brief enough not to delay the task, and paired with text or structure that carries the meaning.
-
-**Net-New** replaces the old treatment with an entirely new experience: a capability, mechanic, surface, or artifact that makes the moment worth choosing for this product. It is allowed only when the beat clears the selection bar and remains proportionate to stakes and frequency. State the utility that survives repeat use, the cost of building and maintaining it, and the evidence still needed. Never add a Net-New rung to fill the zero-to-three budget.
+- **Expected** protects the polished familiar behavior. Specify the cue, consequence, timely feedback and recovery. A fast repeated action or a sensitive submission can finish here.
+- **Elevated** tailors the same moment to the person's situation. Use their terms, name the progress, anticipate a reversible next step or give a transition special care. A technically complex detail can still be Elevated.
+- **Net-New** gives the person a defining experience worth describing, revisiting or keeping. It can happen entirely within a familiar button. Specify what makes that possible here, how the experience survives repetition, what it costs to maintain and what remains available without optional effects. A new feature alone does not qualify.
 
 ## Output—the Moment Spec
 
@@ -821,10 +762,10 @@ Every standalone build returns this structure in this order. Fill the slots and 
 
 ```markdown
 **Moment:** <the beat>—for <who>, on <the first pass | every pass | the nth pass>.
-**Feeling:** <one named emotion> · **Frequency:** <once | recurring | every-run> · **Stakes:** <low | medium | high> · **Target:** <Expected | Elevated | Net-New>
+**Feeling:** <before → intended, with basis> · **Frequency:** <cadence per person> · **Significance:** <low/moderate/high> · **Stakes:** <low/medium/high> · **Target:** <Expected/Elevated/Net-New>
 
 ## Why this moment
-- On the path: <where it sits, and who reaches it>
+- On the path: <screen · flow · state · lifecycle, who reaches it and what led here>
 - Budget decision: <why this beat earns treatment—or why Expected restraint is correct>
 - Today: <what the moment does now—observed, inferred, or `not shown` with the check>
 
@@ -840,13 +781,15 @@ Every standalone build returns this structure in this order. Fill the slots and 
 | Reduced motion / low-motion | <Applicable; N/A—reason; Not shown—check> | <...>
 
 ## Alternatives
-- <simplest useful treatment and, when the choice is uncertain, a different mechanism for the same moment>
-- Compare: <what stays constant, what a user should understand or do, and the observation that would change the pick>
+- **Refined** — <trigger, experience, benefit, build and upkeep, check>
+- **Unexpected** — <different mechanism, benefit, cost, check>
+- **Distinctive** — <product-specific mechanism, benefit, cost, check>
+- **Pick** — <recommendation, main tradeoff and what would reverse it>
 
 ## The rungs
-- **Expected:** <the floor—the obvious version, fully functional, shippable as-is>
-- **Elevated:** <the same moment with more craft, or `unavailable at this beat's ceiling` with the reason>
-- **Net-New:** <an entirely new experience in place of the old one, or `unavailable at this beat's ceiling` with the reason>
+- **Expected:** <shippable familiar behavior>
+- **Elevated:** <recognition or useful craft, or reason to stop at Expected>
+- **Net-New:** <defining experience and why it earns a place, or reason to stop earlier>
 
 ## Held constant
 - <what no rung may damage—speed, comprehension, control, the primary action, reversibility>
@@ -857,13 +800,13 @@ Every standalone build returns this structure in this order. Fill the slots and 
 
 ## Gates
 - [ ] On the default path—reached without hunting
-- [ ] One feeling, named—"soul" and "delight" appear nowhere as specs
+- [ ] Intended change in feeling is specific
 - [ ] Survives its frequency—repetition-proof only when evidence supports it
 - [ ] Proportionate to the moment's magnitude
 - [ ] Speed, comprehension, control, and the primary action untouched
 - [ ] Honest without motion and without sound
 ```
 
-Recommend a direction and its tradeoff. The final pick between rungs belongs to the caller. The Target records the result of the sort; it does not force the caller to ship Net-New. A checked gate is not a score. If a gate is inapplicable, include its `N/A` reason in the output; if evidence is missing, include the check instead of claiming that the proposal passes or fails.
+For an Expected target, a settled direction or deferred investment, keep **Alternatives** brief. State what to keep, what to avoid and why. Give a validating check where relevant. Never fill out three creative proposals just to complete the template. The user can choose any justified rung.
 
 <!-- END GENERATED SOURCE: soul/reference/build.md -->

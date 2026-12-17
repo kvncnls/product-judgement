@@ -51,6 +51,18 @@ Match the technique to *why* the content is deferred.
 
 ## Control cues in context
 
+Suppose a team wants fewer failed payouts. On the review screen, a sender needs to verify the destination and correct a mistake before sending. Check the path for that outcome even when there is no Edit button.
+
+| Evidence | What follows |
+|---|---|
+| A screenshot shows the address with no visible edit cue. | Editing is unverified. Try correcting the address in a safe preview, including through Back. |
+| Tapping the address edits it. A sender says “that's read-only” and leaves without trying. | Editing works by touch. This sender missed it. Try a labeled edit action and repeat the task without naming the control. |
+| The workflow and tests confirm an authorized sender has no way to correct a mistake. | Report the missing capability. Check whether returning to the existing editor with entered data preserved can meet the need. |
+| A reviewer can flag a mistake but only the sender may edit. | Verify that the reviewer can find “Return for correction” and tell which payout will be returned. Respect the role boundary. |
+
+- **Target and scope.** A row title opens one invoice. Its menu archives that invoice. Check edges and padding to catch overlaps. With several rows selected, compare a row's “Archive invoice 24” with the toolbar's “Archive 3 selected”. Verify affected IDs, including offscreen selections.
+- **State change.** After two of three files upload, “Retry invoice.pdf” names the remaining file. Check that retry leaves both successes intact and announces the result. Pair status color with text or an icon.
+- **Dismissal.** If a dialog is warranted, name its target. Check focus on open, cancellation without committing and focus return. If the action removed its trigger, move focus to a sensible surviving item.
 - **Disclosure.** A row can show a summary while a named control reveals its history. Show whether the history is open. Check the same label and state with keyboard focus, pointer and touch when supported.
 - **Reordering or resizing.** A handle suggests where to start. Specify how to move or resize without dragging, how the new order or size is conveyed and what happens if the change fails.
 - **Scrolling.** An edge cut off mid-item may suggest more content. Check that people can reach the remainder by the supported inputs, especially in nested regions. A crop in a screenshot alone cannot establish overflow.
@@ -93,7 +105,7 @@ Products live or die on the states most teams treat as afterthoughts. Each is a 
 - **Loading.** Always communicate system status. Skeletons over spinners for content; optimistic UI for actions the user just took. Never a blank screen with no signal.
 - **Success and partial states.** When the screen can complete an action or render only part of its data, show what changed or what is available, identify what remains, and keep the next local action clear. Do not assume full success from a partial response.
 - **Error.** Plain language, name the actual problem, offer the fix, preserve the user's work. "Email is missing an @" beats "Invalid input." Place it at the source, not in a banner far away.
-- **Permission and recovery states.** If access, device permission, interruption, or resumption can change the screen, name the blocked capability, preserve recoverable context, and offer the appropriate retry or return path. These states are relevant only when the screen can enter them.
+- **Permission and recovery states.** If access, interruption or a role change affects the task, explain the constraint, preserve recoverable context and offer an appropriate next step. Recheck available controls, focus and feedback after the transition.
 - **First-use state.** Make the screen's local action model legible without a wall of coach marks. Defer controls that are not needed on this visit. Whether the whole onboarding path reaches first value is Flywheel's question.
 - **Completion state.** Confirm what changed, preserve control, and expose the next locally relevant action. Flywheel owns whether the win earns return; Soul owns whether the moment deserves expressive treatment.
 
@@ -108,6 +120,7 @@ Each entry: the tell, the discipline it breaks, the fix. Severity is assigned in
 - **The jargon label**—sections and actions named in system terms. *(IA)* Rename in the user's words; test labels blind.
 - **The classification tax**—recognizable input requires the user to select its type, network, or mode before the product can proceed. *(IA)* Parse the input, show the interpretation, allow correction, and keep a manual fallback for ambiguous cases.
 - **The context jump**—the user must leave the decision surface to inspect history, status, price, or consequence. *(IA)* Bring the decision-relevant slice into the same screen or region; defer deep detail, not the context needed to choose.
+- **Ambiguous scope.** “Select all” could mean this page or every match. *(IA)* Name the set and count. Keep the selected scope visible when the page changes.
 - **The memory bridge**—step 3 needs a fact only shown on step 1. *(IA, PD)* Carry the context forward, or co-locate the decision with its inputs.
 - **The wall of options**—many equal, unfamiliar choices at one decision point. *(PD)* Defaults + reveal; recommend one; group the rest. Count alone is not the diagnosis: judge familiarity, stakes, grouping, and whether the choices change the next action.
 - **The numeric fog**—raw values leave the user to derive the relationship, tradeoff, or process state that matters. *(VH)* Add a clear summary, comparison, preview, or visualization; keep exact values available as evidence.

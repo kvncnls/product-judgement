@@ -483,6 +483,14 @@ for skill in REVIEWERS:
     if "Never hand a cross-scale request back to Shape" not in content:
         errors.append(f"{rel}: orchestrated pass must forbid handing a cross-scale request back")
 
+# The order of investigation is fixed even when applicability or repair priority differs.
+for name in ("shape", "signal"):
+    require_text(f"{name}/SKILL.md", "stays **unscored**", "unscored role")
+audit = read("shape/reference/audit.md") if (ROOT / "shape/reference/audit.md").is_file() else ""
+passes = re.findall(r"^\d+\. \*\*(Focal|Compass|Flywheel|Soul)\*\*", audit, re.MULTILINE)
+if tuple(name.lower() for name in passes) != REVIEWERS:
+    errors.append("shape/reference/audit.md: expected holistic order Focal → Compass → Flywheel → Soul")
+
 require_text("shape/reference/audit.md", "N/E—Skill not installed", "uninstalled-scale verdict")
 require_text("shape/reference/audit.md", "This wrapper supersedes local output instructions", "local-output supersession")
 require_text("README.md", "a scale whose Skill is not installed alongside Shape", "third permitted N/E use")

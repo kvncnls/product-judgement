@@ -43,15 +43,32 @@ uv run scripts/eval.py --ablation --repeat 3
 
 Exit codes separate what was learned from what was not: `0` green, `1` a behavioral regression, `2` a harness or runner error (auth, timeout, budget — meaning nothing was learned), `3` no fixture matched the filters, `4` a fixture-quality failure only, such as NO SIGNAL or a judge-control leak.
 
+## Testing the collection together
+
+[Integration cases](integration.yml) use the original user turn without a mode prefix or a rule forbidding questions. This lets Shape choose between an audit, quick advice and a focused question. The initial “Review this design $shape” case includes a selected desktop design, a local handler and a project requirement. It tests whether the answer distinguishes a visible promise, a simulated request and actual fulfillment.
+
+```bash
+uv run scripts/eval.py --integration-file tests/integration.yml --dry-run
+uv run scripts/eval.py --integration-file tests/integration.yml --id bare-design --dry-run --verbose
+```
+
+Most cases run twice with the same prompt and evidence. One temporary project has all six skill folders and the other has only the complete Markdown bundle for guidance. Compare their conclusions against the same assertions. The `repeat-checkout` and `missing-soul` cases use identical checkout evidence. The latter stages five folders and omits Soul entirely. Check that the absent reviewer changes coverage without erasing the other assessments.
+
+Each case has an `id`, a verbatim `prompt`, and judge-only `expected` and `reject` lists. Use `window` for the supplied project context and `project` for a mapping of relative file paths to text. Use `omit_skills: [soul]` to exercise a partial folder installation without the combined bundle. Put no grading hints in the supplied files or context. Use fictional examples and inert test data. The staged project may be sent to the model during a live evaluation.
+
+Look for decisions that change with the evidence. Cases cover stale research, a consequential question only the requester can answer, a disputed investment, scope on informational and interactive pages, a discarded signup fix, separate roles and devices, safe handoffs, results after a pilot, a targeted Activation score through Shape and a direct Focal consultation. A correct report can describe the observed interface and its implementation. Verifying file-read order or actual delegation requires an execution trace.
+
+The runner uses safe mode and points to the staged instructions in each project. This tests how the supplied skills work together. The standard fixtures exercise plugin loading and ablation separately. The dry run and offline tests check setup and isolation. They cannot determine how a model will answer. For a live run, remove `--dry-run` only after reviewing the case selection, runner and budget.
+
 ## What these fixtures do not cover
 
 Read this before treating a green run as coverage.
 
 - **These scenarios cover selected decisions.** Cases include a mistaken premise, costly retries, qualified conversions, restrained feedback, an unchanged flow and competing designs. A challenge case tests the first question only. The harness cannot tell whether later questions adapt to an answer. No prompt check measures an actual lift in conversion or usability.
-- **The default mode skips the most common real failure.** `--invoke slash` hands the model the Skill. In production a Skill fires, or fails to, off its `description`. `--invoke auto` tests that, at higher variance and cost.
+- **The standard fixture mode supplies the skill.** `--invoke slash` hands the model the Skill. In production a Skill fires, or fails to, off its `description`. `--invoke auto` tests that, at higher variance and cost.
 - **`--repeat 3` is underpowered.** A regression that fails 20% of the time reads as PASS about half the time at N=3. It catches gross regressions and is blind to drift.
 - **The judge is a model, and its agreement with a human is unmeasured.** Excerpt verification catches fabricated quotes, not misreading. `--calibrate` grades hand-labeled transcripts in `tests/judge-calibration/` when that directory exists.
-- **One CLI, one model.** The collection also ships as `bundles/all.md` for ChatGPT Projects and custom GPTs — the artifact where progressive disclosure collapses into one flat file, and the one this harness never exercises.
+- **One CLI at a time.** The integration suite can give the runner `bundles/all.md` as its only collection reference. Other hosts may retrieve different portions of an uploaded document. Compare actual outputs in each target environment before claiming parity.
 - **Usefulness is only a model-judged proxy.** Several assertions now require a situated locator, concrete evidence-to-consequence fix, preserved context or protection, and a named tradeoff. Those checks reject generic slogans, but they do not establish human usefulness, craft quality, or that a real team would act on the recommendation.
 - **Being opt-in means it will rarely run, and its existence is not coverage.** Record the last real run below and let it visibly go stale.
 
@@ -61,14 +78,18 @@ No complete CLI ablation has finished. A bounded attempt on 2026-09-05 UTC stopp
 
 ## What the fixtures concentrate on
 
+- Signal decision briefs, biased demand evidence, competing investments, scoped AI experiments, optional Design Lab comparisons and reassessment after fair or inconclusive tests.
 - contextual Focal density instead of a hard item quota, including an expert row with more than eight needed facts;
+- Focal reviews with uncertain user goals, missing capabilities, changes in role or state, misleading selection scope and verified keyboard blockers, plus an invoice build with unconfirmed dependencies.
 - finite and open-ended Compass journeys, named stages without a numeric counter, user-chosen task order, final submit, and conditional sensitive resume;
+- Compass cases covering uncertain goals, route predictions, unavailable paths, external handoffs, deliberate exits and different starting points.
 - platform-appropriate retreat behavior and evidence-bounded missing states;
 - targeted versus full Flywheel scoring;
-- Soul restraint, Readiness, contextual early-versus-late moment selection, and zero-Net-New outcomes;
+- Soul restraint, Readiness, early and late opportunities, a 25-step submission, first impressions, private wins, repeat utility and unscored creative exploration.
 - success and clean exit for an infrequent finite service without manufactured retention;
 - applicable completion, partial-failure, permission, and interruption/recovery states in representative builds for Focal, Compass, Flywheel, and Soul;
 - candidate prompt isolation: the mode and evidence reach the candidate, while grading assertions stay with the judge;
 - the orchestrated pass: each local Skill suppressing its own locked template while preserving its scores;
 - Shape cross-scale routing and deduplication, a missing sibling Skill, and skipping the local calibration reads;
+- Shape reviews that start with the visible design, check the implementation, distinguish missing behavior evidence from an open product premise, select reviewers, revise earlier fixes and check outcomes after a change.
 - the intentionally uncommon `4/4` threshold.

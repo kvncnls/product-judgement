@@ -4,10 +4,10 @@ Read this reference only for a `build` request or when turning a reviewed journe
 
 ## Four moves
 
-1. **Frame the journey.** Name the finite outcome or the open ended intent and home anchor. Record the audience, stakes, entry points, and journey type. A finite task list is a `task-list` journey when users complete several tasks in a user chosen order before one final outcome.
-2. **Map the route or space.** List the screens, repeat loops, branches, task hub and task details, and the final review or submit path that the user actually needs. A task list is a finite hub/detail loop, not a linear screen count: users may choose task order, return to the hub, and submit only when the service's required tasks are complete.
-3. **Inventory applicable states and transitions.** Record only the states and seams the journey needs: default, loading, validation or error, partial completion or failure, retry, permission, Back, branch change, save and return, interruption, re entry, review, final submit, and completion as applicable. For each, state what is visible, what carries forward, what can be safely retained, what expires or must be revalidated, and how the user recovers. Do not add a generic state checklist to a flow that does not need it.
-4. **Signpost and join the seams.** Give each screen a cue for its actual position and remaining work. Use a stable count only when it is meaningful; a named three stage stepper can omit a counter. Give every owned flow a platform appropriate retreat, home path, and exit. Make defaults visible and correctable, confirm consequential values, and specify context and state across each transition.
+1. **Frame the journey.** Name the person's role, trigger, stakes and desired outcome. Describe what would demonstrate success or what makes exploration useful. State which part the product owns and distinguish any competing business aim. Record the basis for the goal and how to check any assumption that changes the design. Choose the journey type and its finite outcome or home anchor.
+2. **Map the routes people need.** Start from required outcomes and relevant exceptions. For each materially different entry, identify prior work, expectations, access and prerequisites. Specify the cue someone would choose among competing destinations, what they expect to find and where they land. Include a way back from a wrong turn. Reuse a suitable route or automatic behavior. If a needed path depends on an unconfirmed capability, name the dependency and a way to check it.
+3. **Trace changes of course.** Specify only applicable states, including validation, partial failure, permission changes, Back, interruption, re-entry and recovery. At a consequential choice, show how a person can revise it, pause or decline. Identify what remains valid, what must be cleared or reconfirmed and what leaving actually does. For task lists, let users choose task order, return to the hub and proceed to final review once dependencies are met.
+4. **Signpost progress and verify the outcome.** Show position, meaningful remaining work or home, retreat and exit. A named stage can suffice. Make defaults correctable and confirm consequential values. For each material ending, specify what the person can verify. If another actor takes over, show the receiving party, what was accepted, how to return to the right record and what to do if confirmation never comes. Mark any required service guarantee as proposed until confirmed.
 
 For persistence, choose the smallest safe scope. Retain data only when the service has a safe and permitted place to keep it, a stated retention and expiry policy, a re entry path with the authentication and authorization the data requires, and a way to revalidate stale or consequential data. If those conditions do not hold, explain the loss at exit and provide a recoverable re entry or safe alternative appropriate to the service. “Return tomorrow resumes everything” is not a default requirement.
 
@@ -18,7 +18,9 @@ Return the following template in this order. Number screens the user passes thro
 ```text
 **Flow:** <name>—<finite: gets the user from entry to outcome | open-ended: lets the user pursue one intent while keeping one named place as home>.
 **Type:** linear | branching | hub-and-spoke | task-list | open-ended   ·   **Audience:** novice | mixed | expert
-**Outcome / anchor:** <finite destination | open-ended organizing intent + home anchor>
+**Goal:** <role, trigger, desired result, basis and any material business conflict or assumption to check>
+**Outcome / anchor:** <observable product responsibility or organizing intent and home>
+**Routes:** <entry and prerequisites → cue and predicted destination → proposed path, alternative or dependency for each material need>
 
 ## Steps
 1. <screen>—<its job> [skip: <the safe, visible, correctable default that removes this step, if any>]
@@ -26,10 +28,10 @@ Return the following template in this order. Number screens the user passes thro
 
 ## State / transition inventory
 - States: <only the applicable default, loading, validation/error, partial completion/failure, retry, permission, saved, expired, review, success, or other states>
-- Transitions: <forward/back, branch change, task order, save/return, interruption/re entry, deep link, final review/submit, and recovery as applicable>
+- Transitions: <relevant choices and changes of goal, branch, task order, interruption, return or deliberate exit. Specify what changes and what can be recovered.>
 
 ## Effort and recovery
-- Compare: <current and proposed effort on the same task, including input switching, attention, waiting and rework>
+- Compare: <current or simplest viable route vs proposal for the same job and start, including input switching, attention, waiting and rework>
 - Input paths: <keyboard entry to exit with focus destinations, pointer and touch constraints where applicable>
 - Uncertain result: <how to check status and avoid duplicating an action after interruption, or reason this cannot arise>
 
@@ -45,17 +47,18 @@ Return the following template in this order. Number screens the user passes thro
 ## Continuity
 - Carries forward: <context passed across steps; inferred values shown and correctable>
 - Survives: <state kept on Back / refresh / interruption / re entry only when safe, permitted, unexpired, and revalidated as needed; otherwise the stated recovery>
-- Entry points: <where deep links / notifications land>
+- Entry points: <which prior choices, permissions and completed work change the landing or safe next step>
 - Consequence checks: <what is confirmed before a consequential commit, and what permission or revalidation is required>
+- Result or handoff: <what is confirmed, what remains, who acts next and how to check status or recover. For exploration, show the return or exit instead.>
 
 ## Gates
-- [ ] Finite: one outcome with no independent second outcome · open-ended: one organizing intent and a stable home anchor
-- [ ] Every step earns its place and protective work remains
+- [ ] Each required outcome has a discoverable route from its relevant starts, or exploration has a stable home
+- [ ] Every step serves a goal or protection. Meaningful choices can be revised or declined where possible
 - [ ] The complete input path works through correction and recovery, including safe handling of uncertain results
 - [ ] Where-am-I + journey-appropriate progress or location + retreat/home + exit throughout
 - [ ] No memory bridge; safe state handling; deep links land in context
 - [ ] Inferred defaults are visible and correctable; consequential values are confirmed
-- [ ] Drop test passes on every applicable screen and transition
+- [ ] The drop test covers the route, including any result, handoff or exit
 ```
 
 Build output is a proposal. Do not claim that a state, persistence rule, permission, validation path, or implementation exists unless it is supplied as a requirement or deliberately specified in the proposal. Design each individual screen with [Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md).

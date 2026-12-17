@@ -18,18 +18,41 @@ A team asks for project bookmarks, document sharing and export to an assistant. 
 
 **Test first.** Compare the current copy workflow, a dated export with sources, and a stable link to the relevant section. Give each reviewer the same task with a renamed section and one stale fact. Check whether the recipient can identify the right version and verify the claim without asking the sender. If the existing link suffices, keep it. If every approach fails because participants need to edit together, revisit the collaboration hypothesis before investing in export polish. Keep private annotations out of public links.
 
-## What must hold for a report service?
+## Which investment deserves the specialist's time?
 
-A developer report is supposed to help a team decide what to migrate first.
+**Proceed with a small correction this week. Hold the recommendations service.** Support can reproduce a mislabeled unit that forces every operator to recalculate totals on the daily export. A specialist can verify the fix and check that existing imports still work before the next reporting cycle. Keep the data format stable. Revert the label if it misrepresents a supported unit.
 
-1. Teams have consequential questions after reading general guidance. Supported in this example by repeated tickets about a specific integration.
-2. **Under test.** A tailored answer changes the team's next action beyond what the guide already provides.
-3. Teams will provide the minimum context needed to get that answer. Unknown.
-4. The team can deliver it at a sustainable cost. Unknown.
+The same specialist could review AI-generated recommendations instead. A prototype takes an afternoon, but reviewing exceptions would consume the only ongoing support slot. Twelve requests trace back to one buyer following up on a single incident last year. Find out whether that incident still blocks a critical decision. Reconsider the order if a repeat would cause serious harm and the existing workaround is inadequate. The request count alone tells us little about prevalence.
 
-**Test first.** With permission, compare decisions made from the guide alone with decisions made using a manually prepared example for an equivalent task. Keep the material accurate and use comparable teams and tasks. Look for a correct next action and reasoning the guide alone did not enable. If both groups succeed equally, try improving the guide or stop. If the tailored answer helps only with live coaching, isolate that dependency. Record preparation effort. Defer a full intake wizard and automation until the extra value is credible.
+## Should we build a migration report?
 
-A request submission measures willingness to ask. A delivered report is a handoff. Whether it helped someone make a better decision needs separate evidence.
+**Test first.** Compare two small prototypes before funding a report service. The business wants more migrations. A developer evaluating a dependency needs a defensible next action. Deferring migration because of a real blocker counts as success.
+
+| Claim in this decision | Status and strength | Basis, limits and what could change the decision |
+|---|---|---|
+| Teams miss a dependency when planning a migration. | Supported · Moderate | Two desktop walkthroughs showed the same mistake. Check other teams before estimating reach. |
+| Teams can supply the required project context. | Unknown · Weak | One lead offered a sample. Confirm what typical teams may share before building intake. |
+| A tailored answer improves the next decision. | Unknown · Unknown | No comparison yet. Test on approved examples first because parity with the guide would rule out the service cheaply. |
+| The team can keep advice accurate. | Unknown · Unknown | Track specialist review time and errors as dependencies change. Stop expanding if the advice cannot stay current. |
+
+### Parallel comparison
+
+Use the same sanitized project, outdated dependency, starting knowledge and task for each direction. Ask developers which change to make first and why. Include the current guide and any permitted AI assistant they already use as the baseline. Precheck the expected answer with a specialist. Give comparable teams different versions or use equivalent cases to limit learning from repetition.
+
+| Explanation | Small working comparison | Prediction and rejection condition |
+|---|---|---|
+| Developers miss compatibility evidence. | Select a dependency and reveal a source-backed compatibility check. | They identify the blocker and cite the evidence. Reject this direction if they still miss it or rely on a stale claim. |
+| Developers see the blocker but cannot sequence the work. | Reorder a suggested plan and see which prerequisite each step needs. | They choose a safe first step and explain the order. Reject this direction if the plan encourages work before the prerequisite. |
+
+Design Lab can present both working directions against the baseline. With no lab, use a prepared check and movable task cards, disclose the simulation and record any assistance. Either approach can test reasoning. A manual comparison leaves automated accuracy unverified.
+
+Advance to a limited pilot only if a direction improves correct, unaided decisions over the baseline without introducing unsafe advice. Keep the existing approach if it performs as well on a fair comparison. Treat inconsistent instructions or extra coaching in one condition as inconclusive. Defer automated intake and recurring reports. A request shows willingness to ask, delivery confirms a handoff, and the developer's next action tests the promised benefit.
+
+### Revisit the decision when results arrive
+
+Suppose the plan group picked the right step more often, but the facilitator explained the prerequisite only to that group. **Test first, with a corrected comparison.** The plan's independent benefit remains Unknown with Weak evidence. The difference could come from coaching. Keep the earlier finding about missed dependencies. Retry with equal instructions and a fresh case.
+
+If repeated, representative trials with equal instructions show the same safe decisions with the existing guide, the extra benefit is Contradicted with Strong evidence for those tasks. **Stop the standalone report for this use case.** Keep the guide and record why. Reopen if an underserved group or new dependency changes the task.
 
 ## Same idea, different evidence
 
