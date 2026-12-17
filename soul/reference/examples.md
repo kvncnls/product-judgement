@@ -28,12 +28,14 @@ These are fictional inputs and worked outputs for calibration. Each illustrates 
 | 3 | Confirm payment · record · recurring | Paid status, amount, date and invoice | Per settlement | High | High | Elevated, connect the payment to the freelancer's work |
 
 ## Scorecard
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Gate | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Placement | 2/4 | Strong | The record is useful, but expressive feedback competes with verifying the recipient at send time. | Keep the recipient visible from the first confirmed frame. |
 | Proportion | 2/4 | Strong | Settlement stays calm. The two-second effect obscures the same detail on every send even with reduced motion on. | Remove the takeover in both settings. |
 | Character | 2/4 | Strong | Plain retry and receipt feedback support confidence. The distracting send response interrupts that consistency. | Use the receipt's immediate factual wording at send time. |
-| **Total** | **6/12 · 2.0/4** | — | **Significant rework · 2 + 2 + 2** | Minimum 2 allows Solid at most. |
+| **Total** | **6/12 · 2.0/4** | — | **Significant rework · 2 + 2 + 2** | All three gates fall below the required 3/4. |
 
 **Comparison:** Preserve the payment record and clear retry. No matched prior version. Record the same sends after removing the effect.
 

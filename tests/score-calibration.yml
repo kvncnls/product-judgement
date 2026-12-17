@@ -1,6 +1,6 @@
 # These are proposed ratings. Record a human review only after someone reviews
 # all cases, their evidence, reasoning, scoring and device classifications.
-rubric: "1.2.0"
+rubric: "1.3.0"
 human_review: null
 cases:
   import-preview:
@@ -27,10 +27,11 @@ cases:
       saved address even though it is already verified. Physical mobile touch
       users confirm the same visible, editable address without retyping.
     rationale: |
-      Re-entry on desktop costs effort, with a viable path through. The phone
+      Re-entry on desktop costs effort, with a viable path through. Path Economy
+      falls below the 3/4 minimum, so the desktop band is Significant rework. The phone
       has good ordinary defaults. Both retain context on transitions.
     devices:
-      desktop: {scores: [3, 2, 3], band: Solid, evidence: Strong, severity: P2}
+      desktop: {scores: [3, 2, 3], band: Significant rework, evidence: Strong, severity: P2}
       mobile: {scores: [3, 3, 3], band: Solid, evidence: Strong, severity: none}
   annual-receipt:
     skill: flywheel

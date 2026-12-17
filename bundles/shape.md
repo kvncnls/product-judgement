@@ -58,6 +58,16 @@ In the review, cite the implementation file or test and what it establishes. Use
 **Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
 <!-- END SHARED: context -->
 
+<a id="shared-score-key"></a>
+
+<!-- BEGIN SHARED: score-key -->
+**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Shape prints it once for all reviewers and devices. Omit it when nothing is scored.
+
+> **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
+Briefly explain the observed reason for the score. For any criterion below 3/4, name the first fix and what must work to reach 3. A higher score elsewhere cannot offset it. N/E is unscored. Keep release severity separate.
+<!-- END SHARED: score-key -->
+
 **Formal audits.** Use the device and evidence rules in [the audit guide](#source-shape-reference-audit-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
 ## Understand before judging
@@ -211,6 +221,21 @@ For a missing applicable reviewer use `N/E—Skill not installed`, name the gap 
 
 ### Shared evidence and scoring
 
+<a id="shared-bands"></a>
+
+<!-- BEGIN SHARED: bands -->
+For a complete scorecard, add the component scores and divide by the number of criteria. Use the exact average to select the **first matching** band. Round only the displayed average to one decimal place.
+
+| Band | Rule |
+|---|---|
+| **Broken** | Any score is 0 or the average is at most 1.5. |
+| **Significant rework** | Any score is 1 or 2. |
+| **Solid** | Every score is at least 3 and the average is below 3.5. |
+| **Excellent** | Every score is at least 3 and the average is at least 3.5. |
+
+Report only the final band. Never grade the average separately. Both `4 + 3 + 2` and `4 + 3 + 3 + 2` average 3/4 yet require **Significant rework** because one criterion scores 2/4. Apply any stricter local ceiling. For an incomplete scorecard or a single-play review, explain each supported score against the same 3/4 minimum and omit the total, average and band.
+<!-- END SHARED: bands -->
+
 <a id="shared-evidence"></a>
 
 <!-- BEGIN SHARED: evidence -->
@@ -247,6 +272,8 @@ Use a compact overview followed by the supporting assessments. For each device, 
 
 ## Holistic output
 
+Include the scoring line once before the first numeric score. Omit it if all criteria are unevaluated. Explain the result briefly in the scorecard itself.
+
 This wrapper supersedes local output instructions. During an orchestrated pass, local Voice sections, example-calibration reads, build trailers, and sibling handoffs do not apply. Local analysis and rubrics still apply. Keep detailed local reports available; print them only when requested.
 
 ```markdown
@@ -260,7 +287,10 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 **Coverage:** <device, viewport, input, preferences, task, version and gaps>
 **Basis:** <design source, matching handler, route or test inspected, then relevant context. State evidence strength, last verified event, simulations and gaps.>
 
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 ## Four-scale scorecard · <device>
+
 | Reviewer and scope | Unscored findings | Native dimensions (each /4 or N/E) | Principal finding and evidence strength | Highest severity |
 | --- | --- | --- | --- | --- |
 | Focal · <screen, noting material states> | <Clear Intent Yes/No/N/E, purpose, action and prediction each Pass/Fail/N/E> | <Information Architecture, Progressive Disclosure, Visual Hierarchy> | <decision and basis> | <P0–P3 or none observed> |
@@ -270,7 +300,7 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 
 ## Score rationale
 - **<device · skill · component · integer/4 or N/E · evidence strength>** <locator, evidence → consequence → anchor → next change or specific check>
-- **<device · skill · assessed unit>** <secondary native total, average, band and applied ceilings including any Focal comprehension cap only for a complete assessment of that unit>
+- **<device · skill · assessed unit>** <only for a complete assessment, give the native total, average and final band with the deciding criterion or cap in a short phrase>
 
 ## Outcomes and comparison
 - <device · role · first benefit · what was promised, demonstrated, delivered, understood and used · verified handoff or informed exit · gaps>

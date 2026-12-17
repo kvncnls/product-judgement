@@ -16,7 +16,7 @@ CI checks Python 3.11 and 3.14 on Linux and macOS. The shell installer continues
 
 ## Updating sources and bundles
 
-Shared guidance lives in `contracts/`. All six entrypoints include consultation, common context and safe verification. The four review guides and Shape's audit guide share reconciliation, device and evidence rules. Preserve the native scoring anchors and severity definitions in the four reviewers. Edit the canonical fragment, then regenerate its inline copies and bundles.
+Shared guidance lives in `contracts/`. All six entrypoints include consultation, common context and safe verification. The four review guides and Shape's audit guide share reconciliation, device and evidence rules. Keep the one-line score key and band rules consistent across standalone and Shape reviews. Preserve the native scoring anchors and severity definitions in the four reviewers. Edit the canonical fragment, then regenerate its inline copies and bundles.
 
 ```bash
 uv run scripts/sync_contracts.py

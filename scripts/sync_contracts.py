@@ -15,7 +15,7 @@ else:
 
 
 ROOT = Path(__file__).resolve().parent.parent
-AUDIT = ["confidence", "devices", "reconciliation", "evidence"]
+AUDIT = ["confidence", "devices", "reconciliation", "evidence", "bands"]
 
 
 def main(argv: list[str]) -> int:
@@ -32,7 +32,11 @@ def main(argv: list[str]) -> int:
     ]
     targets.append(("shape/reference/audit.md", AUDIT))
     targets.append(("signal/SKILL.md", ["confidence"]))
-    targets.extend((f"{skill}/SKILL.md", ["consult", "context"]) for skill in SKILLS)
+    for skill in SKILLS:
+        fragments = ["consult", "context"]
+        if skill in REVIEWERS or skill == "shape":
+            fragments.append("score-key")
+        targets.append((f"{skill}/SKILL.md", fragments))
 
     canonical: dict[str, str] = {}
     for name in sorted({fragment for _, fragments in targets for fragment in fragments}):

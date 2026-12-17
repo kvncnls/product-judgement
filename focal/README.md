@@ -117,6 +117,8 @@ Point the agent at a frame, screenshot, component, route, prototype, or running 
 - **Top moves**—up to three high-leverage changes; fewer when fewer are justified.
 - **Next**—structural-before-executional sequencing and any Compass, Flywheel, or Soul handoff.
 
+**3/4 is the minimum for each criterion.** A lower score means poor design in that area. A 4/4 is exemplary. A high total cannot offset a score below 3/4.
+
 Every score must explain **evidence → consequence → rubric anchor → smallest next-point change**; for a strong `3/4`, use `None justified by the evidence` when no supported change is warranted instead of inventing a gap. A `3/4` is the normal target for strong professional work. A `4/4` means above-and-beyond, unusually effective execution and is intentionally uncommon. A total without those row-level explanations is invalid.
 
 Visual Hierarchy requires rendered layout or concrete style/order evidence. Naming a primary action establishes its role, not its visual prominence; when presentation evidence is absent, mark Visual Hierarchy `N/E—insufficient evidence` and omit the native total, average, band, and weakest-dimension ceiling.

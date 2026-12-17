@@ -36,6 +36,8 @@ The desktop session used a 1280 × 800 viewport, keyboard and pointer. Mobile is
 - Check decisions informed per eligible starter. Reconsider if faster setup increases unsafe uploads or fewer teams can act on the findings.
 
 ## Scorecard
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Play | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Trust | 2/4 | Moderate | The output is clear, but leads cannot assess it or anticipate the CSV requirement. | Show an example beside the promise and explain the import requirement. |

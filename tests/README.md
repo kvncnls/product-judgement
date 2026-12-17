@@ -6,6 +6,8 @@ Use separate checks for source integrity, behavior and score calibration. [`scri
 
 ## Score calibration
 
+Rubric 1.3.0 requires 3/4 on every scored criterion. A 2/4 now caps a complete scorecard at Significant rework, even if the average is 3/4 or higher. Recalculate earlier bands from the component scores before comparing runs. Partial reviews and single-play Flywheel scores still omit the total and band.
+
 [Five reference cases](score-calibration.yml) exercise the four scored skills. Their proposed ratings are examples for review. A human reviewer should first assess the prompts without the proposed answers, reconcile the differences with the rationale and record their name, date and rubric revision in `human_review` only after accepting or correcting all cases. Leave it null until then. Reset it when a case, criterion or interpretation changes.
 
 Run these checks from the repository root. They make no model calls.

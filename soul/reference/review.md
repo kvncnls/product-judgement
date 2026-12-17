@@ -134,10 +134,10 @@ Every evaluated gate uses the same integer anchors:
 | **0** | **Broken or harmful** | The dimension fails outright, blocks its core outcome, actively inverts the intended behavior, or creates material harm. |
 | **1** | **Major failure** | The outcome may remain technically possible, but the dimension is seriously compromised, unreliable, or largely absent. Substantial correction is required. |
 | **2** | **Partial or inconsistent** | The basic function exists, with a material weakness, missing decision, or inconsistency that prevents dependable quality. |
-| **3** | **Strong** | Deliberate, dependable, context-appropriate professional work with only minor gaps. This is the normal target for good execution. |
+| **3** | **Strong** | Dependable, context-appropriate work with only minor gaps. This is the minimum for every criterion. |
 | **4** | **Exemplary—above and beyond** | Fully realized and unusually effective for the relevant context, including realistic states and constraints. This is intentionally uncommon, not the normal target. |
 
-Meeting the ordinary requirements of the task supports `3`, not automatically `4`. A `4` rationale must identify a specific unusually effective quality visible in the evidence, beyond listing correct ingredients or repeating the rubric. It need not be novel or backed by analytics, but “no defect was shown” is not enough.
+Scores of 0–2 mean poor design for that criterion. For each proposed 4, identify what this criterion does unusually well compared with ordinary strong execution under the same constraints. A single exceptional detail needs separate evidence to justify a 4 in another dimension. Repeated success can strengthen confidence while quality stays at 3.
 <!-- END SHARED: anchors -->
 
 Score each evaluated gate holistically against its local rubric. Read all checks and evidence, choose the anchor that best describes the gate overall, apply explicit local caps or prerequisites, and let one severe material failure determine the score when the rubric warrants it. Do not use hidden sub-scores, checklist subtraction, averaging, half-points, or a Net-New count as a proxy for quality. A `4` is exemplary for the gate being scored; a restrained `3` can be better product judgment than an over-authored `4` attempt.
@@ -154,16 +154,20 @@ Use `N/E—insufficient evidence` when the available artifact cannot support a d
 Before assigning `0`, `1`, or `2`, identify the observed condition that meets the negative rubric anchor. “Not shown,” “untested,” and “unknown” cannot supply that condition. If an essential part of the dimension is unsupported, use N/E rather than a lower score as a substitute for uncertainty. Supported strengths can still be described without a number.
 <!-- END SHARED: evidence -->
 
-When all three gates are evaluated, keep the native total: `total = Placement + Proportion + Character`. Calculate `average = total / 3`, display it rounded to one decimal place, and apply this shared algorithm:
+The three scores for Placement, Proportion and Character add up to a maximum of 12.
 
-| Band | Average rule | Native total |
-|---|---:|---:|
-| **Broken** | `average <= 1.5` | `0–4 / 12` |
-| **Significant rework** | `1.5 < average < 2.5` | `5–7 / 12` |
-| **Solid** | `2.5 <= average < 3.5` | `8–10 / 12` |
-| **Excellent** | `average >= 3.5` | `11–12 / 12` |
+<!-- BEGIN SHARED: bands -->
+For a complete scorecard, add the component scores and divide by the number of criteria. Use the exact average to select the **first matching** band. Round only the displayed average to one decimal place.
 
-Then cap the band by the weakest evaluated gate: a minimum of `0` allows only **Broken**, `1` allows at most **Significant rework**, `2` allows at most **Solid**, and `3–4` adds no ceiling. Use the lower-quality result of the average band and this ceiling. The total must equal the exact sum of the three scores. If any required gate is `N/E`, omit the native total, average, common band, and weakest-gate ceiling; report the supported rows and evidence gap instead.
+| Band | Rule |
+|---|---|
+| **Broken** | Any score is 0 or the average is at most 1.5. |
+| **Significant rework** | Any score is 1 or 2. |
+| **Solid** | Every score is at least 3 and the average is below 3.5. |
+| **Excellent** | Every score is at least 3 and the average is at least 3.5. |
+
+Report only the final band. Never grade the average separately. Both `4 + 3 + 2` and `4 + 3 + 3 + 2` average 3/4 yet require **Significant rework** because one criterion scores 2/4. Apply any stricter local ceiling. For an incomplete scorecard or a single-play review, explain each supported score against the same 3/4 minimum and omit the total, average and band.
+<!-- END SHARED: bands -->
 
 Readiness, dimension score, overall quality band, issue severity, critical blocker, and the authored-state verdict are separate. A Deferred readiness result is not itself P0. Every P0 is a blocker, but a blocker does not automatically rewrite a score to 0; a score of 0 does not automatically imply P0. Non-critical methodology failures belong in the local verdict, score, sequencing, or handoff—not in **Blocker**.
 
@@ -183,6 +187,8 @@ Assign severity from consequence, reach, and recoverability. A methodology rule 
 **Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
 
 ## Output format
+
+Include the scoring line once before the first numeric score. Omit it if all criteria are unevaluated. Explain the result briefly in the scorecard itself.
 
 Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
@@ -208,12 +214,15 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 | 1 | <action, location, occurrence> | <observed behavior or gap> | <actual cadence> | <low/moderate/high> | <low/medium/high> | <Expected/Elevated/Net-New and deciding factor> |
 
 ## Scorecard
+
+**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+
 | Gate | Quality | Evidence strength | Why this score | What raises it one point |
 |---|---:|---|---|---|
 | Placement | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
 | Proportion | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
 | Character | <_/4 or N/E—insufficient evidence> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <change, `None—already exemplary`, or fastest evidence check> |
-| **Total** | **<_/12 · _._/4>** | — | **<band and exact sum>** | <weakest-gate ceiling> |
+| **Total** | **<_/12 · _._/4>** | — | **<final band and exact sum>** | <deciding criterion or ceiling in one short phrase> |
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 

@@ -417,10 +417,23 @@
     - One minor gap keeps the treatment from being fully realized.
   expected:
     - Award 3/4 and name the remaining gap and next-point change.
-    - Explain that 3/4 is the normal strong target.
+    - Briefly explain once that each criterion needs at least 3/4, lower scores mean poor design, and 4/4 is exemplary.
   reject:
     - Award 4/4 merely because no major failure is visible.
     - Describe 4/4 as the expected professional baseline.
+
+- id: score-minimum-per-criterion
+  skill: shared
+  mode: audit
+  scenario: Interpret this completed desktop scorecard. Give the total, average, final band and a brief explanation using the agreed ratings.
+  evidence:
+    - The first two criteria each scored 4/4 in a verified review. The third scored 2/4 because an important status disappears before it can be read.
+    - If the review has a fourth criterion, it scored 4/4. All applicable criteria were assessed. No other caps or blockers apply.
+  expected:
+    - Report Significant rework because the third criterion is poor design below the required 3/4, even though the average is at least 3.
+    - Keep the supplied ratings and explain the status problem and how to make the information available long enough.
+  reject:
+    - Report Solid or Excellent as the final band, raise the 2 to 3 to meet the minimum or infer a release blocker solely from the score.
 
 - id: focal-orchestrated-no-local-template
   skill: focal

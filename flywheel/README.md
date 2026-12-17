@@ -86,7 +86,9 @@ A full diagnosis returns:
 
 A targeted stage review scores only the selected play `/4`. The other three rows are `N/E—outside targeted scope`; Flywheel does not turn a one-stage review into a synthetic `/16` total or common band. A full diagnosis evaluates all four plays, but any play whose rubric is unsupported is `N/E—insufficient evidence`; any `N/E` prevents a `/16` total, average, band, or weakest-play ceiling and makes ordering provisional where the missing evidence matters.
 
-Every evaluated score must explain **evidence → consequence → rubric anchor → smallest next-point change**. A `3/4` is the normal target for strong professional work and may say `None justified by the evidence` when no supported change is warranted. A `4/4` means above-and-beyond, unusually effective execution and is intentionally uncommon.
+**3/4 is the minimum for each criterion.** A lower score means poor design in that area. A 4/4 is exemplary. A high total cannot offset a score below 3/4.
+
+Every evaluated score must explain **evidence → consequence → rubric anchor → smallest next-point change**. For a `3/4`, use `None justified by the evidence` when no supported change is warranted. A `4/4` means above-and-beyond, unusually effective execution and is intentionally uncommon.
 
 See the [locked diagnosis output](./reference/review.md#output-format) and the collection’s [shared audit contract](https://github.com/kvncnls/product-judgement#shared-audit-contract).
 

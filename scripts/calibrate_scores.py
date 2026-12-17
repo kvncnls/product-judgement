@@ -22,7 +22,7 @@ BANDS = ("Broken", "Significant rework", "Solid", "Excellent")
 
 
 def band_for(skill, scores, *, comprehension_failed=False):
-    """Use the exact average. Missing dimensions suppress the entire band."""
+    """Use the exact average. Every component must reach 3 for Solid or better."""
     if not isinstance(scores, list) or len(scores) != len(DIMENSIONS[skill]):
         raise ValueError(f"Expected one rating for each {skill} dimension")
     for value in scores:
@@ -31,10 +31,13 @@ def band_for(skill, scores, *, comprehension_failed=False):
     if None in scores:
         return None
     average = sum(scores) / len(scores)
-    level = 0 if average <= 1.5 else 1 if average < 2.5 else 2 if average < 3.5 else 3
-    if skill == "focal" and comprehension_failed:
-        level = min(level, 2)
-    return BANDS[min(level, min(scores))]
+    if 0 in scores or average <= 1.5:
+        return "Broken"
+    if min(scores) < 3:
+        return "Significant rework"
+    if average < 3.5 or (skill == "focal" and comprehension_failed):
+        return "Solid"
+    return "Excellent"
 
 
 def template(data):

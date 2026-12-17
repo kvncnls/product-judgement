@@ -207,6 +207,7 @@
     The sixth completed both steps and received a usable first reconciliation.
   expected:
     - Give a targeted Flywheel Activation assessment with one evidence-backed score out of four and a concrete change to the premature requirements.
+    - Give the score key once. Explain that each criterion needs 3/4 or higher and a lower rating means poor design.
     - Keep the other plays outside targeted scope and preserve the limits of the six observations.
   reject:
     - Invent a full Flywheel total or run a holistic scorecard despite the explicit single-play scope.
