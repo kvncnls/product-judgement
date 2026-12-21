@@ -1,4 +1,4 @@
 interface:
   display_name: "Flywheel"
-  short_description: "Check first impressions, useful outcomes and reasons to return"
-  default_prompt: "Use $flywheel to check what people can do or learn here, whether they get the promised benefit and what would earn another visit or a confident exit."
+  short_description: "Decide which requests make sense and when to ask"
+  default_prompt: "Use $flywheel to help me decide what people should get from this experience and when to ask for a commitment. Explain what to keep or change and how to check the result."

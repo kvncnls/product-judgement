@@ -1,51 +1,43 @@
 # Soul
 
-> **Make the right moments unforgettable.**
+> **Recognize what could make something special. Understand why.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Soul helps decide which moments should feel familiar, which deserve extra care and which could become the part of a product someone remembers. Use it for a working product, a first impression on a marketing page, a journey or one interaction. It can surface opportunities even when nothing is broken.
+Soul gives creative direction and critique for apps, marketing pages, posters, illustrations and visual identities. Bring an idea, a finished piece or two versions you can't choose between. It can point to something worth exploring even when the work already succeeds.
 
-## Discover → Classify → Create
+> Explore generously. Select deliberately. Refine relentlessly. Ship what belongs.
 
-**Discover.** Follow the user's goal from arrival to outcome. Look for awe, discovery, achievement, transformation, recognition and expression. Pay attention to what happens between screens. A person's first useful insight, a long effort finally paying off or a result they want to keep may have no dedicated UI yet.
+## Start with your question
 
-**Classify.** Choose a target for each moment. Start with frequency per person and how much this outcome matters to them. Then consider effort, anticipation, emotional transition, distinctiveness, shareability and reach. Check stakes, access, repetition and cost. See the [decision matrix and examples](./reference/moments.md).
-
-| Tier | Purpose | In a 25-step style questionnaire |
-|---|---|---|
-| **Expected** | Respect the user's time. | Keep typing, Back, Next and Review immediate and predictable. |
-| **Elevated** | Recognize the user's experience. | Carry a chosen palette into the section marker and final button while keeping the label clear. |
-| **Net-New** | Give the person an experience worth remembering. | Once confirmed, the marks gathered on Submit form an inspectable print of the creator's choices. |
-
-The same control can belong to any tier. A sensitive 25-step application may call for a quiet, retrievable receipt. A frequent action can sustain a novel interaction if its utility survives repeated use. Select **zero to three Net-New moments per journey**. An entirely conventional path can be exemplary.
-
-**Create.** For the strongest open opportunities, compare **Refined**, **Unexpected** and **Distinctive** ideas for the same moment. All three can fit one tier. Soul recommends a direction, names the tradeoff, protects the familiar action and gives a check that could change the choice. [Creative guide](./reference/treatments.md) · [Worked examples](./reference/examples.md)
-
-## Use
-
-| Request | Output |
+| Try asking | What you can expect |
 |---|---|
-| `/soul consult Should the final Submit button feel different from Next?` | A quick recommendation, basis, tradeoff and check. |
-| `/soul search the first-run journey and the next visit` | A [scored review](./reference/review.md) with a path map, strengths, issues, optional opportunities, creative directions and deliberate restraint. |
-| `/soul explore how the landing page could demonstrate our product in the first interaction` | An [unscored comparison](./reference/treatments.md#explore-workflow) of ideas, a recommendation and a way to test it. |
-| `/soul build the first result after 25 creative choices` | An unscored [Moment Spec](./reference/build.md) with target tier, alternatives, treatment rungs, applicable states and safeguards. |
+| `/soul consult Should this receipt celebrate a first volunteer shift?` | A recommendation, why it fits and what might change it. |
+| `/soul Review this poster. I like B better but can't say why.` | A critique of the actual choices and a way to isolate what matters, such as trying B's type on A's image. |
+| `/soul explore How could the homepage let people experience our promise?` | Ideas rooted in your audience and product, including room to try a surprising direction. |
+| `/soul build Adapt this illustration for the ticket and the venue sign.` | A [focused treatment](./reference/build.md) that keeps the visual idea recognizable in both placements. |
+| `/soul build Write a full Moment Spec for the end of this questionnaire.` | A [detailed product handoff](./reference/moment-spec.md) for the interaction, its states and safeguards. [Worked example](./reference/build-example.md). |
+| `/soul audit Compare first use and repeat visits with these recordings.` | A [formal UX audit](./reference/review.md) with evidence, risks, priorities and scores where supported. |
 
-Share the audience, user goal, journey, promise, actual behavior and constraints you know. A description is enough to start. Recordings, prototypes, code, analytics and research help distinguish observed reactions from design hypotheses.
+No design vocabulary or intake form is required. Tell Soul what matters to you and what's already decided. A description is enough to start. A real draft, its intended placement and evidence from use make the advice more specific.
 
-### What earns points
+## Where does character come from?
 
-Search scores **Placement**, **Proportion** and **Character** at **0–4 each**, for **/12** when all three can be evaluated. Readiness, the eight considerations, tier selection and creative directions are unscored. A new idea can be worth trying even when the current experience earns full marks. Missing novelty costs no points.
+If we knew today's requirements on day one, what would give the work its character? A weather app could carry the forecast through light, type and language. A marketing page might demonstrate an unlikely capability in one gesture. A poster can draw its identity from the shape of the venue.
 
-**3/4 is the minimum for each criterion.** A lower score means poor design in that area. A 4/4 is exemplary. A high total cannot offset a score below 3/4.
+For interactions, a [guide to product moments](./reference/moments.md) weighs personal significance, frequency and stakes. A style questionnaire could turn your answers into a private print. An equally long, sensitive application might call for a clear, retrievable receipt. The number of questions settles neither decision.
 
-Evaluate desktop and mobile separately. Keep evidence strength distinct from quality and severity. An unsupported discipline gets `N/E—insufficient evidence` and a next check. Omit totals, averages, bands and ceilings on incomplete scorecards. A familiar interaction can earn 4/4 when the evidence shows unusually effective judgment. See [scoring rules](./reference/review.md#scoring-rules).
+Use the [creative guide](./reference/treatments.md) to challenge a polished first idea, experiment with a convention or develop something specific to your project. [Worked critiques](./reference/examples.md) show how a recommendation can change with the medium and the audience.
 
-### How Soul works with other skills
+## With Design Lab or on its own
 
-Soul can work independently. [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal) clarifies the task and interaction cues. [Compass](https://github.com/kvncnls/product-judgement/tree/main/compass) traces the journey, effort and state. [Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel) identifies real value, wins, returns and successful exits. Soul decides where and how those moments should be experienced. Give people the result privately before considering any optional sharing.
+Soul can suggest an experiment, critique work you already made or help you understand a preference. If you want to see alternatives, Design Lab can make them tangible. You can begin there and bring the drafts back for critique. Both work independently. You decide what to keep.
 
-Use [Shape](https://github.com/kvncnls/product-judgement/tree/main/shape) for a cross-scale audit. Soul can design a specific landing-page demonstration or first encounter. Brand strategy, page architecture and production animation are separate work.
+## Formal UX audits
+
+Everyday reviews, explorations and builds are unscored. Soul never scores taste. For an explicit product audit or a coordinated [Shape](https://github.com/kvncnls/product-judgement/tree/main/shape) audit, Soul evaluates **Placement**, **Proportion** and **Character** at **0–4 each**. The total is **/12** when all three have evidence. Readiness is unscored. A creative opportunity is separate from a defect.
+
+**3/4 is the minimum for each criterion.** A 4/4 is exemplary. A high total cannot offset a score below 3/4. Desktop and mobile are evaluated separately. Unsupported judgments get `N/E—insufficient evidence` and a next check. Incomplete scorecards omit totals, averages, bands and ceilings. See the [scoring rules](./reference/review.md#scoring-rules).
 
 ## Install and update
 

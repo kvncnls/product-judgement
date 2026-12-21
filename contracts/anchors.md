@@ -6,4 +6,4 @@
 | **3** | **Strong** | Dependable, context-appropriate work with only minor gaps. This is the minimum for every criterion. |
 | **4** | **Exemplary—above and beyond** | Fully realized and unusually effective for the relevant context, including realistic states and constraints. This is intentionally uncommon, not the normal target. |
 
-Scores of 0–2 mean poor design for that criterion. For each proposed 4, identify what this criterion does unusually well compared with ordinary strong execution under the same constraints. A single exceptional detail needs separate evidence to justify a 4 in another dimension. Repeated success can strengthen confidence while quality stays at 3.
+Scores of 0–2 mean poor design for that criterion. A 3 requires observed strengths that meet the local standard. For a 4, show what exceeds ordinary strong execution under the same constraints. A single exceptional detail needs separate evidence to justify a 4 elsewhere. Repetition can strengthen confidence while quality stays at 3.

@@ -113,10 +113,12 @@ class ToolingTests(unittest.TestCase):
     def test_contract_check_is_read_only_and_sync_repairs_it(self):
         for name, path, other in (
             ("score-key", "shape/SKILL.md", "focal/SKILL.md"),
+            ("first-principles", "shape/SKILL.md", "soul/SKILL.md"),
             ("bands", "flywheel/reference/review.md", "shape/reference/audit.md"),
             ("evidence", "focal/reference/review.md", "compass/reference/review.md"),
             ("context", "focal/SKILL.md", "shape/SKILL.md"),
             ("reconciliation", "focal/reference/review.md", "shape/reference/audit.md"),
+            ("severity", "shape/reference/audit.md", "soul/reference/review.md"),
         ):
             with self.subTest(fragment=name):
                 self.check_contract_repair(path, name, other)
@@ -144,6 +146,28 @@ class ToolingTests(unittest.TestCase):
             self.assertEqual(untouched.read_bytes(), untouched_original)
         finally:
             target.write_bytes(original)
+
+    def test_calculator_sync_repairs_missing_and_stale_standalone_copies(self):
+        canonical = (self.checkout / "scripts/score_band.py").read_bytes()
+        shape = self.checkout / "shape/scripts/score_band.py"
+        focal = self.checkout / "focal/scripts/score_band.py"
+        try:
+            shape.unlink()
+            focal.write_bytes(b"# out of date\n")
+            check = self.run_tool("sync_contracts.py", "--check")
+            self.assertNotEqual(check.returncode, 0)
+            self.assertIn("shape/scripts/score_band.py", check.stderr)
+            self.assertIn("focal/scripts/score_band.py", check.stderr)
+            self.assertFalse(shape.exists())
+            self.assertEqual(focal.read_bytes(), b"# out of date\n")
+            sync = self.run_tool("sync_contracts.py")
+            self.assertEqual(sync.returncode, 0, sync.stderr)
+            for skill in ("focal", "compass", "flywheel", "soul", "shape"):
+                self.assertEqual((self.checkout / skill / "scripts/score_band.py").read_bytes(), canonical)
+            self.assertFalse((self.checkout / "signal/scripts/score_band.py").exists())
+        finally:
+            focal.write_bytes(canonical)
+            shape.write_bytes(canonical)
 
     def test_empty_canonical_contract_never_erases_installed_guidance(self):
         contract = self.checkout / "contracts/context.md"

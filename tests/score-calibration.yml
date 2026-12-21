@@ -1,6 +1,6 @@
 # These are proposed ratings. Record a human review only after someone reviews
 # all cases, their evidence, reasoning, scoring and device classifications.
-rubric: "1.3.0"
+rubric: "1.3.3"
 human_review: null
 cases:
   import-preview:

@@ -56,7 +56,7 @@ BUNDLES: dict[str, dict[str, object]] = {
     },
     "soul": {
         "title": "Soul",
-        "summary": "The complete Soul Skill, including its unscored Readiness check, `/12` audit rubric, moment and treatment references, and worked examples.",
+        "summary": "Creative direction and critique for UI, marketing and graphic design. Ordinary reviews are unscored. Formal product audits retain the `/12` rubric.",
         "files": [
             "soul/SKILL.md",
             "soul/reference/review.md",

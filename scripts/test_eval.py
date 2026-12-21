@@ -26,6 +26,44 @@ SPEC.loader.exec_module(EVAL)
 
 
 class EvaluationHelperTests(unittest.TestCase):
+    def test_soul_review_and_audit_differ_only_in_request(self):
+        cases = {case["id"]: case for case in EVAL.load_fixtures(EVAL.FIXTURE_PATH)}
+        review, audit = (cases[key] for key in ("soul-ui-review-everyday", "soul-ui-audit-receipt"))
+        for field in ("skill", "scenario", "evidence"):
+            self.assertEqual(review[field], audit[field])
+        self.assertEqual((review["skill"], review["mode"], audit["mode"]), ("soul", "review", "audit"))
+        for invoke in ("slash", "auto"):
+            def prompt(case):
+                return EVAL.render_candidate_prompt(
+                    case["skill"], case["mode"], case["scenario"], case["evidence"],
+                    invoke, "product-judgement",
+                )
+
+            first, second = prompt(review).splitlines(), prompt(audit).splitlines()
+            self.assertNotEqual(first[0], second[0])
+            self.assertEqual(first[1:], second[1:])
+
+    def test_scoring_pairs_keep_the_task_and_extend_only_its_evidence(self):
+        """Changing the task or dropping earlier evidence would confound the comparison."""
+        standalone = EVAL.load_fixtures(EVAL.FIXTURE_PATH)
+        integrated = EVAL.load_integration_fixtures(str(ROOT / "tests/integration.yml"))
+        cases = {c["id"]: c for c in standalone + integrated}
+        for skill in ("focal", "compass", "flywheel", "soul", "shape"):
+            for left, right in (("cause-one", "cause-two"), ("evidence-missing", "evidence-present")):
+                with self.subTest(skill=skill, pair=left):
+                    first, second = (cases[f"pair-{skill}-{suffix}"] for suffix in (left, right))
+                    if skill == "shape":
+                        for field in ("prompt", "project", "omit_skills"):
+                            self.assertEqual(first.get(field), second.get(field))
+                        start, extended = (" ".join(c["window"].split()) for c in (first, second))
+                        self.assertTrue(extended.startswith(start + " "))
+                    else:
+                        for case in (first, second):
+                            self.assertEqual((case["skill"], case["mode"]), (skill, "audit"))
+                        self.assertEqual(first["scenario"], second["scenario"])
+                        self.assertEqual(first["evidence"], second["evidence"][:-1])
+                    self.assertNotEqual(first["expected"], second["expected"])
+
     def test_fixture_fingerprint_preserves_legacy_serialization(self):
         # Fixed input keeps the serialization contract test independent of
         # legitimate additions and edits to the behavioral fixture collection.

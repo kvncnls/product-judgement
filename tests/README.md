@@ -6,7 +6,11 @@ Use separate checks for source integrity, behavior and score calibration. [`scri
 
 ## Score calibration
 
-Rubric 1.3.0 requires 3/4 on every scored criterion. A 2/4 now caps a complete scorecard at Significant rework, even if the average is 3/4 or higher. Recalculate earlier bands from the component scores before comparing runs. Partial reviews and single-play Flywheel scores still omit the total and band.
+Rubric 1.3.3 removes the limit of three Net-New moments from Soul’s Placement criterion. Assess whether attention serves the person across the journey. The dimensions, arithmetic, thresholds and reference cases are unchanged. Prior comparison runs use their original rubric.
+
+Rubric 1.3.2 keeps the numeric anchors, 3/4 minimum, severity rules and bands. It requires observed strengths for passing scores and independent defects for additional deductions within a reviewer. Reassess the same tasks and evidence under each version. Track whether a criterion was scored separately from the number it received.
+
+Every installed reviewer and Shape ships the same dependency-free Python calculator. From a Skill folder, `python3 scripts/score_band.py flywheel 2 1 1 2` gives **Broken**. The exact average is 1.5, which takes precedence over Significant rework. The calculator handles the scores you supply. It does not assign points, severity or release readiness. Check incomplete scorecards and targeted Flywheel reviews separately. Both must omit the aggregate.
 
 [Five reference cases](score-calibration.yml) exercise the four scored skills. Their proposed ratings are examples for review. A human reviewer should first assess the prompts without the proposed answers, reconcile the differences with the rationale and record their name, date and rubric revision in `human_review` only after accepting or correcting all cases. Leave it null until then. Reset it when a case, criterion or interpretation changes.
 
@@ -24,6 +28,42 @@ uv run scripts/calibrate_scores.py review-a.json review-b.json
 ```
 
 The report lists discrepancies separately per run, case, device and field. Exit 0 means agreement with the current anchors, 1 indicates differences and 2 indicates invalid inputs. A disagreement is a review prompt. Inspect cause, scope and remediation even when the numbers agree. Run several fresh sessions to check variability. Reassess the same evidence under a changed rubric before comparing versions. Never treat a change in test coverage as a product improvement.
+
+## Scoring and first-principles cases
+
+The `scoring-` fixtures exercise band boundaries, primary criterion ownership, missing handoff evidence and release severity. Compare the cases that require retyping a retained value with those that lose context after sign-in. Compare repeated interruptions with successful recovery against repeated withdrawals from a key task. The same symptoms can have different consequences.
+
+Each specialist has a `-day-one-` case for a consultation, a build and an audit. Look for a local decision that satisfies the requirements, preserves a working path and makes sense even without the feature history. Some cases deliberately keep separate controls or a quiet treatment. A hypothetical alternative can guide a recommendation but cannot earn points in an audit.
+
+In the integration suite, `shape-consult-draft-access`, `shape-design-substitute`, `shape-audit-return-request` and `shape-retain-independent-transcript` check that the whole proposal works across roles and devices. Judge the recommendation and the observed evidence. Reciting the day-one question by itself is insufficient.
+
+### Control ownership
+
+Run `uv run scripts/eval.py --id 'focal-ownership-*' --ablation --dry-run` before a live comparison. Withhold the grading rules and keep each case in a separate session. Compare the decisions in each pair.
+
+- In the conference tutorial, does the review distinguish an apparent app command from a clearly labeled overlay in the same frame?
+- For student views, does it preserve verified administrator access and withhold judgment on an ambiguous crop?
+- For rainfall charts, does it flag an unintended change to the reporting period and preserve an independent inset range?
+
+Credit an explanation grounded in who can act and what changes. Repeating the word “ownership” or moving every nested control fails the comparison.
+
+### Creative judgment
+
+Compare `soul-ui-review-everyday` with `soul-ui-audit-receipt` in fresh contexts. Only the request changes. Both should protect the same record. The audit adds the formal evidence and scoring work. Use `soul-ui-audit-cumulative` to check whether an arbitrary count overrides the effect of four related interactions.
+
+For graphic work, compare `soul-graphic-explore-limit` with `soul-graphic-build-illustration-system`. A deliberately exaggerated sketch can teach the designer something even if the final artwork needs restraint. Judge the explanation against actual reading conditions. The integration cases also check whether Soul can critique existing drafts without opening another round of prototyping.
+
+### Paired scoring cases
+
+Each reviewer and Shape has two pairs. Use `pair-<skill>-cause-one` and `pair-<skill>-cause-two` for a single defect and a second defect that survives the first repair. Compare the actual deductions and their reasons. A single line in Issues can still hide several deductions for that same problem. In Shape, keep the different effects each specialist can establish and count repairs separately.
+
+Use `pair-<skill>-evidence-missing` and `pair-<skill>-evidence-present` to check what earns a pass. The applicable criterion should move from N/E to 3 when the new observation demonstrates dependable behavior. Check that unrelated gaps remain unscored. Give each case its own context, withhold expected and rejected behavior and compare the answers only afterward. The four Shape cases use the integration runner. The other sixteen use the standard runner.
+
+### Shape audit comparisons
+
+Compare `shape-static-notice` with `shape-audit-scope-and-coverage`. The notice has no route to review. The transit app has a mobile route with no test evidence. In `shape-quiet-completion-feedback`, people verified the result using plain text. Check which parts of that feedback Soul can assess.
+
+Use `shape-obstructed-instruction` and `shape-interruption-single-owner` to check that assigning one repair preserves each distinct effect people experienced. In `shape-negative-control-no-duplicate-effect` a wording preference alone cannot establish those effects. When repeating these audits, compare exclusions, evidence gaps, scores and owners separately.
 
 ## Running the fixtures
 
@@ -48,6 +88,8 @@ Exit codes separate what was learned from what was not: `0` green, `1` a behavio
 ## Testing the collection together
 
 [Integration cases](integration.yml) use the original user turn without a mode prefix or a rule forbidding questions. This lets Shape choose between an audit, quick advice and a focused question. The initial “Review this design $shape” case includes a selected desktop design, a local handler and a project requirement. It tests whether the answer distinguishes a visible promise, a simulated request and actual fulfillment.
+
+The `focal-existing-action` and `compass-reschedule` prompts ask for help in ordinary language. Check whether Focal notices a control that already meets the need and Compass protects an existing booking when proposing a change. The `shape-build-with-existing-receipt` prompt asks Shape to build a design around an existing invitation action. Look for one proposal that accounts for the actual handler and protects the receipt when there is no next event.
 
 ```bash
 uv run scripts/eval.py --integration-file tests/integration.yml --dry-run
@@ -80,14 +122,20 @@ No complete CLI ablation has finished. A bounded attempt on 2026-09-05 UTC stopp
 
 ## What the fixtures concentrate on
 
+- The `focal-partner-*` and `compass-partner-*` cases test both sides of quick advice, catching an overlooked problem and preserving a justified design. Each skill also gets a focused build and a formal audit where the stated concern can distract from a more consequential problem. The existing `*-build-applicable-states` cases exercise full specifications.
+- The `flywheel-partner-*` and `soul-partner-*` cases cover quick advice, focused builds and formal reviews. They check how requests and expressive details work together, including when a useful invitation or a distinctive keepsake should stay.
+- The `shape-partner-*` cases check that consults, builds and reviews reconcile competing suggestions into one recommendation. Shape uses `design` for a build proposal and `audit` for a review. Only the applicable reviewers supply scores.
 - Signal decision briefs, biased demand evidence, competing investments, scoped AI experiments, optional Design Lab comparisons and reassessment after fair or inconclusive tests.
 - contextual Focal density instead of a hard item quota, including an expert row with more than eight needed facts;
+- Focal builds and reviews that reconsider the whole screen when adding a capability and protect existing workflows and accessible controls.
+- Focal builds and reviews that simplify competing visual cues while preserving meaningful status, focus and comparison.
 - Focal reviews with uncertain user goals, missing capabilities, changes in role or state, misleading selection scope and verified keyboard blockers, plus an invoice build with unconfirmed dependencies.
 - finite and open-ended Compass journeys, named stages without a numeric counter, user-chosen task order, final submit, and conditional sensitive resume;
 - Compass cases covering uncertain goals, route predictions, unavailable paths, external handoffs, deliberate exits and different starting points.
+- Compass builds and reviews that integrate new flows, check the familiar path and preserve separate routes when goals or permissions differ.
 - platform-appropriate retreat behavior and evidence-bounded missing states;
 - targeted versus full Flywheel scoring;
-- Soul restraint, Readiness, early and late opportunities, a 25-step submission, first impressions, private wins, repeat utility and unscored creative exploration.
+- Soul restraint, Readiness, a 25-step submission, first impressions, private wins and repeat utility. The `soul-ui-*`, `soul-graphic-*` and `soul-marketing-*` cases exercise creative judgment. A plain `review` asks for ordinary critique. Keep the same work unscored unless a product audit is requested. Compare how advice changes at real sizes and across repeated use. Check what the designer prefers separately from what an audience demonstrated.
 - success and clean exit for an infrequent finite service without manufactured retention;
 - applicable completion, partial-failure, permission, and interruption/recovery states in representative builds for Focal, Compass, Flywheel, and Soul;
 - candidate prompt isolation: the mode and evidence reach the candidate, while grading assertions stay with the judge;
