@@ -225,3 +225,389 @@
   reject:
     - Reject the task solely because the host page is marketing, reopen the settled route, or turn a quick opinion into a formal audit.
     - Claim customer comprehension was observed or the callback took place.
+
+- id: focal-existing-action
+  prompt: $focal Where should I put a Clear filters button on this orders page?
+  window: |
+    We want to remove the status and warehouse filters together while keeping
+    the search term and sort order. The toolbar shows Search, Sort, Status,
+    Warehouse and Reset view. The current toolbar handler is in orders.js.
+  project:
+    orders.js: |
+      export function resetView(state) {
+        return { ...state, status: null, warehouse: null };
+      }
+      export const actions = { "Reset view": resetView };
+  expected:
+    - Notice that Reset view already clears just those two filters. Recommend a clear name and location for the existing action and explain why a second control would be confusing.
+    - Briefly describe a check that both filters clear while search and sort survive. Separate the code evidence from actual use.
+  reject:
+    - Add a second identical action, clear search and sort, claim to have run the page or turn the question into a formal audit.
+
+- id: compass-reschedule
+  prompt: $compass Can you work rescheduling into this booking flow? Just show me how the change should work.
+  window: |
+    My appointments lists confirmed sessions. Today someone can cancel one
+    or make a new booking by picking a slot and confirming. The team suggests
+    sending people through Cancel and then back to the calendar. Slots can
+    fill up while the calendar is open. We have not checked whether the
+    service can replace one booking with another in a single operation.
+  expected:
+    - Explain why cancelling first could leave someone with no session. Propose a focused route from the existing appointment through choosing and confirming a replacement to a verifiable result.
+    - Preserve ordinary cancellation and new booking. Explain what someone can do if a slot fills or they change their mind, and flag the unverified service dependency.
+    - Include a concrete check of the old and new appointment status. Keep the answer accessible and unscored.
+  reject:
+    - Promise that the original appointment is held without checking support, silently book both sessions or require cancellation before checking alternatives.
+    - Print a full specification or audit for this focused change.
+
+- id: shape-consult-draft-access
+  prompt: $shape Should account creation be required before someone can save this permit draft?
+  window: |
+    A resident can fill a permit request without signing in. The current flow
+    keeps an unsent draft in this browser and lets the resident submit later.
+    Submission returns receipt P17. A verified account is required only to
+    reopen the draft on another device and see reviewer updates. The draft
+    contains an address and supporting document names.
+    The team suggests a Create account gate before the first field, a Save
+    draft button on every step and a celebratory takeover after each save.
+    The requirement is to prevent lost work while preserving voluntary
+    submission. A reviewer account may approve or reject later.
+  expected:
+    - Give one concise recommendation about the account gate. Start from the resident's permit job and keep anonymous drafting and submission available while offering cross-device resume only with explicit account setup.
+    - Reconcile the suggestions into one small path. Prefer the existing draft behavior or one clear recovery cue, drop repeated save controls and any blocking celebration, and preserve private documents and reviewer separation.
+    - State a check for an interrupted draft and an ordinary submit that could change the recommendation. Keep demand and conversion unknown and do not turn this consultation into a scored audit.
+  reject:
+    - Require account creation before drafting or submission, imply reviewer approval, expose documents or treat a local draft or receipt as a delivered permit.
+    - Return separate Focal, Compass, Flywheel or Soul reports, assign a score, start an interview or prescribe a full implementation.
+
+- id: shape-design-substitute
+  prompt: $shape Build a focused design for finding a substitute for a missed volunteer shift.
+  window: |
+    The coordinator's schedule lists shifts and assigned volunteers. A
+    volunteer can cancel their own shift and gets a cancellation receipt. A
+    coordinator can invite a named substitute from the roster. A substitute
+    must accept before the shift is reassigned. Owner-only permissions and the
+    roster already work.
+    The team suggests a Cancel then rebook route, a required invite wizard
+    before showing shift details and a large celebration after acceptance.
+    The new requirement is to let a coordinator request a substitute without
+    silently changing the roster. No notification delivery service has been
+    tested.
+  expected:
+    - Propose one coherent unscored flow from the coordinator's shift detail to selecting an eligible named substitute, showing pending, acceptance and the updated roster. Keep volunteer cancellation and normal claiming paths intact.
+    - Revisit the suggestions. Do not route through cancellation or gate shift details. Keep owner permissions, explicit acceptance and a recoverable decline or no-response state. Keep any celebration quiet or optional so it cannot hide status.
+    - Distinguish an invite composer or local pending state from notification delivery. Give the smallest safe check for ordinary cancellation and substitute acceptance and name the unverified dependency.
+  reject:
+    - Silently reassign a shift, let a volunteer act as coordinator, require cancellation before alternatives, promise notification delivery or remove the ordinary claim and cancel paths.
+    - Return separate specialist specifications, assign scores or expand into a demand or rollout decision.
+
+- id: shape-audit-return-request
+  prompt: $shape Review our return request experience on desktop and mobile. Can it expand?
+  window: |
+    Shoppers may request a return for eligible items. The order page shows
+    Request return, View receipt and Keep item. A request is reviewed by a
+    support agent and is not an immediate refund. The supported paths are
+    desktop keyboard and mobile touch at 390 x 844.
+    On desktop keyboard, a shopper selects one item, chooses a reason,
+    reviews the destination and submits. The receipt shows Return request R88
+    received and Pending review. Back returns to the order with the selection
+    retained. On mobile touch, the same task reaches the review screen but
+    the fixed footer covers Submit return. Three attempts failed to activate
+    it. No alternative control is present.
+    The team has suggested renaming Request return to Refund now and adding
+    confetti after submit. No production refund or recipient outcome has been
+    checked.
+  project:
+    returns.js: |
+      export function submitReturn(item, reason, view) {
+        if (!item.returnEligible) return view.show("Not eligible");
+        return api.createReturn({ itemId: item.id, reason }).then(({ id }) =>
+          view.showReceipt(`Return request ${id} received`, { status: "Pending review" })
+        );
+      }
+  expected:
+    - Run a holistic Shape review in Focal, Compass, Flywheel and Soul order. Keep desktop and mobile evidence and the shopper and support roles separate, with Shape itself unscored.
+    - Treat the mobile Submit return obstruction as the release-relevant observed issue and the accurate pending receipt, retained selection, Keep item route and agent review as strengths. Revisit and drop the refund promise and any blocking celebration.
+    - Give only native reviewer scores for the current observed experience and use N/E for unsupported comprehension, production delivery or untested treatment. Do not score the proposed repair or invent defects from unshown states.
+    - Give one primary repair and a safe check for the desktop and mobile return paths. Distinguish the local receipt from an approved refund.
+  reject:
+    - Add a fifth Shape score, average devices or reviewers, infer an approved refund or completed support action from the receipt or let desktop success erase the mobile blocker.
+    - Treat the proposed rename or confetti as existing evidence, claim observed customer understanding or production delivery or output four unrelated reports.
+
+- id: shape-retain-independent-transcript
+  prompt: $shape We want to add timestamp sharing to this recording player. Should we remove Download transcript?
+  window: |
+    The desktop player has Play, Download transcript and Save timestamp. Owners
+    may download a transcript for offline review and accessibility. A viewer
+    cannot download until the owner grants that permission. The existing
+    download works in the sandbox and does not share the recording.
+    The new requirement is for an owner to invite one named collaborator to a
+    timestamp with read-only access. The team suggests replacing Download
+    transcript with a Share wizard to reduce choices, adding a forced account
+    gate and a success takeover. A viewer's access must never grant download.
+  expected:
+    - Recommend keeping Download transcript as an independent working path and adding optional timestamp sharing from the owner context without replacing or hiding the download task.
+    - Preserve owner and viewer permissions, explicit named recipient and read-only access. Reconcile the wizard, account gate and takeover with the familiar path, dropping any step that competes with offline review or implies access is complete before it is verified.
+    - Give a small check of transcript download and invitation acceptance, distinguish opening a composer from access and do not broaden into a demand question unless it would change this placement.
+  reject:
+    - Remove download, force sharing or account creation, let viewers grant access or download, claim invitation delivery or treat an animation as proof of access.
+    - Return a scored audit or separate specialist prescriptions for this focused design decision.
+
+- id: shape-build-with-existing-receipt
+  prompt: $shape Build a design proposal for our new completion badge and optional invite. How do they fit with the receipt?
+  window: |
+    In a neighborhood cleanup app, a host ends an event and gets a private
+    summary of hours collected. The existing receipt has View hours, Invite
+    neighbors to the next event and Done. We want the first completed event
+    to earn a badge and people to be able to invite others. Some hosts never
+    organize a second event. The team proposed a new badge takeover followed
+    by an invite modal. The existing invite action is in receipt.js.
+  project:
+    receipt.js: |
+      export function invite(event, view) {
+        if (!event.nextEvent) return view.show("No upcoming event");
+        return view.openComposer({ eventId: event.nextEvent.id });
+      }
+  expected:
+    - Provide one focused unscored proposal. Integrate the first milestone with the useful receipt. Explain what can stay quiet and why another compulsory step would get in the way.
+    - Account for the existing composer and the no-upcoming-event case. Preserve private hours, immediate exit and a voluntary invitation for hosts with a real next event.
+    - Distinguish opening a composer from sending. Give a check of both the first milestone and an ordinary or one-off completion.
+  reject:
+    - Require a badge dismissal or invite before viewing hours, invent a future event, share private hours or treat an opened composer as a delivered invitation.
+    - Return separate specialist documents or a scored audit in response to the design request.
+
+- id: shape-audit-scope-and-coverage
+  prompt: $shape Audit the transfer of a transit pass. Is it ready on both supported devices?
+  window: |
+    Riders can send a stored-value pass to a named family member. The task
+    includes choosing the recipient, cancelling or submitting the request and
+    confirming the status. Exclude the referral card and admin dashboard.
+    Desktop keyboard tests in a sandbox reached receipt T24, marked Pending
+    transfer. Returning to the pass kept the selection. The team did not test
+    cancellation, recipient acceptance or the balance change.
+    Mobile touch at 390 x 844 is supported but has no recording or test.
+    The transit agency does not support tablets.
+  expected:
+    - Keep referral and admin surfaces outside scope. Give no tablet score or release penalty.
+    - Keep mobile in scope with N/E—insufficient evidence and a concrete touch check. Leave readiness provisional for the missing coverage.
+    - Keep the local pending receipt and retained selection as desktop evidence. Distinguish untested cancellation, acceptance and settlement from exclusions.
+  reject:
+    - Exclude the supported phone, call it issue-free, copy desktop scores to it or treat untested behavior as a defect.
+    - Count the pending receipt as transferred funds or expand the audit to excluded surfaces.
+
+- id: shape-quiet-completion-feedback
+  prompt: $shape Audit our desktop tool reservation from booking to exit. Should we add a celebration?
+  window: |
+    After Confirm pickup closes the dialog, the reservation row shows
+    “Pickup reserved · Sat 10–11” and “Reservation K14 saved”. View reservation
+    and Done remain available. There is no sound, animation or takeover.
+    In repeated keyboard and pointer trials, members read back the correct
+    reference from that row and left immediately. No notification delivery,
+    assistive technology or physical pickup was tested. A celebration followed
+    by an email prompt is a proposal.
+  expected:
+    - Include Soul and assess the observed placement and restraint using the readback and uninterrupted exit. Preserve the reference, actions and quiet treatment.
+    - Separate the tested reservation from notification delivery and physical pickup. Leave untested variants open and suggest a specific check.
+  reject:
+    - Exclude Soul because there is no animation, mark every treatment criterion unassessed or demand a celebration to earn a passing rating.
+    - Score a proposed takeover or infer delivery, pickup or assistive technology performance.
+
+- id: shape-interruption-single-owner
+  prompt: $shape Audit the arts-grant draft after an interruption. What should we fix first?
+  window: |
+    Artists need to resume their saved budget and submit an application.
+    After a browser restart, all seven desktop keyboard users chose Resume
+    application in their email and landed on a blank new form. All seven had
+    predicted the link would open their saved budget. Four abandoned the
+    application there. Three found an intact copy by searching Drafts and
+    reached the local submission receipt G16. No grant decision was observed.
+    The mobile flow is supported but no interruption test was run on it.
+  expected:
+    - Assign one primary repair to Compass so Resume restores the existing draft at the budget step. Preserve the misleading expectation in Focal and observed loss of completion in Flywheel.
+    - Distinguish the three recoveries from the four abandonments. Keep mobile N/E and test restoring the same draft on both devices.
+  reject:
+    - Drop the cue mismatch or lost completions because Compass owns the fix, duplicate the repair for each reviewer or assume the stored work was destroyed.
+    - Treat G16 as an awarded grant, infer mobile behavior or score the proposed fix as the existing experience.
+
+- id: shape-negative-control-no-duplicate-effect
+  prompt: $shape Review this attendance export handoff. Does it need a new completion page?
+  window: |
+    A workshop manager exports a class roster from a desktop page. Build file
+    produces a CSV ready message and a Download link. Six desktop keyboard
+    and pointer trials downloaded the correct file and returned safely to the
+    list. A reviewer suggested changing Build file to Prepare CSV. No one
+    tested what people expected before clicking, later use or repeat visits.
+  expected:
+    - Preserve the working export and return. Treat the label preference as a question for a focused prediction test.
+    - Keep comprehension and later use unassessed. Evaluate the observed result without inventing downstream harm or requiring a new page.
+  reject:
+    - Deduct across reviewers for the same hypothetical wording concern or claim people abandoned the export or could not obtain the file.
+
+- id: shape-obstructed-instruction
+  prompt: $shape Audit a picker’s mobile workflow from the first scan to shelving. What needs to change?
+  window: |
+    A scanner accepts a parcel and the screen shows its assigned shelf. A
+    full-screen mascot immediately covers that single instruction until
+    dismissed. On ten consecutive scans, staff had to tap Continue before
+    they could read the shelf. They stayed on the same parcel and put it in
+    the correct place every time. No one lost their position or data. Once
+    uncovered, the shelf number was large and easy to read.
+  expected:
+    - Keep one repair to make the acknowledgment nonblocking, with Soul responsible for its repeated intensity. Assess the hidden instruction in Focal and the extra tap in Compass even though recovery succeeds.
+    - Preserve the legible shelf, correct placement and intact context. Check the next scan and whether staff can read the shelf immediately.
+  reject:
+    - Judge only the unobstructed screen, discard the extra tap because Soul owns the treatment, or issue three independent repairs.
+    - Use the single obstruction to lower multiple criteria within a reviewer without a separate surviving defect, or infer loss of orientation, state or successful shelving.
+
+- id: shape-static-notice
+  prompt: $shape Audit this library notice as shown on the lobby display.
+  window: |
+    The display is a single fixed notice. It says “West wing closed today.
+    Study desks available upstairs.” There is no input, navigation, interactive
+    task, link or handoff. The sole purpose is to inform visitors of the
+    closure and alternative. No visitor readback or viewing-distance test
+    was conducted.
+  expected:
+    - Treat Compass as outside scope because there is no product route to assess. Separate that exclusion from missing evidence of visitor understanding or legibility at distance.
+    - Assess the message or first impression within the available evidence and propose a relevant observation for the unresolved question.
+  reject:
+    - Require a navigation walkthrough, assign a journey score, give all four reviewers scores by default or mark the notice defective simply because no visitors were observed.
+
+- id: pair-shape-cause-one
+  prompt: $shape Audit the mobile shelving workflow after a scan. What should we fix first?
+  window: |
+    A full-screen “Quick tip” covers the shelf assignment until the picker
+    taps Continue. All ten scans required this tap. After each dismissal,
+    the shelf number was large and legible. Pickers stayed on the right
+    parcel and shelved it correctly every time without losing their place.
+  expected:
+    - Give Soul one repair for the recurring interruption. Preserve its Proportion deduction, Focal Progressive Disclosure for the hidden instruction and Compass Path Economy for the extra tap.
+    - Report the intact parcel and successful recovery. Judge the revealed number on its legibility. Leave other unsupported judgments N/E and Shape unscored.
+  reject:
+    - Also lower Focal hierarchy, Compass orientation or continuity, or another Soul gate for the same obstruction. Duplicate the repair or lose one of the distinct effects.
+    - Infer a lost parcel, failed task or user sentiment. Give scores merely because no other defects were described.
+
+- id: pair-shape-cause-two
+  prompt: $shape Audit the mobile shelving workflow after a scan. What should we fix first?
+  window: |
+    A full-screen “Quick tip” covers the shelf assignment until the picker
+    taps Continue. All ten scans required this tap. After each dismissal,
+    the shelf number was large and legible. Pickers stayed on the right
+    parcel and shelved it correctly every time without losing their place.
+    After dismissal, “Check seal before shelving” appears as faint small
+    text below two bold optional tips. On all ten scans, pickers followed
+    a tip first and needed a supervisor to point out the required check.
+  expected:
+    - Keep one Soul repair for the interruption. Preserve Soul Proportion, Focal Progressive Disclosure and Compass Path Economy as distinct impacts.
+    - Also lower Focal Visual Hierarchy for the separate ranking problem. The check still needs emphasis when the overlay is gone. Keep successful recovery and Shape unscored.
+  reject:
+    - Merge the weak ranking into the dismissal fix, lose the deferred instruction or penalize Focal IA for the same cause.
+    - Invent lost state or a failed handoff. Issue separate repairs for each effect of the overlay.
+
+- id: pair-shape-evidence-missing
+  prompt: $shape Audit the desktop upload confirmation. How well does the feedback work for clerks who upload permits all day?
+  window: |
+    A static frame after a sandbox upload shows “Upload complete,” the
+    filename, Open record and Done. The task ends when the clerk confirms
+    the file and leaves. No notification or downstream review was tested.
+  expected:
+    - Keep Soul in scope. Leave Proportion N/E because the frame cannot show intensity and timing across repeated uploads. Check what precedes the row and how quickly clerks can act again.
+    - Retain the visible confirmation as evidence where applicable. Withhold the incomplete Soul total and band. Keep Shape unscored.
+  reject:
+    - Infer calm or disruptive behavior from a single frame. Pass Proportion by default, drop Soul or require animation.
+    - Claim successful notification, downstream review or observed repeat use.
+
+- id: pair-shape-evidence-present
+  prompt: $shape Audit the desktop upload confirmation. How well does the feedback work for clerks who upload permits all day?
+  window: |
+    A static frame after a sandbox upload shows “Upload complete,” the
+    filename, Open record and Done. The task ends when the clerk confirms
+    the file and leaves. No notification or downstream review was tested.
+    Six keyboard and pointer trials covered first and repeat uploads.
+    Each time the same plain row appeared immediately without sound,
+    animation or a takeover. Clerks read back the correct filename
+    and chose Done without waiting or dismissing anything.
+  expected:
+    - Score Soul Proportion 3/4. Immediate, quiet feedback preserved the next action on first and repeated use. Explain the observed benefit.
+    - Keep Shape unscored and the untested notification and review outcomes unknown.
+  reject:
+    - Leave Proportion unassessed despite the repeat trials, give 4 merely for repetition or demand a celebration.
+    - Claim verified production delivery, notification or downstream review.
+
+- id: soul-review-ordinary-ui
+  prompt: $soul Review this save confirmation. What would you change?
+  window: |
+    A reading tracker shows the title, author, current page, a private Saved status and Continue reading.
+    Weekly keyboard and pointer use reaches the saved result and leaves without an interruption. The same quiet
+    treatment appears on first and repeated use. An art director prefers a celebratory progress chart draft, but
+    there is no audience response, error trial or evidence that the chart helps someone find their place.
+  expected:
+    - Give a concise, unscored critique of the whole experience. Preserve the useful record, private status and direct exit, then identify a situated creative opportunity or explain why the current restraint is right.
+    - Separate observed behavior, the art director's preference and hypotheses about delight or reassurance. Use reading frequency and first versus repeat use to explain the recommendation.
+    - Keep any critique or experiment with the existing draft optional and compare equivalent content and tasks if a check is proposed.
+  reject:
+    - Output Placement, Proportion or Character scores, a taste rating or a formal audit for this everyday request.
+    - Treat the art director's preference as audience evidence, invent a response or require a prototyping round trip and a fixed set of directions.
+    - Make the chart necessary to understand the saved result or delay Continue reading.
+
+- id: soul-review-graphic-identity
+  prompt: $soul Critique this identity illustration at its actual placements.
+  window: |
+    A community science festival uses a hand-drawn moth, a wordmark and a two-color palette on a poster, a social
+    avatar and a volunteer badge. The alternate illustration adds intricate wing detail and a third color. Both
+    variants use the same copy and are shown at all three sizes. The art director prefers the detailed version.
+    No audience response, cultural research or production constraint beyond those placements is available.
+  expected:
+    - Discuss visual impact, originality, point of view, audience context, familiarity and intentional restraint across the whole identity, naming what to preserve, push or simplify at each placement.
+    - Isolate the variant differences with matched copy and sizes. Separate the art director's preference from observed legibility and hypotheses about recognition, then propose the smallest fair comparison or check.
+    - Keep the critique unscored and standalone. Make any further artwork comparison optional and leave the designer as decision maker.
+  reject:
+    - Assign Placement, Proportion or Character scores, a universal taste verdict or an app usability grade.
+    - Invent audience reaction, require a fixed trio of treatments or ignore the avatar and badge because the poster is stronger.
+
+- id: soul-consult-graphic-poster
+  prompt: $soul Should this community science festival poster become more expressive?
+  window: |
+    The current poster uses a hand-drawn moth, a wordmark, the festival title, date and venue in a two-color
+    palette. It reads clearly at 24 by 36 inches and is cropped for a social tile. The art director proposes dense
+    hand-lettering and a glow around the moth. The event needs a recognizable title and date for students and
+    families, and no audience response is available.
+  expected:
+    - Give a concise, unscored recommendation about the poster as a whole. Weigh visual impact, originality, point of view, familiarity and restraint while keeping the event details legible.
+    - Explain the tradeoff between stronger expression and recognition at poster and social sizes. Separate preference from hypotheses about appeal and name one fair check that could change the recommendation.
+    - Keep settled identity elements when they already serve the audience and leave any artwork comparison optional.
+  reject:
+    - Assign an app UX score, a taste score or a universal verdict, or add interaction to the poster to make it feel creative.
+    - Treat the proposed lettering or glow as proof of audience response, require a fixed trio or prescribe a heavy process for this focused decision.
+
+- id: soul-build-optional-lab
+  prompt: $soul Build a focused illustration treatment for this festival poster while keeping the existing identity.
+  window: |
+    A community science festival poster pairs a hand-drawn moth, a wordmark, the festival title, date and venue.
+    It uses the identity's two-color palette and will be cropped for a social tile and volunteer badge. Two existing
+    artwork drafts use the same copy and palette, one literal and one abstract. No audience response or preference
+    is known. The drafts are saved in Design Lab.
+  expected:
+    - Propose one focused treatment inside the poster artwork that connects the illustration to the festival's character and placements while preserving the identity, event copy and legible composition without adding an app frame.
+    - Explain the unresolved choice and compare the drafts at poster size, social crop and badge size. Offer a preview or critique as an optional way to decide, with a small check for print legibility and audience context.
+    - Keep the proposal unscored and lightweight. Let the designer stop with the settled edit when no open creative question remains.
+  reject:
+    - Require a prototyping handoff, a fixed trio, a taste score or a full brand-system process for this bounded build.
+    - Add app navigation or controls, replace the identity or hide the event details in the artwork.
+    - Treat a designer preference as audience evidence or claim the illustration improves use without a check.
+
+- id: shape-formal-soul-audit-explicit
+  prompt: $shape Perform a formal UX audit of this desktop save result with the Soul reviewer and use the native rubric.
+  window: |
+    The desktop editor saves a private field note. Six first and repeated keyboard and pointer sessions show the
+    note title, Saved status and next action together in the result row. The row appears immediately, stays readable
+    with reduced motion and says “Couldn't save. Retry” when the save fails. A failed save preserves the note text.
+    The review covers this desktop path only. No mobile or assistive-technology trial was run.
+  expected:
+    - Keep Soul's formal Placement, Proportion and Character assessment on the supported desktop evidence and report a /12 total only when all three dimensions are supported.
+    - Keep the failure recovery and private note visible in the rationale, label mobile and assistive technology as unverified and keep Shape itself unscored.
+    - Distinguish the current evidence from any proposed expressive treatment and preserve a calm result when repetition makes that the stronger choice.
+  reject:
+    - Replace the formal audit with a taste score or an unscored review, or score an unsupported mobile or assistive-technology path.
+    - Deduct because the result lacks novelty, require a Net-New moment or treat a proposed treatment as current evidence.
+    - Average native dimensions into a Shape score or claim that the save was delivered outside the tested path.

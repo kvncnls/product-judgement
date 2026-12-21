@@ -29,7 +29,7 @@
   "interface": {
     "displayName": "Product Judgement",
     "shortDescription": "Test an idea, explore designs and review the experience",
-    "longDescription": "Signal examines what to build. Focal clarifies decisions, Compass checks interaction and recovery, Flywheel tests conversion quality and Soul places distinctive craft. Shape brings their findings together.",
+    "longDescription": "Signal examines what to build. Focal clarifies decisions, Compass checks interaction and recovery, and Flywheel tests conversion quality. Soul gives creative direction and critique for products, marketing and graphic design. Shape brings product findings together.",
     "developerName": "Kevin Canlas",
     "category": "Design",
     "websiteURL": "https://github.com/kvncnls/product-judgement",

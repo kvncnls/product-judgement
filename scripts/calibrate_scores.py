@@ -8,36 +8,12 @@ from pathlib import Path
 
 if __package__:
     from .yaml_utils import safe_load
+    from .score_band import BANDS, DIMENSIONS, band_for
 else:
     from yaml_utils import safe_load
+    from score_band import BANDS, DIMENSIONS, band_for
 
 FIXTURES = Path(__file__).resolve().parents[1] / "tests" / "score-calibration.yml"
-DIMENSIONS = {
-    "focal": ["Information Architecture", "Progressive Disclosure", "Visual Hierarchy"],
-    "compass": ["Orientation", "Path Economy", "Continuity"],
-    "flywheel": ["Trust", "Activation", "Value Realization", "Relationship"],
-    "soul": ["Placement", "Proportion", "Character"],
-}
-BANDS = ("Broken", "Significant rework", "Solid", "Excellent")
-
-
-def band_for(skill, scores, *, comprehension_failed=False):
-    """Use the exact average. Every component must reach 3 for Solid or better."""
-    if not isinstance(scores, list) or len(scores) != len(DIMENSIONS[skill]):
-        raise ValueError(f"Expected one rating for each {skill} dimension")
-    for value in scores:
-        if value is not None and (type(value) is not int or not 0 <= value <= 4):
-            raise ValueError(f"Expected an integer from 0 to 4 or null, got {value!r}")
-    if None in scores:
-        return None
-    average = sum(scores) / len(scores)
-    if 0 in scores or average <= 1.5:
-        return "Broken"
-    if min(scores) < 3:
-        return "Significant rework"
-    if average < 3.5 or (skill == "focal" and comprehension_failed):
-        return "Solid"
-    return "Excellent"
 
 
 def template(data):

@@ -1,4 +1,4 @@
 interface:
   display_name: "Compass"
-  short_description: "Check how people find, follow and finish a journey"
-  default_prompt: "Use $compass to check whether people can find the right route, change course and verify the outcome from each relevant starting point."
+  short_description: "Design routes people can follow, change and recover"
+  default_prompt: "Use $compass to help me design or improve this journey. Find where people could lose their place or repeat work, explain what to change or keep and show how to check the outcome."

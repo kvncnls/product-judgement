@@ -1,4 +1,4 @@
 interface:
   display_name: "Focal"
-  short_description: "Check screen intent, missing actions and control cues"
-  default_prompt: "Use $focal to review what people need to do on this screen, whether they can do it and how well the controls convey what will change."
+  short_description: "Decide what belongs on a screen and what should stand out"
+  default_prompt: "Use $focal to help me design or improve this screen. Explain what to change or keep, why it matters to the person using it and how to check the result."

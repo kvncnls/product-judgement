@@ -15,7 +15,7 @@ else:
 
 
 ROOT = Path(__file__).resolve().parent.parent
-AUDIT = ["confidence", "devices", "reconciliation", "evidence", "bands"]
+AUDIT = ["confidence", "devices", "reconciliation", "evidence", "bands", "severity"]
 
 
 def main(argv: list[str]) -> int:
@@ -28,14 +28,14 @@ def main(argv: list[str]) -> int:
     errors: list[str] = []
 
     targets: list[tuple[str, list[str]]] = [
-        (f"{skill}/reference/review.md", [*AUDIT, "anchors", "severity"]) for skill in REVIEWERS
+        (f"{skill}/reference/review.md", [*AUDIT, "anchors"]) for skill in REVIEWERS
     ]
     targets.append(("shape/reference/audit.md", AUDIT))
     targets.append(("signal/SKILL.md", ["confidence"]))
     for skill in SKILLS:
         fragments = ["consult", "context"]
         if skill in REVIEWERS or skill == "shape":
-            fragments.append("score-key")
+            fragments.extend(["first-principles", "score-key"])
         targets.append((f"{skill}/SKILL.md", fragments))
 
     canonical: dict[str, str] = {}
@@ -88,6 +88,22 @@ def main(argv: list[str]) -> int:
         if content != original:
             changes[relative_path] = content
 
+    # Installed Skills must work independently, including Shape without its siblings.
+    calculator = ROOT / "scripts" / "score_band.py"
+    try:
+        source = calculator.read_bytes().decode("utf-8")
+        if not source.strip():
+            raise ValueError("empty calculator")
+        compile(source, str(calculator), "exec")
+        for skill in (*REVIEWERS, "shape"):
+            target = ROOT / skill / "scripts" / calculator.name
+            if target.parent.is_symlink() or target.is_symlink():
+                errors.append(f"{target}: refusing to write through a symlink")
+            elif not target.exists() or target.read_bytes() != source.encode("utf-8"):
+                changes[target.relative_to(ROOT).as_posix()] = source
+    except (OSError, ValueError, SyntaxError) as error:
+        errors.append(f"scripts/score_band.py: {error}")
+
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
@@ -107,6 +123,7 @@ def main(argv: list[str]) -> int:
         return 0
 
     for relative_path, content in changes.items():
+        (ROOT / relative_path).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / relative_path).write_bytes(content.encode("utf-8"))
     print(f"Synchronized {len(changes)} Skill file(s) from contracts/.")
     return 0

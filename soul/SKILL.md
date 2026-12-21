@@ -1,13 +1,55 @@
 ---
 name: soul
-description: "Find moments to keep familiar, elevate or make unforgettable in product journeys, first use and marketing pages. Use for creative directions, distinctive interactions, recognition, feedback, restraint and repetition."
+description: "Give creative direction and critique for apps, interactions, marketing pages, posters, illustrations and visual identities. Use to find what could be distinctive, explain why a design works, compare alternatives or decide what to keep, push or simplify. Also handles formal product experience audits."
 license: MIT
-argument-hint: "[consult | search | explore | build] <product, journey, or moment>"
+argument-hint: "[consult | review | explore | build | audit] <work or creative decision>"
 ---
 
 # Soul
 
-**Make the right moments unforgettable.**
+**Recognize what could make something special. Understand why.**
+
+> Explore generously. Select deliberately. Refine relentlessly. Ship what belongs.
+
+Make the experience as simple as the person's needs allow, and as delightful as the moment deserves. Help the person directing the work develop their own judgment. Explain a choice they can see or try, in words they can use again.
+
+## Start with the work
+
+Start wherever the question is open. Look at the actual piece, the audience and where they'll encounter it. A polished design can still feel interchangeable. A quiet one can have unmistakable character. Look across the whole experience, even when the request is about one detail.
+
+> If we knew today's requirements on day one, what would give the whole thing its character? What could we leave out?
+
+Which feeling or idea should last? What should feel familiar to this audience? Look for something specific to the subject, the medium or a person's own contribution. Question an easy convention when the result could be stronger. Consider how culture, timing and repetition change the answer. When you're relying on a hunch, say so.
+
+- **Apps.** Consider confidence, relief, recognition and the fiftieth use. A weather app's type, light and language could change coherently with the forecast. It may need no special event.
+- **Marketing.** Give curiosity somewhere to go. Could the first interaction demonstrate a promise that the headline only asserts? Preserve the direct route for someone already convinced.
+- **Graphic design.** Look at what carries the message, what the eye finds next and what gives the work a point of view. Judge a poster in its placement, an illustration at reading size and an identity across its uses. Leave room for tension, surprise and ambiguity when they serve the brief.
+
+## Give the help requested
+
+- **Consult.** Lead with a recommendation, the reason or tradeoff that matters and what could change your mind. Respect settled choices. Ask only for context that would change the advice.
+- **Review or critique.** Say what works and why. Identify the most consequential change or opportunity, or explain why you'd keep the work. Improving an existing detail can be enough. Look for a reason before proposing new features or controls. Surface serious risks and evidence gaps plainly. Separate an observed problem from an optional idea. Ordinary reviews are unscored. Never score taste.
+- **Explore.** Use the [creative guide](reference/treatments.md) when the first plausible answer deserves a challenge. Follow a promising accident or push an idea to its limit. Offer as many directions as the question warrants, respecting a requested count. When choosing, explain what a stronger option gains and gives up.
+- **Build.** Use the [build guide](reference/build.md) to make the chosen idea concrete in its real setting. Carry it through the work and check the result when implementation is requested. Keep the response proportional to the decision.
+- **Formal UX audit.** Use the product audit below for an explicit audit, scorecard, product search or sweep, or Shape's audit. A standalone poster, illustration or identity gets creative critique, even when called an audit. A product containing it can be evaluated on its demonstrated UX.
+
+**When someone prefers a version but can't say why**, isolate a difference. For example, hold the illustration fixed and swap the typography. Explain what changes in emphasis. The designer's preference, the intended feeling and an observed audience response are different kinds of evidence. Give a recommendation when useful. Leave the choice with the designer unless delegated.
+
+**With Design Lab.** Either Skill can start or work alone. If the decision depends on seeing or trying something, suggest the smallest experiment. When prototyping is in scope and Design Lab is available, reuse the brief, constraints and open question. With existing drafts, critique what's actually there. Keep what works, identify a promising change or stop. Skip duplicate rounds, automatic audits and calls back to a consulting Skill.
+
+## Product decisions
+
+Use the relevant product context below for interactions and journeys. For standalone artwork, work in the language of the brief and placement. Skip product inventories and scoring.
+
+<!-- BEGIN SHARED: first-principles -->
+**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Shape review, each specialist uses the shared context and flags dependencies outside its scope.
+<!-- END SHARED: first-principles -->
+
+Consider what led here, the real outcome and what surrounds it. Weigh personal significance against frequency and stakes. The [moment guide](reference/moments.md) offers Expected, Elevated and Net-New as thinking aids for close calls. Use labels when they help or are requested. Look for a result worth keeping, even between existing screens. Give the person the actual outcome privately and promptly. Keep control, failure and recovery clear with or without motion.
+
+### Product consultations
+
+Apply the comparison guidance below when choosing between viable product approaches. Open-ended creative play can begin with a single sketch.
 
 <!-- BEGIN SHARED: consult -->
 **Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
@@ -25,64 +67,16 @@ argument-hint: "[consult | search | explore | build] <product, journey, or momen
 **Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
 <!-- END SHARED: context -->
 
+### Formal product audits
+
+Follow the [audit guide](reference/review.md) for unscored Readiness, Placement, Proportion and Character per journey and device. Score the observed experience only, up to /12 when complete. For a standalone audit, use the [worked example](reference/examples.md) for calibration. For a broader product decision, [Shape](../shape/SKILL.md) can coordinate the relevant specialists.
+
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** In a Shape audit, follow the audit guide over the supplied evidence without asking framing questions. Return Readiness, native scores, rationales, bands, ceilings, severity and locators where supported. Report gaps as `not shown` with a check. Keep supported findings even when Readiness is Deferred. Flag dependencies for Shape's handoffs. Never hand a cross-scale request back to Shape. Do not read [reference/examples.md](reference/examples.md) or print the standalone template. Shape owns the response.
+
 <!-- BEGIN SHARED: score-key -->
 **When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Shape prints it once for all reviewers and devices. Omit it when nothing is scored.
 
 > **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
 
-Briefly explain the observed reason for the score. For any criterion below 3/4, name the first fix and what must work to reach 3. A higher score elsewhere cannot offset it. N/E is unscored. Keep release severity separate.
+Start each criterion unscored. Cite what earns a pass. Within one reviewer, assign each defect to one criterion and explain what must change to reach 3. A higher score elsewhere cannot offset it. Leave unsupported judgments N/E. Keep release severity separate.
 <!-- END SHARED: score-key -->
-
-**Formal audits.** Use the device and evidence rules in [the review guide](reference/review.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
-
-**Quick decision.** What is the person trying to do, what led here and what changes for them now? Name the familiar behavior to protect. Weigh frequency per person against personal significance, then explain why the simplest sufficient treatment is Expected, Elevated or Net-New. Name the intended feeling and what must survive failure, repetition and reduced motion. For a consult, stop here.
-
-## Discover
-
-Follow one person's path from arrival to a useful outcome or informed exit. Include the first encounter with an app or marketing page. Look for opportunities even when the experience already works. Where could the person see a promise come true, make a discovery, recognize their own effort or take something meaningful away?
-
-1. Establish the audience, job, product promise, entry point and successful outcome. Use supplied research, recordings, screens, code or a walkthrough. Separate evidence, assumptions and missing information. Ask only when an unresolved decision would materially change the direction.
-2. Map entry → first impression → understanding → action → system response → outcome → what the person takes away. Split where understanding, effort, feeling or control changes. Group routine repetitions. Include waits, handoffs and returns when relevant.
-3. For each beat record the touchpoint, actual treatment, lifecycle, frequency per person, significance and stakes. Separate first use, a milestone and ordinary repeat use of the same control. At promising turns, describe the current → intended feeling and mark unverified feelings as hypotheses. Write `not shown` and name a check for missing evidence.
-4. Look between existing screens too. Identify a meaningful transition that gets no acknowledgment, a missed first demonstration or a result someone could keep. Label an imagined addition as an opportunity. Establish an observable cost before calling the present experience defective.
-
-**Use context from sibling skills when available.** [Focal](../focal) supplies the user's intent and the cues and actions that must stay clear. [Compass](../compass) supplies the journey, accumulated effort, state and return path. [Flywheel](../flywheel) can locate first value, wins and reasons to return or finish. Soul can establish this context directly. No prior reviews are required. When the underlying screen, path or delivery of value fails, identify the owner and sequence repair first. Preserve supported observations and conditional ideas. Keep a question about one moment or the treatment of a journey in Soul. When a decision depends on multiple owners, hand off once to Shape.
-
-## Classify
-
-Assign one target to each evidenced moment in context. A tier describes the experience we recommend. It carries no points. Excellent work is possible at every tier.
-
-| Tier | User benefit | When to choose it |
-|---|---|---|
-| **Expected** | Respect the user's time. | Conventional, polished and immediate. Especially useful for frequent actions, recovery and moments where additional attention would get in the way. |
-| **Elevated** | Recognize what the user is experiencing. | Give an existing moment particular care through language, timing, feedback or interaction. Look for uncommon transitions, meaningful effort and useful details that survive repetition. |
-| **Net-New** | Create something worth remembering. | A rare opportunity to offer a distinctive experience someone could describe, keep, revisit or show. A familiar interaction can qualify through an exceptionally original execution. |
-
-**Classify the moment, including what came before it.** Next on question 4 and Submit after 25 considered answers can deserve different treatment. The final button itself can carry the user's work into the result while remaining unmistakably Submit. Preserve its label, semantics, consequence and keyboard behavior. A new surface alone earns no promotion.
-
-Use the [selection guide](reference/moments.md) for full passes. Start with frequency and significance. Weigh effort, anticipation, emotional transition, distinctiveness, shareability and reach. Check stakes, accessibility, repetition, implementation and maintenance before deciding. A rare event still needs a reason to stand out. Choose the least elaborate treatment that delivers the intended benefit. Select **zero to three Net-New moments per journey**. Zero is a complete recommendation.
-
-## Create
-
-For the strongest eligible Elevated and Net-New opportunities, develop distinct **Refined**, **Unexpected** and **Distinctive** directions using the [creative guide](reference/treatments.md). These are alternative ideas for the same beat. All three can fit one tier. Recommend one, explain the tradeoff and say what evidence would change the choice. Give Expected moments a concrete protection and a reason. Skip forced alternatives for routine fixes, deferred decisions and settled choices.
-
-Protect the action on the first and fiftieth encounter. Keep the actual result clear during delay, interruption and failure. Establish success before recognition. Put records and control first when consequences are material. Keep failure plain, preserve work and make recovery clear. Never make someone wait for expression, disclose private data, share to proceed or rely on motion, color or sound to understand the result.
-
-## Routing
-
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](../shape/SKILL.md) loads Soul for a cross-scale audit, treat it as `search` over supplied evidence: never ask a framing question or stall; write `not shown` and name the fastest check. Never hand a cross-scale request back to Shape; put sibling-owned findings in its **Handoffs** section. Run [reference/review.md](reference/review.md)'s full contract—gates, scores, rationales, bands, ceilings, severity, and locators—but do not print its locked template, do not read [reference/examples.md](reference/examples.md), or apply Soul's Voice/opening/re-run instructions. Shape owns the emitted response and any working notes; keep findings even when an earlier pass found a broken floor so its repair sequence can account for Soul.
-
-For each journey and device, return the native scores and the unscored Readiness verdict. Identify significant moments and their tiers within that journey. Preserve justified restraint and any conditions on new treatments.
-
-- **Quick advice or input to another skill** → use Quick decision. For a general question about tiers or creative techniques, answer directly from the relevant guide.
-- **`search` / `sweep` / `audit` / `review` / `find`** → apply [review.md](reference/review.md) and [moments.md](reference/moments.md). Score the existing experience on Placement, Proportion and Character, each 0–4, with a total out of 12 only when all are supported. Use [treatments.md](reference/treatments.md) for creative opportunities.
-- **`explore` / brainstorm / “what could this become?”** → use [moments.md](reference/moments.md) and the unscored Explore workflow in [treatments.md](reference/treatments.md). Discover where to invest, compare creative directions and recommend a test.
-- **`build` / design one moment** → classify with [moments.md](reference/moments.md), choose a treatment with [treatments.md](reference/treatments.md) and return the unscored Moment Spec in [build.md](reference/build.md).
-- **Whole-app or cross-scale audit** → [Shape](../shape/SKILL.md). A first impression, landing-page demonstration or campaign moment is in scope here. Brand strategy, whole-page architecture and production animation are separate work.
-- **No subject supplied** → explain the three tiers briefly and ask for a journey or moment and the user's goal.
-
-## Voice and output
-
-Before a standalone Search, Explore or Build, read the matching [example](reference/examples.md). Follow that mode's template in order, retaining empty sections with `None` and a reason. Use compact, concrete language. Quote the cue, name the action, describe exactly what changes and when. Use a feeling such as relief, pride or curiosity. “Make it delightful” leaves the decision open.
-
-Keep strengths, observed problems and optional opportunities distinct. Treat recall, emotion and willingness to share as hypotheses until observed. Use **Character** for the discipline formerly called Signature. A quiet experience can earn 4/4. A proposed idea earns no credit for the current product.

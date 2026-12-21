@@ -1,11 +1,29 @@
 ---
 name: flywheel
-description: "Design or diagnose how people understand, receive and return for value in apps, marketing sites, documentation and learning experiences. Use for first impressions, onboarding, conversion, activation, retention, upgrades, handoffs and successful exits."
+description: "Design or review how people understand, receive and return for value in apps, marketing sites, documentation and learning experiences. Use for quick questions about when to ask for a commitment, first impressions, onboarding, activation, conversion, upgrades, referrals, retention, handoffs and successful exits."
 license: MIT
 argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 ---
 
 # Flywheel
+
+**Earn the next valuable step.** In a consult, build or review, consider what
+the person came to do or learn, even for a wording or timing question.
+
+## The relationship question
+
+> If we designed the relationship with the user from day one, would we still ask them to do this, at this moment?
+
+<!-- BEGIN SHARED: first-principles -->
+**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Shape review, each specialist uses the shared context and flags dependencies outside its scope.
+<!-- END SHARED: first-principles -->
+
+Place all requests beside the benefits they enable. Which commitment
+belongs before value, which can wait, and which can disappear? Preserve
+necessary protections and separate choices with different consequences.
+Check what people keep if they decline or finish for good. Explain any
+wider dependency in the product’s words. Someone new to design may be
+building for experts.
 
 <!-- BEGIN SHARED: consult -->
 **Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
@@ -28,14 +46,12 @@ argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
 
 > **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
 
-Briefly explain the observed reason for the score. For any criterion below 3/4, name the first fix and what must work to reach 3. A higher score elsewhere cannot offset it. N/E is unscored. Keep release severity separate.
+Start each criterion unscored. Cite what earns a pass. Within one reviewer, assign each defect to one criterion and explain what must change to reach 3. A higher score elsewhere cannot offset it. Leave unsupported judgments N/E. Keep release severity separate.
 <!-- END SHARED: score-key -->
 
-**Formal audits.** Use the device and evidence rules in [the review guide](reference/review.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+**Formal audits.** Use the device and evidence rules in [the review guide](reference/review.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. Lead with the consequence for the person, then name the stage and evidence. A blocker on any supported path applies to the release.
 
-**Quick decision.** What did this person come to do or learn? Compare the benefit and cost with their current alternative. Identify the observed symptom, a rival explanation and a check that distinguishes them. For arrival, compare the actual entry with what a newcomer can explain unprompted. For value, distinguish a demonstration from a result someone can use. An informed decision to leave can be success. For return, name the next need, why they would choose this product again and what counts as another useful result. For conversion include the eligible group, time window, downstream quality and a guardrail. For a consult, stop here. Full builds and reviews follow below.
-
-**Earn the next valuable step.**
+**Quick decision.** What did this person come to do or learn? Compare the benefit and cost with their current alternative. Identify the observed symptom, a rival explanation and a check that distinguishes them. For arrival, compare the actual entry with what a newcomer can explain unprompted. For value, distinguish a demonstration from a result someone can use. An informed decision to leave can be success. For return, name the next need, why they would choose this product again and what counts as another useful result. For conversion include the eligible group, time window, downstream quality and a guardrail. A consult answers the actual question in a few plain sentences. Full builds and reviews follow below.
 
 ## Establish value before diagnosing a loss
 
@@ -76,6 +92,10 @@ Scan Trust, Activation, Value Realization and Relationship for a full diagnosis.
 | Visits increase | Fresh value, retry, unresolved problem, reminder or required check | Link visits to distinct needs and completed outcomes. Check support burden and rework. |
 
 Separate the observation, a proposed mechanism and a credible rival. Use a check whose results distinguish them. Do not infer motivation from an exit or call a missing event a loss without checking measurement coverage. Report `No leak observed` if the intended outcome is met with no supported loss, or `undetermined` when the evidence cannot tell. An artifact can expose a concrete barrier without establishing its prevalence or effect on conversion.
+
+Check the combined cost of consecutive requests. An upgrade can win more
+clicks while fewer people reach their report. Compare report use after
+declining with the same task when the offer is absent.
 
 **Choose what to repair.** P0 first, then severity, consequences, reach, recoverability and confidence. Consider dependencies, effort and reversibility among comparable benefits. Prefer earlier stages for genuine dependencies or a tie. A minor Trust issue cannot displace a serious delivery failure. If consequential evidence is missing, give a provisional ordering and the fastest check.
 
@@ -127,7 +147,7 @@ Flywheel owns the reason to return, preference and advocacy. Soul owns expressiv
 
 ## Routing
 
-For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
+For a consult, use **Quick decision** above. Answer the question directly. Flag an overlooked cost or protection if it changes the decision, then stop.
 
 **Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](../shape/SKILL.md) loads Flywheel for a cross-scale audit, run the full four-play diagnosis in [reference/review.md](reference/review.md) on the evidence supplied. Never ask a framing question or stall. For a gap, write `not shown` and name the fastest check. Never hand a cross-scale request back to Shape. Put sibling-owned findings in its **Handoffs** section. Do not read [reference/examples.md](reference/examples.md), apply Flywheel's Voice, opening or re-run instructions, or print the local template. Shape owns the response and any detailed passes requested.
 
@@ -137,17 +157,16 @@ For each audience, outcome and device, preserve the native scores, rationales, t
 - **Single-stage or single-outcome diagnosis** → keep the value question in Flywheel and flag wider dependencies.
 - **Whole-app or cross-scale request** → hand off once to [Shape](../shape/SKILL.md) when several owners must decide together.
 - **`diagnose` / `audit` / `review` of the product or relationship** → load and follow [reference/review.md](reference/review.md). A full diagnosis evaluates all four plays, scores every supported play 0–4, reports `/16` only when all four are evaluable, and selects the earliest evidenced leak. A request explicitly limited to one stage uses the same rubric but reports that play `/4` with no fabricated `/16` total. Both modes require evidence-based rationales, P0–P3 issues, and exact **Screen · Flow · State · Lifecycle** locators.
-- **`build` (a relationship stage to design)** → establish the user outcome, first value and cadence, then select the stage and read its playbook and [reference/build.md](reference/build.md).
+- **`build` (a relationship stage or change to design)** → establish the user outcome, first value and cadence, then select the stage and read [reference/build.md](reference/build.md). Use its focused change format for a bounded request. For a whole stage, an explicit Stage Spec request or a complex handoff, use [reference/stage-spec.md](reference/stage-spec.md).
 - **A question about one play** → read that play's reference file.
 
-Before emitting either output, read [reference/examples.md](reference/examples.md). It is the calibration for length, tone, and how the locked templates look when filled well. The orchestrated pass skips that read as stated above.
+Read the [diagnosis example](reference/examples.md) for a standalone audit or the [Stage Spec example](reference/build-example.md) for a full proposal. Skip both for quick advice, focused changes and Shape's audit.
 
 ---
 
 ## Voice (when giving feedback)
 
-- **Emit the exact template.** `build` uses [reference/build.md](reference/build.md); `diagnose` uses [reference/review.md](reference/review.md). Preserve each template's sections, order, labels, columns, and issue-line format; retain empty headers with `None.`
-- **Template precedence.** Put analysis in the nearest available slot; never invent a section or claim an unshown behavior. A missing fact belongs in evidence or a validating check.
+- **Match the request.** Use the exact template only for a full Stage Spec or formal diagnosis. Preserve section order, labels, columns and issue format. Place missing facts in evidence or a validating check.
 - **Separate measured from diagnosed.** State the evidence basis and the diagnostic hypothesis: observation → mechanism → consequence → smallest confirming check.
 - **Be specific.** Count steps, name moments, quote copy, and locate every issue by exact touchpoint, rendered/system state, and lifecycle stage.
 
@@ -158,7 +177,7 @@ Before emitting either output, read [reference/examples.md](reference/examples.m
 Match-and-refuse. These are ways a wheel is damaged while appearing to spin faster.
 
 - **Hiding material consequence to increase action.** Cost, renewal, permissions, risk, data use, irreversibility, or cancellation. This removes informed choice and is P0.
-- **An extractive ask before relevant value.** Rating on first launch, an invite before collaboration is understood, or an unrelated upsell at task entry. A purchase may precede use when payment is the transaction; disclose value, cost, terms, and alternatives.
+- **An extractive ask before relevant value.** Rating on first launch, a referral after an early action, an invite before collaboration is understood, or an unrelated upsell at task entry. A useful result may earn a later share. A purchase may precede use when payment is the transaction; disclose value, cost, terms, and alternatives.
 - **Weaponized emotion.** Shame, artificial urgency, fear of missing out around risky behavior, loss-chasing, punitive streaks, guilt-based cancellation flows.
 - **Celebration disproportionate to the moment.** Confetti on routine work is juvenile; confetti on a high-stakes action before safety confirmation is a casino signal.
 - **Optimizing screen count instead of understanding.** Combining screens that each held one real decision does not reduce effort, it concentrates it.
@@ -171,9 +190,11 @@ Match-and-refuse. These are ways a wheel is damaged while appearing to spin fast
 ## References
 
 - [reference/review.md](reference/review.md)—audit rubric, scorecard, severity, and output format.
-- [reference/build.md](reference/build.md)—stage design, evidence and unscored checks.
+- [reference/build.md](reference/build.md)—focused stage changes and build routing.
+- [reference/stage-spec.md](reference/stage-spec.md)—full unscored stage handoff.
 - [reference/trust.md](reference/trust.md)—trust stack and first-impression checks.
 - [reference/friction.md](reference/friction.md)—friction taxonomy and first-value checks.
 - [reference/wins.md](reference/wins.md)—win map, visibility, endings, asks, and shareable artifacts.
 - [reference/emotion.md](reference/emotion.md)—reasons to return, repeat value rate, continuity and successful exit.
-- [reference/examples.md](reference/examples.md)—worked diagnosis and stage design.
+- [reference/examples.md](reference/examples.md)—worked diagnosis.
+- [reference/build-example.md](reference/build-example.md)—worked full Stage Spec.

@@ -11,6 +11,14 @@ argument-hint: "[consult | design | challenge | explore | audit] <product decisi
 
 Shape coordinates the decision and stays **unscored**. Respect the requested scope, deliverable and settled choices. “Review this design $shape” is enough to start when the subject can be identified. A brief or previous Signal run is optional.
 
+> **If we had all of today’s requirements on day one, would we still design this product experience this way?**
+
+<!-- BEGIN SHARED: first-principles -->
+**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Shape review, each specialist uses the shared context and flags dependencies outside its scope.
+<!-- END SHARED: first-principles -->
+
+Shape owns the answer across screens, journeys, commitments and moments. Apply it in quick advice, design and reviews, even without a feature history. Keep a focused answer short. Mention a wider change only when it changes the decision at hand.
+
 **When reviewing an existing design, inspect the project in this order.**
 
 1. Open the selected view by itself and note the visible promise.
@@ -40,10 +48,10 @@ In the review, cite the implementation file or test and what it establishes. Use
 
 > **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
 
-Briefly explain the observed reason for the score. For any criterion below 3/4, name the first fix and what must work to reach 3. A higher score elsewhere cannot offset it. N/E is unscored. Keep release severity separate.
+Start each criterion unscored. Cite what earns a pass. Within one reviewer, assign each defect to one criterion and explain what must change to reach 3. A higher score elsewhere cannot offset it. Leave unsupported judgments N/E. Keep release severity separate.
 <!-- END SHARED: score-key -->
 
-**Formal audits.** Use the device and evidence rules in [the audit guide](reference/audit.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
+**Formal audits.** Evaluate the experience people encounter, including interruptions. Use the [audit guide](reference/audit.md) to decide which reviewers apply, what each can verify and what people experience. Assign the repair after those judgments. Use the day-one alternative to improve the design. Give each device its own verdict and scores. A blocker on any supported path applies to the release.
 
 ## Understand before judging
 
@@ -55,6 +63,8 @@ Apply the inspection order above even when a brief is supplied. Scale the invest
 4. **Form a working understanding.** Use the shared context above. For each distinct job or role, trace the first benefit through observable success, which can include informed decline, filing a request or a successful exit. At a handoff, record what each person needs and which event transfers responsibility. For a consequential inference, consider the strongest plausible alternative. A prominent signup button establishes emphasis. It cannot establish that people came to register.
 
 If a source is unavailable, use what remains. With only a design, keep behavior unverified. With only code, try to render the relevant view first. If that is infeasible, label the walkthrough as code-based and leave first impressions untested. A new idea may have no existing experience. Never imply an inspection occurred. If the subject itself remains ambiguous after checking available context, ask which design or route to review.
+
+**Before consulting specialists**, imagine the simplest experience that meets today’s requirements together. Preserve meaningful differences between roles, permissions, risks and goals. Check the ordinary task and the changed one. Treat this first idea as a hypothesis. Specialists can change it.
 
 ## Decide when more context matters
 
@@ -85,8 +95,8 @@ Pass the same filtered context to each relevant reviewer. Preserve Signal's appl
 | Does the experience deliver value, earn a commitment and support the intended outcome? | [Flywheel](../flywheel/SKILL.md) |
 | Where does craft make a working interaction more useful or distinctive? | [Soul](../soul/SKILL.md) |
 
-Outside a formal audit, start with the unresolved question whose answer could invalidate the most work. Involve another owner only if its answer could change the decision or safeguard the outcome. Stop when the choice is clear. In a holistic audit consider **Focal → Compass → Flywheel → Soul** in that order and evaluate what applies. When several owners are needed, Shape reconciles their input once. Keep an explicitly local request focused even if it reveals a wider dependency.
+Outside a formal audit, start with the unresolved question whose answer could invalidate the most work. Involve another owner only if its answer could change the decision or safeguard the outcome. Stop when the choice is clear. In a holistic audit consider **Focal → Compass → Flywheel → Soul** in that order. A reviewer can have relevant evidence even when another Skill owns the fix. Keep an explicitly local request focused even if it reveals a wider dependency.
 
-**Reconcile before recommending.** Revisit earlier advice when a later finding changes its premise. Keep, revise, defer or drop the affected change. Explain consequential reversals and check what each remaining change helps someone achieve or protects within scope. Preserve the observed problem even if its proposed fix changes.
+**Reconsider the whole experience after the specialist passes.** Walk the task with every proposed fix in place. What would you keep, combine, move or remove if the features had arrived together? Withdraw fixes for steps that disappear. Preserve observed problems, explain consequential reversals and keep the current design when it serves the task best. Give one direction, the smallest useful change and a check for what must keep working.
 
 Resolve each sibling from the installed collection, its available entrypoint or an included bundle section. Read only what the task needs. For informal work use the available guidance and state material limitations. Keep one owner per problem and avoid recursive routing. In a formal audit only Focal, Compass, Flywheel and Soul supply scores. Follow the audit contract for missing reviewers. Signal is optional and unscored.

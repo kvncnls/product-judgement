@@ -33,7 +33,9 @@ The goal is a user who can answer *Where am I? What remains when bounded? How do
 
 ## Path Economy techniques
 
-Every screen is effort. Remove waste while keeping protection and informed choice.
+**Adding pickup to a delivery checkout.** If shoppers could always choose either, where would that decision belong? Asking everyone for a delivery address and offering pickup on the last page wastes work. Offer the choice before address entry, show eligible locations on the pickup route and bring both routes back to order review. Let delivery shoppers continue without choosing a store.
+
+Try switching after a fee appears. Keep eligible items, recheck stock, recalculate the total and confirm the correct location. Check Back and cancellation on both routes. Someone collecting an order already placed needs a direct route to pickup instructions, with any necessary identity check. Sending them through checkout again would serve the wrong goal.
 
 | Technique | Use when | Example |
 |---|---|---|
@@ -95,9 +97,9 @@ At each seam, ask what the user knew and had on the source screen that the desti
 ```text
 FRAME      person and trigger → required result or exploration intent · identify the product's part
 ORIENT     cue → expected vs actual destination · position and progress when useful · retreat/home/exit
-ECONOMY    routes by starting context · viable alternatives · effort including protection and recovery
+ECONOMY    design routes together · share work · branch where needs differ · compare effort and protection
 CARRY      change of mind · permitted state · revalidation · confirmed result or handoff and status
 NEVER      dead ends, traps, silent resets, opaque consequence, or invented behavior
 ```
 
-See [SKILL.md](../SKILL.md) for the methodology and routing, [build.md](build.md) for the conditional Flow Spec, and [review.md](review.md) for the native scorecard.
+See [SKILL.md](../SKILL.md) for the methodology and routing, [build.md](build.md) for design decisions, [the Flow Spec](flow-spec.md) for detailed handoffs and [review.md](review.md) for the native scorecard.

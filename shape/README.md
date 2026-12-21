@@ -18,6 +18,10 @@ Use Shape when a decision spans several areas or the source of a problem is uncl
 
 Use **consult** for a short recommendation, **design** for one proposal, **explore** for side-by-side alternatives, or **audit** for a full review. A general request to review an existing design defaults to an audit. When you ask to build a design proposal, Shape uses Design. Ask for **challenge** to start a one-question-at-a-time interview.
 
+> If we had all of today’s requirements on day one, would we still design this product experience this way?
+
+Shape starts from the outcomes and constraints, then checks the combined advice after the specialist reviews. It can recommend keeping an existing path, integrating a feature elsewhere or retiring a redundant step. The first action should move toward that design without disrupting what already works. For example, when a team suggests a signup form, a reminder and a welcome screen for saved searches, Shape checks whether people can already save privately. An optional alert on the saved search could reuse their filters and leave ordinary saving alone.
+
 ## How the Skills work together
 
 A full audit considers Focal → Compass → Flywheel → Soul in that order, using the same goal, constraints, evidence and open questions. It evaluates only the applicable areas. For other decisions Shape starts with the question that could change the most work and brings in only the reviewers needed. Shape can consult an owner even for quick advice. A consulted skill returns its answer directly.
@@ -31,7 +35,9 @@ A full audit considers Focal → Compass → Flywheel → Soul in that order, us
 
 On an informational landing page, Flywheel can check whether visitors can make an informed choice and Soul can assess the first impression. A plan picker brings Focal into scope. Compass applies when reaching the answer involves navigation or a handoff.
 
-Shape gives each issue one primary owner and keeps supported consequences for other reviewers. Losing a saved draft can undermine trust as well as continuity. Compass owns the repair. Flywheel can record the effect on trust when the evidence supports it.
+Shape asks which questions matter to the task, then what the evidence can answer. An unrelated area is outside scope. A relevant question with missing evidence stays open. A quiet confirmation can still give Soul evidence that people recognize a result.
+
+Shape evaluates what people experience before assigning one owner to each repair. If an animation covers an instruction and people have to dismiss it, Soul can fix the interruption while Focal records the hidden instruction and Compass records the extra step. Shape recommends the repair once.
 
 Shape revisits earlier recommendations when later evidence changes the premise. If account creation is needed only to save a public sample, making signup more prominent could make the sample harder to find. Shape can recommend showing the sample first and keeping sign-in at Save. Private data still needs protection.
 

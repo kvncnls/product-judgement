@@ -7,7 +7,7 @@ SKILLS = [*REVIEWERS, "signal", "shape"]
 # exercise the first interview turn in the single-response evaluation harness.
 MODES = {
     **{skill: ("audit", "build", "consult") for skill in REVIEWERS},
-    "soul": ("audit", "build", "consult", "explore"),
+    "soul": ("audit", "build", "consult", "explore", "review"),
     "shared": ("audit", "build"),
     "signal": ("brief", "consult", "challenge", "explore"),
     "shape": ("audit", "design", "explore", "consult", "challenge"),

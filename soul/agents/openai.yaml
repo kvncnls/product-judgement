@@ -1,4 +1,4 @@
 interface:
   display_name: "Soul"
-  short_description: "Make the right moments unforgettable."
-  default_prompt: "Use $soul to find what should stay Expected, what deserves elevation and what could be Net-New. Recommend a creative direction for the strongest opportunity."
+  short_description: "Creative direction and critique for UI and graphic design"
+  default_prompt: "Use $soul to critique this design, explain what gives it character and show me where to push it further or stop."

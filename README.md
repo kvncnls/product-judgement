@@ -17,7 +17,7 @@ Product Judgement helps you decide what to build, review an existing experience 
 | [**Focal**](./focal) | Checks whether people can see what matters, recognize an action and predict its effect. | Does this button do what its label promises? |
 | [**Compass**](./compass) | Follows the path from the starting point to the outcome, including wrong turns and recovery. | Can someone finish, check the result or safely pick up where they left off? |
 | [**Flywheel**](./flywheel) | Checks what people gain, how soon they get it and whether another visit is useful. | Can visitors tell if this is for them? What would bring them back? |
-| [**Soul**](./soul) | Identifies moments that deserve special attention and where familiar feedback works best. | Will this detail help on the first visit and the fiftieth? |
+| [**Soul**](./soul) | Gives creative direction and critique for apps, marketing and graphic design. | What gives this work character, and what could make it stronger? |
 
 **What counts as a good experience?**
 
@@ -31,7 +31,7 @@ A holistic audit considers **Focal → Compass → Flywheel → Soul** in that o
 - **Focal** scores information architecture, progressive disclosure and visual hierarchy. Can people find what matters and tell what to do next?
 - **Compass** scores orientation, path economy and continuity. Do people know where they are, avoid unnecessary steps and keep their place?
 - **Flywheel** scores trust, activation, value realization and relationship. Can people get started, recognize the benefit and return or finish when it makes sense?
-- **Soul** scores placement, proportion and character. Do distinctive details appear at the right moments and feel appropriate even after repeated use?
+- **Soul** scores placement, proportion and character in formal UX audits. Everyday critiques are unscored. Do distinctive details appear at the right moments and feel appropriate even after repeated use?
 
 Two screens can both earn **9/12** from Focal. With **3 + 3 + 3**, every criterion meets the minimum and the result is **Solid**. With **4 + 3 + 2**, one criterion falls short and the result is **Significant rework**.
 
@@ -112,7 +112,7 @@ Bring the task, constraints and any evidence you have. The skills distinguish ob
 - **Focal** checks the purpose of each section and compares **affordances** (what people can do) with **signifiers** (the cues that tell them how). A button labeled “Play now” promises to start a game. If it opens a description, “View details” sets the right expectation.
 - **Compass** checks where people are, how much effort the journey takes and what carries over between steps. Reapplying a filter wastes effort. A confirmation before permanently deleting a saved list adds useful friction by giving someone a chance to catch a mistake.
 - **Flywheel** checks whether people can trust the experience, reach their goal and recognize the result. For a directory, a successful handoff to a game can be the goal.
-- **Soul** helps you decide where to invest in craft. Use Explore to compare creative directions for the same moment and check what remains useful on repeat visits.
+- **Soul** helps you understand why a design works, what feels generic and where to take a creative risk. For a comparison you need to see or try, use Design Lab if available. Either Skill works alone.
 
 ## What each Skill returns
 
@@ -121,21 +121,27 @@ Use **Consult** for a short recommendation. Each of the four UX reviewers also s
 | Skill | Build output | Audit-style output | Local conclusion |
 |---|---|---|---|
 | [**Signal**](./signal) | Decision brief or opt-in interview | Unscored assumptions and next test | What deserves investment? |
-| [**Shape**](./shape) | Integrated proposal in Design or comparison in Explore | **Holistic audit** with a decision summary, applicable native scorecards, shared coverage, one owner per issue and prioritized changes with Screen · Flow · State · Lifecycle locators | What can proceed and what should be improved first? |
-| [**Focal**](./focal) | **Screen Spec** with section goals, information, disclosure, control cues, feedback, hierarchy, states and unscored checks | **Screen review** with a rationale for Information Architecture, Progressive Disclosure and Visual Hierarchy. Total `/12` when all three are supported. Standalone reviews group control findings and verification steps alongside prioritized fixes. | Does the screen satisfy **One Screen, One Clear Intent**? |
-| [**Compass**](./compass) | **Flow Spec**—finite outcome or open-ended anchor, steps, cuts, orientation, continuity, and gates | **Flow review**—three-discipline `/12` scorecard with per-discipline rationales, issues, up to three top moves, and structural/executional next steps, all located by Screen · Flow · State · Lifecycle | Is the user **Never Lost**? |
-| [**Flywheel**](./flywheel) | **Stage Spec**—first value, cadence, success outcome, applicable states, asks and exits | **Diagnosis**—a full four-play scan with `/16` only when every play is evaluable, or one targeted `/4` stage review. It identifies the earliest supported loss separately from the most important repair. | Where does progress toward the intended outcome break down, if an evidenced leak exists? |
-| [**Soul**](./soul) | **Moment Spec** with feeling, frequency, significance, tier, creative alternatives, applicable states and safeguards. **Explore** compares ideas and recommends one. | **Journey review** with unscored Readiness, three disciplines scored out of 12 in total, a path map, deliberate restraint, Elevated opportunities and up to three ranked Net-New moments, located by Screen · Flow · State · Lifecycle | Where should the experience stay familiar, recognize effort or create something worth remembering? |
+| [**Shape**](./shape) | One proposal that shows how the changes work together in Design, or a comparison in Explore | **Holistic audit** with a decision summary, applicable native scorecards, shared coverage, one owner per issue and prioritized changes with Screen · Flow · State · Lifecycle locators | What can proceed and what should be improved first? |
+| [**Focal**](./focal) | A focused screen change with its rationale and check, or a full [Screen Spec](./focal/reference/screen-spec.md) with information, disclosure, controls, hierarchy and states | **Screen review** with a rationale for Information Architecture, Progressive Disclosure and Visual Hierarchy. Total `/12` when all three are supported. Standalone reviews group control findings and verification steps alongside prioritized fixes. | Does the screen satisfy **One Screen, One Clear Intent**? |
+| [**Compass**](./compass) | A focused route change with its rationale and check, or a full [Flow Spec](./compass/reference/flow-spec.md) with routes, effort, orientation, recovery and outcomes | **Flow review**—three-discipline `/12` scorecard with per-discipline rationales, issues, up to three top moves, and structural/executional next steps, all located by Screen · Flow · State · Lifecycle | Is the user **Never Lost**? |
+| [**Flywheel**](./flywheel) | A focused change to what people are asked to do and when, or a full [Stage Spec](./flywheel/reference/stage-spec.md) covering first value, cadence, outcomes, requests and exits | **Diagnosis**—a full four-play scan with `/16` only when every play is evaluable, or one targeted `/4` stage review. It identifies the earliest supported loss separately from the most important repair. | Where does progress toward the intended outcome break down, if an evidenced leak exists? |
+| [**Soul**](./soul) | Creative direction, [critique](./soul/reference/examples.md) or a focused design for a product, campaign, illustration or visual identity. A full [Moment Spec](./soul/reference/moment-spec.md) is available for complex interactions. | Everyday reviews are unscored. A **formal product audit** assesses Readiness separately from Placement, Proportion and Character (up to 12 points). | What should people feel or remember, and what makes it specific to this work? |
 
 For Flywheel, a **leak** is an evidenced loss of progress toward the intended outcome: people may leave before reaching value, fail to recognize value, or stop returning when recurring use serves their goal. Judge this against the product's cadence. A finite or infrequent service can succeed through safe completion, handoff, and exit; lack of return alone is not a leak.
 
 ## Shared audit contract
 
+### Design from first principles
+
+If all of today’s requirements were known on day one, would the experience still work this way? Focal asks what belongs on the screen. Compass checks where the paths should meet or branch. Flywheel asks when a commitment is justified. Soul considers what gives the whole experience character and where restraint helps.
+
+Shape asks the question across the whole task before the specialist reviews and again with their suggestions combined. It can recommend a broader change when that explains a local problem. It also identifies the smallest useful step and what should keep working. The scores always describe the current experience.
+
 ### How the skills work together
 
 Use a specialist for a focused question. Shape brings in other reviewers only when they can change the decision or protect the user’s outcome. It checks prior research against the current audience, task and version. If a product assumption still matters, Shape can consult Signal for that question. It asks you only for a missing fact that would prevent useful advice.
 
-The reviewers share the user’s goal, current alternative, first benefit, observable success and constraints. They preserve the source and limits of each claim. Repeating a hypothesis adds no evidence. A single fix can improve several aspects of the experience. Each score still needs its own supporting evidence.
+The reviewers share the user’s goal, current alternative, first benefit, observable success and constraints. They preserve the source and limits of each claim. Repeating a hypothesis adds no evidence. Assign each cause to the criterion that best describes the observed failure. Within one review, a second deduction needs a separate defect that survives the first repair. Each specialist can still report a distinct, evidenced consequence.
 
 Shape separates three decisions. Is the opportunity worth pursuing? Is the experience ready for the intended use? What can proceed now? A working prototype might justify a pilot while demand for a production rollout remains uncertain.
 
@@ -162,7 +168,7 @@ These are hypothetical checks of the same form before and after one revision. Or
 
 Desktop now meets the minimum. Mobile drops to **Significant rework** because Path Economy is 2/4. Keep the desktop gain and retest Continue with the mobile keyboard open. Compare revisions within each device under equivalent conditions.
 
-Build outputs are proposals, so their gates remain unscored. Mark a gate pass, fail, or N/A with a reason; identify the states that apply to the proposed interaction. Audit-style outputs evaluate something that already exists, so every evaluated local dimension receives an integer score from `0–4`:
+Build proposals are unscored. A focused change explains what to do, who benefits, what to preserve and how to check it. Full specifications mark each gate pass, fail or N/A with a reason and identify applicable states. Audits evaluate an existing experience. Each supported local dimension receives an integer score from `0–4`.
 
 | Score | Canonical label | Shared meaning |
 |---:|---|---|
@@ -174,11 +180,11 @@ Build outputs are proposals, so their gates remain unscored. Mark a gate pass, f
 
 **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
 
-A review briefly explains what earned each rating, the effect on the user and what would bring a weak criterion to 3. For example, **Path Economy 2/4** falls short because the keyboard hides Continue. Keep it visible while typing.
+Start with what people could see and do. Within one Skill, count a defect once. Before lowering another criterion, name a separate problem that would remain after the first repair. A pass also needs evidence. For example, a clear preview can show that someone knows what to edit. To judge Continuity, check whether their selections survive the trip back from editing.
 
 Add the scores for each complete assessment. The total is `/12` for Focal, Compass, and Soul and `/16` for Flywheel. All 3s give **9/12** or **12/16** respectively. A targeted Flywheel review reports just the selected play **/4**, with no total, average or band. Shape preserves the separate results.
 
-Divide a complete total by the number of criteria. Apply the first matching rule before rounding the displayed average to one decimal place.
+Each installed reviewer and Shape includes the same standalone calculator. From a Skill folder, run `python3 scripts/score_band.py flywheel 2 1 1 2` to check a complete Flywheel scorecard. The result is **Broken** at exactly 1.5. For Focal, add `--comprehension-failed` when a consequential comprehension failure is verified. In a text-only bundle, use the first matching rule before rounding the displayed average to one decimal place.
 
 | Band | Rule |
 |---|---|
@@ -197,7 +203,7 @@ A score without an explanation is invalid. Every scorecard row must show the cha
 
 - **Evidence**—what was observed, inferred, tested, walked, or measured, anchored to the relevant surface or transition, app state, and lifecycle moment.
 - **Consequence**—what that condition costs the user or product in the Skill's terms.
-- **Rubric anchor**—why the evidence earns this integer. A `2` says what works and names the material weakness; a `3` names a supported remaining gap or says `None justified by the evidence`; a `4` identifies what makes the dimension unusually effective.
+- **Rubric anchor**—why the evidence earns this integer. A `2` says what works and names the material weakness. A `3` identifies the observed strength that meets this standard. A `4` identifies what makes it unusually effective.
 - **Next-point change**—the smallest supported improvement or evidence check needed to establish the next score. A strong `3` may say `None justified by the evidence`; do not invent a flaw or extra work to pursue `4`. A `4` says `None—already exemplary.`
 
 Do not award credit for behavior the artifact does not expose, and do not turn an unseen state into a failure without a rubric basis. Mark it `not shown` in Coverage/Basis and name the validating check. The total is the exact sum of the justified component scores; never derive component scores from the total.
@@ -218,12 +224,12 @@ Six concepts remain separate in every audit.
 
 | Priority | Meaning |
 |----------|---------|
-| **P0 — Critical** | Blocks the core outcome; traps the user; destroys work or state; causes or risks material harm; hides material cost, consequence, permission, or risk; removes informed choice; or uses coercive manipulation. Fix before release. |
-| **P1 — Major** | Materially damages comprehension, completion, orientation, trust, value realization, or return for a meaningful share of users. Fix before release. |
-| **P2 — Moderate** | Creates real friction, confusion, dilution, or missed value with a viable recovery, workaround, or limited scope. Fix in the next planned pass. |
-| **P3 — Minor** | Low-impact craft, consistency, or polish. Fix when time permits. |
+| **P0 — Critical** | Blocks the core outcome, traps people, destroys work or state, risks material harm, conceals a material cost, consequence, permission or risk, removes informed choice or uses coercion. Block release. |
+| **P1 — Major** | Materially undermines comprehension, completion, orientation, trust, value or return for an affected group. Fix before release. |
+| **P2 — Moderate** | Causes real but limited friction or confusion with a workable recovery and no material loss. Fix in the next planned pass. |
+| **P3 — Minor** | Low-impact craft, consistency or polish. Fix when time permits. |
 
-Assign severity from consequence, reach, and recoverability. A methodology rule violation is not automatically P0.
+Check P0 first. For P1 versus P2, name the observed consequence and what recovery actually achieved. Repeated withdrawals from a key action because its consequences are unclear warrant P1 even if an alternative exists. Extra steps people reliably clear to finish safely with their result intact warrant P2. Escalate when the steps materially obstruct the outcome. Frequency alone cannot decide. State the observed reach without extrapolating. Keep untested paths unassessed. Reserve “no issue” for assessed paths.
 
 Every audit declares **Coverage** with a four-part implementation locator: **Screen** (the exact UI surface), **Flow** (the named journey or transition, or `screen-local`), **State** (the exact rendered or system condition), and **Lifecycle** (the exact user/product moment). Every issue, top move, Next item, handoff, and Shape priority change carries the same four fields, so the reader can open the right place and reproduce how and when the condition occurs. Here, lifecycle means the user's journey or relationship with the product (first run, pre-value activation, recurring use, interruption/resume, re-entry, lapse), not a software release phase. Never use only `the dashboard` or `onboarding`; if a field is not evidenced, write `not shown` and name the validating check instead of inventing behavior.
 
@@ -254,6 +260,7 @@ Select the relevant view. If you have the other screens, branches or recovery st
 /compass Review this path from filtered results to a game page and back. Where could I lose my place?
 /flywheel What evidence would tell us if people leave to play a game or give up looking?
 /soul Compare the first save and the tenth. Which feedback should stay each time?
+/soul Review these poster drafts. Why does the lettering work on the sign but disappear on the badge?
 ```
 
 A frame can show a button's label and selected state. Use a working version to check activation, persistence, timing and recovery. Supply loading, empty, error, success and permission states when relevant. The audit marks missing evidence as `not shown`.

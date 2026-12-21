@@ -1,14 +1,10 @@
 # Focal
 
-Evaluate desktop and mobile independently. Test purpose, action and predicted result. A consequential comprehension failure caps the band at Solid. Look at reading order and keyboard focus on desktop, and stacking, truncation and reach on mobile. Keep evidence strength separate from quality and severity. For a comparison, report gains and regressions within each device against a matched baseline.
-
-Decision clarity connects the existing three dimensions. Check what the user predicts before acting against what actually happens, including realistic content and keyboard order. For quick advice, request a consultation without a scorecard.
-
 > **One screen, one clear intent.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Focal is a Skill for designing and reviewing the product decisions inside a functional screen: what belongs, what waits, and what deserves attention. It works across mobile, web, desktop, apps, tools, dashboards, and expert interfaces.
+Ask Focal about a button, a new feature or an entire screen. It checks what people need to do, spots problems with the proposed approach and explains what to change or keep in terms of the task. You can describe the problem in your own words.
 
 “One clear intent” does not mean one action, one content block, or one possible user goal. A task screen usually has one primary action. A hub can offer many ranked destinations. An exploration surface can foreground many items. Focal asks whether the screen has one legible reason for bringing those elements together and an action model that fits the kind of screen it is.
 
@@ -24,13 +20,21 @@ Focal treats a screen as a decision surface, not a container. Three disciplines 
             what belongs   what waits    what wins
 ```
 
-- **Information Architecture** decides what belongs on the screen and how related information is grouped.
+- **Information Architecture** considers all the screen's requirements together to decide what belongs, which actions can share an interaction and which need a dedicated control.
 - **Progressive Disclosure** sequences information and choices so the user can decide without unnecessary overload. It does not hide price, risk, requirements, or evidence needed now.
-- **Visual Hierarchy** defines the intended attention order. The strongest element or region should match the screen’s action model.
+- **Visual Hierarchy** defines what should lead. Focal checks how cues work together, keeps repetition that helps comparison and looks for competing emphasis to remove before making the main action or content more prominent.
 
 Progressive Disclosure is the main anti-overload lever, but it is not a universal item-count rule. Roughly four decision chunks is a useful diagnostic starting point for an unfamiliar task screen. Experts, high-stakes comparisons, hubs, and exploration surfaces can support more when the information is meaningfully grouped and necessary to the decision.
 
 Focal also asks whether the interface can reduce unnecessary choices by recognizing input, keep decision-critical context beside the action, and show consequences through a useful summary, comparison, preview, or visualization instead of raw data alone. It specifies what the product should make clear; it does not implement parsers, chart systems, or visual styling.
+
+### When a feature is added
+
+> If we had all of today’s requirements on day one, would we still design this screen this way?
+
+Focal asks this in consults, builds and reviews under [Information Architecture](./SKILL.md#2-information-architecture). A team adding follow-up scheduling to a call log might start with a separate task form. Designed together, the two capabilities can share the contact and call details. A rep who wants a reminder can choose a date while logging the call. A rep logging a wrong number can finish as before.
+
+In a build, Focal explains how the feature fits and what existing work it saves. In a review, it checks what the current structure costs people and which familiar paths to protect. A dedicated control can be the right choice when it makes an action easier to find, safer or accessible.
 
 ## Screen registers
 
@@ -58,8 +62,6 @@ Consider a table with 20 visible invoices and 63 matches.
 
 The mismatch matters before any bulk action. A screenshot establishes the visible cue alone. Focal checks the affected records, input methods, accessibility and feedback, revisiting the action when a role or state changes.
 
-For one control, try “Quick consult. This button emails a link later. Is Download the right label?” A short answer can recommend “Email me a link” and a check of the confirmation message.
-
 ## When to use Focal
 
 Reach for Focal when a screen feels crowded, unclear, over-explained, under-contextualized, or unable to show what matters now. Use it for both new designs and existing screens.
@@ -81,13 +83,25 @@ Use the collection’s [installation and update guide](https://github.com/kvncnl
 
 The examples below use `/focal` for a Claude Code folder install. With the Claude Code plugin, use `/product-judgement:focal`. In other agents, use their own Skill picker or invocation syntax, or ask for Focal by name.
 
+### Get a quick recommendation
+
+“Where should we put the button for scheduling a follow-up?” is enough.
+Focal can suggest an optional date beside the call outcome, explain whose
+work it saves and suggest trying a call that needs no follow-up. A consult
+stays brief and unscored.
+
 ### Build a screen
 
 ```text
 /focal build a checkout screen for a food-delivery app
 ```
 
-Focal returns a fixed **Screen Spec**:
+A [focused change](./reference/build.md) gets a concrete design, the reason
+for it, the affected behavior and a way to check it. When implementation is
+part of the request, Focal applies those decisions during the work.
+
+For a whole screen, a complex handoff or an explicit request, the
+[full Screen Spec](./reference/screen-spec.md) covers the following.
 
 - **Goal** names the person, situation, desired outcome and evidence or assumptions.
 - **Screen**—organizing intent, register, audience, and action model.
@@ -98,7 +112,7 @@ Focal returns a fixed **Screen Spec**:
 - **States**—the variants this screen can actually enter, including success, partial, permission, and recovery behavior when relevant.
 - **Gates**—an unscored check of the proposal, with a reason when a gate is not applicable.
 
-See the [locked Screen Spec](./reference/build.md#screen-spec).
+See [an example with optional follow-up scheduling](./reference/build-example.md).
 
 ### Audit a screen
 
@@ -106,7 +120,7 @@ See the [locked Screen Spec](./reference/build.md#screen-spec).
 /focal audit this dashboard
 ```
 
-Point the agent at a frame, screenshot, component, route, prototype, or running product. Focal returns:
+Point the agent at a frame, screenshot, component, route, prototype or running product. Focal leads with the biggest consequence for the user and explains what to fix first or preserve. It checks purpose, action and predicted result separately on each device. A consequential comprehension failure caps the band at Solid. Compare revisions within each device against a matched baseline.
 
 - **Verdict**—Yes or No for One Screen, One Clear Intent when intent is evidenced; `N/E—insufficient evidence` when it cannot be assessed, plus the largest supported local problem.
 - **Goal, Coverage and Basis** explain whose job is being assessed, the scope of the evidence, material gaps and a confirming check.
@@ -136,6 +150,8 @@ focal/
 ├── SKILL.md
 ├── reference/
 │   ├── build.md
+│   ├── screen-spec.md
+│   ├── build-example.md
 │   ├── review.md
 │   ├── patterns.md
 │   └── examples.md
@@ -151,7 +167,7 @@ focal/
 INTENT     Whose goal, in what situation, with what evidence of success?
 CONTROLS   required action → cue → interpretation → operation → affected scope and result
 REGISTER   task: focused action · hub: ranked routes · exploration: content leads
-IA         include what supports the intent · group meaningfully · label plainly
+IA         consider all requirements together · group meaningfully · label plainly
 DISCLOSE   Now / On-demand / Never · fit decision load to audience and stakes
 DECIDE     minimize unnecessary choices · infer before asking · keep context nearby
 SHOW       make consequences legible; use a preview or visualization when it helps

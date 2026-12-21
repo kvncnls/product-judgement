@@ -8,13 +8,14 @@ The working catalog behind the three disciplines and the decision-support rules.
 
 How to decide what belongs on a screen and organize it around one clear intent.
 
-- **The screen inventory.** List every element a screen wants to hold. For each, ask: *does this support the organizing intent?* If it serves an independently completable outcome, move it, defer it, or make the screen an explicit hub. This is the fastest way to find an accidental kitchen-sink screen.
+- **The screen inventory.** List the outcomes, facts and decisions people need. Group them as if all requirements had arrived together, then map the existing controls to those groups. Several features can serve one decision. Check whether a person has to figure out which feature to use before they can start.
+- **One decision across features.** A photo editor gains preset aspect ratios. Compare a second “Crop to preset” tool with one crop area where choosing a ratio updates the same frame and dimensions. Keep free cropping, exact keyboard entry and a way back to the previous crop. Check that people can still crop freely and can try a preset without losing their work.
 - **Split by intent, not content type.** "Account" is not one screen because the data lives in one table—it's profile, security, billing, and notifications, each a separate intent. Split where the user's goal changes, not where your schema does.
 - **Group by relatedness.** Things used together live together. Proximity is the strongest, cheapest grouping signal—closer than a border, closer than a shared background. Reach for dividers and containers only when space alone isn't enough.
 - **Label in the user's words.** Sections, nav, and actions named in language the user already owns. "Trips" not "Itinerary records." Test a label by asking whether a first-timer would pick it blind.
 - **Pattern recognition—infer before asking.** When input has recognizable structure—an address, identifier, date, or transaction type—parse it and show the likely interpretation. Let the user correct it, and retain a manual fallback when ambiguity remains. Never make the user classify input the system can already recognize.
 - **Contextual UI—keep context at the decision surface.** Everything needed to make a choice is present where the choice is made. If a decision needs history, status, price, or consequence, show the relevant slice beside the action; if step 3 needs a number from step 1, show it on step 3. Never make the user hold it in their head or leave the work surface for decision-critical context.
-- **Merge round-trips; split overload.** Two screens that each do half a job and bounce the user back and forth should be one. One screen juggling three jobs should be three.
+- **Keep related work together.** A second panel can make someone repeat a choice or remember a value. Try one shared selection or preview. Keep separate controls when they clarify different scopes, protect a consequential action or give people another way to operate it.
 - **Keep local groups legible.** On a hub, group related destinations and rank the likely routes instead of flattening every destination into one list. Whole-product navigation depth, breadcrumbs, and Back behavior belong to Compass.
 
 **Test:** read only the screen's labels and groupings, ignoring the visuals. Can a stranger tell what the screen is for and what they'd do here? If not, the architecture is unclear before any pixel is styled.
@@ -60,6 +61,7 @@ Suppose a team wants fewer failed payouts. On the review screen, a sender needs 
 | The workflow and tests confirm an authorized sender has no way to correct a mistake. | Report the missing capability. Check whether returning to the existing editor with entered data preserved can meet the need. |
 | A reviewer can flag a mistake but only the sender may edit. | Verify that the reviewer can find “Return for correction” and tell which payout will be returned. Respect the role boundary. |
 
+- **Ownership.** A site builder puts “Edit headline” over a page. A selection outline and a labeled editor toolbar can make this a clear authoring tool. Styled like the page's own navigation, it may suggest that visitors can edit the page. Check the published view before drawing conclusions about access.
 - **Target and scope.** A row title opens one invoice. Its menu archives that invoice. Check edges and padding to catch overlaps. With several rows selected, compare a row's “Archive invoice 24” with the toolbar's “Archive 3 selected”. Verify affected IDs, including offscreen selections.
 - **State change.** After two of three files upload, “Retry invoice.pdf” names the remaining file. Check that retry leaves both successes intact and announces the result. Pair status color with text or an icon.
 - **Dismissal.** If a dialog is warranted, name its target. Check focus on open, cancellation without committing and focus return. If the action removed its trigger, move focus to a sensible surviving item.
@@ -76,7 +78,7 @@ How to give a screen a clear visual entry point so the eye knows where to start�
 - **Position.** Start with reading flow and reachability: place the dominant action where this device, input method, handedness, viewport, and task frequency make it easy to find and use. A thumb-reachable mobile region or a desktop resolution zone may be a hypothesis, not a fixed placement rule; follow the product’s layout system and verify the rendered context.
 - **Disciplined color.** On a task screen, reserve the strongest accent for the primary action or inherent co-equal set. On hubs and exploration surfaces, repeated link or interaction color can support a family of comparable routes; keep one region or content type visually dominant through space and weight.
 - **Show the consequence.** When a decision depends on a relationship, tradeoff, or process state, make that meaning legible at the decision surface with a summary, comparison, preview, or visualization when useful. Preserve exact values as supporting evidence; do not use the visual to decorate or hide the underlying facts.
-- **Suppress the rest.** Often the fastest way to create a focal point is not to amplify the hero but to *quiet everything else*—mute secondary text, recede chrome, drop ambient elements to low contrast.
+- **Subtract before adding emphasis.** After a partial import, three matching cards with prominent icons, borders and totals can overshadow the recovery action. Try “96 of 100 records imported” beside “Review 4 failed records”. Check that the outcome and the next action are both clear. Keep the failure label and visible keyboard focus.
 
 **Test:** squint at the screen and name where the eye starts. It should land on the task's dominant action or read-first content, the hub's leading route or group, or the exploration surface's content field. If unrelated regions tie for first, the focus mechanism has failed.
 
@@ -91,7 +93,7 @@ Climb only as far as you need. Each rung is louder than the last.
 3. **Size.** Type scale and element scale. A deliberate ratio between tiers can help when the system is silent, but the right relationship depends on typeface, language, viewport, and audience. Follow existing tokens and verify that the intended order survives the rendered content.
 4. **Color.** The loudest, last rung. On task screens, reserve the strongest accent for the dominant action or inherent set. On hubs and exploration surfaces, use interaction color consistently across comparable controls while space and weight preserve a dominant region. Color as *the* hierarchy tool (rather than reinforcement) is fragile—it fails for colorblind users and in dark/light inversion.
 
-**Rule:** if space and weight already rank the screen, don't add size and color on top. Redundant emphasis flattens hierarchy as surely as no emphasis.
+Stop when the intended order is clear. Keep cues that serve different needs. A status icon can help someone scan a list while its text label explains the state without relying on color.
 
 ---
 
@@ -130,7 +132,7 @@ Each entry: the tell, the discipline it breaks, the fix. Severity is assigned in
 - **Competing primary CTAs**—two equally weighted task actions pursue independent outcomes. *(VH)* Demote or move one. Preserve a genuine binary choice or inseparable dual-mode set, and do not apply this task rule to ranked hub routes or content-led exploration.
 - **The hero that eats the button**—a giant image/illustration outweighs the primary action. *(VH)* Cut the decoration's weight; the action wins.
 - **The rainbow screen**—color used decoratively everywhere, so it can't signal hierarchy. *(VH)* Reserve the strongest accent for the dominant task action or use one consistent interaction color across comparable hub/exploration controls; mute the rest.
-- **The flat list pretending to be a hierarchy**—every row identical weight. *(VH)* Differentiate the lead item, or add grouping by space.
+- **An exception lost in a list.** *(VH)* When one row needs attention, distinguish its status or action. Keep comparable rows aligned and equally weighted when the task is to compare them.
 - **The invisible reveal**—content deferred behind nothing the user can perceive. *(PD)* Name the cue, or bring the content back. A gesture-only function is this at its worst.
 - **The false signifier.** A static heading styled like neighboring links can invite an unintended click. *(VH)* Verify the heading is inert before recommending a different treatment. With only a frame, record the resemblance and check the target in a working version.
 - **Nothing reads as actionable**—the primary action carries no control signifier at all, regardless of where it ranks, so the user can see what matters and still not know they may act on it. *(VH)* Give it a traced boundary, a platform-native control convention, or an icon-plus-label tap target.
@@ -144,7 +146,8 @@ Each entry: the tell, the discipline it breaks, the fix. Severity is assigned in
 ```
 INTENT     "This screen exists so the user can ___."   (no unrelated second outcome)
 ACTION     task: one primary usually · hub: ranked routes · exploration: content leads
-IA         everything supports the organizing intent · group related · label plainly
+IA         design for all requirements together · group related needs · label plainly
+           eliminate a step → integrate → replace → reveal in context → add if needed
 DISCLOSE   every element → Now / On-demand / Never · ~4 unfamiliar chunks is a diagnostic
            name the signifier for each deferral
 DECIDE     minimize choices · infer before asking · context at the decision · consequence visible

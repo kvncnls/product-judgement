@@ -1,6 +1,6 @@
 # Flywheel
 
-Can a newcomer tell what they can do in the app or learn on the site? What changes for them, and why would they choose it again? Flywheel checks those questions from first encounter through useful return or a confident exit.
+Ask Flywheel about a prompt, a new demand or an entire relationship stage. It checks what people can do or learn, whether they receive and use the promised benefit, and what would earn another visit or a confident exit. You can describe the problem in your own words.
 
 Report desktop and mobile separately, with evidence strength distinct from quality and severity. Compare revisions within each device against a matched baseline. For conversion work, separate the user outcome from the business goal and check downstream results per eligible starter and potential harm. For quick advice, request a consultation without a scorecard.
 
@@ -8,7 +8,7 @@ Report desktop and mobile separately, with evidence strength distinct from quali
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Flywheel is a Skill for finding where a product loses value and deciding which relationship stage to fix first. Establish the intended cadence and success outcome before judging return, frequency, conversion, or engagement. Recurring products may need return and advocacy; finite or infrequent services may succeed through completion, safe handoff, and exit. Flywheel does not buy attention or prescribe a growth channel.
+Flywheel finds where a product loses value and decides which relationship stage to fix first. Establish the intended cadence and success outcome before judging return, frequency, conversion or engagement. Recurring products may need return and advocacy. Finite or infrequent services may succeed through completion, safe handoff and exit. Flywheel does not buy attention or prescribe a growth channel.
 
 Where [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal) owns decisions inside a screen and [Compass](https://github.com/kvncnls/product-judgement/tree/main/compass) owns movement through a journey, Flywheel owns whether those experiences build momentum across the relationship.
 
@@ -30,6 +30,16 @@ For recurring work, connect the first benefit to what remains useful, the next n
 Scan upstream to downstream, distinguishing successful exits from lost value. Report the earliest supported loss separately from the highest-priority repair. Prioritize safety and severity, then compare consequences, reach, recovery, confidence, dependencies and cost. Stage order breaks ties.
 
 A **relationship leak** is the first point where momentum materially drops against the intended outcome: before engagement, before first value, after value but before recognition or completion, or after repeat use when repeat use is intended. A finite or infrequent service is not defective merely because users do not return. The audit can identify evidence and association, but it does not prove causality without research or experiment data.
+
+### When a product asks for more
+
+> If we designed the relationship with the user from day one, would we still ask them to do this, at this moment?
+
+Flywheel applies this question in consults, builds and reviews. An invitation
+can help an author who needs a reviewer. The same invitation stacked with a
+survey and an upgrade can make it hard to get back to the draft. Flywheel
+explains what to keep, what can wait and what someone can still do if they
+decline.
 
 ## Flywheel Relationship versus Soul
 
@@ -92,13 +102,25 @@ Every evaluated score must explain **evidence → consequence → rubric anchor 
 
 See the [locked diagnosis output](./reference/review.md#output-format) and the collection’s [shared audit contract](https://github.com/kvncnls/product-judgement#shared-audit-contract).
 
+### Get a quick recommendation
+
+Try “Should we ask people to refer a colleague after their first import?”
+Flywheel checks whether the person has received a useful result yet and
+whether sharing would help anyone. A consult gives a short recommendation,
+the main tradeoff and a check that could change it.
+
 ### Build a relationship stage
 
 ```text
 /flywheel build the first-value stage for a budgeting app
 ```
 
-Flywheel returns the fixed **Stage Spec** in [reference/build.md](reference/build.md), loaded for a `build` request or when turning a reviewed relationship stage into a proposal. It includes:
+For a [focused change](reference/build.md), Flywheel shows how the request
+fits into the existing task, what people gain, what to preserve and how to
+check the result.
+
+For a whole stage, an explicit spec request or a complex handoff, the full
+[Stage Spec](reference/stage-spec.md) covers the following decisions.
 
 - **Stage**—one play, audience, first value, intended cadence, success outcome, stakes, and relationship transition; finite services may define success through completion, handoff, and safe exit.
 - **Evidence / assumptions**—supplied facts separated from proposal assumptions.
@@ -110,7 +132,7 @@ Flywheel returns the fixed **Stage Spec** in [reference/build.md](reference/buil
 - **The ask**—what value precedes a commercial or social request; declining preserves already-earned value, and any foregone benefit is explicit and noncoercive.
 - **Gates**—binary, unscored checks marked pass, fail with a reason, or N/A with a reason.
 
-See the [locked Stage Spec](./reference/build.md#output-format-use-this-exact-structure).
+See the [first report example](./reference/build-example.md).
 
 ## Give it context
 
@@ -128,6 +150,8 @@ flywheel/
 │   ├── emotion.md
 │   ├── review.md
 │   ├── build.md
+│   ├── stage-spec.md
+│   ├── build-example.md
 │   └── examples.md
 ├── README.md
 ├── LICENSE
@@ -145,7 +169,7 @@ DIAGNOSE  define success, compare rival explanations and identify a distinguishi
 MEASURE   eligible starters, unique completion, window, baseline, downstream quality and guardrail
 PRIORITY  repair by severity, then impact and feasibility, using stage order for ties
 FRICTION  remove accidental and cognitive drag · keep protective and productive effort
-ASKS      follow relevant value · preserve earned value when declined · disclose tradeoffs
+ASKS      consider requests together · check timing · preserve earned value when declined
 NEVER     hide cost, permission, risk, or reversibility to increase action
 ```
 

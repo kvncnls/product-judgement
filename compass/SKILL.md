@@ -1,11 +1,25 @@
 ---
 name: compass
-description: "Design or audit journeys across screens and states. Check whether people can find a route to their goal, predict destinations, change course, recover and verify the outcome. Use for navigation, forms, search, task lists, missing paths and handoffs."
+description: "Design or review a journey across screens and states. Use for quick questions about where a link leads or when to ask for a choice, adding flows to existing journeys, navigation, forms, search, task lists and handoffs. Check whether people can find the path, change course, recover and verify the result."
 license: MIT
 argument-hint: "[consult | build | review] <flow, journey, or description>"
 ---
 
 # Compass
+
+**Never lost.** In a consult, build or review, use the
+[day-one question](#path-economy) even for a link or wording choice.
+Work back from the promised result. What has to be true, when do people
+find out and how much work have they done by then? Recommend a route
+change when the sequence gets in the way. Keep sound routes intact.
+Use the product’s words. Someone new to design may be building for experts.
+
+For example, someone asks what to call the button on a class signup form.
+Staff confirm places later, and full classes still accept long applications.
+
+> Use “Request a place” because a spot needs staff confirmation. Show full
+> classes before people fill in the form so they can choose another date.
+> Try a full class and check that switching dates preserves their details.
 
 <!-- BEGIN SHARED: consult -->
 **Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
@@ -28,26 +42,23 @@ argument-hint: "[consult | build | review] <flow, journey, or description>"
 
 > **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
 
-Briefly explain the observed reason for the score. For any criterion below 3/4, name the first fix and what must work to reach 3. A higher score elsewhere cannot offset it. N/E is unscored. Keep release severity separate.
+Start each criterion unscored. Cite what earns a pass. Within one reviewer, assign each defect to one criterion and explain what must change to reach 3. A higher score elsewhere cannot offset it. Leave unsupported judgments N/E. Keep release severity separate.
 <!-- END SHARED: score-key -->
 
 **Formal audits.** Use the device and evidence rules in [the review guide](reference/review.md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
 
-**Quick decision.** From this person's starting point, what are they trying to achieve? Check the costliest or most consequential transition, including how they find it, what they expect, where it leads and what survives. Count effort for their input method. If the goal or result is uncertain, give the quickest check and next safe action. For a consult, stop here. No inventory or scorecard.
+## What makes the journey work?
 
-**Never lost.**
-
-Compass follows a person's goal across screens, from choosing where to start to confirming a result or leaving deliberately. Their immediate goal can change along the way. Focal owns the structure of one screen. Compass owns how people find, follow and adapt the route between screens.
-
-Compass uses three equally weighted disciplines. **Orientation** makes destinations, position, progress and exits legible. **Path Economy** checks for a viable route and removes needless effort while protecting informed choice. **Continuity** carries permitted context through changes, interruptions and handoffs so the person can recover and verify the result.
-
-Orientation is the load bearing promise for the Never Lost verdict, but it does not receive extra numeric weight. The native Compass score remains one `0–4` score for each discipline and a `/12` total only when all three are evaluable.
+Can people find their way and change course (**Orientation**), avoid needless work while making informed choices (**Path Economy**) and recover or verify the result (**Continuity**)? Use the drop test below for the Never Lost verdict. All three disciplines carry equal weight in a review, each scored `0–4` with a `/12` total only when all three are evaluable.
 
 ## When to use
 
-Use Compass for onboarding, signup, checkout, setup, wizards, finite task-list services, hub-and-spoke work, drill downs, search and discovery, and any experience where people move between screens to complete or pursue something.
-
-Do not use it for screen-local hierarchy or composition ([Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md)), relationship momentum ([Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md)), expressive treatment ([Soul](https://github.com/kvncnls/product-judgement/blob/main/soul/SKILL.md)), visual styling, backend behavior, or a speculative whole-app sitemap. A single journey stays in Compass even when another skill owns a repair on one screen. Use [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) for a decision that crosses several scales or owners.
+Own the path across screens and states, including navigation, onboarding,
+checkout and exploration. Keep a single journey here even when a repair
+belongs to [Focal](https://github.com/kvncnls/product-judgement/blob/main/focal/SKILL.md) for one screen, [Flywheel](https://github.com/kvncnls/product-judgement/blob/main/flywheel/SKILL.md) for
+relationship momentum or [Soul](https://github.com/kvncnls/product-judgement/blob/main/soul/SKILL.md) for expressive treatment. Leave
+styling, backend implementation and speculative sitemaps outside scope.
+Use [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) for decisions spanning several owners.
 
 ## Methodology: Never Lost
 
@@ -68,8 +79,23 @@ Do not use it for screen-local hierarchy or composition ([Focal](https://github.
 
 ### Path Economy
 
-- Compare materially different starts. A new visitor, a returning applicant and someone following a status link may already have different knowledge, access and completed work. Check prerequisites, detours and any usable fallback for the same role and input. Preserve necessary authorization and revalidation.
-- Count the honest work for the journey shape. Merge redundant screens and round trips, default the common route, and defer setup until users have context. A task list may let users choose task order; do not call that freedom waste or force it into a linear count.
+**If we had all of today’s requirements on day one, would we still design this journey this way?**
+
+<!-- BEGIN SHARED: first-principles -->
+**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Shape review, each specialist uses the shared context and flags dependencies outside its scope.
+<!-- END SHARED: first-principles -->
+
+Trace the routes you would design together before accepting the current
+sequence. Find the last shared step and the first genuine difference in
+work, permissions or outcome. Compare the effort to finish, skip and
+return. Flag wider dependencies without redesigning unrelated journeys.
+
+- Compare materially different starts. A new visitor, a returning applicant and someone following a status link may have different knowledge, access and completed work. Check prerequisites and a usable fallback for each relevant role and input.
+- Share steps where the work is the same. Eliminate unnecessary round trips and repeated choices. Preserve required authorization and revalidation.
+- Find the first condition that could rule out the intended outcome or change the person's choice. Can they learn it before doing work, giving up an alternative or committing? Move the check as early as its prerequisites allow. Offer a branch before work unique to either route and show where each path resumes or ends.
+- Keep or add a separate route when a different goal, permission, risk or starting point calls for it. Preserve useful direct entries and familiar ways back.
+- Check a change of mind or interruption on each affected path using Continuity below. If the intended journey requires a larger change, identify the first useful repair.
+- Count effort for the journey type. Offer safe defaults for common choices and defer setup until people have context. Preserve freedom to choose task order when tasks are independent.
 - Infer only safe, useful values. Show the inferred value and its source or meaning, let the user correct it, and provide a manual route when confidence is low. Confirm financial, identity, permission, legal, security, destination, quantity, destructive, or otherwise consequential values before commit.
 - Never shorten a path by hiding cost, risk, permission, consequence, or protective confirmation. That is a dark pattern, not economy.
 
@@ -90,49 +116,39 @@ Compare the last verified result with the original goal. If another person or se
 
 ## Registers: journey types
 
-Classify the dominant journey. Record a change in immediate intent, entry, branch, return loop or handoff where it changes the route or recovery. Take the first match for the dominant shape.
+Take the first match for the journey as a whole. Revisit the immediate goal
+when a branch, return or handoff changes what the person needs next.
 
-```
-Is free exploration the goal, without a required return loop?
-├── Yes → OPEN-ENDED
-└── No → identify the outcome or return loop
-    ├── Are several tasks independently completable in user-chosen order before one final outcome?
-    │   └── Yes → TASK-LIST
-    ├── Does the user leave a center and return to it repeatedly, with no endpoint beyond the loop?
-    │   └── Yes → HUB-AND-SPOKE
-    └── Does the path fork on a choice the user makes?
-        ├── Yes → BRANCHING
-        └── No → LINEAR
-```
-
-| Type | Shape | Compass emphasis |
+| Question | Journey type | What people need |
 |---|---|---|
-| Linear | One path from entry to outcome | Make the outcome and remaining milestones legible; Back retreats with safe state. |
-| Branching | A choice sends the user down a distinct route | Name each branch, show how to change it and verify that every required choice has a viable path. |
-| Task-list | Finite task hub → independently completable task details → hub → final review and submit | Let users choose order; show task status and the finite outcome; represent Save and return, expiry, permission, revalidation, and final submit when applicable. |
-| Hub-and-spoke | Center → detail → center loop | Keep the hub as home and make the return route explicit; no progress counter is required. |
-| Open-ended | Explore a space with no fixed completion | Show location, active refinements, and home; do not invent progress. |
+| Can they explore freely without a required return loop? | Open-ended | Location, active refinements and a way home. |
+| Can they complete independent tasks in their own order toward one final outcome? | Task-list | A hub with task status, dependencies and routes back from each task. Show when final review and submission become available. Account for saving, expiry, permission and revalidation when applicable. |
+| Is the job a repeated trip from a center to details and back, with no further endpoint? | Hub-and-spoke | A stable home and an explicit way back. |
+| Does a choice send them down a distinct route? | Branching | A recognizable branch, a viable path for each choice and a way to switch. |
+| Otherwise | Linear | A clear outcome, remaining milestones and safe retreat. |
 
-A wizard with optional steps remains linear when it rejoins the same path. A drill down remains part of the surrounding journey unless returning to the center is itself the complete loop. A task list is distinct because it has a finite outcome while allowing independently completed tasks in user chosen order.
+A wizard with optional steps that rejoin the same path can stay linear.
+A drill-down alone does not make the whole journey a hub.
 
 ## Routing
-
-For a quick consultation outside a formal audit, use **Quick decision** above and stop. The standalone rules below apply to full requests.
 
 **Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) orchestrates a cross-scale audit, treat Compass as a `review` over the evidence supplied. Do not ask a framing question, invent a state, or emit Compass's standalone template; return Compass findings through Shape's wrapper and its Handoffs section. Never hand a cross-scale request back to Shape; do not read [reference/examples.md](reference/examples.md) during this pass. Use [reference/review.md](reference/review.md) for the native contract and score only what the evidence supports.
 
 For each independent journey, separate roles when their goals or outcomes differ. Pass unmet goals, route gaps, handoffs and unverified outcomes through Shape's findings and coverage. Preserve Never Lost, each discipline's rationale and score, and the native total or N/E rule.
 
-- **No argument:** explain Never Lost and ask whether the user is building or reviewing a journey.
-- **`build` or a flow description:** read [reference/build.md](reference/build.md), then return its Flow Spec. Use [reference/patterns.md](reference/patterns.md) for techniques.
-- **`review` or `audit`:** read [reference/review.md](reference/review.md). It defines the native scorecard, N/E handling, severity, locators, and output.
-- **A technique or anti pattern question:** read [reference/patterns.md](reference/patterns.md).
+For standalone work, honor an explicit mode. Otherwise follow the request,
+even when someone describes a whole journey to ask about one decision.
 
-Before a standalone build, read [reference/build.md](reference/build.md) and the relevant patterns. Before a standalone review, read [reference/review.md](reference/review.md) and [reference/examples.md](reference/examples.md) for calibration. The orchestrated Shape pass follows its own evidence and output rules.
+- **Consult** for a decision. Apply the day-one question to changes.
+  For a late prerequisite, include both the immediate answer and when to
+  check that specific condition. Explain the work at risk. Use the case
+  where the prerequisite fails as the quick check. Skip full maps and scores.
+- **Build** to design or change a journey. Use [reference/build.md](reference/build.md)
+  for a focused proposal or full Flow Spec.
+- **Review** to critique or audit an existing journey. Follow
+  [reference/review.md](reference/review.md) and use the matching
+  [review example](reference/examples.md) to calibrate the standalone report.
+  Score only evidenced routes. Keep gaps and proposed fixes separate.
 
-## References
-
-- [reference/build.md](reference/build.md): conditional build workflow, state and transition inventory, and Flow Spec.
-- [reference/review.md](reference/review.md): native three discipline audit, scoring, evidence gaps, severity, and output format.
-- [reference/patterns.md](reference/patterns.md): orientation, task list, path, continuity, and anti pattern techniques.
-- [reference/examples.md](reference/examples.md) covers a partial review, a finite task-list build and a device comparison.
+Consult [patterns](reference/patterns.md) only for a relevant technique.
+With no task, explain Never Lost briefly and ask what the person wants to decide.

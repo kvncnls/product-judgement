@@ -76,9 +76,16 @@ Growth asks are upgrade, subscribe, invite, share, rate, review, connect a sourc
 4. Declining preserves the value already earned; any foregone benefit or real consequence is explicit and noncoercive.
 5. The frequency is proportionate.
 
+Apply the [relationship question](../SKILL.md#the-relationship-question) to the full sequence. If someone has already dismissed an upgrade, what would an invitation at the same moment help them do?
+
 The sequence is: **outcome occurs → the interface confirms what changed → the emotion is reinforced → a useful next step → then, maybe, an ask.** A finite service may end after the confirmed outcome; a next use, upgrade, or share ask needs its own evidence and purpose.
 
 The ask should feel like continuation, not extraction. An ask placed before value converts stored momentum into resistance—the user learns that this product interrupts rather than delivers, and that lesson is expensive to unteach.
+
+A referral prompt after an early action is still an extra demand. If the
+result is genuinely useful to another person, offer a clear way to share that
+result after the sender can inspect it and choose what to disclose. If there is
+no useful artifact or recipient benefit, remove or defer the referral ask.
 
 ## Shareable artifacts
 
@@ -87,6 +94,11 @@ Word of mouth is easier when the product makes something that carries value outs
 A shareable artifact is useful or expressive to the sender, makes sense to the recipient, protects private information, carries enough context to stand alone, preserves attribution without becoming an ad, and leads the recipient somewhere sensible.
 
 **A share button does not make an experience shareable.** The underlying result has to be worth sending. In financial and health contexts, design privacy-preserving artifacts or none—never encourage public sharing of balances, positions, or conditions.
+
+Volunteered sharing does not waive privacy. Confirm the recipient, scope and
+private fields before sending. A permission or data request that protects
+safety belongs before delivery. Never promise a result that requires that
+protection until the prerequisite is clear and satisfied.
 
 ## What to measure
 
