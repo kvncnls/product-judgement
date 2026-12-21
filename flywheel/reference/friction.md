@@ -31,6 +31,8 @@ For every step, field, screen, and decision, answer all seven. If you cannot nam
 
 Question 7 is the one teams skip. The same form is reasonable from someone who arrived ready to buy and fatal from someone still deciding whether the product is real.
 
+For a new demand, apply the [relationship question](../SKILL.md#the-relationship-question). Compare it with the existing work and asks. Check the purpose, value already received, natural cadence and what declining preserves.
+
 ## Define activation before redesigning onboarding
 
 Onboarding is not a set of introductory screens. It is the path from expectation to first credible value.

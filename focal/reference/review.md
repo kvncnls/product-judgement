@@ -1,6 +1,12 @@
 # Focal Review—the three-discipline audit
 
-Evaluate a screen against the three disciplines and the overarching methodology, then return a scorecard with prioritized, concrete fixes. Use when the user asks to review, critique, audit, or "what's wrong with" any functional product, app, or tool screen.
+Review the screen from the person's task. Check the requested concern, then
+look for a more consequential obstacle to the same outcome. A request about
+visual clutter can expose a missing action or a misleading choice. Lead with
+what the evidence shows someone could miss or do by mistake. Explain the
+first repair through its effect on that task and name what should keep
+working. When the design works, explain why. Use the existing verdict,
+scorecard and prioritized fixes for this judgment.
 
 ## Evidence and device coverage
 
@@ -33,7 +39,9 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 
 For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
 
-Ask what would remain if the underlying cause were fixed. Record one owner and one repair for that cause. A second reviewer may reflect an observed consequence in its own score if the evidence meets its rubric, even when one repair resolves both effects. Preserve each reviewer's rules against double counting within its own disciplines. Add a separate fix only for a problem that survives. Revisit or drop dependent advice when a step changes or disappears. Score the current experience throughout.
+**Find defects before assigning scores.** Group symptoms by the smallest change that would fix them. Within this Skill, assign each defect to the one criterion that best describes what failed. Keep all observed effects in that finding. Before lowering another criterion, ask **if we fixed the first problem, what separate defect would remain?** Name that defect and its evidence in the second reason. Otherwise set that cause aside and judge the other criterion on the remaining observations. Never score the imagined repair.
+
+Across Skills, each reviewer can score a distinct observed consequence of the same cause. Give the cause one repair and one primary owner. Drop advice that depends on a removed step.
 
 Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
 
@@ -98,7 +106,15 @@ Trace a consequential decision in depth. When testing with a person, give them a
 
 **Start from the need.** For each required outcome, find a usable route for this role, state and input. Consider alternatives and automatic behavior. A missing button alone proves little. Report a missing capability only when the requirement and absence of a suitable route are both verified in scope. Distinguish a supported action with no perceptible cue, a route that fails on one input, and an intentional restriction. For a restriction, check whether the person understands the limit and can take any appropriate next step.
 
-**Work back from the interface.** Which goal does each relevant control serve? Include secondary actions and static elements that look actionable. Compare repeated controls' labels, styling, icons and state cues before grouping them. Locate exceptions. Keep three kinds of evidence distinct.
+**Work back from the interface.** Which goal does each relevant control serve? Include secondary actions and static elements that look actionable. Compare repeated controls' labels, styling, icons and state cues before grouping them. Locate exceptions.
+
+**Check ownership when contexts overlap.** Read the control in its surrounding group. Whose action does it appear to be, and how far does it reach? In a preview, distinguish what the viewer can change from what the person shown can do. If authority is unknown, say what to check.
+
+Weigh local cues as well as the outer frame. When a distinct group already identifies the tool and its scope, keep it there unless another cue or observed behavior contradicts it. Nesting alone is no defect. Without a user trial, describe what the design communicates and leave comprehension unverified.
+
+Compare the required scope, the scope suggested by the design and the verified effect. If the action works as needed but looks misleading, name the cue and the mistaken conclusion it could invite. If the cue fits the task but the action changes too much, correct the behavior. Preserve any independent choices the person needs. Test that what should stay unchanged actually does.
+
+Keep three kinds of evidence distinct.
 
 - **Signifier.** What suggests an action, its availability and its target? Compare the visible label with the accessible name and state.
 - **Perceived affordance.** What did a person say or try? Label a likely interpretation as a hypothesis when untested. A failed attempt alone cannot establish why it failed.
@@ -108,11 +124,11 @@ Trace a consequential decision in depth. When testing with a person, give them a
 
 Separate **visible** cues from **verified** behavior. A screenshot can show inconsistent styling or a missing visible cue. It cannot prove activation, focus, scrolling, persistence, success, failure or what people understood. Mark unknown behavior `unverified` or `not shown`, name the quickest check in the affected state and input, and keep it out of defect counts and scores. Report actual gaps in coverage even if the visible cues look clear.
 
-**Score only a supported rubric cause.** Use **Information Architecture** for misleading meaning, scope or grouping, **Progressive Disclosure** for a hidden option or missing decision context, and **Visual Hierarchy** for misleading emphasis or control styling. Apply at most one row per cause. No section scores, affordance points or checklist deductions.
+**Score only a supported rubric cause.** Use **Information Architecture** for what choices belong together and how their meaning, scope or grouping is conveyed, **Progressive Disclosure** for a relevant option or decision context that is hidden or deferred, and **Visual Hierarchy** for the weight, order or actionability of choices already on the screen. Apply at most one row per cause. No section scores, affordance points or checklist deductions.
 
 A verified failure can fall outside all three rubrics. For example, a clearly labeled, correctly ranked button may ignore keyboard activation. Record the issue and severity, identify any blocked path and apply the existing release rules. When no rubric anchor fits, omit the discipline tag on that issue and leave the three scores unchanged. A verified inability to complete the core job on a supported input is a P0 even with a strong scorecard.
 
-**Check for double counting.** Before lowering a second Focal score, identify a separate problem that survives the first fix. Give an issue at most one discipline tag. If a button promises to archive the selected rows and the handler archives every row, correcting the handler may resolve the entire mismatch. Treat that as an interaction failure. A label that misstates the intended scope belongs under IA. Lower Disclosure only with independent evidence of hidden context that remains material after the fix. A serious consequence can change severity, comprehension or release readiness without supplying another rubric cause.
+An archive button promises to affect selected rows but its handler archives every row. If correcting the handler resolves the mismatch, report an interaction failure. A misleading label belongs under IA. A serious consequence can change severity, comprehension or readiness without another deduction.
 
 ## The three gates
 
@@ -123,6 +139,7 @@ Run each gate in turn, in the order the disciplines apply. Each produces a 0–4
 *What belongs on this screen, and how is it organized?*
 
 - Apply the **one-sentence test** to the actual content. Write *"This screen exists so the user can ___."* Look for independently completable outcomes competing on a task screen. Approving a valid invoice and returning a disputed one can serve the same decision.
+- Apply the [day-one question](../SKILL.md#2-information-architecture) even without feature history. Look for duplicated decisions, repeated input or related actions scattered across sections. Explain the material difference in the **Information Architecture** row. A simpler alternative alone establishes no defect. Check the proposed fix against both the familiar task and the new capability, including shortcuts, accessibility and recovery.
 - Identify the **action model** and test it against the register. On a task screen, multiple primary-weight actions usually signal competing intents unless they form an inherent binary or dual-mode set. On a hub, ranked routes are expected; in exploration, the content field leads.
 - Check **grouping and labeling**: are related things together? Are labels in the user's words or in system jargon?
 - Check whether the screen **infers recognizable input before asking for classification**. Does it show the interpretation, allow correction, and retain a fallback when ambiguity remains?
@@ -165,7 +182,8 @@ Before scoring this gate, establish rendered layout or concrete style/order evid
 
 - Run the **squint test** on the screenshot (or describe the weight order from the code). Name #1, #2, and the groupings.
 - Run the **quick-orientation probe**: on a task screen, can a first-timer identify the read-first region or next action within the first few seconds? Three seconds can be a useful test prompt, but it is not a stopwatch threshold or an automatic scoring failure. For hubs and exploration surfaces, look for a leading group or content field rather than one CTA.
-- Check **weight vs. importance**: does anything decorative outweigh the action model's dominant element or region? Is there a clear visual entry point (the focusing mechanism)? Count distinct type sizes/weights—deliberate scale, or noise?
+- Check **weight against importance**. Do repeated treatments help people compare peers, or do they give unequal priorities the same weight? Consider the combined effect of type, icons, badges, borders and other cues. Identify what competes for attention and the consequence for the task. A familiar pattern, stylistic preference or suspected AI authorship alone never justifies a deduction.
+- **When cues compete, start the fix with what to reduce.** Name the specific treatment to remove or quiet, the signal to preserve and how to check what leads afterward. If subtraction would cost someone essential context or control, explain why and choose another way to clarify priority.
 - Check whether the **consequence is visible** when a decision depends on a relationship, tradeoff, or process state. A summary, comparison, preview, or visualization should clarify raw values without replacing the supporting evidence.
 - Check **rank and actionability** separately. Identify what makes the main and supporting actions recognizable. Compare apparently interactive elements with available behavior evidence before calling a cue false.
 
@@ -190,19 +208,35 @@ Every discipline uses the same integer anchors:
 | **3** | **Strong** | Dependable, context-appropriate work with only minor gaps. This is the minimum for every criterion. |
 | **4** | **Exemplary—above and beyond** | Fully realized and unusually effective for the relevant context, including realistic states and constraints. This is intentionally uncommon, not the normal target. |
 
-Scores of 0–2 mean poor design for that criterion. For each proposed 4, identify what this criterion does unusually well compared with ordinary strong execution under the same constraints. A single exceptional detail needs separate evidence to justify a 4 in another dimension. Repeated success can strengthen confidence while quality stays at 3.
+Scores of 0–2 mean poor design for that criterion. A 3 requires observed strengths that meet the local standard. For a 4, show what exceeds ordinary strong execution under the same constraints. A single exceptional detail needs separate evidence to justify a 4 elsewhere. Repetition can strengthen confidence while quality stays at 3.
 <!-- END SHARED: anchors -->
 
-Score each discipline holistically against its local rubric. Read all checks and evidence, choose the anchor that best describes the dimension overall, apply explicit local caps or prerequisites, and let one severe material failure determine the score when the rubric warrants it. Do not use hidden sub-scores, checklist subtraction, averaging, or half-points. A 4 is exemplary for the dimension being scored; it does not universally require novelty. If the available artifact cannot support a dimension's rubric, mark that dimension `N/E—insufficient evidence` rather than treating the gap as zero.
+Score each discipline as a whole. Apply its stated caps and prerequisites. One serious failure can determine the score. Do not subtract checklist items or use hidden sub-scores, averages or half-points.
+
+Use the observed grouping and labels for **Information Architecture**, the contents visible or deferred at the decision for **Progressive Disclosure**, and the actual ranking and action cues for **Visual Hierarchy**. Successful navigation alone leaves these questions open.
+
+When a layer hides a needed instruction until dismissal, charge Disclosure once. If the revealed instruction is also indistinguishable from a footnote, the observed ranking warrants a separate Hierarchy deduction. If the layout beneath is unshown, leave that judgment N/E. Likewise, merging duplicate choices can resolve both their confusing labels and their competition for attention. Charge IA once unless a separate ranking problem remains.
 
 ### Score rationale—required
 
-A score without an explanation is invalid. Fill every scored row with the same chain: **evidence → consequence → rubric anchor → next-point change**. State what was observed, inferred, tested, walked, or measured; what it costs the user; why that evidence earns the integer under the local rubric and stops there; and the smallest concrete change that would raise it one point. A `2` must say what works and name the material weakness; a `3` names a supported remaining gap or says `None justified by the evidence` rather than inventing a change to earn `4`; a `4` must explain why the discipline is exemplary and say `None—already exemplary` in the next-point field. A dimension with no evidence for its rubric is `N/E—insufficient evidence`; replace the next-point change with the fastest evidence check. A missing variant alone does not make the whole dimension N/E: score the supported behavior and record the gap in Coverage/Basis.
+<!-- BEGIN SHARED: evidence -->
+**Before choosing a number**, ask what the evidence establishes for this criterion, role and state. Match the observation to the local rubric.
+
+- **0–2** requires an observed defect assigned here. If another row already accounts for it, identify the separate failure that would survive its repair. A stop before a handoff cannot establish failed fulfillment.
+- **3–4** requires a positive answer to **what did we observe that shows this works well?** Name the cue, behavior or result and how it meets the criterion. Silence about problems, a neighboring success or removing a duplicate deduction earns no credit.
+- **N/E—insufficient evidence** applies when neither judgment is supported. Name the smallest check. An untested variant can stay in Coverage when the core judgment is supported.
+
+For each number give **evidence → consequence → rubric anchor → next-point change**. Explain what works and what falls short at 2. At 3 give a supported improvement or put `None justified by the evidence` in the next-change field only. At 4 explain the exceptional benefit and use `None—already exemplary`.
+
+Keep unknowns out of defects, repairs and severity. With any required dimension N/E, omit the native total, average, band and weakest-dimension ceiling.
+<!-- END SHARED: evidence -->
 
 The three scores for Information Architecture, Progressive Disclosure and Visual Hierarchy add up to a maximum of 12.
 
 <!-- BEGIN SHARED: bands -->
-For a complete scorecard, add the component scores and divide by the number of criteria. Use the exact average to select the **first matching** band. Round only the displayed average to one decimal place.
+Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Shape runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
+
+If execution or the script is unavailable, including in a Markdown bundle, stop at the **first matching** row. Use the exact average and round only its display to one decimal.
 
 | Band | Rule |
 |---|---|
@@ -211,18 +245,12 @@ For a complete scorecard, add the component scores and divide by the number of c
 | **Solid** | Every score is at least 3 and the average is below 3.5. |
 | **Excellent** | Every score is at least 3 and the average is at least 3.5. |
 
-Report only the final band. Never grade the average separately. Both `4 + 3 + 2` and `4 + 3 + 3 + 2` average 3/4 yet require **Significant rework** because one criterion scores 2/4. Apply any stricter local ceiling. For an incomplete scorecard or a single-play review, explain each supported score against the same 3/4 minimum and omit the total, average and band.
+Check Broken first even without a zero. Totals of at most 4/12 or 6/16 qualify. A consequential comprehension failure caps Focal at Solid. Report only the final band.
 <!-- END SHARED: bands -->
 
 A verified consequential comprehension failure caps the Focal band at **Solid**. Keep a lower band when the component scores require it.
 
 - If more than one independent failure sits in a discipline, score the *worst* one, then list the others as separate issues.
-
-<!-- BEGIN SHARED: evidence -->
-Use `N/E—insufficient evidence` when the available artifact cannot support a dimension's rubric. A missing variant does not automatically make the whole dimension unevaluable. Report supported findings and the next evidence check; do not convert unknown behavior into a defect, an implementation recommendation, or a score. If any required dimension is N/E, omit the native total, average, band, and weakest-dimension ceiling.
-
-Before assigning `0`, `1`, or `2`, identify the observed condition that meets the negative rubric anchor. “Not shown,” “untested,” and “unknown” cannot supply that condition. If an essential part of the dimension is unsupported, use N/E rather than a lower score as a substitute for uncertainty. Supported strengths can still be described without a number.
-<!-- END SHARED: evidence -->
 
 Dimension score, overall quality band, issue severity, critical blocker, and the **One Screen, One Clear Intent** verdict are separate. The verdict is Yes or No when the organizing intent is evidenced; use `N/E—insufficient evidence` when the artifact cannot support that verdict, with the fastest intent check. A screen can be Solid and still receive No if its organizing intent or action model is structurally unresolved. Every P0 is a blocker, but a blocker does not automatically rewrite a score to 0; a score of 0 does not automatically imply P0. Non-critical methodology failures belong in the local verdict, score, sequencing, or handoff—not in **Blocker**.
 
@@ -231,12 +259,12 @@ Dimension score, overall quality band, issue severity, critical blocker, and the
 <!-- BEGIN SHARED: severity -->
 | Priority | Meaning |
 |----------|---------|
-| **P0 — Critical** | Blocks the core outcome; traps the user; destroys work or state; causes or risks material harm; hides material cost, consequence, permission, or risk; removes informed choice; or uses coercive manipulation. Fix before release. |
-| **P1 — Major** | Materially damages comprehension, completion, orientation, trust, value realization, or return for a meaningful share of users. Fix before release. |
-| **P2 — Moderate** | Creates real friction, confusion, dilution, or missed value with a viable recovery, workaround, or limited scope. Fix in the next planned pass. |
-| **P3 — Minor** | Low-impact craft, consistency, or polish. Fix when time permits. |
+| **P0 — Critical** | Blocks the core outcome, traps people, destroys work or state, risks material harm, conceals a material cost, consequence, permission or risk, removes informed choice or uses coercion. Block release. |
+| **P1 — Major** | Materially undermines comprehension, completion, orientation, trust, value or return for an affected group. Fix before release. |
+| **P2 — Moderate** | Causes real but limited friction or confusion with a workable recovery and no material loss. Fix in the next planned pass. |
+| **P3 — Minor** | Low-impact craft, consistency or polish. Fix when time permits. |
 
-Assign severity from consequence, reach, and recoverability. A methodology rule violation is not automatically P0.
+Check P0 first. For P1 versus P2, name the observed consequence and what recovery actually achieved. Repeated withdrawals from a key action because its consequences are unclear warrant P1 even if an alternative exists. Extra steps people reliably clear to finish safely with their result intact warrant P2. Escalate when the steps materially obstruct the outcome. Frequency alone cannot decide. State the observed reach without extrapolating. Keep untested paths unassessed. Reserve “no issue” for assessed paths.
 <!-- END SHARED: severity -->
 
 **Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
@@ -250,7 +278,7 @@ Lead with the highest-impact outcome and release implications across supported p
 For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
 
 ```
-**Verdict:** <Yes | No | N/E—insufficient evidence> for One Screen, One Clear Intent · <biggest problem or strength>
+**Verdict:** <Yes | No | N/E—insufficient evidence> for One Screen, One Clear Intent · <the biggest consequence for the person using this screen, or the decisive unknown>
 **Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Screen:** <what it does and how actions are organized> · register: <task | hub | exploration | task-overloaded> · audience: <novice | mixed | expert>
@@ -303,4 +331,4 @@ Filling it:
 - **Coverage**—name only states and lifecycle moments the evidence actually exposes. Use `gaps` for consequential variants such as loading, error, first-run, re-entry, worst-case data, success, partial failure, permission, or recovery that were not shown or tested. If a dimension has no support for its rubric, mark that row `N/E—insufficient evidence`; a missing variant by itself does not make the dimension N/E.
 - **Issues and suggestions**—repeat the issue line once per issue, and give every issue, Top move, Next item, and handoff a complete **Screen · Flow · State · Lifecycle** locator. Emit one to three Top moves, only when each names a real change; never invent filler to reach three. If no move is warranted, write `None.` Keep each locator specific enough that a designer or engineer can reproduce the state without rereading the diagnosis. `<observation>` may run two or three sentences when specificity requires it. If behavior is unknown, the next step is an evidence check; do not prescribe an implementation for the unknown condition. If nothing ranks above P3, write "None above P3." under the Issues header and keep the header.
 - **Next**—structural before executional, always: polishing a screen with an unresolved organizing intent only organizes the clutter. Resolve structural items with the five-move build workflow in [build.md](build.md). Single-screen work is Focal's; if the real problem is the path between screens, hand off to Compass; if it is a lifecycle leak in activation, value recognition, or return, hand off to Flywheel. If the decision spans owners, make one Shape handoff rather than several sibling calls.
-- Re-run the audit after fixes to watch the score climb.
+- On a follow-up review, verify the original problem and check for regressions on the familiar task.

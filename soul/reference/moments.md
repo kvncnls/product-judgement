@@ -1,4 +1,8 @@
-# Discover and classify moments
+# Which product moments deserve attention?
+
+Use this guide for a close decision about a product interaction or a journey. Start with the whole experience. A repeated choice in wording, composition or behavior may carry the character on its own. A full journey map is useful for a complex sequence or a formal audit.
+
+Think of **Expected** as a polished familiar response, **Elevated** as care tailored to this situation and **Net-New** as a distinctive experience worth remembering. These are optional ways to think about what someone would gain. Any can be exemplary. Keep labels internal unless they help explain the decision or the designer asks about them.
 
 A moment is a change in the user's experience. Describe it as a short sequence of **before → action or event → after**. A familiar button can be the place where the whole sequence comes together.
 
@@ -6,7 +10,7 @@ A moment is a change in the user's experience. Describe it as a short sequence o
 
 Walk the observed path or a safe test copy. Start at the first impression, including an app launch or landing page, then inspect first useful value, effort peaks, waits, completion, milestones, handoffs and returns. For a live product, remain read-only or use an authorized sandbox and safe equivalent. Check what happens immediately before and after a transition. Where would a meaningful change be easy to miss? Where would attention slow someone down?
 
-Use these six prompts to discover opportunities, including those with no current UI. Several can describe the same beat. Use only those that fit.
+Look beyond the current UI. Follow any question that reveals an opportunity.
 
 | Opportunity | Ask | Example |
 |---|---|---|
@@ -34,7 +38,7 @@ Check for **functional** wins (work finished), **insight** (a pattern understood
 
 ## Eight considerations
 
-Use these as questions, without weights or a sum. Record the few facts that decide the tier. Label assumptions, including any prediction about emotion or recall. When a missing fact could change the decision, show the conditional choices and the quickest way to distinguish them.
+Consider only the questions that could change the decision. Label assumptions, including any prediction about emotion or recall. When a missing fact could change the decision, show the conditional choices and the quickest way to distinguish them.
 
 | Consideration | What to establish |
 |---|---|
@@ -49,7 +53,7 @@ Use these as questions, without weights or a sum. Record the few facts that deci
 
 ## Pick a starting range
 
-Use frequency **per person** and significance **to that person**. These are starting points for judgment. Where two tiers fit, identify the extra benefit that would justify the higher one.
+Use frequency **per person** and significance **to that person**. These are starting points for judgment. Ask what additional attention would give the person.
 
 | Frequency ↓ / Significance → | Low | Moderate | High |
 |---|---|---|---|
@@ -61,14 +65,13 @@ Use the actual situation to resolve the range. For example, a first visit may ha
 
 ## Decide what earns attention
 
-1. **Protect the task.** State what must remain immediately recognizable, operable, reversible where possible and honest. Keep muscle memory intact. The feedback, appearance and result of a familiar action can still be original. If the path loses work or withholds the outcome, defer investment and identify the repair.
-2. **Check stakes and mood.** Separate significance from money, access, privacy, standing or other potential loss. A rare password reset may deserve pure Expected. For high stakes, start with calm confirmation, records and control. Consider an unusual treatment only where it strengthens those protections. Never celebrate unconfirmed success. Treat errors, including a high-traffic 404, as recovery.
-3. **Test the benefit above Expected.** What will the person notice, understand, feel or do that the polished conventional version misses? Choose Elevated when a tailored acknowledgment or interaction serves that need. Keep Expected when extra attention would cost more than it gives.
-4. **Challenge Net-New.** Complete “Someone could remember this product as the one where I ___.” Identify what the user experiences that even an excellent Elevated treatment would miss, why this product can deliver it and why this is the right instant. A transformed interaction, immediate proof or personal artifact can qualify. Size, animation, engineering effort, rarity and a share button are insufficient by themselves.
-5. **Run the 50th-viewing test.** On repeat use, what useful behavior remains once surprise fades? Compare comprehension, latency, control and distraction over authorized safe repetitions or existing evidence. A frequent Net-New interaction needs durable utility. Keep it conditional pending evidence. Separate a one-time reveal from the enduring result. Never replay first-use ceremony on every return.
-6. **Rank within this journey.** Compare reach, likely meaning and recall, useful life, fit, risk, accessibility, build cost and upkeep. Name the strongest alternative that loses and why. A low-risk easter egg, a flashy ending or a large audience can lose to a specific earlier win. Peak and ending effects are hypotheses. Test unprompted recall later and check whether people remember the benefit itself.
+**Protect the task.** Keep the action and consequences recognizable, operable and honest. A rare password reset may deserve familiar behavior. For money, access, privacy or other stakes, prioritize confirmation, records and control. Treat errors as recovery. If a journey withholds the outcome or loses work, identify the repair before recommending an expressive addition.
 
-Choose **zero to three Net-New moments** across the journey, including any worth keeping. This is a ceiling. When candidates compete, concentrate attention where it does most for the user. Downgrade or drop weaker proposals. Keep deserving Elevated work and name the Expected actions to protect. A path can be exemplary with no Net-New moment.
+**Challenge a promising idea.** What will someone notice, understand, feel or do that a polished familiar version misses? Could they describe this as “the one where I ___”? A transformed interaction, immediate proof or personal artifact might earn that distinction. A new feature, share button or difficult implementation alone tells us little.
+
+**Try the fiftieth encounter.** What is still useful after surprise fades? Check comprehension, speed and control. Separate the enduring result from any one-time reveal. A frequent original interaction can work if its utility lasts. Keep that judgment conditional when repeated use is unobserved.
+
+**Consider the cumulative effect.** Compare the work people encounter together. Multiple small confirmations can become one big interruption. Distinctive details can reinforce each other if they form a coherent pattern. Keep, combine, quiet or remove them according to the benefit and cost at their actual frequency. There is no target count or ceiling. A path with no Net-New moment can be excellent.
 
 **Evidence boundary.** The [study of immediate and delayed recall in a VR experience](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01705/full) illustrates why the timing of a recall check matters. Test your own audience before making a claim about which moment they remember.
 

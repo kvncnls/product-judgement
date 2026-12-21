@@ -1,6 +1,8 @@
-# Compass Examples
+# Compass review examples
 
-These examples calibrate the native review and build shapes. The review demonstrates partial evidence and per dimension `N/E`; the build demonstrates a finite task list with user chosen order, Save and return, and final submit. They are examples, not universal requirements.
+Use the license renewal for partial evidence or the member form for a comparison
+across devices. Calibrate the relevant judgment and keep the report specific to
+the evidence.
 
 ## Example 1 — Review: a task list with an unseen re entry seam
 
@@ -9,12 +11,12 @@ These examples calibrate the native review and build shapes. The review demonstr
 **Compass's output:**
 
 ```text
-**Verdict:** N/E · the final outcome and re entry seam are not shown
+**Verdict:** N/E · the frames stop before we can tell whether applicants can resume or verify that the city received their renewal
 **Environment:** Mobile · 390 × 844 · touch layout · selected frames. Preferences unverified. Desktop N/E. Check the same task there.
 
 **Flow:** Municipal license renewal · type: task-list · audience: mixed
 **Goal:** An applicant starting a renewal needs to file once and know the city received it. Filing is in the brief. Verify the receipt expectation with applicants. The city's volume target cannot tell us why a returning visitor arrived.
-**Routes:** “Renew a license” suggests a new filing. The supplied frames show the task hub and one detail. “Check an application” suggests status lookup. Follow that link with a test reference before judging its destination.
+**Routes:** Filing and checking an existing application need different starts. “Renew a license” leads to the task hub and one detail in the frames. “Check an application” suggests a direct way to check status. Try a test reference to see whether a returning applicant can reach the existing record without starting a second filing.
 **Outcome / anchor:** Filing ends at confirmed receipt. Submission and receipt are unverified. The city's later decision is outside this review.
 **Screen:** start page → task hub → Applicant details task
 **State:** task hub default, one completed task, one incomplete task, and task detail default; Save and return and final submit not shown
@@ -49,65 +51,11 @@ None above P3.
 
 The missing variants do not erase the supported Orientation and Path Economy findings. Continuity is N/E because the available artifact contains no continuity seam to evaluate; the output names the next evidence check instead of inventing a persistence defect or implementation.
 
-## Example 2 — Build: a finite task-list service
+---
 
-**Input:** “Design a license renewal service for mixed-expertise applicants. They must complete three tasks in whatever order works, may save a safe draft and return, and must review and submit the renewal. The licensing office decides later.”
+## Example 2 — Same outcome, divergent device results
 
-**Compass's output:**
-
-```text
-**Flow:** License renewal—gets the user from the service start page to a submitted renewal.
-**Type:** task-list   ·   **Audience:** mixed
-**Goal:** Applicants with an expiring license need to file once, either now or after gathering their documents. The brief separates filing from the licensing office's later decision.
-**Outcome / anchor:** The service confirms receipt with a reference and explains how to check the pending decision.
-**Routes:** “Renew a license” opens requirements and the task hub. “Continue saved renewal” returns an authorized applicant to outstanding tasks. “Check an application” opens the existing record. Verify that the service can retrieve drafts and submission status separately.
-
-## Steps
-1. Task list hub—shows the three finite tasks, their Completed or Incomplete status, the task the user can choose next, and the final Review and submit condition. Users choose order and return here after each task.
-2. Task detail—completes Applicant details, Supporting evidence, or Renewal dates, then offers Save and return when safe and permitted; Back returns to the hub with safe values intact. [repeat: one task at a time in user-chosen order]
-3. Review and submit—shows the completed task summary, fee, effective date, and renewal consequence; the user corrects errors, confirms the consequential values, and submits.
-4. Receipt—identify the submitted application, show the office's next step and offer a route to status or home.
-
-## State / transition inventory
-- States: hub with mixed statuses, task detail, loading, validation error, permission denied, saved or expired draft, review, submission in progress, unknown result and confirmed receipt with the decision pending.
-- Transitions: start → hub → chosen task → hub. Resume after authentication or restart if the draft expired. Once tasks are complete, review → correct, defer or submit. If the fee changes the applicant's decision, offer Save and return or explain what leaving discards. Neither commits the application. After submission, show the receipt or a status check.
-
-## Effort and recovery
-- Compare: a returning applicant can resume the missing evidence task directly after sign-in, avoiding a second search through completed tasks. Keep identity and freshness checks.
-- Input paths: on keyboard return focus to the updated task after each save. On validation failure, focus the error summary with links to fields. Keep correction, exit and status lookup reachable by keyboard and touch.
-- Uncertain result: if the response is lost, check the original submission through the authenticated account before retrying. This needs a service lookup that works even without a receipt. Until confirmed, show the uncertainty and a support route.
-
-## Cut
-- Merged: task completion and return → one task detail → hub loop, so each task can be completed without a confirmation round trip.
-- Removed: none established in the brief. Keep the choice of task order.
-- Kept as protection: the final review and submit step, fee and effective-date disclosure, validation, permission checks, and confirmation of consequential values.
-
-## Orientation
-- Position/progress: the hub states “Renewal application” and the finite outcome. Task statuses show what is complete and actionable. A named three-stage cue—“Tasks → Review → Submit”—shows the journey without requiring a numeric counter.
-- Retreat/home + exit: each task has Back to task list and Save and return where supported; the start page has Exit service; review has Back to task list and Cancel; success returns to the application home.
-
-## Continuity
-- Carries forward: the task name, entered values, evidence status, fee, and effective date appear where needed. Any inferred date or applicant detail is labeled with its source and can be corrected before review.
-- Survives: Back keeps safe task values in the current activity. Save and return stores only permitted draft fields after the user chooses it, shows what was saved and the expiry date, requires authenticated and authorized re-entry, and revalidates permissions, dates, fee, and stale evidence before review or submit. An expired or revoked draft explains the limit and offers a recoverable new start; it does not promise that everything resumes tomorrow.
-- Entry points: a signed resume link opens the authorized task hub or named task with status and expiry visible; an unauthorized or expired link explains the result and routes to the service start.
-- Consequence checks: before submit, show the final task summary, fee, effective date, and permission to submit; ask for explicit confirmation and keep correction routes available.
-- Result or handoff: on confirmed receipt show “Application received · Decision pending”, the reference and “Check status”. Confirm the office's escalation channel for a delayed decision before promising it.
-
-## Gates
-- [x] Filing has a named start and a route for returning applicants
-- [x] The applicant can revise or defer before committing. Protective checks remain
-- [ ] Confirm that status lookup after a lost response works without a receipt and that the office can resolve an unknown result
-- [x] Where-am-I + journey-appropriate progress or location + retreat/home + exit throughout
-- [x] No memory bridge; safe state handling; deep links land in context
-- [x] Inferred defaults are visible and correctable; consequential values are confirmed
-- [ ] Test recovery from an interrupted submission before ruling out a dead end
-```
-
-The task list remains finite without pretending that users follow one sequence. Its Save and return behavior is specified with safety, permission, expiry, revalidation, and recovery conditions; the W3C redundant-entry guidance is not used as a claim that every service must persist across sessions.
-
-## Example 3 — Same outcome, divergent device results
-
-A fictional before-and-after review follows a returning member through the same form on both versions. On desktop (1440 × 900, keyboard and pointer) and a physical phone (390 × 844, touch and soft keyboard), testers exercised corrections, submission and return with default preferences. Screen reader use was not tested.
+A fictional before-and-after review follows a returning member through the same form on both versions. On desktop (1440 × 900, keyboard and pointer) and a physical phone (390 × 844, touch and soft keyboard), testers exercised corrections, submission and return with default preferences. Both versions label the same three steps, keep a visible Back route and show a receipt after Submit. Before the revision, desktop asks testers to retype a saved address. Afterward, it offers that value for confirmation. On mobile, Continue stays visible with the keyboard open before the revision but falls below it afterward until the tester dismisses the keyboard. In both versions, Back, validation and one safe retry preserve entered values and avoid duplicate submission. Screen reader use was not tested.
 
 **Verdict.** Never Lost passes for both paths. Keep saved values and repair the new mobile detour. Release coverage is provisional pending the supported screen reader path.
 

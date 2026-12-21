@@ -1,6 +1,12 @@
 # Compass Review: the three discipline flow audit
 
-Use this reference for a `review` or `audit` of an existing flow, journey, finite task-list service, or navigation. Judge the route and its seams with evidence. Compass can report a supported finding without claiming that an unseen state exists.
+Review the journey from the person's starting point to the last verified
+result. Check the requested concern, then look for a more consequential
+obstacle to the same outcome. A confusing label may lead to a route that
+loses the selected record. Lead with what people could repeat, lose or
+mistake for completion. Explain the first repair through its effect on the
+journey and name what should keep working. When the route works, explain
+why. Use the existing verdict, scorecard and prioritized fixes for this judgment.
 
 ## Evidence and device coverage
 
@@ -33,7 +39,9 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 
 For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
 
-Ask what would remain if the underlying cause were fixed. Record one owner and one repair for that cause. A second reviewer may reflect an observed consequence in its own score if the evidence meets its rubric, even when one repair resolves both effects. Preserve each reviewer's rules against double counting within its own disciplines. Add a separate fix only for a problem that survives. Revisit or drop dependent advice when a step changes or disappears. Score the current experience throughout.
+**Find defects before assigning scores.** Group symptoms by the smallest change that would fix them. Within this Skill, assign each defect to the one criterion that best describes what failed. Keep all observed effects in that finding. Before lowering another criterion, ask **if we fixed the first problem, what separate defect would remain?** Name that defect and its evidence in the second reason. Otherwise set that cause aside and judge the other criterion on the remaining observations. Never score the imagined repair.
+
+Across Skills, each reviewer can score a distinct observed consequence of the same cause. Give the cause one repair and one primary owner. Drop advice that depends on a removed step.
 
 Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
 
@@ -77,15 +85,9 @@ Include only states appropriate to the actual flow. A task list usually needs ta
 
 ### Evidence and N/E policy
 
-<!-- BEGIN SHARED: evidence -->
-Use `N/E—insufficient evidence` when the available artifact cannot support a dimension's rubric. A missing variant does not automatically make the whole dimension unevaluable. Report supported findings and the next evidence check; do not convert unknown behavior into a defect, an implementation recommendation, or a score. If any required dimension is N/E, omit the native total, average, band, and weakest-dimension ceiling.
+Record supported strengths separately from unseen behavior. A missing observation calls for a check. Propose a repair only for an observed problem.
 
-Before assigning `0`, `1`, or `2`, identify the observed condition that meets the negative rubric anchor. “Not shown,” “untested,” and “unknown” cannot supply that condition. If an essential part of the dimension is unsupported, use N/E rather than a lower score as a substitute for uncertainty. Supported strengths can still be described without a number.
-<!-- END SHARED: evidence -->
-
-If a dimension has enough evidence to judge its rubric, score the supported behavior and put the unshown variants in **Coverage** or **Basis**. If the evidence cannot support its rubric, mark only that row N/E and name the behavior needed to evaluate it. Never create an issue, fix, or score from a missing state. For an unseen behavior, the next action is an evidence check, not an implementation recommendation.
-
-Check the evidence needed by each discipline before choosing its integer. A position cue supports an Orientation strength, but not a whole-discipline score when retreat or home is essential and unknown. Named stages establish the advertised journey shape; Path Economy needs the actual actions, hops, and consequential commitments, supplied through a sufficiently concrete description, code, or a walked path. Continuity needs evidence of what crosses a relevant seam. Describe supported strengths without a number when these essentials are absent; do not treat an unshown problem as proof that the path is lean or safe.
+For **Orientation**, look for position and the relevant retreat, home or exit cues. For **Path Economy**, trace actual work and consequential commitments. For **Continuity**, show what context or state crosses a relevant transition. A clear preview cannot prove that selections survive an edit. If the return is shown with the same selection intact, that is positive evidence for Continuity.
 
 ## Locate every finding
 
@@ -100,15 +102,11 @@ Use the narrowest defensible locator supported by the evidence. If one field is 
 
 ## Adjust for journey type
 
-Classify with the decision tree in [SKILL.md](../SKILL.md), taking its first match. The journey type changes what counts as progress and recovery:
-
-- **Linear:** one path to one outcome. Make the outcome and remaining work legible with a cue that fits the journey; a counter is optional. Back and exit should preserve safe state.
-- **Branching:** a choice sends the user down a distinct sequence. Check the branch label, how to switch and whether each required choice has a viable path. Progress can differ by route.
-- **Task-list:** a finite service has a task hub, independently completable tasks in user chosen order, returns to the hub, and one final review or submit outcome. Task statuses and the completion condition can orient the user; a linear step counter is not required. Judge Save and return, expiry, permission, stale-data revalidation, and recoverable re entry only when the service needs or exposes them.
-- **Hub-and-spoke:** a center → detail → center loop. The hub is home and the return route must be explicit; a progress counter is not required when there is no endpoint beyond the loop.
-- **Open ended:** browse, search, or explore without a fixed completion event. Judge position and home; do not penalize the absence of a progress indicator or invent a finish line.
-
-An optional step that rejoins the same path remains linear. A drill down inside a longer journey remains part of that journey. A task list is distinct from an unbounded hub because its task set and final outcome are finite.
+Use the first match in the [journey types table](../SKILL.md#registers-journey-types).
+Assess progress and recovery for that type. Check each distinct branch on
+its own terms. A task list can show progress through task statuses, while
+exploration needs a way home. Judge saving, expiry and re-entry only when
+the service needs or exposes them.
 
 ## Gate 1: Orientation (load bearing)
 
@@ -139,7 +137,8 @@ When a supported audience cannot complete the core task using its input method, 
 
 *For this journey type, is this the least needless effort without cutting protection?*
 
-- Compare the current path with a credible alternative for the same job. Observe the heaviest decision, repeated entry, scrolling, forced input switches, waits and rework. Check keyboard-only completion from trigger through correction to focus return, plus touch and pointer where applicable. Record what was exercised. Avoid inventing times or adding unlike costs into a single number.
+- Apply the [day-one question](../SKILL.md#path-economy) to the routes in scope. Does a choice come too late? Do two paths repeat work? Does a separate path protect a real difference in access or intent? For an evidenced detour, compare the proposed route with the existing journey in **Routes** and **Effort**. Score only the existing journey, counting each cause once. Keep untested transitions in Coverage.
+- Compare alternatives for the same job and starting point. Observe the heaviest decision, repeated entry, scrolling, forced input switches, waits and rework. Check keyboard-only completion from trigger through correction to focus return, plus touch and pointer where applicable. Record what was exercised. Avoid inventing times or adding unlike costs into a single number.
 - Check route availability before optimizing length. Can the person satisfy the prerequisites from this entry? When the common route is unavailable, verify whether an alternative actually serves the same goal and audience. Include the cost of finding and using it. Check returning users for repeated setup and preserve required permission or freshness checks.
 - Count the honest work. For a task list, include task completion and the hops through the hub, but respect user chosen order and do not invent one canonical route.
 - Merge redundant screens and round trips where the result remains comprehensible. Defer screen density questions to Focal.
@@ -159,7 +158,7 @@ When a supported audience cannot complete the core task using its input method, 
 
 *Do context and state survive the seams between screens?*
 
-- Check for a memory bridge. Within the same process, previously entered information that is required again should be visible or available to select, subject to essential, security, and invalid-data exceptions. See [W3C's Redundant Entry guidance](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html); it does not require storage between sessions.
+- Check whether a transition lost information the person needs. A request to repeat a value the product still has belongs under Path Economy. Preserve essential security and validity checks. See [W3C's Redundant Entry guidance](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html); it does not require storage between sessions.
 - Test state on Back and refresh where those transitions are exposed. Back is a retreat, not a reset, when retaining that state is safe.
 - Treat cross session save and return as conditional. Evaluate whether the service safely and permissibly stores the data, tells the user what is retained and when it expires, applies the authentication and authorization appropriate to the data and service at re entry, revalidates stale or consequential data, handles revoked access or conflicts, and offers a recoverable re entry path. Do not make “return tomorrow resumes everything” a universal requirement.
 - Trace a slow submit, a known failure and a lost response where relevant. Does the user know what happened, what is safe to retry, and how to check without triggering a duplicate? Verify whether cancellation stops the work or only dismisses the UI. Mark unseen guarantees unknown. Use simulated requests for consequential tests.
@@ -171,14 +170,16 @@ When a supported audience cannot complete the core task using its input method, 
 | Score | Criteria |
 |-------|----------|
 | 0 | The seams break the task through avoidable context or state loss, broken entry points, or unrecoverable re-entry |
-| 1 | A memory bridge on a key step, or a "resume" that resets |
+| 1 | A transition loses essential context or Resume resets confirmed work, though recovery remains possible |
 | 2 | Mostly continuous, but one transition drops context or state |
 | 3 | Context and permitted state carry dependably across the evidenced seams; only minor roughness, if any, remains |
 | 4 | Context and permitted state carry dependably across relevant seams and entry points; expiry, security-driven reset, and recovery remain understandable and effective |
 
 ## Scoring rules
 
-Goal and route checks supply evidence for the existing three disciplines. Attribute each cause once. Use **Orientation** for misleading route cues, **Path Economy** for an unusable required path or avoidable detour, and **Continuity** for context lost during a switch or handoff. A second Compass deduction needs an independent failure that survives the first fix. For example, a misleading route label may cause extra hops. Count that once under Orientation unless unnecessary work remains after the label is fixed.
+Use **Orientation** for a misleading choice, **Path Economy** for avoidable effort or an unusable path and **Continuity** for a transition that loses context, state or recovery. Re-entering a value still on file is extra effort. When restoring a lost selection or destination would also remove a detour, charge Continuity once. Record the extra work and any abandonment as consequences.
+
+A forced dismissal adds work. Count it under Path Economy. A second deduction for Orientation requires a separate problem with position or direction, such as a misleading route that remains after dismissal. Check what actually returns before judging Continuity.
 
 If a supported audience has no viable way to complete its core job, record P0 regardless of the total. A recoverable wrong turn is different. Use the anchors for numeric effects. If a confirmed failure falls outside the three rubrics, record its consequence and owner without a discipline tag or score deduction. Keep later results outside the product's responsibility separate from the release judgment.
 
@@ -193,17 +194,31 @@ Every discipline uses these shared integer anchors:
 | **3** | **Strong** | Dependable, context-appropriate work with only minor gaps. This is the minimum for every criterion. |
 | **4** | **Exemplary—above and beyond** | Fully realized and unusually effective for the relevant context, including realistic states and constraints. This is intentionally uncommon, not the normal target. |
 
-Scores of 0–2 mean poor design for that criterion. For each proposed 4, identify what this criterion does unusually well compared with ordinary strong execution under the same constraints. A single exceptional detail needs separate evidence to justify a 4 in another dimension. Repeated success can strengthen confidence while quality stays at 3.
+Scores of 0–2 mean poor design for that criterion. A 3 requires observed strengths that meet the local standard. For a 4, show what exceeds ordinary strong execution under the same constraints. A single exceptional detail needs separate evidence to justify a 4 elsewhere. Repetition can strengthen confidence while quality stays at 3.
 <!-- END SHARED: anchors -->
 
-Score each evaluable discipline holistically against its local rubric. Do not use hidden sub scores, checklist subtraction, averaging, or half points; let one severe material failure determine the score when the rubric warrants it. A score row must show **evidence → consequence → rubric anchor → next-point change**. A `2` says what works and names the material weakness; a `3` names a supported remaining gap or says `None justified by the evidence` rather than inventing a change to earn `4`; a `4` explains why the discipline is exemplary and says `None—already exemplary` in the next point field. When more than one independent failure sits in a discipline, score the *worst* one, then list the others as separate issues.
+Judge each discipline as a whole. Do not use hidden sub-scores, checklist subtraction, averages or half-points. If multiple independent failures affect one discipline, score the worst and list the others as separate issues.
 
-For an N/E row, explain why the available evidence cannot support that rubric and name the fastest evidence check. Do not award credit, invent failure, or propose implementation for unseen behavior. A missing variant can remain in **Coverage** while the supported dimension is scored.
+### Score rationale—required
+
+<!-- BEGIN SHARED: evidence -->
+**Before choosing a number**, ask what the evidence establishes for this criterion, role and state. Match the observation to the local rubric.
+
+- **0–2** requires an observed defect assigned here. If another row already accounts for it, identify the separate failure that would survive its repair. A stop before a handoff cannot establish failed fulfillment.
+- **3–4** requires a positive answer to **what did we observe that shows this works well?** Name the cue, behavior or result and how it meets the criterion. Silence about problems, a neighboring success or removing a duplicate deduction earns no credit.
+- **N/E—insufficient evidence** applies when neither judgment is supported. Name the smallest check. An untested variant can stay in Coverage when the core judgment is supported.
+
+For each number give **evidence → consequence → rubric anchor → next-point change**. Explain what works and what falls short at 2. At 3 give a supported improvement or put `None justified by the evidence` in the next-change field only. At 4 explain the exceptional benefit and use `None—already exemplary`.
+
+Keep unknowns out of defects, repairs and severity. With any required dimension N/E, omit the native total, average, band and weakest-dimension ceiling.
+<!-- END SHARED: evidence -->
 
 The three scores for Orientation, Path Economy and Continuity add up to a maximum of 12.
 
 <!-- BEGIN SHARED: bands -->
-For a complete scorecard, add the component scores and divide by the number of criteria. Use the exact average to select the **first matching** band. Round only the displayed average to one decimal place.
+Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Shape runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
+
+If execution or the script is unavailable, including in a Markdown bundle, stop at the **first matching** row. Use the exact average and round only its display to one decimal.
 
 | Band | Rule |
 |---|---|
@@ -212,7 +227,7 @@ For a complete scorecard, add the component scores and divide by the number of c
 | **Solid** | Every score is at least 3 and the average is below 3.5. |
 | **Excellent** | Every score is at least 3 and the average is at least 3.5. |
 
-Report only the final band. Never grade the average separately. Both `4 + 3 + 2` and `4 + 3 + 3 + 2` average 3/4 yet require **Significant rework** because one criterion scores 2/4. Apply any stricter local ceiling. For an incomplete scorecard or a single-play review, explain each supported score against the same 3/4 minimum and omit the total, average and band.
+Check Broken first even without a zero. Totals of at most 4/12 or 6/16 qualify. A consequential comprehension failure caps Focal at Solid. Report only the final band.
 <!-- END SHARED: bands -->
 
 The Never Lost verdict is separate from the total. Use **Yes** only when every applicable, evidenced step passes; use **No** for an observed break; use **N/E** when the outcome or the relevant drop test cannot be judged from the evidence. A true dead end on the core path is a blocker. The rule remains: a blocker does not automatically rewrite a score to 0; a score of 0 does not automatically imply P0. Non-critical methodology failures belong in the local verdict, score, sequencing, or handoff—not in **Blocker**.
@@ -222,12 +237,12 @@ The Never Lost verdict is separate from the total. Use **Yes** only when every a
 <!-- BEGIN SHARED: severity -->
 | Priority | Meaning |
 |----------|---------|
-| **P0 — Critical** | Blocks the core outcome; traps the user; destroys work or state; causes or risks material harm; hides material cost, consequence, permission, or risk; removes informed choice; or uses coercive manipulation. Fix before release. |
-| **P1 — Major** | Materially damages comprehension, completion, orientation, trust, value realization, or return for a meaningful share of users. Fix before release. |
-| **P2 — Moderate** | Creates real friction, confusion, dilution, or missed value with a viable recovery, workaround, or limited scope. Fix in the next planned pass. |
-| **P3 — Minor** | Low-impact craft, consistency, or polish. Fix when time permits. |
+| **P0 — Critical** | Blocks the core outcome, traps people, destroys work or state, risks material harm, conceals a material cost, consequence, permission or risk, removes informed choice or uses coercion. Block release. |
+| **P1 — Major** | Materially undermines comprehension, completion, orientation, trust, value or return for an affected group. Fix before release. |
+| **P2 — Moderate** | Causes real but limited friction or confusion with a workable recovery and no material loss. Fix in the next planned pass. |
+| **P3 — Minor** | Low-impact craft, consistency or polish. Fix when time permits. |
 
-Assign severity from consequence, reach, and recoverability. A methodology rule violation is not automatically P0.
+Check P0 first. For P1 versus P2, name the observed consequence and what recovery actually achieved. Repeated withdrawals from a key action because its consequences are unclear warrant P1 even if an alternative exists. Extra steps people reliably clear to finish safely with their result intact warrant P2. Escalate when the steps materially obstruct the outcome. Frequency alone cannot decide. State the observed reach without extrapolating. Keep untested paths unassessed. Reserve “no issue” for assessed paths.
 <!-- END SHARED: severity -->
 
 **Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
@@ -238,15 +253,20 @@ Include the scoring line once before the first numeric score. Omit it if all cri
 
 Start with the highest-impact outcome and release implications across supported paths. Repeat the verdict, environment and scorecard for each evaluated device. A compact side-by-side table is fine when it preserves independent rationales and coverage. Give supported but wholly untested devices one N/E row and a specific next check. Consolidate shared issues and next actions once with their device tags.
 
-For each scored dimension state its evidence strength. Unknown or insufficient evidence for the core claim requires N/E. Only a complete in-scope scorecard earns the secondary Total row. Never put the total in the headline. Include a comparison only where the evidence allows one. Keep recommendations grounded in observed issues and omit unneeded example lines.
+For each row give evidence strength. Check the proposed repairs across rows.
+If one repair clears several symptoms, score that cause once and judge the
+other rows on independent evidence. Use N/E when evidence for a core claim
+is insufficient. Include the secondary Total row only for a complete
+scorecard. Keep the headline about the journey. Omit unsupported comparisons
+and unused example lines.
 
 ```text
-**Verdict:** <No | Yes | N/E> · <the single biggest break or evidence gap, one phrase>
+**Verdict:** <No | Yes | N/E> · <the biggest consequence for the person following this route, or the decisive unknown>
 **Environment:** <device and viewport · input · preferences · source and limitations>
 
 **Flow:** <name> · type: <linear | branching | hub-and-spoke | task-list | open-ended> · audience: <novice | mixed | expert>
 **Goal:** <role, trigger, intended outcome and basis. Include a competing business aim or material alternative only when relevant.>
-**Routes:** <relevant start and prerequisites → cue and expected destination → observed landing, alternative, change of course, deliberate exit or gap>
+**Routes:** <start and prerequisites → cue and expected destination → observed landing, alternative, change of course, exit or gap. For an evidenced detour, label a proposed route from entry through choice to return or outcome.>
 **Outcome / anchor:** <promised vs confirmed result, remaining work, owner and status check, or exploration intent and home>
 **Screen:** <source and destination screens or exact seam reviewed>
 **State:** <states and transitions actually reviewed>
@@ -256,7 +276,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Basis:** <observed from a screenshot or artifact | inferred from code | tested in a prototype or live product | walked from a description | measured from product data> · confirm with: <the fastest validating check>
 **Blocker:** <affected device and path, none observed or unverified>
 
-**Effort:** cognitive · physical and input switching · waiting · recovery · accessibility. Name the costliest evidenced transition and any unsupported checks.
+**Effort:** <costliest evidenced transition across decisions, input, waiting, recovery and accessibility. For a proposed route, explain what it saves, what to preserve for people who skip it and how to verify both paths.>
 
 ## Scorecard
 

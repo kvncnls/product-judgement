@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Compass designs and reviews journeys across screens. It checks whether someone can find a viable route to their goal, change course, recover and tell what actually happened. Use it for navigation, onboarding, checkout, forms, search, discovery and handoffs between services.
+Ask Compass about a link, a new step or an entire journey. It follows the route far enough to spot a choice that comes too late, work people repeat or a result they cannot verify. It explains what to change or keep in terms of the task. You can describe the problem in your own words.
 
 Where [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal) owns structure inside one screen, Compass owns the path and seams between screens. [Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel) owns relationship momentum, and [Soul](https://github.com/kvncnls/product-judgement/tree/main/soul) owns expressive treatment and memory.
 
@@ -21,6 +21,14 @@ Start with the person's goal. A team may want more renewals. Someone opening a r
 Compass checks the journey in both directions. It starts with each required outcome and looks for a route, then checks which goal or protection each step serves. A missing route, a route people struggle to find and a route outside the available evidence call for different responses.
 
 A named three stage stepper can show “Tasks → Review → Submit” without a numeric counter. A finite task list can show task statuses and a final completion condition while letting users choose task order. Open ended exploration needs location and home, not a progress bar.
+
+### When a flow is added
+
+> If we had all of today’s requirements on day one, would we still design this journey this way?
+
+Compass applies this question in consults, builds and reviews under [Path Economy](./SKILL.md#path-economy). For example, a store adding pickup can offer the choice before asking for a delivery address. Both routes can share the cart and final review. Someone who already placed an order needs a direct way to find pickup instructions.
+
+Trace the familiar route and the new one. Check where people choose, what work they can reuse, what happens if they switch and how they verify the result. A separate route can protect a different goal, permission or commitment.
 
 ## Journey types
 
@@ -42,15 +50,22 @@ Use the collection’s [installation and update guide](https://github.com/kvncnl
 
 The examples below use `/compass build <journey>` or `/compass review <journey>` for a Claude Code folder install. With the Claude Code plugin, use `/product-judgement:compass`. In other agents, use their own Skill picker or invocation syntax, or ask for Compass by name. When the decisions span multiple scales, use [Shape](https://github.com/kvncnls/product-judgement/tree/main/shape).
 
+## Get a quick recommendation
+
+“Should the button below the address say Pick up instead?” is enough.
+Compass can suggest wording and also point out that choosing pickup earlier
+would spare customers the address form. A consult gives a short explanation
+and a way to check the advice, without scoring the journey.
+
 ## Build a journey
 
 ```text
 /compass build a license renewal journey for first-time and returning applicants. The city decides after submission.
 ```
 
-Share the user goal, starting points, constraints and known service capabilities when available. The unscored Flow Spec proposes routes, effort, alternatives, transitions and recovery. It distinguishes confirmed receipt from a later decision and flags dependencies to verify. Saving a draft depends on safe, permitted storage, expiry, authorized re-entry and revalidation.
+Share the goal, starting points, constraints and known service capabilities when available. A [focused change](./reference/build.md) gets a proposed route, the reason for it, the affected behavior and a way to check it. When implementation is part of the request, Compass applies those decisions during the work.
 
-Read the conditional [Flow Spec](./reference/build.md) and [build patterns](./reference/patterns.md).
+For a whole journey, a complex handoff or an explicit request, the [full Flow Spec](./reference/flow-spec.md) covers routes, effort, alternatives, transitions, recovery and unscored checks. The [license renewal example](./reference/build-example.md) shows how to handle an interrupted application and distinguish a filing receipt from a later decision.
 
 ## Audit a journey
 
@@ -60,7 +75,7 @@ Read the conditional [Flow Spec](./reference/build.md) and [build patterns](./re
 
 Provide the screens, routes or observations you have. Compass compares **information scent** (what the available choices suggest) with the actual landing. It separates a person's observed expectations from an interpretation of a screenshot. An unexplained exit alone cannot distinguish a failed journey from an informed choice to stop.
 
-Desktop and mobile receive separate assessments. Compass compares decisions, typing, reach, input switching, waits, recovery and accessibility. A verified inability to complete a core task with a supported input blocks release even if another input works. For one question, request a quick consultation without a scorecard.
+Compass leads with the biggest consequence for the person making the journey and explains what to fix first or preserve. Desktop and mobile receive separate assessments of decisions, typing, reach, input switching, waits, recovery and accessibility. A verified inability to complete a core task with a supported input blocks release even if another input works.
 
 The audit returns a **Never Lost** verdict, exact Screen · Flow · State · Lifecycle coverage, a `0–4` score for each evaluable discipline, evidence based issues, and ranked next moves. A missing variant does not automatically make a dimension unevaluable. Use `N/E—insufficient evidence` when the artifact cannot support that rubric; report the next evidence check and do not invent an issue or implementation. If any dimension is N/E, the native total, average, band, and weakest dimension ceiling are omitted.
 
@@ -79,6 +94,8 @@ compass/
 ├── SKILL.md
 ├── reference/
 │   ├── build.md
+│   ├── flow-spec.md
+│   ├── build-example.md
 │   ├── review.md
 │   ├── patterns.md
 │   └── examples.md
@@ -93,7 +110,7 @@ compass/
 ```text
 FRAME      person, trigger, goal and evidence · product responsibility or home anchor
 ORIENT     entry cue → destination · position · remaining work when bounded · retreat/home/exit
-ECONOMY    viable routes · prerequisites · effort for the same task · protection
+ECONOMY    design routes together · viable alternatives · effort for each path · protection
 CARRY      change of mind · permitted state · revalidation · result, handoff and recovery
 NEVER      dead ends, traps, silent resets, hidden consequence, or invented behavior
 ```

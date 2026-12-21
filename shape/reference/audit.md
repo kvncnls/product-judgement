@@ -33,7 +33,9 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 
 For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
 
-Ask what would remain if the underlying cause were fixed. Record one owner and one repair for that cause. A second reviewer may reflect an observed consequence in its own score if the evidence meets its rubric, even when one repair resolves both effects. Preserve each reviewer's rules against double counting within its own disciplines. Add a separate fix only for a problem that survives. Revisit or drop dependent advice when a step changes or disappears. Score the current experience throughout.
+**Find defects before assigning scores.** Group symptoms by the smallest change that would fix them. Within this Skill, assign each defect to the one criterion that best describes what failed. Keep all observed effects in that finding. Before lowering another criterion, ask **if we fixed the first problem, what separate defect would remain?** Name that defect and its evidence in the second reason. Otherwise set that cause aside and judge the other criterion on the remaining observations. Never score the imagined repair.
+
+Across Skills, each reviewer can score a distinct observed consequence of the same cause. Give the cause one repair and one primary owner. Drop advice that depends on a removed step.
 
 Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
 
@@ -44,7 +46,9 @@ Verify each handoff up to the last observed event. Distinguish a local message, 
 
 Follow [Understand before judging](../SKILL.md) before calling any reviewer. For “Review this design”, capture what the visible entry suggests first. Check relevant implementation and context next. Only then decide if Signal or a question is warranted. With limited evidence, report what could be assessed and where the interpretation might change. Do not wait for a brief.
 
-Share the filtered context from Shape with all applicable reviewers. Name each role's goal, first benefit and observable success. In an invitation flow, the sender can finish inviting while the recipient still lacks access. Track the transfer, owner of the next step and last verified event separately. Establish cadence only where it matters. Explain any conflict between the design, implementation and observed behavior. Preserve the plausible alternative that most changes the review.
+**Before the specialist reviews**, trace what people actually encounter, including what covers the screen, delays a result or requires dismissal. Preserve that sequence for every reviewer. Separately ask where each need would fit if all requirements were known on day one. Use that hypothesis to challenge the structure even without feature history. Only the observed experience earns scores.
+
+Separate each role’s goal, first benefit, observable success and constraints. In an invitation flow, the sender can finish inviting while the recipient still lacks access. Track the transfer, owner of the next step and last verified event separately. Establish cadence only where it matters. Explain any conflict between the design, implementation and observed behavior. Preserve the plausible alternative that most changes the review.
 
 Match the source to the claim. Rendered UI shows hierarchy and visible states. Code exposes routes, validation and state logic. Interaction tests establish behavior in the tested environment. Product data and user research inform outcomes. Separate **observed, inferred, walked, tested and measured** claims. Record where a prototype, stub or simulated service stops. A local confirmation proves that the message appeared. To say a request was received or fulfilled, verify the corresponding handoff or result.
 
@@ -54,26 +58,15 @@ Map relevant screens, entries, branches, lifecycle stages and moments. Reassess 
 
 Use the narrowest defensible **Screen · Flow · State · Lifecycle** locator for findings, priorities, and handoffs. State means the rendered/system condition; lifecycle means when it occurs in use. A missing field stays `not shown`.
 
-## Keep ownership clear
-
-| Failure | Primary owner |
-|---|---|
-| Competing local intents, hidden decision context, or misdirected attention | Focal |
-| Unclear route, dead end, lost state, or failed recovery | Compass |
-| Untrusted promise, excessive effort before value, invisible value, or unearned return | Flywheel |
-| Misplaced, exhausting or inconsistent treatment on a working path | Soul |
-
-Consider moving an account requirement from preview to Save. Flywheel owns the premature commitment. If Save still forces repeated entry, Compass owns that detour. Focal owns an inaccurate label and Soul owns a celebration that interrupts work. If signup disappears, withdraw its proposed polish. Keep protection that private data still requires.
-
-At a handoff, distinguish a button promising approval when it only submits a request (Focal), no way to check pending status or recover (Compass), and evidence that recipients cannot use the result (Flywheel). Soul can improve how the verified outcome is recognized. Keep external fulfillment outside the product's responsibility unless the product promises it.
-
-For example, losing a draft on resume may impair both Compass Continuity and Flywheel Relationship. Compass owns the repair. To lower Relationship too, show how the loss undermines the relevant return or completion. Resolve severity from the actual consequence, reach and recovery for each affected path. When reviewers disagree, compare their evidence for the same role and state before choosing a severity.
-
 ## Run the local passes
 
-Consider **Focal → Compass → Flywheel → Soul** in this order. For each applicable reviewer load the available entrypoint and review contract and follow its decision procedures and rubric, including conditionally needed references. Reuse shared contracts already in context. Pass along material discoveries and conflicts. Set the repair order during reconciliation.
+**Applicability.** For each task and role, ask whether seeing the whole task would give this reviewer a relevant question. Use `Outside scope` only for an unrelated or explicitly excluded area. Give the reason once. A static answer can involve value and first impression without any route to assess. A plan picker brings Focal into scope, a navigation choice brings Compass, and a confirmation brings Soul. An exclusion carries no readiness penalty.
 
-Determine applicability from the task. On a marketing page, guide or lesson, Flywheel can assess an answer that supports a decision and Soul can assess the first encounter. Apply Focal to functional decisions such as a plan picker, form or calculator. Apply Compass where an actual route, navigation choice or handoff is part of the job. A purely informational answer may require neither. Record each exclusion once with the reason. Unrelated areas do not reduce confidence or make a review provisional. When only one area applies, give that focused review.
+**Evidence.** Keep the same questions on each supported device unless the task differs. For an unshown device or a criterion that lacks evidence, keep the reviewer in scope and use `N/E—insufficient evidence` with the smallest check. Score what the observations support. Plain feedback counts. If people use a quiet confirmation to verify a result, Soul can judge where it appears. Silence about timing or tone establishes neither restraint nor a defect.
+
+**Impact.** Let each applicable specialist assess the observed experience before choosing the repair owner. Preserve distinct effects across reviewers, including on a blocked path. A different owner supplies no evidence of quality. A route can preserve state without revealing anything about the tone of feedback.
+
+Consider **Focal → Compass → Flywheel → Soul** in this order. For each applicable reviewer load its entrypoint and review contract, follow its rubric and read any required references. Reuse shared contracts and pass along material discoveries and conflicts. When only one area applies, give that focused review.
 
 1. **Focal** — [instructions](../../focal/SKILL.md) and [review](../../focal/reference/review.md). Compare needed actions with available capabilities, cues, observed interpretations and actual scope or result. Preserve Clear Intent, the three comprehension checks and any applicable cap. Without evidence from a person, mark purpose, action and prediction N/E. A label that contradicts the handler supports a design finding on its own. It cannot establish what anyone understood. Identify each decision and its screen. Preserve affected screen scores separately per device and surface the most consequential failure without averaging screens.
 2. **Compass** — [instructions](../../compass/SKILL.md) and [review](../../compass/reference/review.md). From each material entry, check discovery, expected versus actual destinations, viable routes, effort, retreat, interruption and recovery. Include cognitive, physical, waiting and input-access costs. At handoffs check what transferred, who acts next and how to verify progress. Preserve Never Lost. A supported audience unable to complete the core path is a release blocker.
@@ -88,8 +81,28 @@ For a missing applicable reviewer use `N/E—Skill not installed`, name the gap 
 
 ### Shared evidence and scoring
 
+<!-- BEGIN SHARED: evidence -->
+**Before choosing a number**, ask what the evidence establishes for this criterion, role and state. Match the observation to the local rubric.
+
+- **0–2** requires an observed defect assigned here. If another row already accounts for it, identify the separate failure that would survive its repair. A stop before a handoff cannot establish failed fulfillment.
+- **3–4** requires a positive answer to **what did we observe that shows this works well?** Name the cue, behavior or result and how it meets the criterion. Silence about problems, a neighboring success or removing a duplicate deduction earns no credit.
+- **N/E—insufficient evidence** applies when neither judgment is supported. Name the smallest check. An untested variant can stay in Coverage when the core judgment is supported.
+
+For each number give **evidence → consequence → rubric anchor → next-point change**. Explain what works and what falls short at 2. At 3 give a supported improvement or put `None justified by the evidence` in the next-change field only. At 4 explain the exceptional benefit and use `None—already exemplary`.
+
+Keep unknowns out of defects, repairs and severity. With any required dimension N/E, omit the native total, average, band and weakest-dimension ceiling.
+<!-- END SHARED: evidence -->
+
+Distinguish reaching a result from using it. If some people stop at a prompt and others use the result successfully, assess the barrier to reaching it separately from the evidence about its usefulness. An early exit alone cannot establish a second failure downstream.
+
+**Check the reasons before accepting a scorecard.** Within each specialist, can two low scores be traced to the same repair? Have that reviewer identify the separate defect or reassess the extra row without the shared cause. For each pass, find the observation that demonstrates that criterion. Return unsupported scores to N/E and remove incomplete totals. Keep disagreements about coverage separate from disagreements about quality.
+
+Fully assessed Focal, Compass and Soul use `/12`. Full Flywheel uses `/16`. Compare scores only with equivalent scope, evidence, rubric and audience.
+
 <!-- BEGIN SHARED: bands -->
-For a complete scorecard, add the component scores and divide by the number of criteria. Use the exact average to select the **first matching** band. Round only the displayed average to one decimal place.
+Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Shape runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
+
+If execution or the script is unavailable, including in a Markdown bundle, stop at the **first matching** row. Use the exact average and round only its display to one decimal.
 
 | Band | Rule |
 |---|---|
@@ -98,26 +111,44 @@ For a complete scorecard, add the component scores and divide by the number of c
 | **Solid** | Every score is at least 3 and the average is below 3.5. |
 | **Excellent** | Every score is at least 3 and the average is at least 3.5. |
 
-Report only the final band. Never grade the average separately. Both `4 + 3 + 2` and `4 + 3 + 3 + 2` average 3/4 yet require **Significant rework** because one criterion scores 2/4. Apply any stricter local ceiling. For an incomplete scorecard or a single-play review, explain each supported score against the same 3/4 minimum and omit the total, average and band.
+Check Broken first even without a zero. Totals of at most 4/12 or 6/16 qualify. A consequential comprehension failure caps Focal at Solid. Report only the final band.
 <!-- END SHARED: bands -->
 
-<!-- BEGIN SHARED: evidence -->
-Use `N/E—insufficient evidence` when the available artifact cannot support a dimension's rubric. A missing variant does not automatically make the whole dimension unevaluable. Report supported findings and the next evidence check; do not convert unknown behavior into a defect, an implementation recommendation, or a score. If any required dimension is N/E, omit the native total, average, band, and weakest-dimension ceiling.
+### Assign release priority
 
-Before assigning `0`, `1`, or `2`, identify the observed condition that meets the negative rubric anchor. “Not shown,” “untested,” and “unknown” cannot supply that condition. If an essential part of the dimension is unsupported, use N/E rather than a lower score as a substitute for uncertainty. Supported strengths can still be described without a number.
-<!-- END SHARED: evidence -->
+<!-- BEGIN SHARED: severity -->
+| Priority | Meaning |
+|----------|---------|
+| **P0 — Critical** | Blocks the core outcome, traps people, destroys work or state, risks material harm, conceals a material cost, consequence, permission or risk, removes informed choice or uses coercion. Block release. |
+| **P1 — Major** | Materially undermines comprehension, completion, orientation, trust, value or return for an affected group. Fix before release. |
+| **P2 — Moderate** | Causes real but limited friction or confusion with a workable recovery and no material loss. Fix in the next planned pass. |
+| **P3 — Minor** | Low-impact craft, consistency or polish. Fix when time permits. |
 
-Before calculating totals, remove unknowns from each score rationale and check whether the remaining evidence meets that anchor. One visible button alone cannot establish low journey effort. An unverified receipt alone cannot justify an Activation deduction. When the remaining evidence is insufficient, use N/E and omit that assessment's total. Preserve the supported dimensions.
-
-Give each integer a rationale using **evidence → consequence → rubric anchor → next-point change**. Where more evidence is needed, name the check. Fully evaluated Focal, Compass and Soul use `/12`. Full Flywheel uses `/16`. Scores express ordinal quality within the named coverage. Compare them only with equivalent scope, evidence, rubric and audience.
+Check P0 first. For P1 versus P2, name the observed consequence and what recovery actually achieved. Repeated withdrawals from a key action because its consequences are unclear warrant P1 even if an alternative exists. Extra steps people reliably clear to finish safely with their result intact warrant P2. Escalate when the steps materially obstruct the outcome. Frequency alone cannot decide. State the observed reach without extrapolating. Keep untested paths unassessed. Reserve “no issue” for assessed paths.
+<!-- END SHARED: severity -->
 
 ## Reconcile and prioritize
 
-Before ranking changes, check the premise behind each recommendation against later findings. Keep the original evidence and explain material reversals. If a premise remains contested, show which choice depends on it and the smallest check that would resolve it. Update only affected judgments when their evidence changes.
+**Ownership.** Group findings by cause and assign one repair. Keep each reviewer's supported effects and scores. Revisit a judgment only if the evidence, scope or application of its rubric changes. Explain consequential corrections.
+
+| Failure | Primary owner |
+|---|---|
+| Competing local intents, hidden decision context, or misdirected attention | Focal |
+| Unclear route, dead end, lost state, or failed recovery | Compass |
+| Untrusted promise, excessive effort before value, invisible value, or unearned return | Flywheel |
+| Misplaced, exhausting or inconsistent treatment on a working path | Soul |
+
+A recurring animation covers a needed instruction until dismissed. Soul owns the repair and assesses the repeated interruption under Proportion. Focal assesses the hidden instruction under Progressive Disclosure. Compass assesses the extra tap under Path Economy. Preserve all three effects. To lower Hierarchy too, show an independent ranking problem. A tap alone establishes neither disorientation nor loss of state.
+
+At a handoff, distinguish a button promising approval when it only submits a request (Focal), no way to check pending status or recover (Compass), and evidence that recipients cannot use the result (Flywheel). Soul can improve how the verified outcome is recognized. Keep external fulfillment outside the product's responsibility unless the product promises it.
+
+**After the specialist reviews**, test the combined advice against the same day-one question. Follow the familiar task and the changed one end to end. Several reasonable fixes can compete for attention, repeat work or add a commitment. Revise or discard those fixes while preserving the original findings. Keep distinct routes that protect access or choice. If the premise remains disputed, say what evidence would decide it.
+
+For example, a booking confirmation, a reminder offer and a calendar prompt can each be clear yet make it harder to retrieve the ticket. If people have to dismiss both prompts to get it, lead with the ticket. Place optional actions where people can use them later. Keep any required verification and a direct route back. Check both immediate retrieval and the optional actions.
 
 For each remaining change, identify the outcome it advances or the access, choice, safety or recovery it protects. Omit unsupported fixes. A verified interaction failure can block release without fitting any numeric dimension. Keep its owner, consequence and severity, omit the dimension and apply the release rule. Assign a score consequence only where the local rubric supports it.
 
-Deduplicate conditions, assign one primary owner, preserve secondary score consequences, and record dependencies. Sort by severity first. Within one severity compare consequence, reach, recovery and confidence. For comparable benefits prefer the smaller, reversible change. Check dependencies and ongoing cost. Do not assign invented percentages or let convenience outrank harm. Do not prioritize a finding merely because its Skill ran first.
+Resolve disagreements against the evidence for the same role and state. Sort by severity first. Within one severity compare consequence, reach, recovery and confidence. For comparable benefits prefer the smaller, reversible change. Check dependencies and ongoing cost. Do not assign invented percentages or let convenience outrank harm. Do not prioritize a finding merely because its Skill ran first.
 
 Rank concrete changes: prevent material harm and loss of informed choice; repair upstream blockers to the user's outcome; clarify decision surfaces; make delivered value understandable; then consider expressive treatment. Evidence may change that sequence. A relationship problem does not outrank a state-loss defect just because retention is the business goal.
 
@@ -137,6 +168,8 @@ Use a compact overview followed by the supporting assessments. For each device, 
 
 Include the scoring line once before the first numeric score. Omit it if all criteria are unevaluated. Explain the result briefly in the scorecard itself.
 
+**Check the decision against the surviving findings.** Keep the highest supported severity for each path after reconciling duplicates. When priorities differ, identify the observed consequence and recovery that decide the boundary. A wholly untested path stays N/E in the summary. Recompute each eligible specialist band from its final scores.
+
 This wrapper supersedes local output instructions. During an orchestrated pass, local Voice sections, example-calibration reads, build trailers, and sibling handoffs do not apply. Local analysis and rubrics still apply. Keep detailed local reports available; print them only when requested.
 
 ```markdown
@@ -144,10 +177,10 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 **Opportunity:** <if open, decision, scope, conditions and evidence for the premise>
 **UX readiness:** <release verdict within the reviewed scope, affected device/input or outstanding coverage>
 **Commitment now:** <what can proceed, what must wait and what would change that>
-**Improve first:** <action, user benefit and validation>
+**Improve first:** <one coherent direction, smallest useful change, what to preserve and how to check both paths>
 **Working understanding:** <who, trigger, desired outcome and success, product responsibility, constraints and distinct business aim if known. Mark material inferences and competing interpretations.>
 **First impression:** <what the visible cues suggested and what investigation confirmed, contradicted or left open. State if no rendered view was available.>
-**Coverage:** <device, viewport, input, preferences, task, version and gaps>
+**Coverage:** <device, viewport, input, preferences, task, version, exclusions with reasons and evidence gaps with checks>
 **Basis:** <design source, matching handler, route or test inspected, then relevant context. State evidence strength, last verified event, simulations and gaps.>
 
 **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
@@ -162,7 +195,7 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 | Soul · <journey> | <Readiness Ready/Deferred/N/E, significant moments and tiers> | <Placement, Proportion, Character> | <moment and basis> | <severity> |
 
 ## Score rationale
-- **<device · skill · component · integer/4 or N/E · evidence strength>** <locator, evidence → consequence → anchor → next change or specific check>
+- **<device · skill · component · integer/4 or N/E · evidence strength>** <locator, evidence → consequence → anchor → next change or specific check. For a pass, name what worked. For another deduction within this Skill, name the separate defect that survives the first fix.>
 - **<device · skill · assessed unit>** <only for a complete assessment, give the native total, average and final band with the deciding criterion or cap in a short phrase>
 
 ## Outcomes and comparison
@@ -189,5 +222,5 @@ Even in a compact response, keep the unscored findings column. Repeat component 
 
 - Before calling behavior unknown, check whether the matching source is available. If it is, trace the action to its effect and cite the file or test. For design-only coverage, name the search that found no matching implementation or the specific access or scope limit. A requirement alone cannot establish behavior.
 - Trace the headline, scores and priorities back to the last verified event. If the prototype simulates a handoff, say so wherever that result matters. Keep a misleading promise as a finding. Move unknown delivery, comprehension and impact to validation. An expected wait or a required approval alone supplies no defect.
-- For each negative rating or severity, name the observed problem that warrants it under that reviewer's rules. Remove deductions inherited from another reviewer without a supported consequence here. Use N/E when the essential judgment is unsupported and recompute any affected totals. Derive the release decision once from the surviving findings and use it consistently.
+- Check each exclusion against the task. Missing observations belong in coverage as N/E. Check the affected state before and after an interruption. Keep distinct impacts, remove unsupported deductions and recompute affected totals. Derive the release decision once from the surviving findings and use it consistently.
 - Check that every proposed repair addresses a finding within scope. For example, a local confirmation warrants no new status or retry feature unless the evidence shows a gap. Check the handoff safely first. Keep checks out of the numbered repairs. Give each repair a single primary owner and list other affected reviewers as dependencies.

@@ -1,6 +1,6 @@
-# Soul Search—the readiness check and three-gate happy-path sweep
+# Soul Search — formal product audit
 
-Map the working happy path, decide where expressive treatment belongs, and return a restrained set of opportunities. Use when the user asks to search, sweep, audit, review, or find the soul in a product that feels generic, forgettable, over-decorated, or inconsistently authored.
+Use for an explicit UX audit, product search, sweep, scorecard or coordinated Shape audit. For an ordinary request to review a design or critique standalone artwork, use [Soul's creative guidance](../SKILL.md) and skip this scorecard. Assess an application's use of artwork only where it affects an evidenced experience. Never grade taste or predicted audience reactions.
 
 ## Evidence and device coverage
 
@@ -33,7 +33,9 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 
 For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
 
-Ask what would remain if the underlying cause were fixed. Record one owner and one repair for that cause. A second reviewer may reflect an observed consequence in its own score if the evidence meets its rubric, even when one repair resolves both effects. Preserve each reviewer's rules against double counting within its own disciplines. Add a separate fix only for a problem that survives. Revisit or drop dependent advice when a step changes or disappears. Score the current experience throughout.
+**Find defects before assigning scores.** Group symptoms by the smallest change that would fix them. Within this Skill, assign each defect to the one criterion that best describes what failed. Keep all observed effects in that finding. Before lowering another criterion, ask **if we fixed the first problem, what separate defect would remain?** Name that defect and its evidence in the second reason. Otherwise set that cause aside and judge the other criterion on the remaining observations. Never score the imagined repair.
+
+Across Skills, each reviewer can score a distinct observed consequence of the same cause. Give the cause one repair and one primary owner. Drop advice that depends on a removed step.
 
 Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
 
@@ -46,9 +48,9 @@ Verify each handoff up to the last observed event. Distinguish a local message, 
 - **Screens, Figma/Paper frames, or a prototype**—read the visible beats and their order. Include first-use, repeat-use, success, failure, interruption, and re-entry states when available. A frame does not prove timing, persistence, or repetition.
 - **A live product or codebase**—walk the default path without live side effects. Use a sandbox or simulation to repeat frequent moments, reach success and test failure. Inspect reduced-motion behavior and note the last verified event. Code can expose lifecycle and frequency rules that static frames cannot.
 
-## Step 0 — Discover and check readiness
+## Check readiness
 
-Map the path with [SKILL.md](../SKILL.md). Include current treatment, the user's goal, entry, outcome, frequency per person, significance and stakes. Separate what happens now from proposed additions. Inspect what people bring to the moment and take away from it. Identify first impressions, effort, discoveries, wins, transformations, handoffs and returns that deserve consideration even if no flaw is apparent. Mark inferred feelings as hypotheses.
+Map the consequential changes in the person’s experience. Group routine repetitions. Include current treatment, the user's goal, entry, outcome, frequency per person, significance and stakes. Separate what happens now from proposed additions. Inspect what people bring to the moment and take away from it. Identify first impressions, effort, discoveries, wins, transformations, handoffs and returns that deserve consideration even if no flaw is apparent. Mark inferred feelings as hypotheses.
 
 - **Ready**—the primary user can reach the outcome with enough clarity, stability, trust, and control that expressive work will not cover a defect.
 - **Deferred**—a screen, path, or relationship failure materially prevents the outcome or makes treatment cosmetic. Name the owner: Focal for the screen, Compass for the path, Flywheel for the relationship stage.
@@ -57,6 +59,19 @@ Map the path with [SKILL.md](../SKILL.md). Include current treatment, the user's
 Readiness is deliberately **unscored**. The other Skills already score structural and lifecycle quality; scoring it again would double-penalize the same failure. A Deferred result still records observed treatment problems and future candidates, but **Next** starts with the handoff. Any gate that the available evidence cannot support is `N/E—insufficient evidence`, whether or not readiness is Deferred; supported gates remain scored. Do not calculate a `/12` total when a required gate is N/E. A screen, path or value failure can defer investment. Lower a Soul score only for observed treatment problems that meet that gate's rubric.
 
 Error branches are not Net-New candidates, but they are evidence for restraint. Check whether failure copy, motion, and personality preserve clarity and dignity; do not turn the error itself into a delight opportunity.
+
+Apply Soul’s day-one question to the surrounding feedback, even for one detail.
+Three confirmations can each make sense and still delay the person who
+needs the receipt. Lead with that consequence, distinguish first use from
+repetition and recommend what to retain or change.
+
+Use **Placement** for where feedback lands, **Proportion** for intensity,
+repetition or duration, and **Character** for meaning, tone and identity.
+If repeated effects cover a result, charge **Proportion once**. Their location and distraction describe that interruption. Lower Placement separately if another important moment lacks feedback even with the effects removed. Lower Character separately if the surviving message itself misleads, mocks or confuses. Reserve
+0 for a verified failure of the gate such as obstruction, harm or inversion.
+Use 1 for a serious mismatch and 2 for a partial or inconsistent result.
+Test the proposed repair against the same task, including a repeat visit and
+reduced motion where relevant.
 
 ## Locate every finding
 
@@ -69,11 +84,11 @@ Use a four-part locator for every issue, opportunity, next action and handoff. R
 
 Use the narrowest defensible locator. `Payment notification · invoice-to-payment · successful settlement · recurring value realization` is actionable; `the ending` is not. If any locator field is not evidenced, write `not shown` and name the fastest validating check in **Coverage** or **Basis**—do not invent behavior.
 
-## Classify and create
+## Consider the experience as a whole
 
-Apply the [selection guide](moments.md) to every beat. Use frequency and significance to start the comparison. Explain the deciding evidence for the target and what should stay familiar. Record first and later encounters separately when the recommendation changes. A missing transition may be worth designing even if no current screen represents it. Locate the proposed change against a real event and label it optional. Unknown behavior needs a check.
+Compare how the product draws attention, builds confidence and expresses character across the journey. What do its repeated decisions communicate together? Weigh first use, frequency, personal significance and stakes. Use the [moment guide](moments.md) for close calls. Give the evidence behind the judgment. Include tier names only if they clarify the decision or someone requests them.
 
-Rank zero to three Net-New moments for the whole journey. Include existing moments to preserve. Name Elevated opportunities separately, including uncommon acknowledgments and durable details on repeated actions. For the strongest open creative decision in **each** justified tier above Expected, use [treatments.md](treatments.md) to compare Refined, Unexpected and Distinctive alternatives. Recommend one and its tradeoff. Group shared constraints once. Skip directions for settled choices and deferred investment.
+Distinguish what to protect, what impedes the goal and where a stronger idea could fit. Treat a missing transition as a possible opportunity until an actual cost is established. Tie it to a real event. Describe just the [creative comparison](treatments.md) that could resolve an open question. Consider cumulative impact and competition for attention without imposing a count.
 
 **Score the current experience only.** Preserve what works. Keep optional explorations separate from confirmed issues and their severity. Never deduct for a missing idea, unproven recall, a familiar convention or zero Net-New moments. Proposals cannot raise today's score.
 
@@ -90,7 +105,7 @@ Rank zero to three Net-New moments for the whole journey. Include existing momen
 | 0 | Backwards or harmful—expressiveness concentrates in dumping grounds, obstructs the path, or exploits failure while consequential beats are neglected |
 | 1 | A consequential moment observably lacks needed feedback or care while incidental moments get attention |
 | 2 | Partial—some on-path craft exists, but an identifiable mismatch leaves a more useful moment underserved |
-| 3 | Deliberate—every meaningful beat has a defensible tier; Elevated craft is distributed where useful; zero to three Net-New moments are chosen only when justified |
+| 3 | Deliberate—attention goes to the moments that matter. Specific details and restraint serve the person’s goal across the journey. |
 | 4 | Exemplary—treatment and restraint are ranked against the strongest available candidates, specific alternatives can be ruled out on evidence, and each choice is unusually effective for its context |
 
 ### Gate 2—Proportion *(does intensity fit frequency, magnitude, and stakes?)*
@@ -137,27 +152,35 @@ Every evaluated gate uses the same integer anchors:
 | **3** | **Strong** | Dependable, context-appropriate work with only minor gaps. This is the minimum for every criterion. |
 | **4** | **Exemplary—above and beyond** | Fully realized and unusually effective for the relevant context, including realistic states and constraints. This is intentionally uncommon, not the normal target. |
 
-Scores of 0–2 mean poor design for that criterion. For each proposed 4, identify what this criterion does unusually well compared with ordinary strong execution under the same constraints. A single exceptional detail needs separate evidence to justify a 4 in another dimension. Repeated success can strengthen confidence while quality stays at 3.
+Scores of 0–2 mean poor design for that criterion. A 3 requires observed strengths that meet the local standard. For a 4, show what exceeds ordinary strong execution under the same constraints. A single exceptional detail needs separate evidence to justify a 4 elsewhere. Repetition can strengthen confidence while quality stays at 3.
 <!-- END SHARED: anchors -->
 
-Score each evaluated gate holistically against its local rubric. Read all checks and evidence, choose the anchor that best describes the gate overall, apply explicit local caps or prerequisites, and let one severe material failure determine the score when the rubric warrants it. Do not use hidden sub-scores, checklist subtraction, averaging, half-points, or a Net-New count as a proxy for quality. A `4` is exemplary for the gate being scored; a restrained `3` can be better product judgment than an over-authored `4` attempt.
+Judge each gate as a whole. Apply its local caps and prerequisites. One serious failure can decide a gate. Avoid hidden sub-scores, checklist subtraction, averaging, half-points and novelty quotas.
+
+**Quiet feedback still needs evidence.** A status next to the action that people use to verify completion supports Placement. Its intensity on repeated use supports Proportion. Consistent, specific wording across relevant states supports Character. Judge each separately. A working path or silence about effects cannot establish calm timing or appropriate tone. Keep a relevant but unseen treatment N/E, including when another Skill owns a blocker.
 
 - If more than one independent failure sits in a gate, score the *worst* one, then list the others as separate issues.
 
 ### Score rationale—required
 
-A score without an explanation is invalid. Fill every scorecard row with the same chain: **evidence → consequence → rubric anchor → next-point change**. State what was observed, inferred, tested, walked, or measured; what it costs the user; why that evidence earns the integer under the local rubric and stops there; and the smallest concrete change that would raise it one point. A `2` must say what works and name the material weakness; a `3` names a supported remaining gap or says `None justified by the evidence` rather than inventing a change to earn `4`; a `4` must explain why the gate is exemplary and say `None—already exemplary` in the next-point field. If the evidence does not expose a state or occurrence, say `not shown` in Coverage/Basis and name the validating check. Score the supported behavior; do not award credit or invent failure for an unknown condition.
-
 <!-- BEGIN SHARED: evidence -->
-Use `N/E—insufficient evidence` when the available artifact cannot support a dimension's rubric. A missing variant does not automatically make the whole dimension unevaluable. Report supported findings and the next evidence check; do not convert unknown behavior into a defect, an implementation recommendation, or a score. If any required dimension is N/E, omit the native total, average, band, and weakest-dimension ceiling.
+**Before choosing a number**, ask what the evidence establishes for this criterion, role and state. Match the observation to the local rubric.
 
-Before assigning `0`, `1`, or `2`, identify the observed condition that meets the negative rubric anchor. “Not shown,” “untested,” and “unknown” cannot supply that condition. If an essential part of the dimension is unsupported, use N/E rather than a lower score as a substitute for uncertainty. Supported strengths can still be described without a number.
+- **0–2** requires an observed defect assigned here. If another row already accounts for it, identify the separate failure that would survive its repair. A stop before a handoff cannot establish failed fulfillment.
+- **3–4** requires a positive answer to **what did we observe that shows this works well?** Name the cue, behavior or result and how it meets the criterion. Silence about problems, a neighboring success or removing a duplicate deduction earns no credit.
+- **N/E—insufficient evidence** applies when neither judgment is supported. Name the smallest check. An untested variant can stay in Coverage when the core judgment is supported.
+
+For each number give **evidence → consequence → rubric anchor → next-point change**. Explain what works and what falls short at 2. At 3 give a supported improvement or put `None justified by the evidence` in the next-change field only. At 4 explain the exceptional benefit and use `None—already exemplary`.
+
+Keep unknowns out of defects, repairs and severity. With any required dimension N/E, omit the native total, average, band and weakest-dimension ceiling.
 <!-- END SHARED: evidence -->
 
 The three scores for Placement, Proportion and Character add up to a maximum of 12.
 
 <!-- BEGIN SHARED: bands -->
-For a complete scorecard, add the component scores and divide by the number of criteria. Use the exact average to select the **first matching** band. Round only the displayed average to one decimal place.
+Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Shape runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
+
+If execution or the script is unavailable, including in a Markdown bundle, stop at the **first matching** row. Use the exact average and round only its display to one decimal.
 
 | Band | Rule |
 |---|---|
@@ -166,7 +189,7 @@ For a complete scorecard, add the component scores and divide by the number of c
 | **Solid** | Every score is at least 3 and the average is below 3.5. |
 | **Excellent** | Every score is at least 3 and the average is at least 3.5. |
 
-Report only the final band. Never grade the average separately. Both `4 + 3 + 2` and `4 + 3 + 3 + 2` average 3/4 yet require **Significant rework** because one criterion scores 2/4. Apply any stricter local ceiling. For an incomplete scorecard or a single-play review, explain each supported score against the same 3/4 minimum and omit the total, average and band.
+Check Broken first even without a zero. Totals of at most 4/12 or 6/16 qualify. A consequential comprehension failure caps Focal at Solid. Report only the final band.
 <!-- END SHARED: bands -->
 
 Readiness, dimension score, overall quality band, issue severity, critical blocker, and the authored-state verdict are separate. A Deferred readiness result is not itself P0. Every P0 is a blocker, but a blocker does not automatically rewrite a score to 0; a score of 0 does not automatically imply P0. Non-critical methodology failures belong in the local verdict, score, sequencing, or handoff—not in **Blocker**.
@@ -176,12 +199,12 @@ Readiness, dimension score, overall quality band, issue severity, critical block
 <!-- BEGIN SHARED: severity -->
 | Priority | Meaning |
 |----------|---------|
-| **P0 — Critical** | Blocks the core outcome; traps the user; destroys work or state; causes or risks material harm; hides material cost, consequence, permission, or risk; removes informed choice; or uses coercive manipulation. Fix before release. |
-| **P1 — Major** | Materially damages comprehension, completion, orientation, trust, value realization, or return for a meaningful share of users. Fix before release. |
-| **P2 — Moderate** | Creates real friction, confusion, dilution, or missed value with a viable recovery, workaround, or limited scope. Fix in the next planned pass. |
-| **P3 — Minor** | Low-impact craft, consistency, or polish. Fix when time permits. |
+| **P0 — Critical** | Blocks the core outcome, traps people, destroys work or state, risks material harm, conceals a material cost, consequence, permission or risk, removes informed choice or uses coercion. Block release. |
+| **P1 — Major** | Materially undermines comprehension, completion, orientation, trust, value or return for an affected group. Fix before release. |
+| **P2 — Moderate** | Causes real but limited friction or confusion with a workable recovery and no material loss. Fix in the next planned pass. |
+| **P3 — Minor** | Low-impact craft, consistency or polish. Fix when time permits. |
 
-Assign severity from consequence, reach, and recoverability. A methodology rule violation is not automatically P0.
+Check P0 first. For P1 versus P2, name the observed consequence and what recovery actually achieved. Repeated withdrawals from a key action because its consequences are unclear warrant P1 even if an alternative exists. Extra steps people reliably clear to finish safely with their result intact warrant P2. Escalate when the steps materially obstruct the outcome. Frequency alone cannot decide. State the observed reach without extrapolating. Keep untested paths unassessed. Reserve “no issue” for assessed paths.
 <!-- END SHARED: severity -->
 
 **Ordering.** Rank by severity, then consequence, reach, recoverability and evidence strength. Honor dependencies. Never let a higher score elsewhere hide a blocker.
@@ -209,9 +232,9 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 **Blocker:** <affected device and path, none observed or unverified>
 
 ## The path
-| # | Beat · touchpoint · lifecycle | Current treatment | Frequency | Significance | Stakes | Target and reason |
+| # | Beat · touchpoint · lifecycle | Current treatment | Frequency | Significance | Stakes | What to preserve or change and why |
 |---|---|---|---|---|---|---|
-| 1 | <action, location, occurrence> | <observed behavior or gap> | <actual cadence> | <low/moderate/high> | <low/medium/high> | <Expected/Elevated/Net-New and deciding factor> |
+| 1 | <action, location, occurrence> | <observed behavior or gap> | <actual cadence> | <low/moderate/high> | <low/medium/high> | <treatment and deciding evidence> |
 
 ## Scorecard
 
@@ -226,24 +249,12 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
 
-## Net-New moments (ranked, up to three)
-- **At:** <screen · flow · state · lifecycle · device> — <preserve or propose, what changes, feeling before → after, why here over the best alternative, evidence and constraints>
-
-## Elevated moments
-- **At:** <screen · flow · state · lifecycle · device> — <preserve or propose, specific treatment, feeling before → after and why it earns attention>
-
-## Creative directions
-**Moment:** <beat and target, baseline and common test>
-- **Refined** — <trigger, experience, benefit and cost>
-- **Unexpected** — <different mechanism, benefit and cost>
-- **Distinctive** — <product-specific mechanism, benefit and cost>
-- **Pick** — <recommendation, tradeoff, shared safeguards, test and reversal condition>
-
 ## Issues (most severe first)
 - **[P0–P3 · beat <n> | off-path restraint · <device scope> · <evidence strength>]** **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence>. <Name>—<observation and consequence>. **Fix:** <fix>.
 
-## Kept Expected, on purpose
-<beats kept standard and the strongest reason—convention, frequency, stakes, already-sufficient craft>
+## Strengths and opportunities
+- **Keep** — <location, effective treatment and the benefit it protects>
+- **Optional** — <location, possibility, tradeoff, comparison and what would change the choice>
 
 ## Next
 - **Now**: **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence> · <first treatment—or required readiness handoff>
@@ -251,10 +262,9 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 - **Hand off**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <isolated screen structure → Focal; isolated path/navigation → Compass; isolated relationship leak → Flywheel; one cross-owner decision → Shape; `None` if ready>
 ```
 
-### Filling the template
+### Reporting guidance
 
-- **The path** includes all consequential beats, including Expected. State actual cadence where known. Use `not shown` with the fastest check for gaps in evidence. A prospective target remains conditional where context is missing.
-- **Net-New and Elevated moments** can be empty. Keep the heading and give the strongest reason for restraint. A first encounter may deserve a different choice than the repeat. Avoid counting a single reveal across multiple screens as separate moments.
-- **Creative directions** covers the leading open opportunity per eligible tier. Reuse locators from the lists. Make the comparisons specific enough to try side by side. If all decisions are settled or deferred, say why.
+- Use the path to locate consequential findings. Group repetitions unless their effect differs. Preserve a well-judged convention as readily as a bold detail. State actual cadence where known. Use `not shown` and a check for gaps.
+- Omit unused opportunity and handoff rows. The same idea can span multiple screens. Explain a consequential tradeoff once. Keep proposals conditional and skip creative alternatives for settled decisions.
 - **Issues** contains only supported P0–P3 problems. If there are none, say so. An optional experiment can belong in **Next** even for an exemplary product. For Deferred readiness, place the upstream repair first and keep further investment conditional.
 - **Coverage and Basis** name only states and occurrences actually observed or walked. An unsupported gate gets `N/E—insufficient evidence` and a check, even when readiness is Ready. A missing variant alone does not make a gate N/E.

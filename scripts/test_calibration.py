@@ -2,12 +2,20 @@
 
 from copy import deepcopy
 from itertools import product
+from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 if __package__:
     from . import calibrate_scores as scoring
+    from . import score_band as canonical
 else:
     import calibrate_scores as scoring
+    import score_band as canonical
+
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 class ScoreTests(unittest.TestCase):
@@ -17,6 +25,11 @@ class ScoreTests(unittest.TestCase):
         self.run.update(tool="local test", model="fixture")
         for key, case in self.data["cases"].items():
             self.run["cases"][key]["devices"] = deepcopy(case["devices"])
+
+    def test_calibration_reexports_canonical_calculator(self):
+        self.assertIs(scoring.DIMENSIONS, canonical.DIMENSIONS)
+        self.assertIs(scoring.BANDS, canonical.BANDS)
+        self.assertIs(scoring.band_for, canonical.band_for)
 
     def test_all_score_combinations_match_published_intervals(self):
         for skill, dimensions in scoring.DIMENSIONS.items():
@@ -99,6 +112,61 @@ class ScoreTests(unittest.TestCase):
         self.run["rubric"] = "previous"
         with self.assertRaises(ValueError):
             scoring.compare(self.data, self.run)
+
+    def test_shape_has_no_composite_band(self):
+        self.assertNotIn("shape", canonical.DIMENSIONS)
+        with self.assertRaises(ValueError):
+            canonical.band_for("shape", [4, 4, 4])
+
+
+class ScoreBandCLITests(unittest.TestCase):
+    def run_cli(self, *arguments):
+        return subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "score_band.py"), *arguments],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+
+    def test_complete_scores_print_only_the_band(self):
+        result = self.run_cli("compass", "2", "1", "1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "Broken\n")
+
+    def test_first_matching_band_in_each_standalone_install(self):
+        for name in (*scoring.DIMENSIONS, "shape"):
+            for last, expected in (("2", "Broken"), ("3", "Significant rework")):
+                with self.subTest(skill=name, last=last):
+                    result = subprocess.run(
+                        [sys.executable, "-I", "scripts/score_band.py", "flywheel", "2", "1", "1", last],
+                        cwd=ROOT / name, capture_output=True, text=True, timeout=10,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout, expected + "\n")
+
+    def test_ne_suppresses_the_band(self):
+        result = self.run_cli("compass", "2", "NE", "1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "N/E\n")
+
+    def test_focal_comprehension_failure_caps_excellent(self):
+        result = self.run_cli("focal", "4", "4", "4", "--comprehension-failed")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "Solid\n")
+
+    def test_cli_rejects_shape_and_noncanonical_scores(self):
+        for arguments in (
+            ("shape", "4", "4", "4"),
+            ("focal", "4", "4", "4.0"),
+            ("focal", "4", "4", "5"),
+            ("focal", "4", "4"),
+            ("compass", "4", "4", "4", "--comprehension-failed"),
+        ):
+            with self.subTest(arguments=arguments):
+                result = self.run_cli(*arguments)
+                self.assertEqual(result.returncode, 2)
+                self.assertTrue(result.stderr.strip())
 
 
 if __name__ == "__main__":
