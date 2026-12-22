@@ -41,13 +41,13 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 <!-- BEGIN SHARED: reconciliation -->
 ### Scope and ownership
 
-For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
+For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Product Judgement, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
 
 **Find defects before assigning scores.** Group symptoms by the smallest change that would fix them. Within this Skill, assign each defect to the one criterion that best describes what failed. Keep all observed effects in that finding. Before lowering another criterion, ask **if we fixed the first problem, what separate defect would remain?** Name that defect and its evidence in the second reason. Otherwise set that cause aside and judge the other criterion on the remaining observations. Never score the imagined repair.
 
 Across Skills, each reviewer can score a distinct observed consequence of the same cause. Give the cause one repair and one primary owner. Drop advice that depends on a removed step.
 
-Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
+Under Product Judgement, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Product Judgement without starting another consultation.
 
 Verify each handoff up to the last observed event. Distinguish a local message, service receipt, fulfillment and the recipient's use. Keep unverified effects in validation, without severity or score deductions.
 <!-- END SHARED: reconciliation -->
@@ -92,7 +92,7 @@ Use the five distinctions in [Flywheel](../SKILL.md) to trace one consequential 
 
 For recurring jobs, trace the next occasion and show what makes this product worth choosing again. Look for another useful result, whether from reliable repeated service or accumulated work. State what remains unverified. Separate fresh outcomes from recovery, repeated checks, forced activity and reminders. For finite jobs, trace completion, handoff and exit instead. For unknown cadence, give the check that would establish whether another occasion exists.
 
-Keep this assessment **unscored**. Report design evidence separately from observed outcomes. Missing longitudinal data alone cannot lower a design score or prove retention. An observed barrier before first value can support an Activation finding. If delivery or use was never tested and no other evidence supports the downstream judgment, mark it N/E. In a targeted review, include only the links relevant to the requested play. Under Shape, pass the findings through its evidence and coverage notes.
+Keep this assessment **unscored**. Report design evidence separately from observed outcomes. Missing longitudinal data alone cannot lower a design score or prove retention. An observed barrier before first value can support an Activation finding. If delivery or use was never tested and no other evidence supports the downstream judgment, mark it N/E. In a targeted review, include only the links relevant to the requested play. Under Product Judgement, pass the findings through its evidence and coverage notes.
 
 ## Conversion assessment
 
@@ -212,7 +212,7 @@ Keep unknowns out of defects, repairs and severity. With any required dimension 
 In a full diagnosis, Trust, Activation, Value Realization and Relationship add up to a maximum of 16. A targeted review scores only the selected play /4. Mark the other three rows `N/E—outside targeted scope` and omit the Total row.
 
 <!-- BEGIN SHARED: bands -->
-Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Shape runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
+Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Product Judgement runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
 
 If execution or the script is unavailable, including in a Markdown bundle, stop at the **first matching** row. Use the exact average and round only its display to one decimal.
 
@@ -306,7 +306,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Now**: **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage> · <the change at the leaking stage>
 - **After it moves**: **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage> · <what becomes worth doing once that stage holds>
-- **Hand off**: **At:** screen: <exact touchpoint or `not shown`> · flow: <named flow or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact relationship stage or `not shown`> · <isolated screen structure → Focal; isolated multi-screen path → Compass; isolated expressive moment treatment → Soul; one cross-owner decision → Shape; "None" if all of it is Flywheel's>
+- **Hand off**: **At:** screen: <exact touchpoint or `not shown`> · flow: <named flow or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact relationship stage or `not shown`> · <isolated screen structure → Focal; isolated multi-screen path → Compass; isolated expressive moment treatment → Soul; one cross-owner decision → Product Judgement; "None" if all of it is Flywheel's>
 ```
 
 Filling it:

@@ -30,11 +30,11 @@ def main(argv: list[str]) -> int:
     targets: list[tuple[str, list[str]]] = [
         (f"{skill}/reference/review.md", [*AUDIT, "anchors"]) for skill in REVIEWERS
     ]
-    targets.append(("shape/reference/audit.md", AUDIT))
+    targets.append(("product-judgement/reference/audit.md", AUDIT))
     targets.append(("signal/SKILL.md", ["confidence"]))
     for skill in SKILLS:
         fragments = ["consult", "context"]
-        if skill in REVIEWERS or skill == "shape":
+        if skill in REVIEWERS or skill == "product-judgement":
             fragments.extend(["first-principles", "score-key"])
         targets.append((f"{skill}/SKILL.md", fragments))
 
@@ -88,14 +88,14 @@ def main(argv: list[str]) -> int:
         if content != original:
             changes[relative_path] = content
 
-    # Installed Skills must work independently, including Shape without its siblings.
+    # Installed Skills must work independently, including Product Judgement without its siblings.
     calculator = ROOT / "scripts" / "score_band.py"
     try:
         source = calculator.read_bytes().decode("utf-8")
         if not source.strip():
             raise ValueError("empty calculator")
         compile(source, str(calculator), "exec")
-        for skill in (*REVIEWERS, "shape"):
+        for skill in (*REVIEWERS, "product-judgement"):
             target = ROOT / skill / "scripts" / calculator.name
             if target.parent.is_symlink() or target.is_symlink():
                 errors.append(f"{target}: refusing to write through a symlink")

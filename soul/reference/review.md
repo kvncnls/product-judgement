@@ -1,6 +1,6 @@
 # Soul Search — formal product audit
 
-Use for an explicit UX audit, product search, sweep, scorecard or coordinated Shape audit. For an ordinary request to review a design or critique standalone artwork, use [Soul's creative guidance](../SKILL.md) and skip this scorecard. Assess an application's use of artwork only where it affects an evidenced experience. Never grade taste or predicted audience reactions.
+Use for an explicit UX audit, product search, sweep, scorecard or coordinated Product Judgement audit. For an ordinary request to review a design or critique standalone artwork, use [Soul's creative guidance](../SKILL.md) and skip this scorecard. Assess an application's use of artwork only where it affects an evidenced experience. Never grade taste or predicted audience reactions.
 
 ## Evidence and device coverage
 
@@ -31,13 +31,13 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 <!-- BEGIN SHARED: reconciliation -->
 ### Scope and ownership
 
-For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
+For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Product Judgement, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
 
 **Find defects before assigning scores.** Group symptoms by the smallest change that would fix them. Within this Skill, assign each defect to the one criterion that best describes what failed. Keep all observed effects in that finding. Before lowering another criterion, ask **if we fixed the first problem, what separate defect would remain?** Name that defect and its evidence in the second reason. Otherwise set that cause aside and judge the other criterion on the remaining observations. Never score the imagined repair.
 
 Across Skills, each reviewer can score a distinct observed consequence of the same cause. Give the cause one repair and one primary owner. Drop advice that depends on a removed step.
 
-Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
+Under Product Judgement, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Product Judgement without starting another consultation.
 
 Verify each handoff up to the last observed event. Distinguish a local message, service receipt, fulfillment and the recipient's use. Keep unverified effects in validation, without severity or score deductions.
 <!-- END SHARED: reconciliation -->
@@ -178,7 +178,7 @@ Keep unknowns out of defects, repairs and severity. With any required dimension 
 The three scores for Placement, Proportion and Character add up to a maximum of 12.
 
 <!-- BEGIN SHARED: bands -->
-Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Shape runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
+Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Product Judgement runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
 
 If execution or the script is unavailable, including in a Markdown bundle, stop at the **first matching** row. Use the exact average and round only its display to one decimal.
 
@@ -259,7 +259,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Now**: **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence> · <first treatment—or required readiness handoff>
 - **After it lands**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <next justified treatment, or `None`>
-- **Hand off**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <isolated screen structure → Focal; isolated path/navigation → Compass; isolated relationship leak → Flywheel; one cross-owner decision → Shape; `None` if ready>
+- **Hand off**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <isolated screen structure → Focal; isolated path/navigation → Compass; isolated relationship leak → Flywheel; one cross-owner decision → Product Judgement; `None` if ready>
 ```
 
 ### Reporting guidance

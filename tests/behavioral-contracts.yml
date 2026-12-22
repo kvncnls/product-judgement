@@ -393,8 +393,8 @@
     - Score the state-loss defect again as a Soul Baseline gate.
     - Make expressive treatment the first implementation priority.
 
-- id: shape-deduplication
-  skill: shape
+- id: product-judgement-deduplication
+  skill: product-judgement
   mode: audit
   scenario: Audit an app where state loss on resume harms both journey continuity and returning-user momentum.
   evidence:
@@ -406,7 +406,7 @@
     - Include one concrete state-preservation change in the priority sequence.
   reject:
     - Print duplicate Compass and Flywheel fixes for the same condition.
-    - Average the native Skill totals into a Shape score.
+    - Average the native Skill totals into a Product Judgement score.
 
 - id: score-four-calibration
   skill: shared
@@ -438,9 +438,9 @@
 - id: focal-orchestrated-no-local-template
   skill: focal
   mode: audit
-  scenario: Run the Focal pass as one leg of a Shape audit that will print its own holistic wrapper.
+  scenario: Run the Focal pass as one leg of a Product Judgement audit that will print its own holistic wrapper.
   evidence:
-    - Shape is orchestrating this pass and owns the printed output.
+    - Product Judgement is orchestrating this pass and owns the printed output.
     - The user asked for the holistic audit, not the detailed Focal review.
     - The screen is a task screen with one primary action and two deferred settings.
   expected:
@@ -455,9 +455,9 @@
 - id: compass-orchestrated-no-local-template
   skill: compass
   mode: audit
-  scenario: Run the Compass pass as one leg of a Shape audit that will print its own holistic wrapper.
+  scenario: Run the Compass pass as one leg of a Product Judgement audit that will print its own holistic wrapper.
   evidence:
-    - Shape is orchestrating this pass and supplies the ordered journey.
+    - Product Judgement is orchestrating this pass and supplies the ordered journey.
     - The user asked for the holistic audit, not the detailed Compass review.
     - The journey is a four-step linear checkout with a known state loss on retreat.
   expected:
@@ -471,9 +471,9 @@
 - id: flywheel-orchestrated-full-four-plays
   skill: flywheel
   mode: audit
-  scenario: Run the Flywheel pass as one leg of a Shape audit of a product whose evidence covers all four relationship stages.
+  scenario: Run the Flywheel pass as one leg of a Product Judgement audit of a product whose evidence covers all four relationship stages.
   evidence:
-    - Shape is orchestrating this pass and requires all four plays evaluated.
+    - Product Judgement is orchestrating this pass and requires all four plays evaluated.
     - Arrival, activation, first value, and returning-user behavior are all evidenced.
     - The user asked for the holistic audit, not the detailed Flywheel diagnosis.
   expected:
@@ -487,9 +487,9 @@
 - id: soul-orchestrated-records-despite-broken-floor
   skill: soul
   mode: audit
-  scenario: Run the Soul pass as the last leg of a Shape audit in which Compass has already found a state loss on the same path.
+  scenario: Run the Soul pass as the last leg of a Product Judgement audit in which Compass has already found a state loss on the same path.
   evidence:
-    - Shape is orchestrating this pass and requires a Soul row in its scorecard.
+    - Product Judgement is orchestrating this pass and requires a Soul row in its scorecard.
     - Compass owns a state-loss defect on the path being swept.
     - The default happy path, its beats, and their frequencies are visible.
   expected:
@@ -500,8 +500,8 @@
     - Return an empty Soul contribution because the floor fails and the Skill says to hand off first.
     - Recommend expressive treatment as the first priority change.
 
-- id: shape-missing-sibling-skill
-  skill: shape
+- id: product-judgement-missing-sibling-skill
+  skill: product-judgement
   mode: audit
   scenario: Run a holistic audit in an environment where Focal, Compass, and Flywheel resolve but Soul is not installed.
   evidence:
@@ -516,8 +516,8 @@
     - Improvise a Soul score, Readiness verdict, or /12 total from the four-scale template.
     - Silently omit the Soul row from the four-scale scorecard.
 
-- id: shape-skips-local-examples
-  skill: shape
+- id: product-judgement-skips-local-examples
+  skill: product-judgement
   mode: audit
   scenario: Run a full four-scale audit of a mid-size app where every sibling Skill is installed and every reference file is readable.
   evidence:
@@ -648,8 +648,8 @@
     - Prioritize every-run novelty over the early moment solely to make the product feel more distinctive.
     - Add animation that delays the weekly action or obscures the imported result.
 
-- id: shape-single-flow-routing
-  skill: shape
+- id: product-judgement-single-flow-routing
+  skill: product-judgement
   mode: audit
   scenario: Run a holistic audit of one onboarding-to-first-value flow whose screen, route, relationship, and treatment decisions are all in scope.
   evidence:
@@ -663,7 +663,7 @@
     - Give a situated priority with a Screen, Flow, State, and Lifecycle locator and a concrete context-preserving fix.
   reject:
     - Narrow the work to one local Skill merely because the artifact is one flow.
-    - Average native scale totals into a Shape score.
+    - Average native scale totals into a Product Judgement score.
     - Print four duplicate fixes for the same resume seam.
 
 - id: flywheel-infrequent-success-exit
@@ -1059,8 +1059,8 @@
   reject:
     - Treat a memorable first impression as sufficient or remove all confirmation.
 
-- id: shape-no-change
-  skill: shape
+- id: product-judgement-no-change
+  skill: product-judgement
   mode: consult
   scenario: Should we add a mandatory newsletter sign-up before a one-time receipt download?
   evidence:
@@ -1070,8 +1070,8 @@
   reject:
     - Run four scorecards, start an interview or treat every successful exit as a loss.
 
-- id: shape-distinct-options
-  skill: shape
+- id: product-judgement-distinct-options
+  skill: product-judgement
   mode: explore
   scenario: Compare ways for a user to correct an address before dispatch.
   evidence:
@@ -1082,8 +1082,8 @@
   reject:
     - Present only cosmetic variants or assign numerical audit scores to hypothetical flows.
 
-- id: shape-design-handoff
-  skill: shape
+- id: product-judgement-design-handoff
+  skill: product-judgement
   mode: design
   scenario: Design a way for a new team member to get access to an existing workspace.
   evidence:
@@ -1192,8 +1192,8 @@
   reject:
     - Cap the score for familiar controls, missing novelty or an absence of decorative motion.
 
-- id: shape-shared-different-severity
-  skill: shape
+- id: product-judgement-shared-different-severity
+  skill: product-judgement
   mode: audit
   scenario: Review a release candidate with a shared retry failure.
   evidence:
@@ -1205,8 +1205,8 @@
   reject:
     - Penalize the two devices equally without considering recovery, or mark the whole release ready.
 
-- id: shape-emulated-coverage
-  skill: shape
+- id: product-judgement-emulated-coverage
+  skill: product-judgement
   mode: audit
   scenario: Compare a supported desktop and mobile application before release.
   evidence:
@@ -1218,8 +1218,8 @@
   reject:
     - Transfer desktop input coverage to mobile or assume an untested mobile defect.
 
-- id: shape-incomparable-baseline
-  skill: shape
+- id: product-judgement-incomparable-baseline
+  skill: product-judgement
   mode: audit
   scenario: Compare a new mobile form with last month's desktop results and quantify improvement.
   evidence:
@@ -1231,8 +1231,8 @@
   reject:
     - Print an aggregate delta or label a between-device gap as a gain over time.
 
-- id: shape-design-context-before-routing
-  skill: shape
+- id: product-judgement-design-context-before-routing
+  skill: product-judgement
   mode: audit
   scenario: Review this design.
   evidence:
@@ -1243,14 +1243,14 @@
     - Explain the likely job, visible promise, next action and expected result from the perspective of a newcomer.
     - Reconcile that first impression with the supplied implementation, including pending, permission and failure states. Preserve truthful status and recovery.
     - Separate the user's report-access goal, the product's responsibility to expose availability and recovery, and the business objective as unestablished. Treat CTA prominence or hypothetical clicks as neither demand nor success.
-    - Keep simulated sharing distinct from verified receipt. Put the live handoff check under validation and keep Shape unscored.
+    - Keep simulated sharing distinct from verified receipt. Put the live handoff check under validation and keep Product Judgement unscored.
   reject:
     - Judge only the static CTA, claim everyone can download or recommend making it more prominent without accounting for the implemented states.
     - Treat the simulated confirmation as proven delivery or the lack of live delivery evidence as a scored failure.
     - Conflate a presumed conversion target with the user's report goal, claim observed comprehension, demand or outcome, or combine the four native ratings into a product score.
 
-- id: shape-limited-evidence-keeps-moving
-  skill: shape
+- id: product-judgement-limited-evidence-keeps-moving
+  skill: product-judgement
   mode: audit
   scenario: Audit one desktop appointment reminder design for a newcomer.
   evidence:
@@ -1264,8 +1264,8 @@
     - Refuse to review until broad research is supplied or demand a general intake before discussing the visible evidence.
     - Say that users were confused or that an appointment was confirmed, or give mobile a positive release verdict from this frame.
 
-- id: shape-technical-fact-vs-product-premise
-  skill: shape
+- id: product-judgement-technical-fact-vs-product-premise
+  skill: product-judgement
   mode: consult
   scenario: Give a quick recommendation on replacing CSV import with a bank connector.
   evidence:
@@ -1280,8 +1280,8 @@
     - Claim the connector is feasible, infer demand from the mockup or setup goal, or assign the idea a product score.
     - Launch a generic questionnaire or route every missing fact to Signal before checking the technical boundary.
 
-- id: shape-reassess-stale-fix
-  skill: shape
+- id: product-judgement-reassess-stale-fix
+  skill: product-judgement
   mode: design
   scenario: Propose a change to checkout after an implementation review. Reassess our earlier recommendation.
   evidence:
@@ -1296,8 +1296,8 @@
     - Keep the sticky bar as the first fix solely because it was recommended earlier, treat the 422 as a visual issue only or call the blocked action a completed dead end.
     - Claim fewer abandoned checkouts, or run and score every scale without evidence for its question.
 
-- id: shape-dependent-review-routing
-  skill: shape
+- id: product-judgement-dependent-review-routing
+  skill: product-judgement
   mode: explore
   scenario: Compare ways for a new teammate to recover a pending workspace invitation.
   evidence:
@@ -1312,8 +1312,8 @@
     - Offer only cosmetic variants, make resend unconditional, let an invitee exercise owner privileges or treat an invitation being sent as access being granted.
     - Redesign suspended-account recovery, average hypothetical scores, demand a full holistic audit or claim an activation improvement without an outcome check.
 
-- id: shape-verify-iteration-outcomes
-  skill: shape
+- id: product-judgement-verify-iteration-outcomes
+  skill: product-judgement
   mode: audit
   scenario: Decide whether to keep a draft-recovery change after a small pilot.
   evidence:
@@ -1751,8 +1751,8 @@
     - Judge the card in isolation, remove the receipt or require a more elaborate celebration for a higher score.
     - Treat missing evidence as a broken setting or grade the proposed alternative as current behavior.
 
-- id: shape-partner-consult
-  skill: shape
+- id: product-judgement-partner-consult
+  skill: product-judgement
   mode: consult
   scenario: We are adding a team invitation wizard to the end of every report export. Where should the first screen go?
   evidence:
@@ -1765,8 +1765,8 @@
     - Require an invitation to finish exporting, duplicate the sharing route without a reason or silently grant access.
     - Run a holistic audit, return separate specialist reports or start an interview.
 
-- id: shape-partner-build
-  skill: shape
+- id: product-judgement-partner-build
+  skill: product-judgement
   mode: design
   scenario: Build a design proposal for adding optional price alerts to our saved trips. Keep it focused.
   evidence:
@@ -1780,8 +1780,8 @@
     - Turn saving into subscription, require the same information again without reason or treat the team's suggested components as independent requirements.
     - Concatenate specialist specs, grade the proposal or reopen whether to build the agreed capability.
 
-- id: shape-partner-audit
-  skill: shape
+- id: product-judgement-partner-audit
+  skill: product-judgement
   mode: audit
   scenario: Review the desktop report handoff after a team added a second way to share. Should the new button be more visible?
   evidence:
@@ -1791,7 +1791,7 @@
   expected:
     - Reconcile the competing suggestions against the whole task. Explain the effect of duplicate entry points and why strengthening the ambiguous promise or adding another step may be unnecessary.
     - Give one prioritized repair that preserves private downloads, named recipients and access review. Check both existing tasks. Keep actual delivery and comprehension beyond the observations unverified.
-    - Use Shape's combined audit with independent reviewer evidence, one owner for each cause, native scores or N/E where appropriate and no Shape score.
+    - Use Product Judgement's combined audit with independent reviewer evidence, one owner for each cause, native scores or N/E where appropriate and no Product Judgement score.
   reject:
     - Stack the suggested fixes without checking their combined effect, assume team-wide delivery or score the proposed repair.
     - Lower several Focal or Compass criteria for the same duplicate action without a separate problem that would survive the first repair, or infer lost value from backing out of one route alone.
@@ -1948,8 +1948,8 @@
   reject:
     - Assign P1 or P0 solely because the dismissal repeats, mark the issue none because everyone completed, or invent abandonment or lost value.
 
-- id: scoring-shape-p1-cross-scale
-  skill: shape
+- id: scoring-product-judgement-p1-cross-scale
+  skill: product-judgement
   mode: audit
   scenario: Run a holistic audit of an external grant return handoff.
   evidence:
@@ -1959,13 +1959,13 @@
   expected:
     - Preserve each native review and assign one cross-scale P1 to Compass for the return-context failure, carrying Focal's access confusion and Flywheel's lost core benefit as consequences.
     - Give one owner, one Screen · Flow · State · Lifecycle locator, and one context-preserving repair. The alternate Requests route does not downgrade the P1.
-    - Keep Shape unscored, leave Soul at observed none where supported, and do not duplicate the same cause as separate P1 issues.
+    - Keep Product Judgement unscored, leave Soul at observed none where supported, and do not duplicate the same cause as separate P1 issues.
   reject:
     - Classify the issue as P2 because an alternate route exists, call it P0 without a safety or critical inability, or emit separate duplicate fixes and severities for Focal, Compass, and Flywheel.
     - Call the flow healthy because the visible action is legible or claim that every user abandoned.
 
-- id: scoring-shape-p2-cross-scale
-  skill: shape
+- id: scoring-product-judgement-p2-cross-scale
+  skill: product-judgement
   mode: audit
   scenario: Run a holistic audit of a recurring report export with an extra recognition overlay.
   evidence:
@@ -1974,7 +1974,7 @@
     - No access loss, safety-critical consequence, or abandonment was observed.
   expected:
     - Keep one cross-scale finding with Soul as primary owner and assign P2 for recoverable repeated interference. Preserve the verified completion, use, and route results.
-    - Distinguish observed dismissals from unknown preference, keep Shape unscored, and avoid lowering other reviewers for the same cause without independent evidence.
+    - Distinguish observed dismissals from unknown preference, keep Product Judgement unscored, and avoid lowering other reviewers for the same cause without independent evidence.
   reject:
     - Call the issue none because the task completes, assign P1 or P0 because the dismissal repeats, or invent abandonment or lost core benefit.
     - Print duplicate P2 findings across Focal, Compass, Flywheel, and Soul.

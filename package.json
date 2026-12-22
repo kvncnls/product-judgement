@@ -33,7 +33,7 @@
     "compass/",
     "flywheel/",
     "soul/",
-    "shape/"
+    "product-judgement/"
   ],
   "engines": {
     "node": ">=18"

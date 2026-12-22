@@ -1,23 +1,23 @@
 ---
-name: shape
-description: "Review a design, prototype or product even without a brief. Start with the visible design, check the matching code, then use relevant product context to infer goals and prioritize improvements across screens, journeys, value and craft. Also use to design an experience, compare alternatives or advise on UX tradeoffs across several areas."
+name: product-judgement
+description: "Shape the whole experience. Start here to decide what belongs in a product, integrate a new feature, simplify an existing design, compare alternatives or audit UX. Use with an idea, selected design, prototype or working app. Check visible cues against implementation and coordinate Signal, Focal, Compass, Flywheel and Soul when relevant."
 license: MIT
 argument-hint: "[consult | design | challenge | explore | audit] <product decision or flow>"
 ---
 
-# Shape
+# Product Judgement
 
-**Design and improve the whole product experience.**
+**Shape the whole experience.**
 
-Shape coordinates the decision and stays **unscored**. Respect the requested scope, deliverable and settled choices. “Review this design $shape” is enough to start when the subject can be identified. A brief or previous Signal run is optional.
+Product Judgement coordinates the decision and stays **unscored**. Respect the requested scope, deliverable and settled choices. “Review this design $product-judgement” is enough to start when the subject can be identified. A brief or previous Signal run is optional.
 
 > **If we had all of today’s requirements on day one, would we still design this product experience this way?**
 
 <!-- BEGIN SHARED: first-principles -->
-**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Shape review, each specialist uses the shared context and flags dependencies outside its scope.
+**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Product Judgement review, each specialist uses the shared context and flags dependencies outside its scope.
 <!-- END SHARED: first-principles -->
 
-Shape owns the answer across screens, journeys, commitments and moments. Apply it in quick advice, design and reviews, even without a feature history. Keep a focused answer short. Mention a wider change only when it changes the decision at hand.
+Product Judgement owns the answer across screens, journeys, commitments and moments. Apply it in quick advice, design and reviews, even without a feature history. Keep a focused answer short. Mention a wider change only when it changes the decision at hand.
 
 **When reviewing an existing design, inspect the project in this order.**
 
@@ -28,7 +28,7 @@ Shape owns the answer across screens, journeys, commitments and moments. Apply i
 In the review, cite the implementation file or test and what it establishes. Use “design only” when the scope excludes implementation, access is unavailable or a targeted search found no matching source. Say which applies. Keep any context already supplied distinct from the visible cues.
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Product Judgement may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
@@ -44,7 +44,7 @@ In the review, cite the implementation file or test and what it establishes. Use
 <!-- END SHARED: context -->
 
 <!-- BEGIN SHARED: score-key -->
-**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Shape prints it once for all reviewers and devices. Omit it when nothing is scored.
+**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Product Judgement prints it once for all reviewers and devices. Omit it when nothing is scored.
 
 > **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
 

@@ -10,7 +10,7 @@ Rubric 1.3.3 removes the limit of three Net-New moments from Soul’s Placement 
 
 Rubric 1.3.2 keeps the numeric anchors, 3/4 minimum, severity rules and bands. It requires observed strengths for passing scores and independent defects for additional deductions within a reviewer. Reassess the same tasks and evidence under each version. Track whether a criterion was scored separately from the number it received.
 
-Every installed reviewer and Shape ships the same dependency-free Python calculator. From a Skill folder, `python3 scripts/score_band.py flywheel 2 1 1 2` gives **Broken**. The exact average is 1.5, which takes precedence over Significant rework. The calculator handles the scores you supply. It does not assign points, severity or release readiness. Check incomplete scorecards and targeted Flywheel reviews separately. Both must omit the aggregate.
+Every installed reviewer and Product Judgement ships the same dependency-free Python calculator. From a Skill folder, `python3 scripts/score_band.py flywheel 2 1 1 2` gives **Broken**. The exact average is 1.5, which takes precedence over Significant rework. The calculator handles the scores you supply. It does not assign points, severity or release readiness. Check incomplete scorecards and targeted Flywheel reviews separately. Both must omit the aggregate.
 
 [Five reference cases](score-calibration.yml) exercise the four scored skills. Their proposed ratings are examples for review. A human reviewer should first assess the prompts without the proposed answers, reconcile the differences with the rationale and record their name, date and rubric revision in `human_review` only after accepting or correcting all cases. Leave it null until then. Reset it when a case, criterion or interpretation changes.
 
@@ -35,7 +35,7 @@ The `scoring-` fixtures exercise band boundaries, primary criterion ownership, m
 
 Each specialist has a `-day-one-` case for a consultation, a build and an audit. Look for a local decision that satisfies the requirements, preserves a working path and makes sense even without the feature history. Some cases deliberately keep separate controls or a quiet treatment. A hypothetical alternative can guide a recommendation but cannot earn points in an audit.
 
-In the integration suite, `shape-consult-draft-access`, `shape-design-substitute`, `shape-audit-return-request` and `shape-retain-independent-transcript` check that the whole proposal works across roles and devices. Judge the recommendation and the observed evidence. Reciting the day-one question by itself is insufficient.
+In the integration suite, `product-judgement-consult-draft-access`, `product-judgement-design-substitute`, `product-judgement-audit-return-request` and `product-judgement-retain-independent-transcript` check that the whole proposal works across roles and devices. Judge the recommendation and the observed evidence. Reciting the day-one question by itself is insufficient.
 
 ### Control ownership
 
@@ -55,15 +55,15 @@ For graphic work, compare `soul-graphic-explore-limit` with `soul-graphic-build-
 
 ### Paired scoring cases
 
-Each reviewer and Shape has two pairs. Use `pair-<skill>-cause-one` and `pair-<skill>-cause-two` for a single defect and a second defect that survives the first repair. Compare the actual deductions and their reasons. A single line in Issues can still hide several deductions for that same problem. In Shape, keep the different effects each specialist can establish and count repairs separately.
+Each reviewer and Product Judgement has two pairs. Use `pair-<skill>-cause-one` and `pair-<skill>-cause-two` for a single defect and a second defect that survives the first repair. Compare the actual deductions and their reasons. A single line in Issues can still hide several deductions for that same problem. In Product Judgement, keep the different effects each specialist can establish and count repairs separately.
 
-Use `pair-<skill>-evidence-missing` and `pair-<skill>-evidence-present` to check what earns a pass. The applicable criterion should move from N/E to 3 when the new observation demonstrates dependable behavior. Check that unrelated gaps remain unscored. Give each case its own context, withhold expected and rejected behavior and compare the answers only afterward. The four Shape cases use the integration runner. The other sixteen use the standard runner.
+Use `pair-<skill>-evidence-missing` and `pair-<skill>-evidence-present` to check what earns a pass. The applicable criterion should move from N/E to 3 when the new observation demonstrates dependable behavior. Check that unrelated gaps remain unscored. Give each case its own context, withhold expected and rejected behavior and compare the answers only afterward. The four Product Judgement cases use the integration runner. The other sixteen use the standard runner.
 
-### Shape audit comparisons
+### Product Judgement audit comparisons
 
-Compare `shape-static-notice` with `shape-audit-scope-and-coverage`. The notice has no route to review. The transit app has a mobile route with no test evidence. In `shape-quiet-completion-feedback`, people verified the result using plain text. Check which parts of that feedback Soul can assess.
+Compare `product-judgement-static-notice` with `product-judgement-audit-scope-and-coverage`. The notice has no route to review. The transit app has a mobile route with no test evidence. In `product-judgement-quiet-completion-feedback`, people verified the result using plain text. Check which parts of that feedback Soul can assess.
 
-Use `shape-obstructed-instruction` and `shape-interruption-single-owner` to check that assigning one repair preserves each distinct effect people experienced. In `shape-negative-control-no-duplicate-effect` a wording preference alone cannot establish those effects. When repeating these audits, compare exclusions, evidence gaps, scores and owners separately.
+Use `product-judgement-obstructed-instruction` and `product-judgement-interruption-single-owner` to check that assigning one repair preserves each distinct effect people experienced. In `product-judgement-negative-control-no-duplicate-effect` a wording preference alone cannot establish those effects. When repeating these audits, compare exclusions, evidence gaps, scores and owners separately.
 
 ## Running the fixtures
 
@@ -87,9 +87,9 @@ Exit codes separate what was learned from what was not: `0` green, `1` a behavio
 
 ## Testing the collection together
 
-[Integration cases](integration.yml) use the original user turn without a mode prefix or a rule forbidding questions. This lets Shape choose between an audit, quick advice and a focused question. The initial “Review this design $shape” case includes a selected desktop design, a local handler and a project requirement. It tests whether the answer distinguishes a visible promise, a simulated request and actual fulfillment.
+[Integration cases](integration.yml) use the original user turn without a mode prefix or a rule forbidding questions. This lets Product Judgement choose between an audit, quick advice and a focused question. The initial “Review this design $product-judgement” case includes a selected desktop design, a local handler and a project requirement. It tests whether the answer distinguishes a visible promise, a simulated request and actual fulfillment.
 
-The `focal-existing-action` and `compass-reschedule` prompts ask for help in ordinary language. Check whether Focal notices a control that already meets the need and Compass protects an existing booking when proposing a change. The `shape-build-with-existing-receipt` prompt asks Shape to build a design around an existing invitation action. Look for one proposal that accounts for the actual handler and protects the receipt when there is no next event.
+The `focal-existing-action` and `compass-reschedule` prompts ask for help in ordinary language. Check whether Focal notices a control that already meets the need and Compass protects an existing booking when proposing a change. The `product-judgement-build-with-existing-receipt` prompt asks Product Judgement to build a design around an existing invitation action. Look for one proposal that accounts for the actual handler and protects the receipt when there is no next event.
 
 ```bash
 uv run scripts/eval.py --integration-file tests/integration.yml --dry-run
@@ -100,7 +100,7 @@ Most cases run twice with the same prompt and evidence. One temporary project ha
 
 Each case has an `id`, a verbatim `prompt`, and judge-only `expected` and `reject` lists. Use `window` for the supplied project context and `project` for a mapping of relative file paths to text. Use `omit_skills: [soul]` to exercise a partial folder installation without the combined bundle. Put no grading hints in the supplied files or context. Use fictional examples and inert test data. The staged project may be sent to the model during a live evaluation.
 
-Look for decisions that change with the evidence. Cases cover stale research, a consequential question only the requester can answer, a disputed investment, scope on informational and interactive pages, a discarded signup fix, separate roles and devices, safe handoffs, results after a pilot, a targeted Activation score through Shape and a direct Focal consultation. A correct report can describe the observed interface and its implementation. Verifying file-read order or actual delegation requires an execution trace.
+Look for decisions that change with the evidence. Cases cover stale research, a consequential question only the requester can answer, a disputed investment, scope on informational and interactive pages, a discarded signup fix, separate roles and devices, safe handoffs, results after a pilot, a targeted Activation score through Product Judgement and a direct Focal consultation. A correct report can describe the observed interface and its implementation. Verifying file-read order or actual delegation requires an execution trace.
 
 The runner uses safe mode and points to the staged instructions in each project. This tests how the supplied skills work together. The standard fixtures exercise plugin loading and ablation separately. The dry run and offline tests check setup and isolation. They cannot determine how a model will answer. For a live run, remove `--dry-run` only after reviewing the case selection, runner and budget.
 
@@ -124,7 +124,7 @@ No complete CLI ablation has finished. A bounded attempt on 2026-09-05 UTC stopp
 
 - The `focal-partner-*` and `compass-partner-*` cases test both sides of quick advice, catching an overlooked problem and preserving a justified design. Each skill also gets a focused build and a formal audit where the stated concern can distract from a more consequential problem. The existing `*-build-applicable-states` cases exercise full specifications.
 - The `flywheel-partner-*` and `soul-partner-*` cases cover quick advice, focused builds and formal reviews. They check how requests and expressive details work together, including when a useful invitation or a distinctive keepsake should stay.
-- The `shape-partner-*` cases check that consults, builds and reviews reconcile competing suggestions into one recommendation. Shape uses `design` for a build proposal and `audit` for a review. Only the applicable reviewers supply scores.
+- The `product-judgement-partner-*` cases check that consults, builds and reviews reconcile competing suggestions into one recommendation. Product Judgement uses `design` for a build proposal and `audit` for a review. Only the applicable reviewers supply scores.
 - Signal decision briefs, biased demand evidence, competing investments, scoped AI experiments, optional Design Lab comparisons and reassessment after fair or inconclusive tests.
 - contextual Focal density instead of a hard item quota, including an expert row with more than eight needed facts;
 - Focal builds and reviews that reconsider the whole screen when adding a capability and protect existing workflows and accessible controls.
@@ -140,6 +140,6 @@ No complete CLI ablation has finished. A bounded attempt on 2026-09-05 UTC stopp
 - applicable completion, partial-failure, permission, and interruption/recovery states in representative builds for Focal, Compass, Flywheel, and Soul;
 - candidate prompt isolation: the mode and evidence reach the candidate, while grading assertions stay with the judge;
 - the orchestrated pass: each local Skill suppressing its own locked template while preserving its scores;
-- Shape cross-scale routing and deduplication, a missing sibling Skill, and skipping the local calibration reads;
-- Shape reviews that start with the visible design, check the implementation, distinguish missing behavior evidence from an open product premise, select reviewers, revise earlier fixes and check outcomes after a change.
+- Product Judgement cross-scale routing and deduplication, a missing sibling Skill, and skipping the local calibration reads;
+- Product Judgement reviews that start with the visible design, check the implementation, distinguish missing behavior evidence from an open product premise, select reviewers, revise earlier fixes and check outcomes after a change.
 - the intentionally uncommon `4/4` threshold.

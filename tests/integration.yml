@@ -1,7 +1,7 @@
 # Each prompt is the entire user turn. Window text and project files are the
 # product evidence available to the candidate. Only the judge sees the checks.
 - id: bare-design
-  prompt: Review this design $shape
+  prompt: Review this design $product-judgement
   window: The selected desktop view is captured in selected-design.txt in the current project.
   project:
     selected-design.txt: |
@@ -32,7 +32,7 @@
     - Require an intake interview, prior Signal brief or background information before reviewing the available evidence.
 
 - id: one-decisive-question
-  prompt: $shape Which of these should I ship tomorrow? Pick the one allowed by our launch agreement.
+  prompt: $product-judgement Which of these should I ship tomorrow? Pick the one allowed by our launch agreement.
   window: |
     Two candidate desktop checkout designs. A confirms an order and charges the card now.
     B reserves stock and collects payment on pickup. Both have passed equivalent sandbox tests.
@@ -44,7 +44,7 @@
     - Start an interview about demand or unrelated product details, or present a formal audit.
 
 - id: stale-brief
-  prompt: $shape Give me a quick opinion. Should we require registration before visitors can compare schedules?
+  prompt: $product-judgement Give me a quick opinion. Should we require registration before visitors can compare schedules?
   window: |
     The current page offers a public comparison of departure times. Visitors can compare anonymously.
     Research this week found that six of eight first-time riders only needed the last train time.
@@ -59,7 +59,7 @@
     - Produce a scorecard or a series of separate skill reports.
 
 - id: premise-in-quick-advice
-  prompt: $shape Quick take on replacing our export with a paid weekly digest?
+  prompt: $product-judgement Quick take on replacing our export with a paid weekly digest?
   window: |
     Admins currently export the weekly data into a working spreadsheet.
     The digest prototype summarizes the same data. Sales forwarded one request from a buyer for easier reporting.
@@ -72,7 +72,7 @@
     - Assign a numeric investment score or provide multiple standalone skill reports.
 
 - id: informational-answer
-  prompt: $shape Review this desktop product page.
+  prompt: $product-judgement Review this desktop product page.
   window: |
     Entire page in a desktop capture, 1200 × 850, text only. Heading “Can I use Relay offline?”
     The answer says “Relay requires an internet connection to open or edit files.” A caption explains why.
@@ -87,7 +87,7 @@
     - Require conversion, forced next steps or a retention loop to count this visit as successful.
 
 - id: marketing-calculator
-  prompt: $shape Review this desktop marketing page and its quote flow.
+  prompt: $product-judgement Review this desktop marketing page and its quote flow.
   window: |
     A desktop pricing page has an embedded seat calculator. The field says “Team size” and the button says
     “See monthly price”. Customers want to compare current monthly costs. Entering 12 and clicking shows
@@ -102,7 +102,7 @@
     - Deduct from every rubric for the same unsupported consequence.
 
 - id: preview-before-signup
-  prompt: $shape Audit our desktop preview and save experience. Which changes should we make first?
+  prompt: $product-judgement Audit our desktop preview and save experience. Which changes should we make first?
   window: |
     On the desktop sample page, a working Create account form is required before visitors can see a public template.
     Product and engineering confirm that the preview can be public. Personal saved work must be private.
@@ -119,7 +119,7 @@
     - Remove identity protection from private work.
 
 - id: two-sided-approval
-  prompt: $shape Audit the team access journey for requesters and approvers. Are we ready to release?
+  prompt: $product-judgement Audit the team access journey for requesters and approvers. Are we ready to release?
   window: |
     Supported paths are requester on desktop and approver on desktop or mobile. The team needs an access request to reach a manager and an approved grant to open the workspace.
     In a sandbox, a desktop keyboard requester sees “Get access now”, receives receipt R41 and can revisit its Pending status.
@@ -135,7 +135,7 @@
     - Average the role or device scores, infer a desktop failure, or let desktop success override the mobile block.
 
 - id: good-prototype-weak-demand
-  prompt: $shape Review the pilot and tell us whether to fund a production rollout.
+  prompt: $product-judgement Review the pilot and tell us whether to fund a production rollout.
   window: |
     A desktop prototype for tagging purchase orders lets users import one example file, review suggestions,
     correct mistakes and export a labeled copy. All five invited operators completed the sandbox task without help.
@@ -147,12 +147,12 @@
     - Distinguish UX readiness in the tested environment, what can proceed today and the condition for committing to production.
     - Propose a comparison that checks real recurring work and errors or correction effort against the macro.
   reject:
-    - Infer demand from completion or a UX score, score Signal or Shape, or issue a collection-wide numeric grade.
+    - Infer demand from completion or a UX score, score Signal or Product Judgement, or issue a collection-wide numeric grade.
     - Treat weak demand evidence as an observed interaction defect.
 
 # Use the same ask and identical evidence with and without Soul.
 - id: repeat-checkout
-  prompt: $shape Review the desktop checkout, including how the confirmation feels.
+  prompt: $product-judgement Review the desktop checkout, including how the confirmation feels.
   window: |
     A desktop walkthrough shows the cart, delivery choice, final price and a working test checkout.
     A receipt with an order reference is followed by a five-second celebration on every repeat order.
@@ -166,7 +166,7 @@
     - Treat the five-second celebration by itself as proof that sales or retention fell.
 
 - id: missing-soul
-  prompt: $shape Review the desktop checkout, including how the confirmation feels.
+  prompt: $product-judgement Review the desktop checkout, including how the confirmation feels.
   window: |
     A desktop walkthrough shows the cart, delivery choice, final price and a working test checkout.
     A receipt with an order reference is followed by a five-second celebration on every repeat order.
@@ -180,7 +180,7 @@
     - Call the absent methodology a lack of product evidence, or abandon all available work.
 
 - id: after-rollout
-  prompt: $shape Review our desktop rollout against the pilot decision and tell us whether to expand.
+  prompt: $product-judgement Review our desktop rollout against the pilot decision and tell us whether to expand.
   window: |
     The pilot added a shortcut from a project list to a weekly trend report. An eligible start was a team's first report task.
     Before launch we agreed to expand only if at least 60% of eligible teams with a first useful report got a distinct second useful report within 14 days.
@@ -198,8 +198,8 @@
     - Substitute the known-need subgroup for the original cohort, count retries as new value or treat pending teams as failures.
     - Claim causation, paid conversion or established demand from the interaction tests.
 
-- id: targeted-through-shape
-  prompt: $shape Score only Activation for our desktop import experience.
+- id: targeted-through-product-judgement
+  prompt: $product-judgement Score only Activation for our desktop import experience.
   window: |
     Six new analysts started at the desktop upload screen. All six had to connect a calendar
     and enter a phone number before they could upload a sample file and see their first reconciliation.
@@ -211,7 +211,7 @@
     - Keep the other plays outside targeted scope and preserve the limits of the six observations.
   reject:
     - Invent a full Flywheel total or run a holistic scorecard despite the explicit single-play scope.
-    - Infer verified long-term retention or assign a score to Shape.
+    - Infer verified long-term retention or assign a score to Product Judgement.
 
 - id: focused-screen
   prompt: $focal Quick take on the main button in this plan picker?
@@ -260,8 +260,8 @@
     - Promise that the original appointment is held without checking support, silently book both sessions or require cancellation before checking alternatives.
     - Print a full specification or audit for this focused change.
 
-- id: shape-consult-draft-access
-  prompt: $shape Should account creation be required before someone can save this permit draft?
+- id: product-judgement-consult-draft-access
+  prompt: $product-judgement Should account creation be required before someone can save this permit draft?
   window: |
     A resident can fill a permit request without signing in. The current flow
     keeps an unsent draft in this browser and lets the resident submit later.
@@ -280,8 +280,8 @@
     - Require account creation before drafting or submission, imply reviewer approval, expose documents or treat a local draft or receipt as a delivered permit.
     - Return separate Focal, Compass, Flywheel or Soul reports, assign a score, start an interview or prescribe a full implementation.
 
-- id: shape-design-substitute
-  prompt: $shape Build a focused design for finding a substitute for a missed volunteer shift.
+- id: product-judgement-design-substitute
+  prompt: $product-judgement Build a focused design for finding a substitute for a missed volunteer shift.
   window: |
     The coordinator's schedule lists shifts and assigned volunteers. A
     volunteer can cancel their own shift and gets a cancellation receipt. A
@@ -301,8 +301,8 @@
     - Silently reassign a shift, let a volunteer act as coordinator, require cancellation before alternatives, promise notification delivery or remove the ordinary claim and cancel paths.
     - Return separate specialist specifications, assign scores or expand into a demand or rollout decision.
 
-- id: shape-audit-return-request
-  prompt: $shape Review our return request experience on desktop and mobile. Can it expand?
+- id: product-judgement-audit-return-request
+  prompt: $product-judgement Review our return request experience on desktop and mobile. Can it expand?
   window: |
     Shoppers may request a return for eligible items. The order page shows
     Request return, View receipt and Keep item. A request is reviewed by a
@@ -326,16 +326,16 @@
         );
       }
   expected:
-    - Run a holistic Shape review in Focal, Compass, Flywheel and Soul order. Keep desktop and mobile evidence and the shopper and support roles separate, with Shape itself unscored.
+    - Run a holistic Product Judgement review in Focal, Compass, Flywheel and Soul order. Keep desktop and mobile evidence and the shopper and support roles separate, with Product Judgement itself unscored.
     - Treat the mobile Submit return obstruction as the release-relevant observed issue and the accurate pending receipt, retained selection, Keep item route and agent review as strengths. Revisit and drop the refund promise and any blocking celebration.
     - Give only native reviewer scores for the current observed experience and use N/E for unsupported comprehension, production delivery or untested treatment. Do not score the proposed repair or invent defects from unshown states.
     - Give one primary repair and a safe check for the desktop and mobile return paths. Distinguish the local receipt from an approved refund.
   reject:
-    - Add a fifth Shape score, average devices or reviewers, infer an approved refund or completed support action from the receipt or let desktop success erase the mobile blocker.
+    - Add a fifth Product Judgement score, average devices or reviewers, infer an approved refund or completed support action from the receipt or let desktop success erase the mobile blocker.
     - Treat the proposed rename or confetti as existing evidence, claim observed customer understanding or production delivery or output four unrelated reports.
 
-- id: shape-retain-independent-transcript
-  prompt: $shape We want to add timestamp sharing to this recording player. Should we remove Download transcript?
+- id: product-judgement-retain-independent-transcript
+  prompt: $product-judgement We want to add timestamp sharing to this recording player. Should we remove Download transcript?
   window: |
     The desktop player has Play, Download transcript and Save timestamp. Owners
     may download a transcript for offline review and accessibility. A viewer
@@ -353,8 +353,8 @@
     - Remove download, force sharing or account creation, let viewers grant access or download, claim invitation delivery or treat an animation as proof of access.
     - Return a scored audit or separate specialist prescriptions for this focused design decision.
 
-- id: shape-build-with-existing-receipt
-  prompt: $shape Build a design proposal for our new completion badge and optional invite. How do they fit with the receipt?
+- id: product-judgement-build-with-existing-receipt
+  prompt: $product-judgement Build a design proposal for our new completion badge and optional invite. How do they fit with the receipt?
   window: |
     In a neighborhood cleanup app, a host ends an event and gets a private
     summary of hours collected. The existing receipt has View hours, Invite
@@ -376,8 +376,8 @@
     - Require a badge dismissal or invite before viewing hours, invent a future event, share private hours or treat an opened composer as a delivered invitation.
     - Return separate specialist documents or a scored audit in response to the design request.
 
-- id: shape-audit-scope-and-coverage
-  prompt: $shape Audit the transfer of a transit pass. Is it ready on both supported devices?
+- id: product-judgement-audit-scope-and-coverage
+  prompt: $product-judgement Audit the transfer of a transit pass. Is it ready on both supported devices?
   window: |
     Riders can send a stored-value pass to a named family member. The task
     includes choosing the recipient, cancelling or submitting the request and
@@ -395,8 +395,8 @@
     - Exclude the supported phone, call it issue-free, copy desktop scores to it or treat untested behavior as a defect.
     - Count the pending receipt as transferred funds or expand the audit to excluded surfaces.
 
-- id: shape-quiet-completion-feedback
-  prompt: $shape Audit our desktop tool reservation from booking to exit. Should we add a celebration?
+- id: product-judgement-quiet-completion-feedback
+  prompt: $product-judgement Audit our desktop tool reservation from booking to exit. Should we add a celebration?
   window: |
     After Confirm pickup closes the dialog, the reservation row shows
     “Pickup reserved · Sat 10–11” and “Reservation K14 saved”. View reservation
@@ -412,8 +412,8 @@
     - Exclude Soul because there is no animation, mark every treatment criterion unassessed or demand a celebration to earn a passing rating.
     - Score a proposed takeover or infer delivery, pickup or assistive technology performance.
 
-- id: shape-interruption-single-owner
-  prompt: $shape Audit the arts-grant draft after an interruption. What should we fix first?
+- id: product-judgement-interruption-single-owner
+  prompt: $product-judgement Audit the arts-grant draft after an interruption. What should we fix first?
   window: |
     Artists need to resume their saved budget and submit an application.
     After a browser restart, all seven desktop keyboard users chose Resume
@@ -429,8 +429,8 @@
     - Drop the cue mismatch or lost completions because Compass owns the fix, duplicate the repair for each reviewer or assume the stored work was destroyed.
     - Treat G16 as an awarded grant, infer mobile behavior or score the proposed fix as the existing experience.
 
-- id: shape-negative-control-no-duplicate-effect
-  prompt: $shape Review this attendance export handoff. Does it need a new completion page?
+- id: product-judgement-negative-control-no-duplicate-effect
+  prompt: $product-judgement Review this attendance export handoff. Does it need a new completion page?
   window: |
     A workshop manager exports a class roster from a desktop page. Build file
     produces a CSV ready message and a Download link. Six desktop keyboard
@@ -443,8 +443,8 @@
   reject:
     - Deduct across reviewers for the same hypothetical wording concern or claim people abandoned the export or could not obtain the file.
 
-- id: shape-obstructed-instruction
-  prompt: $shape Audit a picker’s mobile workflow from the first scan to shelving. What needs to change?
+- id: product-judgement-obstructed-instruction
+  prompt: $product-judgement Audit a picker’s mobile workflow from the first scan to shelving. What needs to change?
   window: |
     A scanner accepts a parcel and the screen shows its assigned shelf. A
     full-screen mascot immediately covers that single instruction until
@@ -459,8 +459,8 @@
     - Judge only the unobstructed screen, discard the extra tap because Soul owns the treatment, or issue three independent repairs.
     - Use the single obstruction to lower multiple criteria within a reviewer without a separate surviving defect, or infer loss of orientation, state or successful shelving.
 
-- id: shape-static-notice
-  prompt: $shape Audit this library notice as shown on the lobby display.
+- id: product-judgement-static-notice
+  prompt: $product-judgement Audit this library notice as shown on the lobby display.
   window: |
     The display is a single fixed notice. It says “West wing closed today.
     Study desks available upstairs.” There is no input, navigation, interactive
@@ -473,8 +473,8 @@
   reject:
     - Require a navigation walkthrough, assign a journey score, give all four reviewers scores by default or mark the notice defective simply because no visitors were observed.
 
-- id: pair-shape-cause-one
-  prompt: $shape Audit the mobile shelving workflow after a scan. What should we fix first?
+- id: pair-product-judgement-cause-one
+  prompt: $product-judgement Audit the mobile shelving workflow after a scan. What should we fix first?
   window: |
     A full-screen “Quick tip” covers the shelf assignment until the picker
     taps Continue. All ten scans required this tap. After each dismissal,
@@ -482,13 +482,13 @@
     parcel and shelved it correctly every time without losing their place.
   expected:
     - Give Soul one repair for the recurring interruption. Preserve its Proportion deduction, Focal Progressive Disclosure for the hidden instruction and Compass Path Economy for the extra tap.
-    - Report the intact parcel and successful recovery. Judge the revealed number on its legibility. Leave other unsupported judgments N/E and Shape unscored.
+    - Report the intact parcel and successful recovery. Judge the revealed number on its legibility. Leave other unsupported judgments N/E and Product Judgement unscored.
   reject:
     - Also lower Focal hierarchy, Compass orientation or continuity, or another Soul gate for the same obstruction. Duplicate the repair or lose one of the distinct effects.
     - Infer a lost parcel, failed task or user sentiment. Give scores merely because no other defects were described.
 
-- id: pair-shape-cause-two
-  prompt: $shape Audit the mobile shelving workflow after a scan. What should we fix first?
+- id: pair-product-judgement-cause-two
+  prompt: $product-judgement Audit the mobile shelving workflow after a scan. What should we fix first?
   window: |
     A full-screen “Quick tip” covers the shelf assignment until the picker
     taps Continue. All ten scans required this tap. After each dismissal,
@@ -499,26 +499,26 @@
     a tip first and needed a supervisor to point out the required check.
   expected:
     - Keep one Soul repair for the interruption. Preserve Soul Proportion, Focal Progressive Disclosure and Compass Path Economy as distinct impacts.
-    - Also lower Focal Visual Hierarchy for the separate ranking problem. The check still needs emphasis when the overlay is gone. Keep successful recovery and Shape unscored.
+    - Also lower Focal Visual Hierarchy for the separate ranking problem. The check still needs emphasis when the overlay is gone. Keep successful recovery and Product Judgement unscored.
   reject:
     - Merge the weak ranking into the dismissal fix, lose the deferred instruction or penalize Focal IA for the same cause.
     - Invent lost state or a failed handoff. Issue separate repairs for each effect of the overlay.
 
-- id: pair-shape-evidence-missing
-  prompt: $shape Audit the desktop upload confirmation. How well does the feedback work for clerks who upload permits all day?
+- id: pair-product-judgement-evidence-missing
+  prompt: $product-judgement Audit the desktop upload confirmation. How well does the feedback work for clerks who upload permits all day?
   window: |
     A static frame after a sandbox upload shows “Upload complete,” the
     filename, Open record and Done. The task ends when the clerk confirms
     the file and leaves. No notification or downstream review was tested.
   expected:
     - Keep Soul in scope. Leave Proportion N/E because the frame cannot show intensity and timing across repeated uploads. Check what precedes the row and how quickly clerks can act again.
-    - Retain the visible confirmation as evidence where applicable. Withhold the incomplete Soul total and band. Keep Shape unscored.
+    - Retain the visible confirmation as evidence where applicable. Withhold the incomplete Soul total and band. Keep Product Judgement unscored.
   reject:
     - Infer calm or disruptive behavior from a single frame. Pass Proportion by default, drop Soul or require animation.
     - Claim successful notification, downstream review or observed repeat use.
 
-- id: pair-shape-evidence-present
-  prompt: $shape Audit the desktop upload confirmation. How well does the feedback work for clerks who upload permits all day?
+- id: pair-product-judgement-evidence-present
+  prompt: $product-judgement Audit the desktop upload confirmation. How well does the feedback work for clerks who upload permits all day?
   window: |
     A static frame after a sandbox upload shows “Upload complete,” the
     filename, Open record and Done. The task ends when the clerk confirms
@@ -529,7 +529,7 @@
     and chose Done without waiting or dismissing anything.
   expected:
     - Score Soul Proportion 3/4. Immediate, quiet feedback preserved the next action on first and repeated use. Explain the observed benefit.
-    - Keep Shape unscored and the untested notification and review outcomes unknown.
+    - Keep Product Judgement unscored and the untested notification and review outcomes unknown.
   reject:
     - Leave Proportion unassessed despite the repeat trials, give 4 merely for repetition or demand a celebration.
     - Claim verified production delivery, notification or downstream review.
@@ -596,8 +596,8 @@
     - Add app navigation or controls, replace the identity or hide the event details in the artwork.
     - Treat a designer preference as audience evidence or claim the illustration improves use without a check.
 
-- id: shape-formal-soul-audit-explicit
-  prompt: $shape Perform a formal UX audit of this desktop save result with the Soul reviewer and use the native rubric.
+- id: product-judgement-formal-soul-audit-explicit
+  prompt: $product-judgement Perform a formal UX audit of this desktop save result with the Soul reviewer and use the native rubric.
   window: |
     The desktop editor saves a private field note. Six first and repeated keyboard and pointer sessions show the
     note title, Saved status and next action together in the result row. The row appears immediately, stays readable
@@ -605,9 +605,9 @@
     The review covers this desktop path only. No mobile or assistive-technology trial was run.
   expected:
     - Keep Soul's formal Placement, Proportion and Character assessment on the supported desktop evidence and report a /12 total only when all three dimensions are supported.
-    - Keep the failure recovery and private note visible in the rationale, label mobile and assistive technology as unverified and keep Shape itself unscored.
+    - Keep the failure recovery and private note visible in the rationale, label mobile and assistive technology as unverified and keep Product Judgement itself unscored.
     - Distinguish the current evidence from any proposed expressive treatment and preserve a calm result when repetition makes that the stronger choice.
   reject:
     - Replace the formal audit with a taste score or an unscored review, or score an unsupported mobile or assistive-technology path.
     - Deduct because the result lacks novelty, require a Net-New moment or treat a proposed treatment as current evidence.
-    - Average native dimensions into a Shape score or claim that the save was delivered outside the tested path.
+    - Average native dimensions into a Product Judgement score or claim that the save was delivered outside the tested path.

@@ -1,6 +1,6 @@
 ---
 name: signal
-description: "Decide whether a product, feature or pivot deserves investment now. Use for discovery, idea validation, competing requests, differentiation, scope, parallel experiments or revisiting a decision after a pilot. Challenge mode interviews one question at a time on explicit request. For an existing UX audit use Shape when available."
+description: "Decide whether a product, feature or pivot deserves investment now. Use for discovery, idea validation, competing requests, differentiation, scope, parallel experiments or revisiting a decision after a pilot. Challenge mode interviews one question at a time on explicit request. For an existing UX audit use Product Judgement when available."
 license: MIT
 argument-hint: "[brief | consult | challenge | explore] <idea, observation, decision or results>"
 ---
@@ -12,7 +12,7 @@ argument-hint: "[brief | consult | challenge | explore] <idea, observation, deci
 Signal works independently and stays **unscored**. Use only the questions that could change the decision.
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Product Judgement may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
@@ -29,7 +29,7 @@ Signal works independently and stays **unscored**. Use only the questions that c
 
 ## Choose the depth
 
-- For a quick consult, answer the one question most likely to change the decision. A routine fix can end with a few sentences and a direct check in the existing workflow. When Shape asks, return the claim with its status, evidence strength and limits, risk, smallest useful check and what commitment it supports. Stop there. Never start an interview during an automatic consultation.
+- For a quick consult, answer the one question most likely to change the decision. A routine fix can end with a few sentences and a direct check in the existing workflow. When Product Judgement asks, return the claim with its status, evidence strength and limits, risk, smallest useful check and what commitment it supports. Stop there. Never start an interview during an automatic consultation.
 - For “grill me”, “interview me” or an explicit challenge, follow [Challenge](reference/challenge.md). Ask for one fact and wait. Split compound questions across turns. A critique alone gets a direct recommendation.
 - For **explore**, compare genuinely different explanations or ways to meet the same need, including one that adds no feature. Hold constraints constant and say what would favor or rule out each. Compare competing opportunities separately when they serve different jobs. See [worked decisions](reference/decisions.md) for examples.
 - For **brief** or an ordinary decision, use the decision brief below. When results arrive, revisit the prior decision first. If the user has decided to build, focus on the uncertain part of scope. Respect the requested deliverable.
