@@ -14,6 +14,8 @@ audit contract are available when the decision needs them.
 
 Where [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal) owns structure inside one screen, Compass owns the path and seams between screens. [Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel) owns relationship momentum, and [Soul](https://github.com/kvncnls/product-judgement/tree/main/soul) owns expressive treatment and memory.
 
+[Compare the five shared modes and see example prompts](./SKILL.md). Only Signal offers Brief and Challenge.
+
 ## The method
 
 Start with the person's goal. A team may want more renewals. Someone opening a reminder might need to apply, resume a draft or check an existing application. Compass distinguishes the business target from the person's job and the part the service can deliver. It labels inferred goals and suggests a check when a different interpretation would change the route.

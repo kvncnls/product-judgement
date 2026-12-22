@@ -14,6 +14,8 @@ the decision needs them.
 
 “One clear intent” does not mean one action, one content block, or one possible user goal. A task screen usually has one primary action. A hub can offer many ranked destinations. An exploration surface can foreground many items. Focal asks whether the screen has one legible reason for bringing those elements together and an action model that fits the kind of screen it is.
 
+[Compare the five shared modes and see example prompts](./SKILL.md). Only Signal offers Brief and Challenge.
+
 ## The method
 
 Focal treats a screen as a decision surface, not a container. Three disciplines support one local conclusion:

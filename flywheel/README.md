@@ -8,6 +8,8 @@ Does the result justify what people spend in time, money, effort and attention? 
 
 Flywheel finds where a product loses value and decides which relationship stage to fix first. Establish the intended cadence and success outcome before judging return, frequency, conversion or engagement. Recurring products may need return and advocacy. Finite or infrequent services may succeed through completion, safe handoff and exit. Flywheel does not buy attention or prescribe a growth channel.
 
+[Compare the five shared modes and see example prompts](./SKILL.md). Only Signal offers Brief and Challenge.
+
 ## Modes
 
 - **Consult** — a short, unscored recommendation with its tradeoff and check.
