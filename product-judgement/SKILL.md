@@ -37,7 +37,7 @@ Infer the intent from ordinary language. Respect an explicit mode. A narrow ques
 - **Build or design.** Use the [design guide](reference/design.md). Show one integrated experience with real content, what happens on failure and what existing behavior must survive. When implementation is requested, make and verify the change in the project. A design request alone calls for a proposal.
 - **Review.** “Review this design” means everyday critique. Lead with the most consequential observation or opportunity, what to preserve and why. Give a practical improvement and a way to check it, or explain why you'd leave it alone. State serious blockers and material unknowns plainly. Separate observed defects from optional ideas. Skip scorecards and specialist reports.
 - **Explore.** Use the [exploration guide](reference/design.md#explore) to make the real tradeoff visible. A different organizing idea can be more useful than several layouts. Compare fairly, recommend a direction when warranted and leave creative choices with the designer unless delegated.
-- **Audit.** An explicit audit, scorecard, benchmark of UX quality or request for scores uses the [formal audit](reference/audit.md). Separate evaluation of the current design from any proposed change. Only audits report scores.
+- **Audit.** An explicit audit, scorecard, benchmark of UX quality or request for scores uses the [formal audit](reference/audit.md). Separate evaluation of the current design from any proposed change. Only audits report scores. Even in a compact answer, introduce the scores with the 75% and 100% explanation below.
 
 An explicit request for an interview or “grill me” challenge uses [Signal's interview](../signal/reference/challenge.md), one question at a time. If unavailable, ask about the most consequential uncertainty and wait. For investment alone use Signal's decision guidance. A request to critique a premise can be answered directly. Respect a settled decision to build.
 
@@ -78,9 +78,11 @@ For example, a team wants an alert wizard, an email prompt and a new Alerts tab.
 Product Judgement stays **unscored**. Follow the audit guide in full. Consider Focal → Compass → Flywheel → Soul in order. Keep applicable assessments, evidence, gaps and release blockers per device. Give one repair owner to a shared cause. Signal is optional and unscored. For an explicitly single-area audit use the specialist's own scope and report. Never combine totals into a product grade.
 
 <!-- BEGIN SHARED: score-key -->
-**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Product Judgement prints it once for all reviewers and devices. Omit it when nothing is scored.
+**Every scored answer, even a one-line summary or a single criterion, starts its scores with this explanation.** Print it once before the first number across all reviewers and devices. Omit it when nothing is scored.
 
-> **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+> **Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
 Start each criterion unscored. Cite what earns a pass. Within one reviewer, assign each defect to one criterion and explain what must change to reach 3. A higher score elsewhere cannot offset it. Leave unsupported judgments N/E. Keep release severity separate.
+
+Would you recommend this change if no score were shown? At 3/4, keep what works unless the evidence points to a specific benefit for the person using it. Never invent a flaw, a task or a test just to reach 100%, even if asked for a perfect score.
 <!-- END SHARED: score-key -->

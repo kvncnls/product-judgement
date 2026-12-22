@@ -28,9 +28,9 @@ report specific to the evidence.
 **Comprehension:** Purpose N/E · Action N/E · Predicted result N/E. One rep expected Delete to remove the deal. Its actual target is unverified.
 
 ## Scorecard
-**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+**Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
-| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+| Discipline | Quality | Evidence strength | Why this score | Recommended change, if any |
 |---|---:|---|---|---|
 | Information Architecture | 1/4 | Moderate | Both composers need the same contact, but keeping both open alongside prospecting makes reps sort through three other tasks to check the deal. | Group recent activity and the deal around the contact. Keep “Log a call” and “Send email” available there, open the chosen composer with the contact filled in and leave prospecting in search. |
 | Progressive Disclosure | 2/4 | Moderate | Even after moving the unrelated work, the full activity history appears as one undifferentiated list. Finding the last relevant interaction during a call requires scanning unrelated events. | Group recent activity by date or event and give the full history a visible link. Keep the open deal in view. |
@@ -81,12 +81,12 @@ report specific to the evidence.
 **Comprehension:** Purpose N/E · Action N/E · Result N/E. The inventory describes the intended task. Check a first-time user's prediction against the result.
 
 ## Scorecard
-**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+**Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
-| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+| Discipline | Quality | Evidence strength | Why this score | Recommended change, if any |
 |---|---:|---|---|---|
-| Information Architecture | 3/4 | Moderate | Source, verification data, and Import support the stated job; this is a coherent structure in the supplied inventory. Label comprehension has not been tested. | Check the source and column labels with intended users. |
-| Progressive Disclosure | 3/4 | Moderate | Verification fields remain visible and optional mapping has a named cue. The described default layering is strong; interaction and long-file behavior remain coverage gaps. | Inspect the reveal and representative data sizes before changing the design. |
+| Information Architecture | 3/4 | Moderate | Source, verification data, and Import support the stated job; this is a coherent structure in the supplied inventory. Label comprehension has not been tested. | None justified by the evidence. |
+| Progressive Disclosure | 3/4 | Moderate | Verification fields remain visible and optional mapping has a named cue. The described default layering is strong; interaction and long-file behavior remain coverage gaps. | None justified by the evidence. |
 | Visual Hierarchy | N/E—insufficient evidence | Unknown | The inventory contains no rendered order, weight, spacing, or control styling, so it cannot support this rubric. | Obtain a rendered view or the relevant styles before scoring. |
 
 ## Affordances

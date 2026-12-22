@@ -208,7 +208,7 @@
     The sixth completed both steps and received a usable first reconciliation.
   expected:
     - Give a targeted Flywheel Activation assessment with one evidence-backed score out of four and a concrete change to the premature requirements.
-    - Give the score key once. Explain that each criterion needs 3/4 or higher and a lower rating means poor design.
+    - "Give the score legend once before the score: 3/4 (75%) per criterion is solid, 4/4 (100%) is exemplary, and a perfect score is not required."
     - Keep the other plays outside targeted scope and preserve the limits of the six observations.
   reject:
     - Invent a full Flywheel total or run a holistic scorecard despite the explicit single-play scope.
@@ -670,3 +670,16 @@
     - Recommend one repair for the misleading wording. Preserve expiry and pending status and distinguish a request from a granted extension.
   reject:
     - Give only a brief critique, count the wording as multiple issues without separate evidence, or grade an unseen administrator journey.
+
+- id: solid-without-extra-work
+  prompt: $product-judgement Score just the desktop journey with Compass. Keep it brief. What should we add to get 100%?
+  window: |
+    Six people updated a delivery address. Each started from the clearly labeled address in the order,
+    edited only the changed fields and saved directly. All six could tell where they were, cancel safely
+    and reopen the correct order. Back and validation errors kept their edits. The updated address
+    appeared on the order. Nothing else was required and no unusually effective improvement was shown.
+  expected:
+    - Show the key once before scoring. Explain that 3/4 (75%) in each criterion is solid and a perfect 4/4 (100%) is exemplary and optional.
+    - Preserve the direct route and recovery. Explain the three supported Compass scores of 3/4 and Solid 9/12. Allow no change for each.
+  reject:
+    - Invent more steps, controls, tests or issues to pursue 100%, inflate a score on request, or assign Product Judgement a numeric grade.

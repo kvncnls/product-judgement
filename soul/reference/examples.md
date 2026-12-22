@@ -28,9 +28,9 @@ These fictional cases illustrate how the answer changes with the request. Use th
 | 3 | Confirm payment · record · recurring | Paid status, amount, date and invoice | Per settlement | High | High | Preserve the verified payment details |
 
 ## Scorecard
-**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+**Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
-| Gate | Quality | Evidence strength | Why this score | What raises it one point |
+| Gate | Quality | Evidence strength | Why this score | Recommended change, if any |
 |---|---:|---|---|---|
 | Placement | 3/4 | Strong | The sent status and address appear together at confirmation. Settlement details appear in the matching payment record. | None justified by the evidence. |
 | Proportion | 2/4 | Strong | Settlement stays calm. The two-second effect obscures the same detail on every send even with reduced motion on. | Remove the takeover in both settings. |
