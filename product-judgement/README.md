@@ -2,13 +2,14 @@
 
 > **Shape the whole experience.**
 
-Use Product Judgement to review an existing experience, design a new one or compare alternatives. Select a design or open a project and try this prompt.
+Use **`$product-judgement`** when you’re deciding what to build, adding a feature, simplifying a design or reviewing the whole product. Start with an idea, a selected frame or a working app. No brief or prior Signal session is required.
 
 ```text
-Review this design $product-judgement
+$product-judgement If we were starting today, would saved searches and alerts still need separate screens?
+$product-judgement Review checkout from the first click to the receipt. What should we change first?
 ```
 
-No brief or prior Signal session is required. Product Judgement first looks at what the design communicates, then investigates how the relevant code works. It recommends what to change first and explains which assumptions could change its advice. **Product Judgement stays unscored.**
+Product Judgement brings together Signal, Focal, Compass, Flywheel and Soul. It weighs their advice against the whole task, including what changes for people who skip the new feature. The coordinator stays unscored.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 

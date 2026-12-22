@@ -2,11 +2,14 @@
 
 **Shape the whole experience.**
 
-Start with [Product Judgement](./product-judgement) to decide what belongs in your product, integrate a feature or review the whole experience. You can also use any of the five specialists independently. Each folder works with no runtime build step.
+Start with [**Product Judgement**](./product-judgement) (`$product-judgement`). Use it to decide what belongs in a product, fit a new feature into an existing experience, compare alternatives or review what you’ve built.
 
-**Have a design?** Select a frame or open the project and ask `Review this design $product-judgement`. Product Judgement starts with what a person can see, then checks what the code does when it’s available. You can start without a brief.
+```text
+$product-judgement We want PDF export. Where does it belong if people already download CSV?
+$product-judgement Review this design. What would you keep, combine or remove?
+```
 
-**Still deciding whether to build it?** Use Signal to weigh the evidence, compare alternatives and choose the smallest useful next step.
+Product Judgement checks what the design suggests against what actually happens, then recommends one direction. It draws on five specialists when their advice could change the decision. You can also use any specialist on its own. Each folder works with no runtime build step.
 
 [Quick install](#quick-install) · [What each skill returns](#what-each-skill-returns) · [How to use](#how-to-use) · [Scoring and evidence](#shared-audit-contract)
 
@@ -14,12 +17,12 @@ Start with [Product Judgement](./product-judgement) to decide what belongs in yo
 
 | Skill | What it does | When to use it |
 | --- | --- | --- |
-| [**Product Judgement**](./product-judgement) | Reviews the design, traces the matching code and recommends what to change first. | How well does this experience work? Which design should we try? |
-| [**Signal**](./signal) | Tests the case for investing against what people do today. | Should we build this, run a smaller test or spend the time elsewhere? |
-| [**Focal**](./focal) | Checks whether people can see what matters, recognize an action and predict its effect. | Does this button do what its label promises? |
-| [**Compass**](./compass) | Follows the path from the starting point to the outcome, including wrong turns and recovery. | Can someone finish, check the result or safely pick up where they left off? |
-| [**Flywheel**](./flywheel) | Checks what people gain, how soon they get it and whether another visit is useful. | Can visitors tell if this is for them? What would bring them back? |
-| [**Soul**](./soul) | Gives creative direction and critique for apps, marketing and graphic design. | What gives this work character, and what could make it stronger? |
+| [**Product Judgement**](./product-judgement)<br><code>product-judgement</code> | Shape the whole experience. | How would we design this if we’d known about every feature from day one? |
+| [**Signal**](./signal)<br><code>signal</code> | Find what’s worth building. | Would this solve a real problem better than what people do today? |
+| [**Focal**](./focal)<br><code>focal</code> | Make what matters clear. | Can people find this action and tell who can use it and what it affects? |
+| [**Compass**](./compass)<br><code>compass</code> | Make the journey effortless. | Can people change their minds or recover without losing their work? |
+| [**Flywheel**](./flywheel)<br><code>flywheel</code> | Make the experience worthwhile. | Do people get enough value for what we ask of them, even if they never return? |
+| [**Soul**](./soul)<br><code>soul</code> | Find what makes it special. | What could make this feel distinctive, and where would restraint work better? |
 
 **What counts as a good experience?**
 
