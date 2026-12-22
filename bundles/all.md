@@ -26,6 +26,31 @@ argument-hint: "[consult | build | review | explore | audit] <product, idea, des
 
 **Shape the whole experience.** Bring product judgment back into building. Help someone decide what belongs, how the pieces should work together and when to stop. A person new to design can start here with an idea, a selected view or a working product.
 
+<a id="shared-modes"></a>
+
+<!-- BEGIN SHARED: modes -->
+**Five modes shared by all six Product Judgement skills**
+
+Choose a skill for its expertise and a mode for the kind of help you want. For example, ask Compass to review a sign-up flow. Compass is the skill and Review is the mode. You can ask in your own words.
+
+| Mode | Purpose | Example |
+| --- | --- | --- |
+| **Consult** | Get a recommendation and the main tradeoff. | Should we add notifications? |
+| **Explore** | Compare alternatives for the same task. | Should we send push notifications or a daily digest? |
+| **Build** | Design a change or implement it when requested. | Add notification preferences. |
+| **Review** | Get practical feedback without scores. | What could we improve about notifications? |
+| **Audit** | Evaluate the evidence against explicit criteria. | Audit notification settings on desktop and mobile. |
+
+Only formal UX audits use scores. Focal, Compass, Flywheel and Soul score applicable criteria separately for each device. Each criterion needs at least 3 out of 4. A higher score elsewhere can’t make up the difference. Product Judgement and Signal stay unscored.
+
+**Two additional modes for Signal**
+
+| Mode | Purpose | Example |
+| --- | --- | --- |
+| **Brief** | Record a recommendation, the evidence behind it, the risks and what would change the decision. | Write a brief on whether to pilot notifications with new users. |
+| **Challenge** | Ask for an interview to test the riskiest assumption. Signal asks one question at a time, only when invited. | Interview me one question at a time about why people need notifications. |
+<!-- END SHARED: modes -->
+
 <a id="shared-first-principles"></a>
 
 <!-- BEGIN SHARED: first-principles -->
@@ -443,6 +468,8 @@ argument-hint: "[consult | build | review | explore | audit | brief | challenge]
 
 Signal stays **unscored**. If the decision to build is settled, help with the remaining uncertainty in scope. When advising Product Judgement, return only the disputed claim, evidence and limits, risk, smallest useful check and commitment supported.
 
+See the [shared modes contract](#shared-modes) already included above.
+
 See the [shared first-principles contract](#shared-first-principles) already included above.
 
 See the [shared consult contract](#shared-consult) already included above.
@@ -856,6 +883,8 @@ argument-hint: "[consult | build | review | explore | audit] <screen, file, or d
 > One screen, one clear intent.
 
 Consider the actual person, their job and what they need to recognize on this screen. A dense expert tool can be easy to use. Judge a working form or calculator even when it sits inside a marketing page.
+
+See the [shared modes contract](#shared-modes) already included above.
 
 See the [shared first-principles contract](#shared-first-principles) already included above.
 
@@ -1877,6 +1906,8 @@ argument-hint: "[consult | build | review | explore | audit] <flow, journey, or 
 
 A clear label can lead to a dead end. Follow the person across screens and states, from their first expectation to the last verified result. For browsing, look for a stable place to return to. Use the product's own words.
 
+See the [shared modes contract](#shared-modes) already included above.
+
 See the [shared first-principles contract](#shared-first-principles) already included above.
 
 See the [shared consult contract](#shared-consult) already included above.
@@ -2738,6 +2769,8 @@ argument-hint: "[consult | build | review | explore | audit] <product, stage, re
 # Flywheel
 
 **Was it worth their time?** Consider what someone came to do or learn, what else they could use and what the product asks in exchange. A clear answer that lets someone rule out a service can be a success.
+
+See the [shared modes contract](#shared-modes) already included above.
 
 ## The relationship question
 
@@ -3922,6 +3955,8 @@ argument-hint: "[consult | review | explore | build | audit] <work or creative d
 > Explore generously. Select deliberately. Refine relentlessly. Ship what belongs.
 
 Help the person directing the work develop their own judgment. Explain a choice they can see or try, in words they can use again.
+
+See the [shared modes contract](#shared-modes) already included above.
 
 ## Start with the work
 

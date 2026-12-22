@@ -31,8 +31,9 @@ def main(argv: list[str]) -> int:
         (f"{skill}/reference/review.md", [*AUDIT, "anchors"]) for skill in REVIEWERS
     ]
     targets.append(("product-judgement/reference/audit.md", AUDIT))
+    targets.append(("README.md", ["modes"]))
     for skill in SKILLS:
-        fragments = ["first-principles", "consult", "context"]
+        fragments = ["modes", "first-principles", "consult", "context"]
         if skill in REVIEWERS or skill == "product-judgement":
             fragments.append("score-key")
         elif skill == "signal":
