@@ -1,6 +1,6 @@
 # Contributing
 
-Signal handles discovery. Focal, Compass, Flywheel and Soul own the four scored UX reviews. Product Judgement routes by intent and reconciles decisions. Keep install and review membership distinct in `scripts/skill_catalog.py`. Changes should sharpen those boundaries.
+Signal handles discovery. Focal, Compass, Flywheel and Soul own the four scored UX reviews. Product Judgement routes by intent and reconciles decisions. Keep install and review membership distinct in `scripts/skill_catalog.py`. Before adding a rule, ask how we would have designed the Skill had this case been known on day one. Prefer replacing a weak decision rule to appending an exception. Pair a failure with a case where the opposite choice is right. Keep everyday critique separate from formal audits.
 
 ## Setup
 

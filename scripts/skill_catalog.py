@@ -6,10 +6,10 @@ SKILLS = [*REVIEWERS, "signal", GENERALIST]
 
 # Shared scoring scenarios expand only over reviewers. Challenge scenarios
 # exercise the first interview turn in the single-response evaluation harness.
+EVERYDAY_AND_AUDIT = ("consult", "build", "review", "explore", "audit")
 MODES = {
-    **{skill: ("audit", "build", "consult") for skill in REVIEWERS},
-    "soul": ("audit", "build", "consult", "explore", "review"),
+    **{skill: EVERYDAY_AND_AUDIT for skill in REVIEWERS},
     "shared": ("audit", "build"),
-    "signal": ("brief", "consult", "challenge", "explore"),
-    GENERALIST: ("audit", "design", "explore", "consult", "challenge"),
+    "signal": (*EVERYDAY_AND_AUDIT, "brief", "challenge"),
+    GENERALIST: (*EVERYDAY_AND_AUDIT, "design", "challenge"),
 }

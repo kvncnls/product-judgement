@@ -1,12 +1,13 @@
-# Focal Review—the three-discipline audit
+# Focal Audit—the three-discipline formal review
 
-Review the screen from the person's task. Check the requested concern, then
-look for a more consequential obstacle to the same outcome. A request about
-visual clutter can expose a missing action or a misleading choice. Lead with
-what the evidence shows someone could miss or do by mistake. Explain the
-first repair through its effect on that task and name what should keep
-working. When the design works, explain why. Use the existing verdict,
-scorecard and prioritized fixes for this judgment.
+Use this guide only for an explicit `audit`, scorecard, comparison with a prior score,
+or Product Judgement's orchestrated audit. Review the screen from the
+person's task. Check the requested concern, then look for a more consequential
+obstacle to the same outcome. A request about visual clutter can expose a
+missing action or a misleading choice. Lead with what the evidence shows
+someone could miss or do by mistake. Explain the first repair through its
+effect on that task and name what should keep working. When the design works,
+explain why. Ordinary `review` is unscored and should not use this contract.
 
 ## Evidence and device coverage
 
@@ -139,7 +140,7 @@ Run each gate in turn, in the order the disciplines apply. Each produces a 0–4
 *What belongs on this screen, and how is it organized?*
 
 - Apply the **one-sentence test** to the actual content. Write *"This screen exists so the user can ___."* Look for independently completable outcomes competing on a task screen. Approving a valid invoice and returning a disputed one can serve the same decision.
-- Apply the [day-one question](../SKILL.md#2-information-architecture) even without feature history. Look for duplicated decisions, repeated input or related actions scattered across sections. Explain the material difference in the **Information Architecture** row. A simpler alternative alone establishes no defect. Check the proposed fix against both the familiar task and the new capability, including shortcuts, accessibility and recovery.
+- Apply the [day-one question](../SKILL.md#information-architecture) even without feature history. Look for duplicated decisions, repeated input or related actions scattered across sections. Explain the material difference in the **Information Architecture** row. A simpler alternative alone establishes no defect. Check the proposed fix against both the familiar task and the new capability, including shortcuts, accessibility and recovery.
 - Identify the **action model** and test it against the register. On a task screen, multiple primary-weight actions usually signal competing intents unless they form an inherent binary or dual-mode set. On a hub, ranked routes are expected; in exploration, the content field leads.
 - Check **grouping and labeling**: are related things together? Are labels in the user's words or in system jargon?
 - Check whether the screen **infers recognizable input before asking for classification**. Does it show the interpretation, allow correction, and retain a fallback when ambiguity remains?

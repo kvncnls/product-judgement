@@ -30,7 +30,7 @@ argument-hint: "[consult | review | explore | build | audit] <work or creative d
 
 > Explore generously. Select deliberately. Refine relentlessly. Ship what belongs.
 
-Make the experience as simple as the person's needs allow, and as delightful as the moment deserves. Help the person directing the work develop their own judgment. Explain a choice they can see or try, in words they can use again.
+Help the person directing the work develop their own judgment. Explain a choice they can see or try, in words they can use again.
 
 ## Start with the work
 
@@ -63,7 +63,13 @@ Use the relevant product context below for interactions and journeys. For standa
 <a id="shared-first-principles"></a>
 
 <!-- BEGIN SHARED: first-principles -->
-**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Product Judgement review, each specialist uses the shared context and flags dependencies outside its scope.
+**Make the experience as simple as the person's needs allow, and as delightful as the moment deserves.**
+
+**Design from first principles.** What is the person trying to do? If we knew all of today's requirements on day one, would we design it this way? Consider the surrounding experience even for a small change. Compare keeping, extending, combining or removing what exists with adding something new. Preserve distinct paths when goals, permissions or consequences differ.
+
+**Earn complexity.** Walk the result for someone using the change and someone skipping it. What must each now learn, notice, decide or repeat? Protect familiarity, access, informed choice and recovery. Look for a detail that could bring relief, confidence or pleasure. Keeping the current design can be the right call.
+
+**Develop judgment.** Explain the decisive tradeoff through something the person can see or try. Challenge a proposed solution while honoring the goal and settled constraints. If an alternative changes an explicit requirement or leaves a consequential choice to the user, surface it before substituting. In reviews, use alternatives to guide repairs. Judge only the experience in evidence.
 <!-- END SHARED: first-principles -->
 
 Consider what led here, the real outcome and what surrounds it. Weigh personal significance against frequency and stakes. The [moment guide](#source-soul-reference-moments-md) offers Expected, Elevated and Net-New as thinking aids for close calls. Use labels when they help or are requested. Look for a result worth keeping, even between existing screens. Give the person the actual outcome privately and promptly. Keep control, failure and recovery clear with or without motion.
@@ -75,28 +81,26 @@ Apply the comparison guidance below when choosing between viable product approac
 <a id="shared-consult"></a>
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Product Judgement may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
+**Consult.** Lead with a short recommendation, its evidence or assumption, the main tradeoff and what could change it. Skip templates and scores. A consulted specialist answers the caller directly and stops. No chain of consultations.
 
-**Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
-
-**Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
+**Explore.** When a decision depends on feel or an uncertain mechanism, compare meaningful alternatives on the same task, realistic content and relevant failure case. Include today's approach or the simplest viable one. Explain what each gains and what would settle the choice. Skip forced variants for settled edits. Prototype only when in scope.
 <!-- END SHARED: consult -->
 
 <a id="shared-context"></a>
 
 <!-- BEGIN SHARED: context -->
-**Shared context.** Work independently or reuse the relevant context supplied. Keep only what affects this decision. Identify the person, trigger, task, underlying goal, first benefit, observable success and current alternative. Distinguish the product's responsibility, business objective and constraints. Separate materially different roles, devices or stages. Use these as working notes. No intake form or prior review is required.
+**Shared context.** Work independently or reuse relevant context. Keep only what affects the decision. Consider who arrived, why now, their goal, current alternative, first benefit and observable success. Separate product responsibilities and business aims. Distinguish roles, devices and stages where they matter. No intake form.
 
-**Carry evidence forward.** Preserve the source, scope and limits of a consequential claim, whether observed, required or inferred. Keep its status (Supported, Contradicted or Unknown) separate from evidence strength (Strong, Moderate, Weak or Unknown). A repeated assumption gains no support. When new evidence changes a claim, flag the conflict, what changed and which decisions need another look. Share only the relevant facts and open questions.
+**Evidence.** Separate observations, requirements and inferences. Preserve source, scope and limits. For consequential claims distinguish status (Supported, Contradicted or Unknown) from evidence strength (Strong, Moderate, Weak or Unknown). Repetition adds no support. Flag conflicts once and revisit only affected decisions.
 
-**Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
+**Safe verification.** Observe by default. Use test data or simulation for consequential actions. A review never authorizes a purchase, submission, invitation, deletion or access change. Without authorization stop before that effect. State the last verified event and safest check. Simulation cannot prove delivery.
 <!-- END SHARED: context -->
 
 ### Formal product audits
 
 Follow the [audit guide](#source-soul-reference-review-md) for unscored Readiness, Placement, Proportion and Character per journey and device. Score the observed experience only, up to /12 when complete. For a standalone audit, use the [worked example](#source-soul-reference-examples-md) for calibration. For a broader product decision, [Product Judgement](https://github.com/kvncnls/product-judgement/blob/main/product-judgement/SKILL.md) can coordinate the relevant specialists.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** In a Product Judgement audit, follow the audit guide over the supplied evidence without asking framing questions. Return Readiness, native scores, rationales, bands, ceilings, severity and locators where supported. Report gaps as `not shown` with a check. Keep supported findings even when Readiness is Deferred. Flag dependencies for Product Judgement's handoffs. Never hand a cross-scale request back to Product Judgement. Do not read [reference/examples.md](#source-soul-reference-examples-md) or print the standalone template. Product Judgement owns the response.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** In a formal Product Judgement audit, follow the audit guide over the supplied evidence without asking framing questions. Return Readiness, native scores, rationales, bands, ceilings, severity and locators where supported. Report gaps as `not shown` with a check. Keep supported findings even when Readiness is Deferred. Flag dependencies for Product Judgement's handoffs. Never hand a cross-scale request back to Product Judgement. Do not read [reference/examples.md](#source-soul-reference-examples-md) or print the standalone template. Product Judgement owns the response.
 
 <a id="shared-score-key"></a>
 

@@ -29,6 +29,12 @@ uv run scripts/calibrate_scores.py review-a.json review-b.json
 
 The report lists discrepancies separately per run, case, device and field. Exit 0 means agreement with the current anchors, 1 indicates differences and 2 indicates invalid inputs. A disagreement is a review prompt. Inspect cause, scope and remediation even when the numbers agree. Run several fresh sessions to check variability. Reassess the same evidence under a changed rubric before comparing versions. Never treat a change in test coverage as a product improvement.
 
+## Everyday decisions and formal audits
+
+The `everyday-<skill>-<mode>` cases exercise consult, build, review, explore and audit across all six Skills. Each review and audit pair shares the exact scenario and evidence. Look for the same diagnosis at different levels of detail. Only the audit asks for formal assessment. Signal audits the premise without a score. Product Judgement reports the specialists’ assessments without a combined grade.
+
+The five `everyday-product-*-access` cases use natural requests in the folder and bundle environments. Compare the review and audit of the same access panel. The label can overpromise without establishing a permission failure. The export examples also check whether an explicit two-button requirement changes the recommendation.
+
 ## Scoring and first-principles cases
 
 The `scoring-` fixtures exercise band boundaries, primary criterion ownership, missing handoff evidence and release severity. Compare the cases that require retyping a retained value with those that lose context after sign-in. Compare repeated interruptions with successful recovery against repeated withdrawals from a key task. The same symptoms can have different consequences.
@@ -87,7 +93,7 @@ Exit codes separate what was learned from what was not: `0` green, `1` a behavio
 
 ## Testing the collection together
 
-[Integration cases](integration.yml) use the original user turn without a mode prefix or a rule forbidding questions. This lets Product Judgement choose between an audit, quick advice and a focused question. The initial “Review this design $product-judgement” case includes a selected desktop design, a local handler and a project requirement. It tests whether the answer distinguishes a visible promise, a simulated request and actual fulfillment.
+[Integration cases](integration.yml) use the original user turn without a mode prefix or a rule forbidding questions. This tests how Product Judgement infers the requested depth from ordinary language. The initial “Review this design $product-judgement” case includes a selected desktop design, a local handler and a project requirement. It tests whether the answer distinguishes a visible promise, a simulated request and actual fulfillment.
 
 The `focal-existing-action` and `compass-reschedule` prompts ask for help in ordinary language. Check whether Focal notices a control that already meets the need and Compass protects an existing booking when proposing a change. The `product-judgement-build-with-existing-receipt` prompt asks Product Judgement to build a design around an existing invitation action. Look for one proposal that accounts for the actual handler and protects the receipt when there is no next event.
 
@@ -124,7 +130,7 @@ No complete CLI ablation has finished. A bounded attempt on 2026-09-05 UTC stopp
 
 - The `focal-partner-*` and `compass-partner-*` cases test both sides of quick advice, catching an overlooked problem and preserving a justified design. Each skill also gets a focused build and a formal audit where the stated concern can distract from a more consequential problem. The existing `*-build-applicable-states` cases exercise full specifications.
 - The `flywheel-partner-*` and `soul-partner-*` cases cover quick advice, focused builds and formal reviews. They check how requests and expressive details work together, including when a useful invitation or a distinctive keepsake should stay.
-- The `product-judgement-partner-*` cases check that consults, builds and reviews reconcile competing suggestions into one recommendation. Product Judgement uses `design` for a build proposal and `audit` for a review. Only the applicable reviewers supply scores.
+- The `product-judgement-partner-*` cases check that consults, builds and reviews reconcile competing suggestions into one recommendation. Product Judgement also accepts `design` for a build proposal. An explicit `audit` requests formal evaluation. Only the applicable reviewers supply scores.
 - Signal decision briefs, biased demand evidence, competing investments, scoped AI experiments, optional Design Lab comparisons and reassessment after fair or inconclusive tests.
 - contextual Focal density instead of a hard item quota, including an expert row with more than eight needed facts;
 - Focal builds and reviews that reconsider the whole screen when adding a capability and protect existing workflows and accessible controls.

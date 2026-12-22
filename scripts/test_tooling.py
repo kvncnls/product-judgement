@@ -114,6 +114,7 @@ class ToolingTests(unittest.TestCase):
         for name, path, other in (
             ("score-key", "product-judgement/SKILL.md", "focal/SKILL.md"),
             ("first-principles", "product-judgement/SKILL.md", "soul/SKILL.md"),
+            ("first-principles", "signal/SKILL.md", "compass/SKILL.md"),
             ("bands", "flywheel/reference/review.md", "product-judgement/reference/audit.md"),
             ("evidence", "focal/reference/review.md", "compass/reference/review.md"),
             ("context", "focal/SKILL.md", "product-judgement/SKILL.md"),

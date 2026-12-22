@@ -26,6 +26,31 @@ SPEC.loader.exec_module(EVAL)
 
 
 class EvaluationHelperTests(unittest.TestCase):
+    def test_five_modes_and_matched_review_audit_inputs(self):
+        fixtures = {c["id"]: c for c in EVAL.load_fixtures(EVAL.FIXTURE_PATH)}
+        modes = ("consult", "build", "review", "explore", "audit")
+        for skill in ("product-judgement", "signal", "focal", "compass", "flywheel", "soul"):
+            with self.subTest(skill=skill):
+                cases = {m: fixtures[f"everyday-{skill}-{m}"] for m in modes}
+                for mode, case in cases.items():
+                    self.assertEqual((case["skill"], case["mode"]), (skill, mode))
+                for field in ("scenario", "evidence"):
+                    self.assertEqual(cases["review"][field], cases["audit"][field])
+                for invoke in ("slash", "auto"):
+                    prompts = {
+                        m: EVAL.render_candidate_prompt(
+                            skill, m, c["scenario"], c["evidence"], invoke, "product-judgement"
+                        ).splitlines()
+                        for m, c in cases.items()
+                    }
+                    self.assertEqual(len({lines[0] for lines in prompts.values()}), len(modes))
+                    self.assertEqual(prompts["review"][1:], prompts["audit"][1:])
+
+        integrated = {c["id"]: c for c in EVAL.load_integration_fixtures(str(ROOT / "tests/integration.yml"))}
+        native = {m: integrated[f"everyday-product-{m}-access"] for m in modes}
+        self.assertEqual(native["review"]["window"], native["audit"]["window"])
+        self.assertEqual(native["review"]["prompt"].replace(" Review ", " Audit "), native["audit"]["prompt"])
+
     def test_soul_review_and_audit_differ_only_in_request(self):
         cases = {case["id"]: case for case in EVAL.load_fixtures(EVAL.FIXTURE_PATH)}
         review, audit = (cases[key] for key in ("soul-ui-review-everyday", "soul-ui-audit-receipt"))
@@ -93,8 +118,9 @@ class EvaluationHelperTests(unittest.TestCase):
             self.assertIn("decision brief", prompt("brief"))
             self.assertNotIn("first turn", prompt("brief"))
             self.assertNotIn("quick consultation", prompt("brief"))
+            self.assertIn("Audit this.", prompt("audit"))
             with self.assertRaises(ValueError):
-                prompt("audit")
+                prompt("score")
 
     def test_shared_scenarios_only_expand_to_scored_reviewers(self):
         fixtures = EVAL.load_fixtures(EVAL.FIXTURE_PATH)
@@ -105,7 +131,7 @@ class EvaluationHelperTests(unittest.TestCase):
         )
         self.assertEqual(
             {row["mode"] for row in rows if row["skill"] == "signal"},
-            {"brief", "consult", "challenge", "explore"},
+            {"brief", "consult", "challenge", "explore", "review", "build", "audit"},
         )
 
     def test_integration_cases_keep_the_native_prompt_and_isolate_evidence(self):

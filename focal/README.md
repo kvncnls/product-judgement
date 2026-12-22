@@ -6,6 +6,12 @@
 
 Ask Focal about a button, a new feature or an entire screen. It checks what people need to do, spots problems with the proposed approach and explains what to change or keep in terms of the task. You can describe the problem in your own words.
 
+Focal has five standalone modes: **consult** for one decision, **build** for
+a concrete screen change, **review** for an ordinary unscored critique,
+**explore** for meaningful alternatives and **audit** for an explicit formal
+scorecard. Everyday help stays short; deeper references are available when
+the decision needs them.
+
 “One clear intent” does not mean one action, one content block, or one possible user goal. A task screen usually has one primary action. A hub can offer many ranked destinations. An exploration surface can foreground many items. Focal asks whether the screen has one legible reason for bringing those elements together and an action model that fits the kind of screen it is.
 
 ## The method
@@ -32,13 +38,14 @@ Focal also asks whether the interface can reduce unnecessary choices by recogniz
 
 > If we had all of today’s requirements on day one, would we still design this screen this way?
 
-Focal asks this in consults, builds and reviews under [Information Architecture](./SKILL.md#2-information-architecture). A team adding follow-up scheduling to a call log might start with a separate task form. Designed together, the two capabilities can share the contact and call details. A rep who wants a reminder can choose a date while logging the call. A rep logging a wrong number can finish as before.
+Focal asks this in consults, builds and reviews under [Information Architecture](./SKILL.md#information-architecture). A team adding follow-up scheduling to a call log might start with a separate task form. Designed together, the two capabilities can share the contact and call details. A rep who wants a reminder can choose a date while logging the call. A rep logging a wrong number can finish as before.
 
 In a build, Focal explains how the feature fits and what existing work it saves. In a review, it checks what the current structure costs people and which familiar paths to protect. A dedicated control can be the right choice when it makes an action easier to find, safer or accessible.
 
 ## Screen registers
 
-Focal classifies the screen before judging it:
+Use a register when it changes the judgment. Do not make someone classify a
+focused question or complete an inventory.
 
 - **Task**—one coherent job, usually with one primary action. An inherent binary choice or inseparable dual mode can remain co-equal.
 - **Hub**—a routing surface where many ranked destinations may be correct. Decision load is judged within meaningful groups, not by counting every route as clutter.
@@ -114,11 +121,35 @@ For a whole screen, a complex handoff or an explicit request, the
 
 See [an example with optional follow-up scheduling](./reference/build-example.md).
 
+### Review a screen
+
+```text
+/focal review this import preview
+```
+
+An ordinary review says what works, what gets in the way, what to change first
+and what to preserve. It applies the day-one question and checks the familiar
+path for someone who skips the feature, but it does not print scores or force
+a register or state inventory. See [the compact review guide](./reference/critique.md).
+
+### Explore alternatives
+
+```text
+/focal explore whether this control belongs in the existing editor
+```
+
+Focal holds the same task, content, constraints and failure case steady while
+comparing the current or simplest approach with meaningful alternatives. See
+the [exploration guide](./reference/explore.md) for a small experiment plan.
+
 ### Audit a screen
 
 ```text
 /focal audit this dashboard
 ```
+
+Use `audit` only for a formal audit, scorecard or a
+matched prior scored review. A plain request to review is unscored.
 
 Point the agent at a frame, screenshot, component, route, prototype or running product. Focal leads with the biggest consequence for the user and explains what to fix first or preserve. It checks purpose, action and predicted result separately on each device. A consequential comprehension failure caps the band at Solid. Compare revisions within each device against a matched baseline.
 
@@ -152,6 +183,8 @@ focal/
 │   ├── build.md
 │   ├── screen-spec.md
 │   ├── build-example.md
+│   ├── critique.md
+│   ├── explore.md
 │   ├── review.md
 │   ├── patterns.md
 │   └── examples.md

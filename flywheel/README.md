@@ -1,14 +1,28 @@
 # Flywheel
 
-Ask Flywheel about a prompt, a new demand or an entire relationship stage. It checks what people can do or learn, whether they receive and use the promised benefit, and what would earn another visit or a confident exit. You can describe the problem in your own words.
-
-Report desktop and mobile separately, with evidence strength distinct from quality and severity. Compare revisions within each device against a matched baseline. For conversion work, separate the user outcome from the business goal and check downstream results per eligible starter and potential harm. For quick advice, request a consultation without a scorecard.
+Does the result justify what people spend in time, money, effort and attention? Flywheel helps you decide when to ask for a commitment, how soon someone can get a useful result and whether another visit makes sense.
 
 > **Earn the next valuable step.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 Flywheel finds where a product loses value and decides which relationship stage to fix first. Establish the intended cadence and success outcome before judging return, frequency, conversion or engagement. Recurring products may need return and advocacy. Finite or infrequent services may succeed through completion, safe handoff and exit. Flywheel does not buy attention or prescribe a growth channel.
+
+## Modes
+
+- **Consult** — a short, unscored recommendation with its tradeoff and check.
+- **Build** — an unscored relationship change with scope, first value, earned
+  asks, guardrails and a smallest pilot or validation check.
+- **Review** — an ordinary, unscored critique of what works, what costs the
+  person, what to preserve and what to repair first.
+- **Explore** — meaningful alternatives against the same task and baseline,
+  including a no-new-feature or no-new-ask direction where credible.
+- **Audit** — an explicit formal diagnosis using the native four-play rubric
+  and `/16` rules in [reference/review.md](reference/review.md).
+
+Every mode applies the relationship question from day one. Check cumulative
+complexity, maintenance, support, the path for people who skip the feature and
+whether a finite service should end cleanly instead of manufacturing return.
 
 Where [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal) owns decisions inside a screen and [Compass](https://github.com/kvncnls/product-judgement/tree/main/compass) owns movement through a journey, Flywheel owns whether those experiences build momentum across the relationship.
 
@@ -94,7 +108,7 @@ A full diagnosis returns:
 - **Fix this first**—one stage, or `None—no leak observed; validate <check>`, with no invented intervention.
 - **Handoffs**—local screen, journey, or authored-treatment work owned by Focal, Compass, or Soul.
 
-A targeted stage review scores only the selected play `/4`. The other three rows are `N/E—outside targeted scope`; Flywheel does not turn a one-stage review into a synthetic `/16` total or common band. A full diagnosis evaluates all four plays, but any play whose rubric is unsupported is `N/E—insufficient evidence`; any `N/E` prevents a `/16` total, average, band, or weakest-play ceiling and makes ordering provisional where the missing evidence matters.
+A targeted stage audit scores only the selected play `/4`. The other three rows are `N/E—outside targeted scope`; Flywheel does not turn a one-stage review into a synthetic `/16` total or common band. A full diagnosis evaluates all four plays, but any play whose rubric is unsupported is `N/E—insufficient evidence`; any `N/E` prevents a `/16` total, average, band, or weakest-play ceiling and makes ordering provisional where the missing evidence matters.
 
 **3/4 is the minimum for each criterion.** A lower score means poor design in that area. A 4/4 is exemplary. A high total cannot offset a score below 3/4.
 
@@ -148,6 +162,7 @@ flywheel/
 │   ├── friction.md
 │   ├── wins.md
 │   ├── emotion.md
+│   ├── diagnosis.md
 │   ├── review.md
 │   ├── build.md
 │   ├── stage-spec.md

@@ -12,7 +12,7 @@ are unscored.
    role and state? How will they recognize success? Choose the action model
    for the screen. Flag a competing business aim or assumption only if it
    changes the design.
-2. **Organize the work.** Apply the [day-one question](../SKILL.md#2-information-architecture).
+2. **Organize the work.** Apply the [day-one question](../SKILL.md#information-architecture).
    Compare the whole design with simply adding the requested control.
    For each need, find the right facts and a usable action or automatic
    behavior. Reuse work, respect permissions and flag unverified dependencies.

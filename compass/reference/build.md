@@ -10,8 +10,8 @@ confirm. Builds are unscored.
 
 1. **Frame the journey.** Identify the person, trigger, stakes and observable
    outcome, or a home for exploration. Distinguish what the product can
-   deliver from a business aim or another party's responsibility. Choose
-   the journey type. Flag assumptions that could change the route.
+   deliver from a business aim or another party's responsibility. Use the
+   [journey types](journeys.md#journey-types) if they change the route. Flag assumptions that could change the route.
 2. **Design the routes together.** Apply the [day-one question](../SKILL.md#path-economy).
    From each relevant entry, check prior work, access and prerequisites.
    Follow the cue to the expected destination and a way back. Compare the
