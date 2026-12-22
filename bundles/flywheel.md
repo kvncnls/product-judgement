@@ -109,11 +109,13 @@ finite exit. Read a play reference only when needed to ground the next change.
 <a id="shared-score-key"></a>
 
 <!-- BEGIN SHARED: score-key -->
-**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Product Judgement prints it once for all reviewers and devices. Omit it when nothing is scored.
+**Every scored answer, even a one-line summary or a single criterion, starts its scores with this explanation.** Print it once before the first number across all reviewers and devices. Omit it when nothing is scored.
 
-> **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+> **Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
 Start each criterion unscored. Cite what earns a pass. Within one reviewer, assign each defect to one criterion and explain what must change to reach 3. A higher score elsewhere cannot offset it. Leave unsupported judgments N/E. Keep release severity separate.
+
+Would you recommend this change if no score were shown? At 3/4, keep what works unless the evidence points to a specific benefit for the person using it. Never invent a flaw, a task or a test just to reach 100%, even if asked for a perfect score.
 <!-- END SHARED: score-key -->
 
 <!-- END GENERATED SOURCE: flywheel/SKILL.md -->
@@ -341,7 +343,11 @@ If a prompt blocks access to the result, record lost completions against that ba
 - **3–4** requires a positive answer to **what did we observe that shows this works well?** Name the cue, behavior or result and how it meets the criterion. Silence about problems, a neighboring success or removing a duplicate deduction earns no credit.
 - **N/E—insufficient evidence** applies when neither judgment is supported. Name the smallest check. An untested variant can stay in Coverage when the core judgment is supported.
 
-For each number give **evidence → consequence → rubric anchor → next-point change**. Explain what works and what falls short at 2. At 3 give a supported improvement or put `None justified by the evidence` in the next-change field only. At 4 explain the exceptional benefit and use `None—already exemplary`.
+Explain each score through **evidence → consequence → rubric anchor → recommended change, if any**.
+
+- **0–2** — Name the smallest repair for the observed weakness. At 2, also explain what works.
+- **3** — Name what to preserve. Suggest an optional change only if you can tie it to a concrete user benefit in the evidence. Otherwise write `None justified by the evidence` in the change field. A missing fourth point creates no issue, follow-up test or priority item.
+- **4** — Explain the exceptional benefit and use `None—already exemplary`.
 
 Keep unknowns out of defects, repairs and severity. With any required dimension N/E, omit the native total, average, band and weakest-dimension ceiling.
 <!-- END SHARED: evidence -->
@@ -424,14 +430,14 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 
 ## Scorecard
 
-**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+**Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
-| Play | Quality | Evidence strength | Why this score | What raises it one point |
+| Play | Quality | Evidence strength | Why this score | Recommended change, if any |
 |---|---:|---|---|---|
-| Trust | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Activation | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Value Realization | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
-| Relationship | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <smallest concrete change, `None—already exemplary`, or `N/E`> |
+| Trust | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <supported change, no change justified, already exemplary or N/E with reason> |
+| Activation | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <supported change, no change justified, already exemplary or N/E with reason> |
+| Value Realization | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <supported change, no change justified, already exemplary or N/E with reason> |
+| Relationship | <_/4 or N/E with reason> | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or N/E reason> | <supported change, no change justified, already exemplary or N/E with reason> |
 | **Total** | **<_/16 · _._/4>** | — | **<final band and exact sum>** | <deciding criterion or ceiling in one short phrase> |
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>
@@ -442,7 +448,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 
 ## Fix this first
 **At:** screen: <exact touchpoint or `not applicable`> · flow: <named flow or transition or `not applicable`> · state: <exact app state or `not applicable`> · lifecycle: <exact relationship stage or `not applicable`>
-<the highest-priority repair and why, identifying any earlier supported loss separately | `None—no leak observed; validate <the fastest check> before proposing an intervention.`>
+<the highest-priority repair and why, identifying any earlier supported loss separately | `None—no leak observed.`>
 
 ## Next
 - **Now**: **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage> · <the change at the leaking stage>
@@ -455,7 +461,7 @@ Filling it:
 - **Coverage**—name only relationship stages and app states the evidence actually exposes. Use `gaps` for consequential stages such as first value, completion/exit, return, lapse, or re-engagement that were not shown or measured.
 - **Scope and total**—use `/16` only when all four required plays have supported scores. In a full diagnosis, an unsupported play is `N/E—insufficient evidence`; in a targeted stage review, the three out-of-scope rows are `N/E—outside targeted scope`. Neither kind of `N/E` is `0`, and either prevents a total, average, band, or weakest-play ceiling.
 - **Issues and suggestions**—repeat the issue line once per cause, and give every issue, Fix this first recommendation, Next item, and handoff a complete **Screen · Flow · State · Lifecycle** locator. Lead with the user consequence, keep the mechanism as a supported finding or labeled hypothesis and do not add a second issue for the same repair. Keep the `At` locator precise enough to identify the exact touchpoint and cohort moment that must change. `<observation>` may run two or three sentences when being specific and quantitative; the rest stay tight. If nothing ranks above P3, write "None above P3." under the Issues header and keep the header.
-- **Fix this first**—one stage, never a list. If no supported loss is observed, write `None—no leak observed; validate <check>` and do not invent an intervention.
+- **Fix this first**—one stage, never a list. If no supported loss is observed, write `None—no leak observed.` Omit unsupported Next items. Request a check only for a material uncertainty.
 - **Basis**—never claim measurement you do not have. Use the controlled basis vocabulary in the template, and name the fastest confirming metric or behavior.
 
 <!-- END GENERATED SOURCE: flywheel/reference/review.md -->
@@ -948,9 +954,9 @@ The desktop session used a 1280 × 800 viewport, keyboard and pointer. Mobile is
 - Check decisions informed per eligible starter. Reconsider if faster setup increases unsafe uploads or fewer teams can act on the findings.
 
 ## Scorecard
-**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+**Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
-| Play | Quality | Evidence strength | Why this score | What raises it one point |
+| Play | Quality | Evidence strength | Why this score | Recommended change, if any |
 |---|---:|---|---|---|
 | Trust | 2/4 | Moderate | The output is clear, but leads cannot assess it or anticipate the CSV requirement. | Show an example beside the promise and explain the import requirement. |
 | Activation | 1/4 | Moderate | Every lead must complete six fields and supply data before seeing what a report contains. One reached the result, so access is possible. | Preview the output and defer fields with no processing or safety purpose. |

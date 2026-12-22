@@ -32,6 +32,6 @@ Use [Signal](https://github.com/kvncnls/product-judgement/tree/main/signal) for 
 
 ## Formal scoring
 
-Product Judgement and Signal stay unscored. A holistic audit considers Focal, Compass, Flywheel and Soul in order, keeping their native assessments separate by device and relevant task. Focal, Compass and Soul each use up to 12 points. Flywheel uses up to 16 or a targeted 4. Each criterion must reach 3/4. An unsupported judgment gets N/E and an incomplete assessment has no total. An unrelated area is outside scope. Missing applicable Skills are identified explicitly.
+Product Judgement and Signal stay unscored. A holistic audit considers Focal, Compass, Flywheel and Soul in order, keeping their native assessments separate by device and relevant task. Focal, Compass and Soul each use up to 12 points. Flywheel uses up to 16 or a targeted 4. A 3/4 (75%) in every criterion is solid design. A 4/4 (100%) is exemplary and optional. Keep what works when a change would only raise the score. An unsupported judgment gets N/E and an incomplete assessment has no total. An unrelated area is outside scope. Missing applicable Skills are identified explicitly.
 
 A shared cause gets one repair, with distinct observed consequences preserved. Recommendations are reconsidered together so a fix to a step that disappears can be dropped. See the [collection guide](https://github.com/kvncnls/product-judgement#shared-audit-contract) for evidence, priority and scoring rules.

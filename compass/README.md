@@ -109,7 +109,7 @@ Compass leads with the biggest consequence for the person making the journey and
 
 The audit returns a **Never Lost** verdict, exact Screen · Flow · State · Lifecycle coverage, a `0–4` score for each evaluable discipline, evidence based issues, and ranked next moves. A missing variant does not automatically make a dimension unevaluable. Use `N/E—insufficient evidence` when the artifact cannot support that rubric; report the next evidence check and do not invent an issue or implementation. If any dimension is N/E, the native total, average, band, and weakest dimension ceiling are omitted.
 
-**3/4 is the minimum for each criterion.** A lower score means poor design in that area. A 4/4 is exemplary. A high total cannot offset a score below 3/4.
+**3/4 (75%) in every criterion is solid design.** A high total cannot offset a weaker criterion. A 4/4 (100%) is exemplary and optional. Keep what works when a change would only raise the score.
 
 Read the [audit format](./reference/review.md#output-format) and [worked examples](./reference/examples.md). The same three equally weighted disciplines add up to `/12` when all are evaluable. Goal and route checks provide evidence for those scores.
 
