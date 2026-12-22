@@ -458,14 +458,21 @@ for rule in (
 
 # Check the actual output templates as well as the instructions. A reviewer
 # invoked directly and Product Judgement's combined response both need a visible key.
-score_key = "**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary."
+score_key = "**Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score."
 require_text("contracts/score-key.md", score_key, "score key")
+require_text("README.md", score_key, "collection score key")
 require_text("product-judgement/reference/audit.md", score_key, "holistic score key")
 for skill in REVIEWERS:
     rel = f"{skill}/reference/review.md"
     require_text(rel, score_key, "standalone score key")
     require_text(rel, "/16" if skill == "flywheel" else "/12", "native score denominator")
-    require_text(f"{skill}/reference/examples.md", score_key, "worked score key")
+    examples = f"{skill}/reference/examples.md"
+    require_text(examples, score_key, "worked score key")
+    # A file may contain several independent audits, including a single scored row.
+    if (ROOT / examples).is_file():
+        for line in read(examples).splitlines():
+            if line.startswith("**Scoring**") and line != score_key:
+                errors.append(f"{examples}: inconsistent worked score key")
 
 
 # The orchestration override is what stops a local Skill printing its own locked

@@ -34,7 +34,7 @@ Product Judgement considers the whole task, checks what the design promises agai
 
 A holistic audit considers **Focal → Compass → Flywheel → Soul** in that order. Product Judgement assesses the areas that apply, reports the findings separately for each device and ranks fixes by their consequences. **Signal and Product Judgement are unscored.** Focal, Compass and Soul each score up to **12**. Flywheel scores up to **16**, or **4** for one targeted play. There’s no combined product score.
 
-**Every criterion must score at least 3/4 (Strong).** A lower score means poor design in that area. A 4/4 is exemplary. Fix critical (P0) and major (P1) issues before release regardless of the total.
+**3/4 (75%) in every criterion is solid design.** A high total cannot offset a weaker criterion. A perfect 4/4 (100%) is exemplary and optional. Fix critical (P0) and major (P1) issues before release regardless of the total.
 
 **What the scores mean**
 
@@ -187,7 +187,7 @@ Build proposals are unscored. A focused change explains what to do, who benefits
 | **3** | **Strong** | Dependable, context-appropriate work with only minor gaps. This is the minimum for every criterion. |
 | **4** | **Exemplary—above and beyond** | Fully realized and unusually effective for the relevant context, including realistic states and constraints. This is intentionally uncommon, not the normal target. |
 
-**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+**Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
 Start with what people could see and do. Within one Skill, count a defect once. Before lowering another criterion, name a separate problem that would remain after the first repair. A pass also needs evidence. For example, a clear preview can show that someone knows what to edit. To judge Continuity, check whether their selections survive the trip back from editing.
 
@@ -208,12 +208,12 @@ A consequential comprehension failure also caps Focal at **Solid**. A higher sco
 
 ### Scores must explain themselves
 
-A score without an explanation is invalid. Every scorecard row must show the chain **evidence → consequence → rubric anchor → next-point change**:
+A score without an explanation is invalid. Every scorecard row must show the chain **evidence → consequence → rubric anchor → recommended change, if any**:
 
 - **Evidence**—what was observed, inferred, tested, walked, or measured, anchored to the relevant surface or transition, app state, and lifecycle moment.
 - **Consequence**—what that condition costs the user or product in the Skill's terms.
 - **Rubric anchor**—why the evidence earns this integer. A `2` says what works and names the material weakness. A `3` identifies the observed strength that meets this standard. A `4` identifies what makes it unusually effective.
-- **Next-point change**—the smallest supported improvement or evidence check needed to establish the next score. A strong `3` may say `None justified by the evidence`; do not invent a flaw or extra work to pursue `4`. A `4` says `None—already exemplary.`
+- **Recommended change, if any**—at `3`, suggest a change only when the evidence shows how it would help someone. Otherwise use `None justified by the evidence` and keep the design. At `4`, use `None—already exemplary`. Reserve evidence checks for real gaps.
 
 Do not award credit for behavior the artifact does not expose, and do not turn an unseen state into a failure without a rubric basis. Mark it `not shown` in Coverage/Basis and name the validating check. The total is the exact sum of the justified component scores; never derive component scores from the total.
 

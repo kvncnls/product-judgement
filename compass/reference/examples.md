@@ -29,12 +29,12 @@ the evidence.
 **Effort:** Task choice avoids forced sequencing. Input switching, waits, recovery and assistive technology completion remain untested.
 
 ## Scorecard
-**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+**Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
-| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+| Discipline | Quality | Evidence strength | Why this score | Recommended change, if any |
 |---|---:|---|---|---|
-| Orientation | 3/4 | Moderate | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | Walk final review and submit plus error and permission states; change only what that evidence warrants. |
-| Path Economy | 3/4 | Moderate | The described task loop permits either starting task and one direct return to the hub. This is a practical way to work in the order evidence becomes available. Effort after the hub is unknown. | Confirm task dependencies and final review hops before proposing a cut. |
+| Orientation | 3/4 | Moderate | The task hub names the finite application, shows Completed and Incomplete statuses, and the shown task returns to the hub; this is Strong for the evidenced route, while the final submit and error escape are not shown. | None justified by the evidence. |
+| Path Economy | 3/4 | Moderate | The described task loop permits either starting task and one direct return to the hub. This is a practical way to work in the order evidence becomes available. Effort after the hub is unknown. | None justified by the evidence. |
 | Continuity | N/E—insufficient evidence | Unknown | The selected frames expose no Back, Save and return, refresh, expiry, permission, or re-entry seam, so this rubric cannot be judged without turning unknown behavior into a defect. | N/E—walk Save and return, expiry, permission, revalidation, and re-entry before proposing a change. |
 
 ## Issues (most severe first)
@@ -59,7 +59,7 @@ A fictional before-and-after review follows a returning member through the same 
 
 **Verdict.** Never Lost passes for both paths. Keep saved values and repair the new mobile detour. Release coverage is provisional pending the supported screen reader path.
 
-**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+**Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
 | Dimension | Desktop before → after | Mobile before → after | Evidence and next check |
 | --- | --- | --- | --- |

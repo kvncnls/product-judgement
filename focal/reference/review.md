@@ -227,7 +227,11 @@ When a layer hides a needed instruction until dismissal, charge Disclosure once.
 - **3–4** requires a positive answer to **what did we observe that shows this works well?** Name the cue, behavior or result and how it meets the criterion. Silence about problems, a neighboring success or removing a duplicate deduction earns no credit.
 - **N/E—insufficient evidence** applies when neither judgment is supported. Name the smallest check. An untested variant can stay in Coverage when the core judgment is supported.
 
-For each number give **evidence → consequence → rubric anchor → next-point change**. Explain what works and what falls short at 2. At 3 give a supported improvement or put `None justified by the evidence` in the next-change field only. At 4 explain the exceptional benefit and use `None—already exemplary`.
+Explain each score through **evidence → consequence → rubric anchor → recommended change, if any**.
+
+- **0–2** — Name the smallest repair for the observed weakness. At 2, also explain what works.
+- **3** — Name what to preserve. Suggest an optional change only if you can tie it to a concrete user benefit in the evidence. Otherwise write `None justified by the evidence` in the change field. A missing fourth point creates no issue, follow-up test or priority item.
+- **4** — Explain the exceptional benefit and use `None—already exemplary`.
 
 Keep unknowns out of defects, repairs and severity. With any required dimension N/E, omit the native total, average, band and weakest-dimension ceiling.
 <!-- END SHARED: evidence -->
@@ -297,13 +301,13 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 
 ## Scorecard
 
-**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+**Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
-| Discipline | Quality | Evidence strength | Why this score | What raises it one point |
+| Discipline | Quality | Evidence strength | Why this score | Recommended change, if any |
 |---|---:|---|---|---|
-| Information Architecture | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
-| Progressive Disclosure | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
-| Visual Hierarchy | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <smallest next-point change, or fastest evidence check> |
+| Information Architecture | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <supported change, no change justified, already exemplary or N/E with reason> |
+| Progressive Disclosure | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <supported change, no change justified, already exemplary or N/E with reason> |
+| Visual Hierarchy | _/4 or N/E—insufficient evidence | <Strong/Moderate/Weak/Unknown> | <evidence → consequence → rubric anchor, or evidence gap> | <supported change, no change justified, already exemplary or N/E with reason> |
 | **Total** | **<_/12 · _._/4>** | — | **<final band and exact sum>** | <deciding criterion or ceiling in one short phrase> |
 
 **Comparison:** <strength to preserve · device-specific cost or gap · comparable before → after by device with reason, or validation needed>

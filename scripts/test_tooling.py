@@ -51,6 +51,20 @@ class ToolingTests(unittest.TestCase):
         result = self.run_tool("verify.py")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_one_correct_legend_cannot_mask_a_stale_scored_example(self):
+        self.check_rejected_edit(
+            "focal/reference/examples.md",
+            lambda text: text.replace("You don’t need a perfect score.", "Aim for perfection.", 1),
+            "inconsistent worked score key",
+        )
+
+    def test_coordinated_scorecard_explains_the_per_criterion_target(self):
+        self.check_rejected_edit(
+            "product-judgement/reference/audit.md",
+            lambda text: text.replace("3/4 (75%) in every criterion", "75% overall"),
+            "holistic score key",
+        )
+
     def test_holistic_audit_rejects_reordered_reviewers(self):
         self.check_rejected_edit(
             "product-judgement/reference/audit.md",

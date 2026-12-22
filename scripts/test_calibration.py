@@ -45,6 +45,15 @@ class ScoreTests(unittest.TestCase):
                 row[index] = None
                 self.assertIsNone(scoring.band_for(skill, row))
 
+    def test_same_75_percent_total_can_have_different_bands(self):
+        for skill, dimensions in scoring.DIMENSIONS.items():
+            with self.subTest(skill=skill):
+                solid = [3] * len(dimensions)
+                uneven = [4, 2, *solid[2:]]
+                self.assertEqual(sum(solid), sum(uneven))
+                self.assertEqual(scoring.band_for(skill, solid), "Solid")
+                self.assertEqual(scoring.band_for(skill, uneven), "Significant rework")
+
     def test_high_scores_cannot_offset_poor_design(self):
         for scores, band in [
             ([4, 4, 0], "Broken"),

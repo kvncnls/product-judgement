@@ -37,7 +37,7 @@ Soul can suggest an experiment, critique work you already made or help you under
 
 Everyday reviews, explorations and builds are unscored. Soul never scores taste. For an explicit product audit or a coordinated [Product Judgement](https://github.com/kvncnls/product-judgement/tree/main/product-judgement) audit, Soul evaluates **Placement**, **Proportion** and **Character** at **0–4 each**. The total is **/12** when all three have evidence. Readiness is unscored. A creative opportunity is separate from a defect.
 
-**3/4 is the minimum for each criterion.** A 4/4 is exemplary. A high total cannot offset a score below 3/4. Desktop and mobile are evaluated separately. Unsupported judgments get `N/E—insufficient evidence` and a next check. Incomplete scorecards omit totals, averages, bands and ceilings. See the [scoring rules](./reference/review.md#scoring-rules).
+**3/4 (75%) in every criterion is solid design.** A high total cannot offset a weaker criterion. A 4/4 (100%) is exemplary and optional. Keep what works when a change would only raise the score. Desktop and mobile are evaluated separately. Unsupported judgments get `N/E—insufficient evidence` and a next check. Incomplete scorecards omit totals, averages, bands and ceilings. See the [scoring rules](./reference/review.md#scoring-rules).
 
 ## Install and update
 

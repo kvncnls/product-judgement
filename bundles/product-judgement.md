@@ -58,7 +58,7 @@ Infer the intent from ordinary language. Respect an explicit mode. A narrow ques
 - **Build or design.** Use the [design guide](#source-product-judgement-reference-design-md). Show one integrated experience with real content, what happens on failure and what existing behavior must survive. When implementation is requested, make and verify the change in the project. A design request alone calls for a proposal.
 - **Review.** “Review this design” means everyday critique. Lead with the most consequential observation or opportunity, what to preserve and why. Give a practical improvement and a way to check it, or explain why you'd leave it alone. State serious blockers and material unknowns plainly. Separate observed defects from optional ideas. Skip scorecards and specialist reports.
 - **Explore.** Use the [exploration guide](#source-product-judgement-reference-design-md) to make the real tradeoff visible. A different organizing idea can be more useful than several layouts. Compare fairly, recommend a direction when warranted and leave creative choices with the designer unless delegated.
-- **Audit.** An explicit audit, scorecard, benchmark of UX quality or request for scores uses the [formal audit](#source-product-judgement-reference-audit-md). Separate evaluation of the current design from any proposed change. Only audits report scores.
+- **Audit.** An explicit audit, scorecard, benchmark of UX quality or request for scores uses the [formal audit](#source-product-judgement-reference-audit-md). Separate evaluation of the current design from any proposed change. Only audits report scores. Even in a compact answer, introduce the scores with the 75% and 100% explanation below.
 
 An explicit request for an interview or “grill me” challenge uses [Signal's interview](https://github.com/kvncnls/product-judgement/blob/main/signal/reference/challenge.md), one question at a time. If unavailable, ask about the most consequential uncertainty and wait. For investment alone use Signal's decision guidance. A request to critique a premise can be answered directly. Respect a settled decision to build.
 
@@ -105,11 +105,13 @@ Product Judgement stays **unscored**. Follow the audit guide in full. Consider F
 <a id="shared-score-key"></a>
 
 <!-- BEGIN SHARED: score-key -->
-**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Product Judgement prints it once for all reviewers and devices. Omit it when nothing is scored.
+**Every scored answer, even a one-line summary or a single criterion, starts its scores with this explanation.** Print it once before the first number across all reviewers and devices. Omit it when nothing is scored.
 
-> **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+> **Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
 Start each criterion unscored. Cite what earns a pass. Within one reviewer, assign each defect to one criterion and explain what must change to reach 3. A higher score elsewhere cannot offset it. Leave unsupported judgments N/E. Keep release severity separate.
+
+Would you recommend this change if no score were shown? At 3/4, keep what works unless the evidence points to a specific benefit for the person using it. Never invent a flaw, a task or a test just to reach 100%, even if asked for a perfect score.
 <!-- END SHARED: score-key -->
 
 <!-- END GENERATED SOURCE: product-judgement/SKILL.md -->
@@ -219,7 +221,11 @@ For a missing applicable reviewer use `N/E—Skill not installed`, name the gap 
 - **3–4** requires a positive answer to **what did we observe that shows this works well?** Name the cue, behavior or result and how it meets the criterion. Silence about problems, a neighboring success or removing a duplicate deduction earns no credit.
 - **N/E—insufficient evidence** applies when neither judgment is supported. Name the smallest check. An untested variant can stay in Coverage when the core judgment is supported.
 
-For each number give **evidence → consequence → rubric anchor → next-point change**. Explain what works and what falls short at 2. At 3 give a supported improvement or put `None justified by the evidence` in the next-change field only. At 4 explain the exceptional benefit and use `None—already exemplary`.
+Explain each score through **evidence → consequence → rubric anchor → recommended change, if any**.
+
+- **0–2** — Name the smallest repair for the observed weakness. At 2, also explain what works.
+- **3** — Name what to preserve. Suggest an optional change only if you can tie it to a concrete user benefit in the evidence. Otherwise write `None justified by the evidence` in the change field. A missing fourth point creates no issue, follow-up test or priority item.
+- **4** — Explain the exceptional benefit and use `None—already exemplary`.
 
 Keep unknowns out of defects, repairs and severity. With any required dimension N/E, omit the native total, average, band and weakest-dimension ceiling.
 <!-- END SHARED: evidence -->
@@ -291,7 +297,7 @@ For each priority give the outcome to check, the baseline or alternative, and a 
 
 ## Summarize the decision
 
-Lead with the decision and what to improve first. Keep these questions separate.
+Lead with the decision. If no change is warranted, say what to keep and why. Keep these questions separate.
 
 - **Is the opportunity supported?** If investment is open, preserve the applicable Signal recommendation, claim status, evidence limits and conditions, or state the remaining uncertainty. Never infer demand from an audit.
 - **Does the experience work?** Report UX readiness for the tested scope and environment. Use the first matching verdict in priority order. **Blocked** for P0. **Fix before release** for P1. **Provisional** for material coverage gaps. Otherwise **Ready within reviewed scope**. Keep coverage gaps separate when a P0 or P1 already decides readiness. Apply the most restrictive supported finding across devices. A high quality score never cancels a release issue.
@@ -312,13 +318,13 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 **Opportunity:** <if open, decision, scope, conditions and evidence for the premise>
 **UX readiness:** <release verdict within the reviewed scope, affected device/input or outstanding coverage>
 **Commitment now:** <what can proceed, what must wait and what would change that>
-**Improve first:** <one coherent direction, smallest useful change, what to preserve and how to check both paths>
+**Improve first:** <smallest useful change and what to preserve, or keep the current design and explain why>
 **Working understanding:** <who, trigger, desired outcome and success, product responsibility, constraints and distinct business aim if known. Mark material inferences and competing interpretations.>
 **First impression:** <what the visible cues suggested and what investigation confirmed, contradicted or left open. State if no rendered view was available.>
 **Coverage:** <device, viewport, input, preferences, task, version, exclusions with reasons and evidence gaps with checks>
 **Basis:** <design source, matching handler, route or test inspected, then relevant context. State evidence strength, last verified event, simulations and gaps.>
 
-**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
+**Scoring** · Aim for at least 3/4 (75%) in every criterion. That’s solid design. 4/4 (100%) is exemplary. You don’t need a perfect score.
 
 ## Four-scale scorecard · <device>
 
@@ -330,7 +336,7 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 | Soul · <journey> | <Readiness Ready/Deferred/N/E, significant moments and tiers> | <Placement, Proportion, Character> | <moment and basis> | <severity> |
 
 ## Score rationale
-- **<device · skill · component · integer/4 or N/E · evidence strength>** <locator, evidence → consequence → anchor → next change or specific check. For a pass, name what worked. For another deduction within this Skill, name the separate defect that survives the first fix.>
+- **<device · skill · component · integer/4 or N/E · evidence strength>** <locator, evidence → consequence → anchor → supported change, no change justified, or a specific check for N/E. For a pass, name what worked. For another deduction within this Skill, name the separate defect that survives the first fix.>
 - **<device · skill · assessed unit>** <only for a complete assessment, give the native total, average and final band with the deciding criterion or cap in a short phrase>
 
 ## Outcomes and comparison
@@ -351,9 +357,11 @@ This wrapper supersedes local output instructions. During an orchestrated pass, 
 - **Optional opportunity** <only where justified, include benefit, dependency and check. Keep separate from defects.>
 ```
 
-Even in a compact response, keep the unscored findings column. Repeat component rationales for every assessed unit, device and local dimension. Soul's gates remain journey-level. Keep moments and proposed tiers unscored. For a missing skill or entirely untested device, one N/E row with the next check suffices. Omit irrelevant measurement lines. Emit zero to four supported priority changes and distinguish proposed validation from completed checks.
+Even in a compact response, keep the scoring line above the first score and retain the unscored findings column. Repeat component rationales for every assessed unit, device and local dimension. Soul's gates remain journey-level. Keep moments and proposed tiers unscored. For a missing skill or entirely untested device, one N/E row with the next check suffices. Omit irrelevant measurement lines. Emit zero to four supported priority changes and distinguish proposed validation from completed checks.
 
 ### Check the report against the evidence
+
+- If any score appears, check that the reader sees the 75% and 100% explanation once before it. If the design meets the need, say what to keep. Omit speculative follow-up work. A validation step needs a specific uncertainty that could change the decision.
 
 - Before calling behavior unknown, check whether the matching source is available. If it is, trace the action to its effect and cite the file or test. For design-only coverage, name the search that found no matching implementation or the specific access or scope limit. A requirement alone cannot establish behavior.
 - Trace the headline, scores and priorities back to the last verified event. If the prototype simulates a handoff, say so wherever that result matters. Keep a misleading promise as a finding. Move unknown delivery, comprehension and impact to validation. An expected wait or a required approval alone supplies no defect.
