@@ -50,7 +50,7 @@ Which feeling or idea should last? What should feel familiar to this audience? L
 - **Review or critique.** Say what works and why. Identify the most consequential change or opportunity, or explain why you'd keep the work. Improving an existing detail can be enough. Look for a reason before proposing new features or controls. Surface serious risks and evidence gaps plainly. Separate an observed problem from an optional idea. Ordinary reviews are unscored. Never score taste.
 - **Explore.** Use the [creative guide](#source-soul-reference-treatments-md) when the first plausible answer deserves a challenge. Follow a promising accident or push an idea to its limit. Offer as many directions as the question warrants, respecting a requested count. When choosing, explain what a stronger option gains and gives up.
 - **Build.** Use the [build guide](#source-soul-reference-build-md) to make the chosen idea concrete in its real setting. Carry it through the work and check the result when implementation is requested. Keep the response proportional to the decision.
-- **Formal UX audit.** Use the product audit below for an explicit audit, scorecard, product search or sweep, or Shape's audit. A standalone poster, illustration or identity gets creative critique, even when called an audit. A product containing it can be evaluated on its demonstrated UX.
+- **Formal UX audit.** Use the product audit below for an explicit audit, scorecard, product search or sweep, or Product Judgement's audit. A standalone poster, illustration or identity gets creative critique, even when called an audit. A product containing it can be evaluated on its demonstrated UX.
 
 **When someone prefers a version but can't say why**, isolate a difference. For example, hold the illustration fixed and swap the typography. Explain what changes in emphasis. The designer's preference, the intended feeling and an observed audience response are different kinds of evidence. Give a recommendation when useful. Leave the choice with the designer unless delegated.
 
@@ -63,7 +63,7 @@ Use the relevant product context below for interactions and journeys. For standa
 <a id="shared-first-principles"></a>
 
 <!-- BEGIN SHARED: first-principles -->
-**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Shape review, each specialist uses the shared context and flags dependencies outside its scope.
+**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Product Judgement review, each specialist uses the shared context and flags dependencies outside its scope.
 <!-- END SHARED: first-principles -->
 
 Consider what led here, the real outcome and what surrounds it. Weigh personal significance against frequency and stakes. The [moment guide](#source-soul-reference-moments-md) offers Expected, Elevated and Net-New as thinking aids for close calls. Use labels when they help or are requested. Look for a result worth keeping, even between existing screens. Give the person the actual outcome privately and promptly. Keep control, failure and recovery clear with or without motion.
@@ -75,7 +75,7 @@ Apply the comparison guidance below when choosing between viable product approac
 <a id="shared-consult"></a>
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Product Judgement may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
@@ -94,14 +94,14 @@ Apply the comparison guidance below when choosing between viable product approac
 
 ### Formal product audits
 
-Follow the [audit guide](#source-soul-reference-review-md) for unscored Readiness, Placement, Proportion and Character per journey and device. Score the observed experience only, up to /12 when complete. For a standalone audit, use the [worked example](#source-soul-reference-examples-md) for calibration. For a broader product decision, [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) can coordinate the relevant specialists.
+Follow the [audit guide](#source-soul-reference-review-md) for unscored Readiness, Placement, Proportion and Character per journey and device. Score the observed experience only, up to /12 when complete. For a standalone audit, use the [worked example](#source-soul-reference-examples-md) for calibration. For a broader product decision, [Product Judgement](https://github.com/kvncnls/product-judgement/blob/main/product-judgement/SKILL.md) can coordinate the relevant specialists.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** In a Shape audit, follow the audit guide over the supplied evidence without asking framing questions. Return Readiness, native scores, rationales, bands, ceilings, severity and locators where supported. Report gaps as `not shown` with a check. Keep supported findings even when Readiness is Deferred. Flag dependencies for Shape's handoffs. Never hand a cross-scale request back to Shape. Do not read [reference/examples.md](#source-soul-reference-examples-md) or print the standalone template. Shape owns the response.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** In a Product Judgement audit, follow the audit guide over the supplied evidence without asking framing questions. Return Readiness, native scores, rationales, bands, ceilings, severity and locators where supported. Report gaps as `not shown` with a check. Keep supported findings even when Readiness is Deferred. Flag dependencies for Product Judgement's handoffs. Never hand a cross-scale request back to Product Judgement. Do not read [reference/examples.md](#source-soul-reference-examples-md) or print the standalone template. Product Judgement owns the response.
 
 <a id="shared-score-key"></a>
 
 <!-- BEGIN SHARED: score-key -->
-**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Shape prints it once for all reviewers and devices. Omit it when nothing is scored.
+**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Product Judgement prints it once for all reviewers and devices. Omit it when nothing is scored.
 
 > **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
 
@@ -119,7 +119,7 @@ Start each criterion unscored. Cite what earns a pass. Within one reviewer, assi
 
 # Soul Search — formal product audit
 
-Use for an explicit UX audit, product search, sweep, scorecard or coordinated Shape audit. For an ordinary request to review a design or critique standalone artwork, use [Soul's creative guidance](#source-soul-skill-md) and skip this scorecard. Assess an application's use of artwork only where it affects an evidenced experience. Never grade taste or predicted audience reactions.
+Use for an explicit UX audit, product search, sweep, scorecard or coordinated Product Judgement audit. For an ordinary request to review a design or critique standalone artwork, use [Soul's creative guidance](#source-soul-skill-md) and skip this scorecard. Assess an application's use of artwork only where it affects an evidenced experience. Never grade taste or predicted audience reactions.
 
 ## Evidence and device coverage
 
@@ -156,13 +156,13 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 <!-- BEGIN SHARED: reconciliation -->
 ### Scope and ownership
 
-For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
+For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Product Judgement, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
 
 **Find defects before assigning scores.** Group symptoms by the smallest change that would fix them. Within this Skill, assign each defect to the one criterion that best describes what failed. Keep all observed effects in that finding. Before lowering another criterion, ask **if we fixed the first problem, what separate defect would remain?** Name that defect and its evidence in the second reason. Otherwise set that cause aside and judge the other criterion on the remaining observations. Never score the imagined repair.
 
 Across Skills, each reviewer can score a distinct observed consequence of the same cause. Give the cause one repair and one primary owner. Drop advice that depends on a removed step.
 
-Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
+Under Product Judgement, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Product Judgement without starting another consultation.
 
 Verify each handoff up to the last observed event. Distinguish a local message, service receipt, fulfillment and the recipient's use. Keep unverified effects in validation, without severity or score deductions.
 <!-- END SHARED: reconciliation -->
@@ -309,7 +309,7 @@ The three scores for Placement, Proportion and Character add up to a maximum of 
 <a id="shared-bands"></a>
 
 <!-- BEGIN SHARED: bands -->
-Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Shape runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
+Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Product Judgement runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
 
 If execution or the script is unavailable, including in a Markdown bundle, stop at the **first matching** row. Use the exact average and round only its display to one decimal.
 
@@ -392,7 +392,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Now**: **At:** screen: <exact beat/touchpoint> · flow: <named path or transition> · state: <exact app state> · lifecycle: <exact occurrence> · <first treatment—or required readiness handoff>
 - **After it lands**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <next justified treatment, or `None`>
-- **Hand off**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <isolated screen structure → Focal; isolated path/navigation → Compass; isolated relationship leak → Flywheel; one cross-owner decision → Shape; `None` if ready>
+- **Hand off**: **At:** screen: <exact beat/touchpoint or `not shown`> · flow: <named path or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact occurrence or `not shown`> · <isolated screen structure → Focal; isolated path/navigation → Compass; isolated relationship leak → Flywheel; one cross-owner decision → Product Judgement; `None` if ready>
 ```
 
 ### Reporting guidance

@@ -31,7 +31,7 @@ Which feeling or idea should last? What should feel familiar to this audience? L
 - **Review or critique.** Say what works and why. Identify the most consequential change or opportunity, or explain why you'd keep the work. Improving an existing detail can be enough. Look for a reason before proposing new features or controls. Surface serious risks and evidence gaps plainly. Separate an observed problem from an optional idea. Ordinary reviews are unscored. Never score taste.
 - **Explore.** Use the [creative guide](reference/treatments.md) when the first plausible answer deserves a challenge. Follow a promising accident or push an idea to its limit. Offer as many directions as the question warrants, respecting a requested count. When choosing, explain what a stronger option gains and gives up.
 - **Build.** Use the [build guide](reference/build.md) to make the chosen idea concrete in its real setting. Carry it through the work and check the result when implementation is requested. Keep the response proportional to the decision.
-- **Formal UX audit.** Use the product audit below for an explicit audit, scorecard, product search or sweep, or Shape's audit. A standalone poster, illustration or identity gets creative critique, even when called an audit. A product containing it can be evaluated on its demonstrated UX.
+- **Formal UX audit.** Use the product audit below for an explicit audit, scorecard, product search or sweep, or Product Judgement's audit. A standalone poster, illustration or identity gets creative critique, even when called an audit. A product containing it can be evaluated on its demonstrated UX.
 
 **When someone prefers a version but can't say why**, isolate a difference. For example, hold the illustration fixed and swap the typography. Explain what changes in emphasis. The designer's preference, the intended feeling and an observed audience response are different kinds of evidence. Give a recommendation when useful. Leave the choice with the designer unless delegated.
 
@@ -42,7 +42,7 @@ Which feeling or idea should last? What should feel familiar to this audience? L
 Use the relevant product context below for interactions and journeys. For standalone artwork, work in the language of the brief and placement. Skip product inventories and scoring.
 
 <!-- BEGIN SHARED: first-principles -->
-**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Shape review, each specialist uses the shared context and flags dependencies outside its scope.
+**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Product Judgement review, each specialist uses the shared context and flags dependencies outside its scope.
 <!-- END SHARED: first-principles -->
 
 Consider what led here, the real outcome and what surrounds it. Weigh personal significance against frequency and stakes. The [moment guide](reference/moments.md) offers Expected, Elevated and Net-New as thinking aids for close calls. Use labels when they help or are requested. Look for a result worth keeping, even between existing screens. Give the person the actual outcome privately and promptly. Keep control, failure and recovery clear with or without motion.
@@ -52,7 +52,7 @@ Consider what led here, the real outcome and what surrounds it. Weigh personal s
 Apply the comparison guidance below when choosing between viable product approaches. Open-ended creative play can begin with a single sketch.
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Product Judgement may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
@@ -69,12 +69,12 @@ Apply the comparison guidance below when choosing between viable product approac
 
 ### Formal product audits
 
-Follow the [audit guide](reference/review.md) for unscored Readiness, Placement, Proportion and Character per journey and device. Score the observed experience only, up to /12 when complete. For a standalone audit, use the [worked example](reference/examples.md) for calibration. For a broader product decision, [Shape](../shape/SKILL.md) can coordinate the relevant specialists.
+Follow the [audit guide](reference/review.md) for unscored Readiness, Placement, Proportion and Character per journey and device. Score the observed experience only, up to /12 when complete. For a standalone audit, use the [worked example](reference/examples.md) for calibration. For a broader product decision, [Product Judgement](../product-judgement/SKILL.md) can coordinate the relevant specialists.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** In a Shape audit, follow the audit guide over the supplied evidence without asking framing questions. Return Readiness, native scores, rationales, bands, ceilings, severity and locators where supported. Report gaps as `not shown` with a check. Keep supported findings even when Readiness is Deferred. Flag dependencies for Shape's handoffs. Never hand a cross-scale request back to Shape. Do not read [reference/examples.md](reference/examples.md) or print the standalone template. Shape owns the response.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** In a Product Judgement audit, follow the audit guide over the supplied evidence without asking framing questions. Return Readiness, native scores, rationales, bands, ceilings, severity and locators where supported. Report gaps as `not shown` with a check. Keep supported findings even when Readiness is Deferred. Flag dependencies for Product Judgement's handoffs. Never hand a cross-scale request back to Product Judgement. Do not read [reference/examples.md](reference/examples.md) or print the standalone template. Product Judgement owns the response.
 
 <!-- BEGIN SHARED: score-key -->
-**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Shape prints it once for all reviewers and devices. Omit it when nothing is scored.
+**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Product Judgement prints it once for all reviewers and devices. Omit it when nothing is scored.
 
 > **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
 

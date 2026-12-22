@@ -65,20 +65,20 @@ BUNDLES: dict[str, dict[str, object]] = {
             "soul/reference/examples.md",
         ],
     },
-    "shape": {
-        "title": "Shape",
-        "summary": "Coordinate a product decision, compare alternatives or audit an existing experience.",
-        "files": ["shape/SKILL.md"],
+    "product-judgement": {
+        "title": "Product Judgement",
+        "summary": "Shape the whole experience. Decide what belongs, compare alternatives or audit the product.",
+        "files": ["product-judgement/SKILL.md"],
     },
 }
 
 # The complete collection as one file, for environments that accept a single
-# upload. Shape leads because it routes to the other skills.
+# upload. Product Judgement leads because it routes to the other skills.
 COMBINED = {
     "name": "all",
     "title": "Product Judgement—complete collection",
-    "summary": "All six Skills in one file. Signal examines the premise. Shape coordinates design and four UX reviews.",
-    "order": ["shape", "signal", "focal", "compass", "flywheel", "soul"],
+    "summary": "All six Skills in one file. Signal examines the premise. Product Judgement coordinates design and four UX reviews.",
+    "order": ["product-judgement", "signal", "focal", "compass", "flywheel", "soul"],
 }
 
 
@@ -146,7 +146,7 @@ def combined_header() -> str:
 
 
 def header(name: str, config: dict[str, object]) -> str:
-    if name == "shape":
+    if name == "product-judgement":
         holistic_note = (
             "For discovery include the optional `signal.md` bundle. For audits in a single-file "
             "environment, load this file together with `focal.md`, `compass.md`, `flywheel.md`, and `soul.md`."

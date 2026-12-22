@@ -7,12 +7,12 @@
 
 set -eu
 
-SKILLS="focal compass flywheel soul signal shape"
+SKILLS="focal compass flywheel soul signal product-judgement"
 ALL_SKILLS="$SKILLS"
-LEGACY_SKILL="product-judgement"
+LEGACY_SKILL="shape"
 # These old source names are migration-only. A link is eligible only when its
 # exact source path in this checkout has disappeared.
-LEGACY_MIGRATIONS="$LEGACY_SKILL:shape crux:signal weave:shape"
+LEGACY_MIGRATIONS="$LEGACY_SKILL:product-judgement crux:signal weave:product-judgement"
 ROOT=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd -P)
 MARKER_NAME=".product-judgement-install"
 
@@ -180,7 +180,7 @@ known_agent() {
 
 known_skill() {
   case "$1" in
-    focal|compass|flywheel|soul|signal|shape) return 0 ;;
+    focal|compass|flywheel|soul|signal|product-judgement) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -872,8 +872,13 @@ while [ "$#" -gt 0 ]; do
       ;;
     --skill)
       require_value "$@"
-      known_skill "$2" || die "unknown Skill '$2'; use one of focal, compass, flywheel, soul, signal, or shape" 2
-      if ! list_contains "$selected" "$2"; then selected="$selected $2"; fi
+      requested=$2
+      if [ "$requested" = shape ]; then
+        requested=product-judgement
+        printf '%s\n' 'Shape is now product-judgement. Use --skill product-judgement.' >&2
+      fi
+      known_skill "$requested" || die "unknown Skill '$2'; use one of focal, compass, flywheel, soul, signal, or product-judgement" 2
+      if ! list_contains "$selected" "$requested"; then selected="$selected $requested"; fi
       shift 2
       ;;
     --scope)

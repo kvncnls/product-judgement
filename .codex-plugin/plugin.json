@@ -24,19 +24,19 @@
     "./compass",
     "./flywheel",
     "./soul",
-    "./shape"
+    "./product-judgement"
   ],
   "interface": {
     "displayName": "Product Judgement",
-    "shortDescription": "Test an idea, explore designs and review the experience",
-    "longDescription": "Signal examines what to build. Focal clarifies decisions, Compass checks interaction and recovery, and Flywheel tests conversion quality. Soul gives creative direction and critique for products, marketing and graphic design. Shape brings product findings together.",
+    "shortDescription": "Shape the whole experience with five specialists",
+    "longDescription": "Start with Product Judgement to decide what belongs, integrate changes and review the whole experience. Signal examines what to build. Focal clarifies decisions, Compass checks interaction and recovery, and Flywheel tests conversion quality. Soul gives creative direction and critique for products, marketing and graphic design.",
     "developerName": "Kevin Canlas",
     "category": "Design",
     "websiteURL": "https://github.com/kvncnls/product-judgement",
     "defaultPrompt": [
       "Use Signal to identify the riskiest assumption in this feature",
       "Audit the onboarding flow with Compass",
-      "Audit this app across all four scales with Shape"
+      "Audit this app across all four scales with Product Judgement"
     ]
   }
 }

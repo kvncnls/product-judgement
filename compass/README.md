@@ -34,7 +34,7 @@ Trace the familiar route and the new one. Check where people choose, what work t
 
 Compass classifies the user's actual journey as one of these:
 
-| Type | Shape | Orientation cue |
+| Type | Product Judgement | Orientation cue |
 |---|---|---|
 | Linear | One path to one outcome | Outcome and meaningful milestones |
 | Branching | A choice creates a distinct route | Branch identity and a way to change it |
@@ -48,7 +48,7 @@ The shape determines the cue; no progress widget is mandatory by type. A task li
 
 Use the collection’s [installation and update guide](https://github.com/kvncnls/product-judgement#install) for native plugins, protected folder installs, verified uploads, and the Skills CLI with the project’s release-age policy.
 
-The examples below use `/compass build <journey>` or `/compass review <journey>` for a Claude Code folder install. With the Claude Code plugin, use `/product-judgement:compass`. In other agents, use their own Skill picker or invocation syntax, or ask for Compass by name. When the decisions span multiple scales, use [Shape](https://github.com/kvncnls/product-judgement/tree/main/shape).
+The examples below use `/compass build <journey>` or `/compass review <journey>` for a Claude Code folder install. With the Claude Code plugin, use `/product-judgement:compass`. In other agents, use their own Skill picker or invocation syntax, or ask for Compass by name. When the decisions span multiple scales, use [Product Judgement](https://github.com/kvncnls/product-judgement/tree/main/product-judgement).
 
 ## Get a quick recommendation
 
