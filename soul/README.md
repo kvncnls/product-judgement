@@ -8,18 +8,16 @@ Soul gives creative direction and critique for apps, marketing pages, posters, i
 
 > Explore generously. Select deliberately. Refine relentlessly. Ship what belongs.
 
-[Compare the five shared modes and see example prompts](./SKILL.md). Only Signal offers Brief and Challenge.
-
 ## Start with your question
 
 | Try asking | What you can expect |
 |---|---|
-| `/soul consult Should this receipt celebrate a first volunteer shift?` | A recommendation, why it fits and what might change it. |
+| `/soul Should this receipt celebrate a first volunteer shift?` | A recommendation, why it fits and what might change it. |
 | `/soul Review this poster. I like B better but can't say why.` | A critique of the actual choices and a way to isolate what matters, such as trying B's type on A's image. |
-| `/soul explore How could the homepage let people experience our promise?` | Ideas rooted in your audience and product, including room to try a surprising direction. |
-| `/soul build Adapt this illustration for the ticket and the venue sign.` | A [focused treatment](./reference/build.md) that keeps the visual idea recognizable in both placements. |
-| `/soul build Write a full Moment Spec for the end of this questionnaire.` | A [detailed product handoff](./reference/moment-spec.md) for the interaction, its states and safeguards. [Worked example](./reference/build-example.md). |
-| `/soul audit Compare first use and repeat visits with these recordings.` | A [formal UX audit](./reference/review.md) with evidence, risks, priorities and scores where supported. |
+| `/soul How could the homepage let people experience our promise?` | Ideas rooted in your audience and product, including room to try a surprising direction. |
+| `/soul Adapt this illustration for the ticket and the venue sign.` | A [focused treatment](./reference/build.md) that keeps the visual idea recognizable in both placements. |
+| `/soul Write a full Moment Spec for the end of this questionnaire.` | A [detailed product handoff](./reference/moment-spec.md) for the interaction, its states and safeguards. [Worked example](./reference/build-example.md). |
+| `/soul Audit first use and repeat visits using these recordings.` | A [formal UX audit](./reference/review.md) with evidence, risks, priorities and scores where supported. |
 
 No design vocabulary or intake form is required. Tell Soul what matters to you and what's already decided. A description is enough to start. A real draft, its intended placement and evidence from use make the advice more specific.
 

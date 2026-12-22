@@ -6,15 +6,7 @@
 
 Ask Compass about a link, a new step or an entire journey. It follows the route far enough to spot a choice that comes too late, work people repeat or a result they cannot verify. It explains what to change or keep in terms of the task. You can describe the problem in your own words.
 
-Compass has five standalone modes: **consult** for one route decision,
-**build** for a concrete journey, **review** for an ordinary unscored critique,
-**explore** for meaningful route alternatives and **audit** for an explicit
-formal scorecard. Everyday guidance stays short; the detailed Flow Spec and
-audit contract are available when the decision needs them.
-
 Where [Focal](https://github.com/kvncnls/product-judgement/tree/main/focal) owns structure inside one screen, Compass owns the path and seams between screens. [Flywheel](https://github.com/kvncnls/product-judgement/tree/main/flywheel) owns relationship momentum, and [Soul](https://github.com/kvncnls/product-judgement/tree/main/soul) owns expressive treatment and memory.
-
-[Compare the five shared modes and see example prompts](./SKILL.md). Only Signal offers Brief and Challenge.
 
 ## The method
 
@@ -34,7 +26,7 @@ A named three stage stepper can show “Tasks → Review → Submit” without a
 
 > If we had all of today’s requirements on day one, would we still design this journey this way?
 
-Compass applies this question in consults, builds and reviews under [Path Economy](./SKILL.md#path-economy). For example, a store adding pickup can offer the choice before asking for a delivery address. Both routes can share the cart and final review. Someone who already placed an order needs a direct way to find pickup instructions.
+Compass checks this under [Path Economy](./SKILL.md#path-economy). For example, a store adding pickup can offer the choice before asking for a delivery address. Both routes can share the cart and final review. Someone who already placed an order needs a direct way to find pickup instructions.
 
 Trace the familiar route and the new one. Check where people choose, what work they can reuse, what happens if they switch and how they verify the result. A separate route can protect a different goal, permission or commitment.
 
@@ -56,8 +48,7 @@ The shape determines the cue; no progress widget is mandatory by type. A task li
 
 Use the collection’s [installation and update guide](https://github.com/kvncnls/product-judgement#install) for native plugins, protected folder installs, verified uploads, and the Skills CLI with the project’s release-age policy.
 
-The examples below use `/compass build <journey>`, `/compass explore <journey>`
-or `/compass audit <journey>` for a Claude Code folder install. With the Claude
+The examples below use `/compass` for a Claude Code folder install. With the Claude
 Code plugin, use `/product-judgement:compass`. In other agents, use their own
 Skill picker or invocation syntax, or ask for Compass by name. When the
 decisions span multiple scales, use [Product Judgement](https://github.com/kvncnls/product-judgement/tree/main/product-judgement).
@@ -66,7 +57,7 @@ decisions span multiple scales, use [Product Judgement](https://github.com/kvncn
 
 “Should the button below the address say Pick up instead?” is enough.
 Compass can suggest wording and also point out that choosing pickup earlier
-would spare customers the address form. A consult gives a short explanation
+would spare customers the address form. You’ll get a short explanation
 and a way to check the advice, without scoring the journey.
 
 ## Build a journey

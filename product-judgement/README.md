@@ -14,8 +14,6 @@ $product-judgement Audit the search experience on desktop and mobile.
 
 For a Claude Code folder install use `/product-judgement`. In the Claude Code plugin use `/product-judgement:product-judgement`. This Skill replaces Shape.
 
-[Compare the five shared modes and see example prompts](./SKILL.md). Only Signal offers Brief and Challenge.
-
 ## What changes when a product grows?
 
 If we knew all of today's requirements on day one, would we still design it this way? A new Alerts tab might duplicate saved searches. An optional alert on a saved search can reuse the filters while ordinary saving stays silent. If a team shares searches, a person's notification choices may still need to stay private.
@@ -24,11 +22,9 @@ Product Judgement compares what the design suggests, how the relevant implementa
 
 ## How much help do you need?
 
-- **Consult** for a quick decision and its main tradeoff.
-- **Build** for one integrated design or a change in the project when requested. The [design guide](reference/design.md) covers proposals, alternatives and validation.
-- **Review** for useful, unscored feedback. Serious risks and important gaps still come first.
-- **Explore** to compare real alternatives against a common task. A prototype is optional.
-- **Audit** for a [formal UX evaluation](reference/audit.md) with evidence, severity, coverage, priorities and specialist scorecards.
+For a quick opinion, ask what to do and why. To compare alternatives, give them the same task. Ask for a [design proposal](reference/design.md) to see how a change fits, or request an implementation when you want the code changed.
+
+Ask what works and what to fix first for everyday feedback. Request a [formal UX audit](reference/audit.md) for evidence, severity, coverage, priorities and specialist scorecards.
 
 Use [Signal](https://github.com/kvncnls/product-judgement/tree/main/signal) for a disputed investment premise or an opt-in interview. For a whole-product audit install Focal, Compass, Flywheel and Soul alongside Product Judgement. Ordinary advice works independently.
 
