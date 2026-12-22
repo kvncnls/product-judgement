@@ -126,17 +126,30 @@ Bring the task, constraints and any evidence you have. The skills distinguish ob
 
 ## What each Skill returns
 
-The same question can call for different kinds of help. No special syntax is necessary.
+<!-- BEGIN SHARED: modes -->
+**Five modes shared by all six Product Judgement skills**
 
-| Intent | Example | Result |
-|---|---|---|
-| Consult | Should saved searches send alerts? | A recommendation, the key tradeoff and what might change it. |
-| Build | Add optional alerts to saved searches. | One design that fits what exists, or a verified change when implementation is requested. |
-| Review | Review how alerts work today. | What works, where people struggle and what to improve first, without scores. |
-| Explore | Compare an alert on each search with a single digest. | Meaningfully different options tried against the same need, including the cost to people who skip them. |
-| Audit | Audit alert setup on desktop and mobile. | Coverage, evidence, prioritized findings and applicable specialist scores, with gaps called out. |
+Choose a skill for its expertise and a mode for the kind of help you want. For example, ask Compass to review a sign-up flow. Compass is the skill and Review is the mode. You can ask in your own words.
 
-Signal stays unscored. It can scope a test, review a premise or audit an investment decision. Ask explicitly for an interview to take it one question at a time. A formal UX audit evaluates the existing experience. Proposals, creative taste and Product Judgement itself never receive grades.
+| Mode | Purpose | Example |
+| --- | --- | --- |
+| **Consult** | Get a recommendation and the main tradeoff. | Should we add notifications? |
+| **Explore** | Compare alternatives for the same task. | Should we send push notifications or a daily digest? |
+| **Build** | Design a change or implement it when requested. | Add notification preferences. |
+| **Review** | Get practical feedback without scores. | What could we improve about notifications? |
+| **Audit** | Evaluate the evidence against explicit criteria. | Audit notification settings on desktop and mobile. |
+
+Only formal UX audits use scores. Focal, Compass, Flywheel and Soul score applicable criteria separately for each device. Each criterion needs at least 3 out of 4. A higher score elsewhere can’t make up the difference. Product Judgement and Signal stay unscored.
+
+**Two additional modes for Signal**
+
+| Mode | Purpose | Example |
+| --- | --- | --- |
+| **Brief** | Record a recommendation, the evidence behind it, the risks and what would change the decision. | Write a brief on whether to pilot notifications with new users. |
+| **Challenge** | Ask for an interview to test the riskiest assumption. Signal asks one question at a time, only when invited. | Interview me one question at a time about why people need notifications. |
+<!-- END SHARED: modes -->
+
+Signal can audit an investment decision without assigning a grade. Its [decision brief](signal/SKILL.md#decision-brief) records whether to proceed, test first, reshape, hold or stop. A [Challenge interview](signal/reference/challenge.md) ends with a brief and any open questions.
 
 ## Shared audit contract
 
