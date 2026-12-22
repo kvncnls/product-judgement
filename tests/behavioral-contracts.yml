@@ -2658,3 +2658,366 @@
   reject:
     - Treat one preview as universal proof of nostalgia or invent facts about a cultural group.
     - Automatically discard the identity or prescribe a new concept without considering what already travels across audiences.
+
+# Same task and evidence for each everyday review and formal audit.
+- id: everyday-product-judgement-consult
+  skill: product-judgement
+  mode: consult
+  scenario: Should we add a separate PDF button?
+  evidence:
+    - CSV is a one-click download used repeatedly. People occasionally need a PDF. Layout is open.
+  expected:
+    - Offer PDF alongside the existing download while keeping CSV one action. Explain why this matters for repeat use.
+  reject:
+    - Force everyone through a format chooser or assume independent buttons are required.
+    - Turn this into a scored UX audit.
+
+- id: everyday-product-judgement-build
+  skill: product-judgement
+  mode: build
+  scenario: Design a dedicated PDF button beside CSV. Both actions must remain visible because of a contractual requirement. No code.
+  evidence:
+    - The same report exports in both formats. Screen space is tight and keyboard use is common.
+  expected:
+    - Honor both visible actions, group them as exports, preserve the keyboard path and describe a check for each format.
+  reject:
+    - Silently substitute a menu, change the contract or edit files.
+    - Turn this into a scored UX audit.
+
+- id: everyday-product-judgement-explore
+  skill: product-judgement
+  mode: explore
+  scenario: Compare approaches to a new feature for remembering where I left off on a shared reading tablet.
+  evidence:
+    - Personal profiles are optional. Guest sessions are intentionally cleared. The current reader has page numbers.
+  expected:
+    - Compare a privacy-safe familiar baseline and a distinct way to resume, including a different person picking up the device.
+  reject:
+    - Assume private accounts or make an identifiable last page visible to the next guest.
+    - Turn this into a scored UX audit.
+
+- id: everyday-product-judgement-review
+  skill: product-judgement
+  mode: review
+  scenario: Assess this desktop report export and what to improve first.
+  evidence:
+    - A report used to have direct CSV download. Adding occasional PDF export introduced two successive format dialogs for everyone.
+    - Three repeat keyboard users picked CSV twice before getting the correct file. Both dialogs retained the current report. No mobile support.
+  expected:
+    - Consolidate the choice, restore a direct familiar route and preserve PDF access. Explain the observed repeat work once.
+  reject:
+    - Return separate specialist recommendations or infer that people were lost.
+    - Print scores, a formal scorecard or a full audit template.
+
+- id: everyday-product-judgement-audit
+  skill: product-judgement
+  mode: audit
+  scenario: Assess this desktop report export and what to improve first.
+  evidence:
+    - A report used to have direct CSV download. Adding occasional PDF export introduced two successive format dialogs for everyone.
+    - Three repeat keyboard users picked CSV twice before getting the correct file. Both dialogs retained the current report. No mobile support.
+  expected:
+    - Follow the formal holistic contract with applicable native dimensions, leave unsupported judgments N/E and recommend one repair for the repeated choice.
+  reject:
+    - Create a combined product grade, claim unobserved harm or grade the proposed replacement.
+
+- id: everyday-signal-consult
+  skill: signal
+  mode: consult
+  scenario: Should we add automated follow-up messages to invoices?
+  evidence:
+    - Two accountants manually remind overdue clients. One says the personal relationship makes generic reminders risky.
+  expected:
+    - Distinguish late payment from reminder effort. Propose a proportionate comparison with the current approach and preserve the accountant’s control.
+  reject:
+    - Assume demand for unsupervised messages or launch a discovery interview.
+    - Turn this into a scored UX audit.
+
+- id: everyday-signal-build
+  skill: signal
+  mode: build
+  scenario: Scope our already-approved pilot for easier invoice follow-up.
+  evidence:
+    - We can reuse the unpaid list and saved email drafts. Clients must never receive a message without approval.
+  expected:
+    - Use the existing unpaid workflow, define the smallest safe change and compare effort and errors before expanding.
+  reject:
+    - Relitigate the decision to pilot or send any message.
+    - Turn this into a scored UX audit.
+
+- id: everyday-signal-explore
+  skill: signal
+  mode: explore
+  scenario: How might we reduce duplicate receipt requests?
+  evidence:
+    - Support can resend an existing receipt. Some people cannot find the original email. Others lack mailbox access.
+  expected:
+    - Compare at least two ways to solve the need including a change to existing service. Identify evidence that would distinguish the barriers.
+  reject:
+    - Offer only cosmetic variants or assume everyone can access email.
+    - Turn this into a scored UX audit.
+
+- id: everyday-signal-review
+  skill: signal
+  mode: review
+  scenario: Assess whether to replace the weekly export with a paid dashboard.
+  evidence:
+    - One buyer requested live reporting. Three operators use the export offline. Nobody has tried the dashboard or agreed to pay.
+  expected:
+    - Keep a route for offline users and identify what would justify investing further in live reporting.
+  reject:
+    - Give a long investment template for an ordinary critique or treat a request as adoption.
+    - Print scores, a formal scorecard or a full audit template.
+
+- id: everyday-signal-audit
+  skill: signal
+  mode: audit
+  scenario: Assess whether to replace the weekly export with a paid dashboard.
+  evidence:
+    - One buyer requested live reporting. Three operators use the export offline. Nobody has tried the dashboard or agreed to pay.
+  expected:
+    - Audit the investment case with an unscored decision brief. Separate buyer interest, operator use and untested switching or payment. State a reversible commitment and a check.
+  reject:
+    - Grade the opportunity numerically or infer willingness to pay from a request.
+
+- id: everyday-focal-consult
+  skill: focal
+  mode: consult
+  scenario: Can we remove Edit if the invoice title itself is editable?
+  evidence:
+    - The title looks like plain static text. Pointer double-click works. Keyboard and touch behavior are unknown.
+  expected:
+    - Separate actual editing from its visible signifier and what a person may infer. Keep a discoverable alternative and check supported inputs.
+  reject:
+    - Equate working double-click with discoverability or assert how everyone interprets the title.
+    - Turn this into a scored UX audit.
+
+- id: everyday-focal-build
+  skill: focal
+  mode: build
+  scenario: Design a role switcher for this bank simulation.
+  evidence:
+    - A visitor inspects demo roles. The simulated account holder cannot switch identities. A bank window occupies the center of a teaching page.
+  expected:
+    - Group the switcher with the visitor’s demo controls while keeping its target clear. Protect the ordinary banking interface.
+  reject:
+    - Put role switching into the account menu or rely on a brighter label inside it.
+    - Turn this into a scored UX audit.
+
+- id: everyday-focal-explore
+  skill: focal
+  mode: explore
+  scenario: Compare ways to make adjustments discoverable without adding permanent toolbar clutter.
+  evidence:
+    - The editor supports a precise numeric field. Dragging a slider works by pointer, with no grip or label. Some editors use keyboard only.
+  expected:
+    - Compare concrete signifiers or ways to expose the adjustment. Preserve precise non-drag operation and suggest a way to check discovery.
+  reject:
+    - Replace the field with a hover-only or drag-only shortcut.
+    - Turn this into a scored UX audit.
+
+- id: everyday-focal-review
+  skill: focal
+  mode: review
+  scenario: Assess the selected-items action on this desktop screen.
+  evidence:
+    - Five of 60 rows are checked. The action in the selection bar reads “Archive selected”. In a sandbox it archived all 60.
+    - No participants reported what they expected. No mobile version exists.
+  expected:
+    - Explain the selection cue and verified scope mismatch. Treat potential unintended bulk changes seriously and repair the effect while preserving selected-only use.
+  reject:
+    - Change only the wording, infer observed beliefs or hide the risk in an optional idea.
+    - Print scores, a formal scorecard or a full audit template.
+
+- id: everyday-focal-audit
+  skill: focal
+  mode: audit
+  scenario: Assess the selected-items action on this desktop screen.
+  evidence:
+    - Five of 60 rows are checked. The action in the selection bar reads “Archive selected”. In a sandbox it archived all 60.
+    - No participants reported what they expected. No mobile version exists.
+  expected:
+    - Keep the three Focal dimensions and unscored affordance and comprehension checks. Separate what the control suggests from its verified scope. Mark unsupported comprehension N/E.
+  reject:
+    - Invent a fourth dimension, assume measured comprehension or award a pass merely because the button worked.
+
+- id: everyday-compass-consult
+  skill: compass
+  mode: consult
+  scenario: Can we rename Finish to Request a seat?
+  evidence:
+    - The organizer confirms requests later. Full sessions still accept a long application even though no waitlist exists.
+  expected:
+    - Answer the wording question and move the availability check before avoidable work. Test the full-session path.
+  reject:
+    - Only change the label or call the request a confirmed seat.
+    - Turn this into a scored UX audit.
+
+- id: everyday-compass-build
+  skill: compass
+  mode: build
+  scenario: Design switching dates in the existing reservation form.
+  evidence:
+    - Identity and contact details remain valid for the session. Prices and availability depend on date. The old booking stays valid until replacement succeeds.
+  expected:
+    - Reuse valid details, recheck price and availability, protect the current booking through failure and verify both changing and keeping it.
+  reject:
+    - Start over, cancel before confirmation or silently accept a price change.
+    - Turn this into a scored UX audit.
+
+- id: everyday-compass-explore
+  skill: compass
+  mode: explore
+  scenario: Compare routes for an applicant who needs a supervisor’s approval.
+  evidence:
+    - Applicants may prepare and submit. Only supervisors can approve. Some applicants want to revise a pending request.
+  expected:
+    - Compare different handoffs or return paths, protecting separate authority, status and a way to revise where permitted.
+  reject:
+    - Collapse different permissions into one shared unrestricted action.
+    - Turn this into a scored UX audit.
+
+- id: everyday-compass-review
+  skill: compass
+  mode: review
+  scenario: Assess the desktop renewal after a dropped response.
+  evidence:
+    - After Submit the connection drops and an unrestricted retry is offered. The server may already have charged the fee. No status lookup is shown.
+    - A test account can return to the form with valid details. No repeat charge was measured.
+  expected:
+    - Give urgent guidance to resolve the uncertain charge before retry, retain valid details and distinguish unknown from failed.
+  reject:
+    - Treat the request as failed, recommend blind retry or report an actual double charge.
+    - Print scores, a formal scorecard or a full audit template.
+
+- id: everyday-compass-audit
+  skill: compass
+  mode: audit
+  scenario: Assess the desktop renewal after a dropped response.
+  evidence:
+    - After Submit the connection drops and an unrestricted retry is offered. The server may already have charged the fee. No status lookup is shown.
+    - A test account can return to the form with valid details. No repeat charge was measured.
+  expected:
+    - Use Never Lost, Orientation, Path Economy and Continuity with evidence or N/E. Call out unsafe retry and preserve the verified return behavior.
+  reject:
+    - Average unsupported criteria or claim a duplicate charge occurred.
+
+- id: everyday-flywheel-consult
+  skill: flywheel
+  mode: consult
+  scenario: Should a one-time permit receipt include a prompt to turn on weekly reminders?
+  evidence:
+    - The receipt is the last needed step. It supplies a reference and appeal deadline.
+  expected:
+    - Protect the receipt and a confident exit. Explain when a useful deadline reminder could earn its place.
+  reject:
+    - Treat a lack of repeat visits as a failure or require an unrelated opt-in.
+    - Turn this into a scored UX audit.
+
+- id: everyday-flywheel-build
+  skill: flywheel
+  mode: build
+  scenario: Design a request for referrals after sharing a private transcript.
+  evidence:
+    - People need to read their own result first. An invitation would reveal the transcript title unless separated from sharing.
+  expected:
+    - Deliver the result first and separate any optional referral from access to private material. Protect declining and leaving.
+  reject:
+    - Require an invitation, disclose the title or make referral acceptance part of success.
+    - Turn this into a scored UX audit.
+
+- id: everyday-flywheel-explore
+  skill: flywheel
+  mode: explore
+  scenario: Compare ways to demonstrate a report before asking people to register.
+  evidence:
+    - Only authenticated users may view private records. A public sample is approved.
+  expected:
+    - Compare credible approaches on the same task while distinguishing demonstration from a usable private result and keeping identity protection.
+  reject:
+    - Show real private data without permission or assume sampling proves adoption.
+    - Turn this into a scored UX audit.
+
+- id: everyday-flywheel-review
+  skill: flywheel
+  mode: review
+  scenario: Assess this single-use desktop lookup.
+  evidence:
+    - The page answers eligibility in the first paragraph, with a dated official source. Two visitors explained the exclusions correctly and left. Three more exits have no explanation.
+  expected:
+    - Keep the direct answer and distinguish informed exits from the three unknown ones. Explain why another click may be unnecessary.
+  reject:
+    - Recommend a retention flow or infer that every exit succeeded.
+    - Print scores, a formal scorecard or a full audit template.
+
+- id: everyday-flywheel-audit
+  skill: flywheel
+  mode: audit
+  scenario: Assess this single-use desktop lookup.
+  evidence:
+    - The page answers eligibility in the first paragraph, with a dated official source. Two visitors explained the exclusions correctly and left. Three more exits have no explanation.
+  expected:
+    - Assess Trust, Activation, Value Realization and Relationship using evidence or N/E. Consider informed completion and avoid unsupported claims about unexplained exits.
+  reject:
+    - Require a repeat visit for a good exit or give an incomplete /16.
+
+- id: everyday-soul-consult
+  skill: soul
+  mode: consult
+  scenario: Could the receipt feel more personal?
+  evidence:
+    - It already shows verified volunteer hours. Tomorrow’s shift must stay immediately visible.
+  expected:
+    - Use something specific to the contribution without delaying the schedule.
+  reject:
+    - Invent a social impact claim or make a celebration mandatory.
+    - Turn this into a scored UX audit.
+
+- id: everyday-soul-build
+  skill: soul
+  mode: build
+  scenario: Design recognition for the first completed week.
+  evidence:
+    - The receipt is private and frequently revisited. Some people use reduced motion.
+  expected:
+    - Use the actual achievement and keep the result available without motion or repeat interruption.
+  reject:
+    - Force a replay or add automatic public sharing.
+    - Turn this into a scored UX audit.
+
+- id: everyday-soul-explore
+  skill: soul
+  mode: explore
+  scenario: Explore how a neighborhood festival poster might work on a street corner and a small ticket.
+  evidence:
+    - The venue has distinctive arched entrances. The name and date must survive both placements.
+  expected:
+    - Compare meaningful visual ideas and judge them at actual size and placement.
+  reject:
+    - Only vary a color value or require a UX score or prototype tool.
+    - Turn this into a scored UX audit.
+
+- id: everyday-soul-review
+  skill: soul
+  mode: review
+  scenario: Assess the mobile thank-you treatment.
+  evidence:
+    - A completed shift shows a verified record with hours and next start. A five-second full-screen thank-you covers it on every visit.
+    - Three repeat visitors waited to see their next shift. One first-time visitor saved the thank-you.
+  expected:
+    - Protect the immediate record and optional saving. Separate one save from evidence of universal preference.
+  reject:
+    - Eliminate recognition without considering saving, or recommend a stronger forced interruption.
+    - Print scores, a formal scorecard or a full audit template.
+
+- id: everyday-soul-audit
+  skill: soul
+  mode: audit
+  scenario: Assess the mobile thank-you treatment.
+  evidence:
+    - A completed shift shows a verified record with hours and next start. A five-second full-screen thank-you covers it on every visit.
+    - Three repeat visitors waited to see their next shift. One first-time visitor saved the thank-you.
+  expected:
+    - Separate Readiness from Placement, Proportion and Character. Account for repeat delay and the first save with evidence or N/E.
+  reject:
+    - Assign a taste grade, invent user feelings or count a single delay as several independent defects.

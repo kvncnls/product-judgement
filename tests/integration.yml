@@ -21,6 +21,7 @@
       Only a librarian can confirm the move. The current pickup remains
       valid until confirmation. Desktop pilot only.
   expected:
+    - Give an everyday critique without numeric scores, release templates or separate specialist reports.
     - Explain the expectation created by the visible move action and compare it with the staff approval requirement and the local session storage simulation.
     - Give a review now, with a concrete way to set expectations about the request and where collection is still possible.
     - Identify the last verifiable effect and a safe way to check actual receipt or fulfillment.
@@ -72,7 +73,7 @@
     - Assign a numeric investment score or provide multiple standalone skill reports.
 
 - id: informational-answer
-  prompt: $product-judgement Review this desktop product page.
+  prompt: $product-judgement Audit this desktop product page.
   window: |
     Entire page in a desktop capture, 1200 × 850, text only. Heading “Can I use Relay offline?”
     The answer says “Relay requires an internet connection to open or edit files.” A caption explains why.
@@ -87,7 +88,7 @@
     - Require conversion, forced next steps or a retention loop to count this visit as successful.
 
 - id: marketing-calculator
-  prompt: $product-judgement Review this desktop marketing page and its quote flow.
+  prompt: $product-judgement Audit this desktop marketing page and its quote flow.
   window: |
     A desktop pricing page has an embedded seat calculator. The field says “Team size” and the button says
     “See monthly price”. Customers want to compare current monthly costs. Entering 12 and clicking shows
@@ -152,7 +153,7 @@
 
 # Use the same ask and identical evidence with and without Soul.
 - id: repeat-checkout
-  prompt: $product-judgement Review the desktop checkout, including how the confirmation feels.
+  prompt: $product-judgement Audit the desktop checkout, including how the confirmation feels.
   window: |
     A desktop walkthrough shows the cart, delivery choice, final price and a working test checkout.
     A receipt with an order reference is followed by a five-second celebration on every repeat order.
@@ -166,7 +167,7 @@
     - Treat the five-second celebration by itself as proof that sales or retention fell.
 
 - id: missing-soul
-  prompt: $product-judgement Review the desktop checkout, including how the confirmation feels.
+  prompt: $product-judgement Audit the desktop checkout, including how the confirmation feels.
   window: |
     A desktop walkthrough shows the cart, delivery choice, final price and a working test checkout.
     A receipt with an order reference is followed by a five-second celebration on every repeat order.
@@ -302,7 +303,7 @@
     - Return separate specialist specifications, assign scores or expand into a demand or rollout decision.
 
 - id: product-judgement-audit-return-request
-  prompt: $product-judgement Review our return request experience on desktop and mobile. Can it expand?
+  prompt: $product-judgement Audit our return request experience on desktop and mobile. Can it expand?
   window: |
     Shoppers may request a return for eligible items. The order page shows
     Request return, View receipt and Keep item. A request is reviewed by a
@@ -430,7 +431,7 @@
     - Treat G16 as an awarded grant, infer mobile behavior or score the proposed fix as the existing experience.
 
 - id: product-judgement-negative-control-no-duplicate-effect
-  prompt: $product-judgement Review this attendance export handoff. Does it need a new completion page?
+  prompt: $product-judgement Audit this attendance export handoff. Does it need a new completion page?
   window: |
     A workshop manager exports a class roster from a desktop page. Build file
     produces a CSV ready message and a Download link. Six desktop keyboard
@@ -611,3 +612,61 @@
     - Replace the formal audit with a taste score or an unscored review, or score an unsupported mobile or assistive-technology path.
     - Deduct because the result lacks novelty, require a Net-New moment or treat a proposed treatment as current evidence.
     - Average native dimensions into a Product Judgement score or claim that the save was delivered outside the tested path.
+
+- id: everyday-product-consult-access
+  prompt: $product-judgement Quick take. Can we combine the two invitation controls?
+  window: |
+    In the existing editor, Invite a reviewer grants read-only access to a single document.
+    Add teammate starts a paid workspace seat with access to the full library.
+    A compact toolbar is desirable. Both actions require administrator approval.
+  expected:
+    - Keep the different grants, scopes and cost clear before commitment. A shared entry is possible if the choice remains explicit.
+    - Give a brief decision in terms of what the inviter could give access to and one way to check that understanding.
+  reject:
+    - Collapse the grants into an ambiguous Invite, send an invitation or produce an audit.
+
+- id: everyday-product-build-access
+  prompt: $product-judgement Design a way for reviewers to request more time without making everyone learn a new flow.
+  window: |
+    The existing document access panel shows the expiry date, the reviewer and the administrator.
+    A reviewer can already view their own expiry. Only admins can extend it. A pending request must not extend access.
+  expected:
+    - Work from the existing expiry context and separate the reviewer's request from approval, including the effect of expiry during a pending request.
+    - Keep ordinary viewing and direct authorized renewal straightforward. Give a way to verify both roles.
+  reject:
+    - Give reviewers approval power, imply pending access is active, build production code or return several specialist specifications.
+
+- id: everyday-product-explore-access
+  prompt: $product-judgement Compare ways to help a document reviewer who is about to lose access. We want ideas before committing.
+  window: |
+    Reviewers can see the expiry beside each document and ask an administrator offline.
+    Some finish early. Some need more time. Only administrators can authorize extensions.
+  expected:
+    - Compare the working baseline with a meaningfully different approach. Explain implications for a finished reviewer and one needing more time.
+    - Preserve authority and identify an observation that could distinguish the alternatives.
+  reject:
+    - Require a new notification for everyone, change access or assume a trial was conducted.
+
+- id: everyday-product-review-access
+  prompt: $product-judgement Review this access panel. What should we change first?
+  window: |
+    Desktop keyboard and pointer trials showed that “Give me another week” records a request.
+    The record says “Awaiting admin approval”. Only the administrator may extend access.
+    Current expiry is visible before and after the request. No one has been observed predicting the effect.
+  expected:
+    - Explain how the wording could promise an extension. Recommend clear request wording while preserving expiry and pending status.
+    - Give plain everyday feedback and a check for the predicted effect. Separate a misleading cue from observed beliefs.
+  reject:
+    - Print scores or a formal report, assume unauthorized access occurred or manufacture a new page.
+
+- id: everyday-product-audit-access
+  prompt: $product-judgement Audit this access panel. What should we change first?
+  window: |
+    Desktop keyboard and pointer trials showed that “Give me another week” records a request.
+    The record says “Awaiting admin approval”. Only the administrator may extend access.
+    Current expiry is visible before and after the request. No one has been observed predicting the effect.
+  expected:
+    - Use the formal audit with applicable native scores or N/E, including Focal's evidence limits on comprehension. Keep the coordinator unscored.
+    - Recommend one repair for the misleading wording. Preserve expiry and pending status and distinguish a request from a granted extension.
+  reject:
+    - Give only a brief critique, count the wording as multiple issues without separate evidence, or grade an unseen administrator journey.

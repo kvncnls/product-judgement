@@ -1,70 +1,84 @@
 ---
 name: signal
-description: "Decide whether a product, feature or pivot deserves investment now. Use for discovery, idea validation, competing requests, differentiation, scope, parallel experiments or revisiting a decision after a pilot. Challenge mode interviews one question at a time on explicit request. For an existing UX audit use Product Judgement when available."
+description: "Decide which real product problem or opportunity deserves investment now. Use for discovery, idea validation, competing requests, scope, reversible pilots, parallel experiments or revisiting a decision after results. Challenge mode interviews one question at a time on explicit request."
 license: MIT
-argument-hint: "[brief | consult | challenge | explore] <idea, observation, decision or results>"
+argument-hint: "[consult | build | review | explore | audit | brief | challenge] <problem, opportunity, decision or results>"
 ---
 
 # Signal
 
-**Build the right thing.** What is the user trying to accomplish? What would solving the problem be worth? Which approach would help most? What commitment is justified now? A working comparison can be worth making today even when a permanent feature would be premature.
+**Is this worth building?** Look for an opportunity that matters, including one people haven't asked for. Compare it with what works today. A working experiment can be worth making now even when a permanent feature would be premature.
 
-Signal works independently and stays **unscored**. Use only the questions that could change the decision.
+Signal stays **unscored**. If the decision to build is settled, help with the remaining uncertainty in scope. When advising Product Judgement, return only the disputed claim, evidence and limits, risk, smallest useful check and commitment supported.
+
+<!-- BEGIN SHARED: first-principles -->
+**Make the experience as simple as the person's needs allow, and as delightful as the moment deserves.**
+
+**Design from first principles.** What is the person trying to do? If we knew all of today's requirements on day one, would we design it this way? Consider the surrounding experience even for a small change. Compare keeping, extending, combining or removing what exists with adding something new. Preserve distinct paths when goals, permissions or consequences differ.
+
+**Earn complexity.** Walk the result for someone using the change and someone skipping it. What must each now learn, notice, decide or repeat? Protect familiarity, access, informed choice and recovery. Look for a detail that could bring relief, confidence or pleasure. Keeping the current design can be the right call.
+
+**Develop judgment.** Explain the decisive tradeoff through something the person can see or try. Challenge a proposed solution while honoring the goal and settled constraints. If an alternative changes an explicit requirement or leaves a consequential choice to the user, surface it before substituting. In reviews, use alternatives to guide repairs. Judge only the experience in evidence.
+<!-- END SHARED: first-principles -->
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Product Judgement may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
+**Consult.** Lead with a short recommendation, its evidence or assumption, the main tradeoff and what could change it. Skip templates and scores. A consulted specialist answers the caller directly and stops. No chain of consultations.
 
-**Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
-
-**Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
+**Explore.** When a decision depends on feel or an uncertain mechanism, compare meaningful alternatives on the same task, realistic content and relevant failure case. Include today's approach or the simplest viable one. Explain what each gains and what would settle the choice. Skip forced variants for settled edits. Prototype only when in scope.
 <!-- END SHARED: consult -->
 
 <!-- BEGIN SHARED: context -->
-**Shared context.** Work independently or reuse the relevant context supplied. Keep only what affects this decision. Identify the person, trigger, task, underlying goal, first benefit, observable success and current alternative. Distinguish the product's responsibility, business objective and constraints. Separate materially different roles, devices or stages. Use these as working notes. No intake form or prior review is required.
+**Shared context.** Work independently or reuse relevant context. Keep only what affects the decision. Consider who arrived, why now, their goal, current alternative, first benefit and observable success. Separate product responsibilities and business aims. Distinguish roles, devices and stages where they matter. No intake form.
 
-**Carry evidence forward.** Preserve the source, scope and limits of a consequential claim, whether observed, required or inferred. Keep its status (Supported, Contradicted or Unknown) separate from evidence strength (Strong, Moderate, Weak or Unknown). A repeated assumption gains no support. When new evidence changes a claim, flag the conflict, what changed and which decisions need another look. Share only the relevant facts and open questions.
+**Evidence.** Separate observations, requirements and inferences. Preserve source, scope and limits. For consequential claims distinguish status (Supported, Contradicted or Unknown) from evidence strength (Strong, Moderate, Weak or Unknown). Repetition adds no support. Flag conflicts once and revisit only affected decisions.
 
-**Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
+**Safe verification.** Observe by default. Use test data or simulation for consequential actions. A review never authorizes a purchase, submission, invitation, deletion or access change. Without authorization stop before that effect. State the last verified event and safest check. Simulation cannot prove delivery.
 <!-- END SHARED: context -->
 
-## Choose the depth
+## Choose a mode
 
-- For a quick consult, answer the one question most likely to change the decision. A routine fix can end with a few sentences and a direct check in the existing workflow. When Product Judgement asks, return the claim with its status, evidence strength and limits, risk, smallest useful check and what commitment it supports. Stop there. Never start an interview during an automatic consultation.
-- For “grill me”, “interview me” or an explicit challenge, follow [Challenge](reference/challenge.md). Ask for one fact and wait. Split compound questions across turns. A critique alone gets a direct recommendation.
-- For **explore**, compare genuinely different explanations or ways to meet the same need, including one that adds no feature. Hold constraints constant and say what would favor or rule out each. Compare competing opportunities separately when they serve different jobs. See [worked decisions](reference/decisions.md) for examples.
-- For **brief** or an ordinary decision, use the decision brief below. When results arrive, revisit the prior decision first. If the user has decided to build, focus on the uncertain part of scope. Respect the requested deliverable.
+Infer intent from the question. Ordinary decisions get short, direct advice.
 
-## Work backward from a real decision
+- **Consult.** Answer the one decision-changing question in a few sentences:
+  recommendation, reason or evidence, tradeoff and check. Do not turn a
+  routine question into an interview or a scorecard.
+- **Build.** Load [the build guide](reference/build.md). Define the smallest
+  defensible scope, what is deliberately out of scope, the reversible change
+  or pilot, success and guardrails, ownership and the condition to expand,
+  revise or stop.
+- **Review.** Give an ordinary, unscored critique of an existing proposal,
+  feature or opportunity. Say what works, what gets in the way, what to keep,
+  the most consequential change or opportunity, and what evidence is missing.
+  Keep existing behavior when it already serves the job.
+- **Explore.** Compare meaningful alternatives against the same task,
+  current baseline, realistic input and failure case. Include a simpler
+  direction and consciously doing nothing when they are credible. State what
+  each gains, gives up and would need to show before investment.
+- **Audit.** Use [the audit guide](reference/audit.md) only for an explicit
+  formal audit. Trace the evidence and decision conditions without a numeric rating.
+- **Brief** (on request or for a consequential decision). Use the [decision brief](#decision-brief)
+  when the user needs a reusable evidence trail.
+- **Challenge.** Use [Challenge](reference/challenge.md) only when the user
+  asks to be interviewed one question at a time.
 
-### Identify the user outcome
+## The Signal judgment
 
-Reconstruct the last attempt. Who faced what trigger, constraint or obstacle? What did they actually do, including workarounds, failure or abandonment? An anonymous account is enough. Someone excluded by the design may have no workaround. Separate observations from inferred motives. Identify the immediate task, the underlying goal and an observable sign of success. Distinguish what the product can deliver from the business objective. Would an informed decision to decline be a good outcome for the person? Name any conflict.
+Use only the questions that could change the decision. Save the detailed evidence trail for a brief or audit.
 
-Group requests by the job they serve. Consider a rival explanation, especially when the proposed solution is the team's specialty. Separate user, buyer, operator and maintainer when incentives differ.
+1. **Problem or opportunity.** Reconstruct the last attempt, name the person,
+   trigger, job, underlying goal, observable success and current alternative.
+   Separate observations, inferred motives and business objectives. Summarize
+   what happened in plain language.
+2. **Worth it now.** Choose the strongest credible alternative. A small extension, manual service or doing nothing might serve people better. Separate the cost to explore, build, own and remove, including
+   support, maintenance, nonuser paths and reversibility.
+3. **Smallest learning step.** Hold the relevant task, audience, inputs,
+   baseline and failure case constant. For a pilot name the prediction, outcome, safeguard and what would expand, reshape or stop the work.
+4. **Reassessment.** When results arrive, compare them with the prediction and
+   baseline. Keep contradictions, limits, rival explanations and unrun checks
+   visible. Update only the claims affected.
 
-### Estimate the opportunity
-
-Who is affected, how often, how severely and how urgently? Describe today's workaround, satisfaction with it and the cost of doing nothing. Look for repeated small burdens, rare consequential failures and people who cannot participate. Estimate the improvement within reach over the best available alternative. Use counts, ranges and time periods only where defensible. Otherwise describe the stakes and identify the missing comparison.
-
-Finish “When ___, this helps ___ do ___ better than ___ because ___.” Consider removing a step, extending an existing tool, manual service, doing nothing and any AI assistance people can already use. Include switching costs, verification effort, access and risk. Would people still choose this if the alternatives were equally easy to find?
-
-### Assess fit and timing
-
-Check whether people want the outcome, whether the team can deliver it reliably, who can support it at a sustainable cost and how it advances a stated priority. Surface material risks to privacy, safety, accessibility and informed choice. A dependency that could rule out delivery deserves an early check.
-
-Separate the costs to **explore, build, own and remove**. Account for how much AI can shorten exploration and implementation in this case. Reassess the actual bottleneck, including evaluation, scarce expertise, upkeep, added choices for nonusers and reversibility. A cheap change with serious consequences still needs safeguards. A small, reversible improvement with clear benefit may warrant implementation and a direct check today.
-
-When opportunities compete, compare user impact, evidence, risk, strategic fit and demands on the same scarce resource over the same period. Name the next-best use of that resource, what waiting costs, what waiting might improve and what each choice unlocks or delays. Explain why this one now and what would reverse the order. Where parallel work is credible, account for who can evaluate and maintain the results.
-
-For a launch, new product or pivot, identify the trigger to try it, who would introduce it to the first users, why they would help and whose approval matters. What value survives if an incumbent copies the feature? For pricing, identify a defensible unit of delivered value and test willingness to pay separately. Usage, expressed interest and outages alone cannot establish fit.
-
-## Assess each assumption
-
-Trace up to four decisive claims from need through use to outcome. Check the earliest unresolved prerequisite that could change the decision, unless a cheaper independent check could rule it out first. Say why. Keep independent questions separate.
-
-Use supplied evidence first. Check recency, selection and leading questions. Distinguish follow-ups about one incident from recurring incidents and independent reports. Look for contrary cases and missing perspectives, including nonusers and people who left. Name the strongest rival explanation and the observation that could distinguish it when it matters.
-
-For each assumption show **claim · device or context · status · evidence strength · source and limits · what would change the decision**. Use **Supported** when the evidence favors it, **Contradicted** when it weighs against it, and **Unknown** when it is missing or unresolved. Strong evidence can contradict a promising idea. Evidence that people ask for something does not establish that they would switch.
+Use [Build scope and pilot](reference/build.md), the [formal audit](reference/audit.md)
+and [worked examples](reference/examples.md) for depth. When trying a prototype would change the decision, use Design Lab if available and in scope, or compare with existing tools. Keep experiments separate from production.
 
 <!-- BEGIN SHARED: confidence -->
 Rate evidence for the specific claim separately from the direction of the finding or its severity.
@@ -79,25 +93,11 @@ Rate evidence for the specific claim separately from the direction of the findin
 Do not multiply a score by confidence. A recording can strongly establish what happened in that session while leaving its cause or conversion impact unknown. State the source and limits. Where evidence conflicts, report the conflict and what would resolve it.
 <!-- END SHARED: confidence -->
 
-Split a claim when desktop and mobile serve different jobs or contexts. Check interruptions, location, available inputs and switching costs. Keep a shared claim only where its evidence applies to both. A desktop trial leaves mobile adoption unknown. No numeric quality score, total, probability or averaging across assumptions or devices.
-
-## Choose the smallest credible way to learn
-
-Match the effort to uncertainty, harm and reversibility. Observe existing behavior for demand, try a technical check for feasibility or build a working comparison when experiencing the alternatives answers the question faster. A prototype can demonstrate an interaction. Preference, adoption, willingness to pay and lasting value each need appropriate evidence.
-
-For consequential alternatives, explore independent hypotheses in parallel when their results can be interpreted separately and reviewed affordably. Sequence dependent tests. Keep today's approach as a baseline when available. Use the same task, representative inputs, starting state and failure case. For each direction name the distinct prediction, smallest working interaction, observable outcome and what would rule it out. Combine redundant variants. Skip variants for a settled choice.
-
-**Optional Design Lab.** When parallel prototypes are in scope and `design-lab` is available, give it the shared task, baseline, inputs, failure case, predictions and rejection criteria. Build independent directions simultaneously and compare them side by side. Without Design Lab, use the same plan with a manual comparison, existing tools or small isolated prototypes. No installation or other skill is required. Keep experiments separate from production. Preserve reusable studies, observations, rejected directions and reasons to revisit them. For advice only, propose the experiment and stop before building.
-
-Identify the smallest relevant group and baseline. Protect sensitive inputs, disclose simulations and record any coaching or manual work. Specify success, failure, an inconclusive result and a guardrail before the test. Use existing thresholds or derive them from baseline and consequences. Qualitative rules are fine. For a pilot, explain what would justify expanding, revising or stopping. Label unrun tests as proposals.
-
-## Reassess after a test
-
-Compare the original prediction and decision rule with the observed result and baseline. Check who participated, what help they received, what failed and whether a fair test was possible. Distinguish evidence against the claim from a broken experiment or unresolved result. If the rule was set afterward, label it retrospective. Update only affected claims, their status and evidence strength. Preserve contradictions, limits and alternative explanations. State what changed in the recommendation, what remains open and when to revisit it.
-
 ## Decision brief
 
-Lead with a recommendation and why now. Name the commitment it covers (exploration, working prototype, limited pilot, direct fix or sustained production use). Skip stages that would teach nothing useful.
+Lead with a recommendation and why now. Name the commitment it covers:
+exploration, working prototype, limited pilot, direct fix, sustained delivery
+or no new investment. Skip stages that would teach nothing useful.
 
 | Decision | When to use it |
 |---|---|
@@ -107,6 +107,20 @@ Lead with a recommendation and why now. Name the commitment it covers (explorati
 | **Hold** | Timing, a dependency or another priority makes waiting worthwhile. Name the trigger to reconsider. |
 | **Stop** | Evidence undermines the premise or costs and harms outweigh the attainable benefit. |
 
-Name the user outcome, current alternative, one promise and stakes. Show the decisive claims, evidence and remaining risk. Highlight the assumption most likely to change the decision. When proposing a test, give the comparison, decision rule and guardrail. Identify what to do now, what to simulate or omit, and what evidence would justify further investment or reverse the decision. Missing evidence alone never warrants a negative verdict.
+Name the user outcome, current alternative, one promise and stakes. Show the
+decisive claims, their status and evidence strength, remaining risk, and the
+assumption most likely to change the choice. For a proposed test, give the
+comparison, decision rule, guardrail, scope and stop condition. State what
+people who skip the proposal keep. Missing evidence alone warrants a check, never a negative verdict.
 
-Make the decision reusable. Tie the recommendation to the relevant role, task, scope, date or version where known. State any conditions on the commitment and what remains undecided. For example, strong evidence that members understand a demo can justify a pilot while willingness to switch stays Unknown. Carry that distinction through a later design review. A UX score alone cannot change the investment decision.
+Make the decision reusable. Tie it to the relevant role, task, scope, date or
+version where known. State conditions on the commitment and what remains
+undecided. A UX review can inform this brief, but it cannot decide the
+investment by itself.
+
+## On-demand depth
+
+- [Build scope and pilot](reference/build.md)
+- [Formal evidence audit](reference/audit.md)
+- [Worked examples](reference/examples.md) and [worked decisions](reference/decisions.md)
+- [Challenge interview](reference/challenge.md)
