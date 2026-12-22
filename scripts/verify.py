@@ -358,7 +358,7 @@ for skill in SKILLS:
     spine = f"{skill}/SKILL.md"
     references = {
         "signal": ["challenge", "decisions"],
-        "shape": ["design", "audit"],
+        "product-judgement": ["design", "audit"],
     }.get(skill, ["review", "build"])
     for mode in references:
         reference = f"reference/{mode}.md"
@@ -385,7 +385,7 @@ required_docs = ["README.md"] + [f"{skill}/README.md" for skill in SKILLS]
 for path in required_docs:
     if not (ROOT / path).is_file():
         errors.append(f"{path}: missing")
-require_text("README.md", "pnpm dlx skills update -g shape focal compass flywheel soul signal", "global update command")
+require_text("README.md", "pnpm dlx skills update -g product-judgement focal compass flywheel soul signal", "global update command")
 require_text("README.md", "`/12` for Focal, Compass, and Soul", "native totals")
 require_text("README.md", "`N/E` means **not evaluated**, not zero", "N/E explanation")
 require_text("README.md", "no runtime build step", "runtime/build distinction")
@@ -457,10 +457,10 @@ for rule in (
     require_text("contracts/bands.md", rule, "required score band " + rule)
 
 # Check the actual output templates as well as the instructions. A reviewer
-# invoked directly and Shape's combined response both need a visible key.
+# invoked directly and Product Judgement's combined response both need a visible key.
 score_key = "**Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary."
 require_text("contracts/score-key.md", score_key, "score key")
-require_text("shape/reference/audit.md", score_key, "holistic score key")
+require_text("product-judgement/reference/audit.md", score_key, "holistic score key")
 for skill in REVIEWERS:
     rel = f"{skill}/reference/review.md"
     require_text(rel, score_key, "standalone score key")
@@ -478,20 +478,20 @@ for skill in REVIEWERS:
         errors.append(f"{rel}: missing the orchestrated-pass override")
     if "do not read [reference/examples.md](reference/examples.md)" not in content.lower():
         errors.append(f"{rel}: orchestrated pass must suppress the examples calibration read")
-    if "Never hand a cross-scale request back to Shape" not in content:
+    if "Never hand a cross-scale request back to Product Judgement" not in content:
         errors.append(f"{rel}: orchestrated pass must forbid handing a cross-scale request back")
 
 # The order of investigation is fixed even when applicability or repair priority differs.
-for name in ("shape", "signal"):
+for name in ("product-judgement", "signal"):
     require_text(f"{name}/SKILL.md", "stays **unscored**", "unscored role")
-audit = read("shape/reference/audit.md") if (ROOT / "shape/reference/audit.md").is_file() else ""
+audit = read("product-judgement/reference/audit.md") if (ROOT / "product-judgement/reference/audit.md").is_file() else ""
 passes = re.findall(r"^\d+\. \*\*(Focal|Compass|Flywheel|Soul)\*\*", audit, re.MULTILINE)
 if tuple(name.lower() for name in passes) != REVIEWERS:
-    errors.append("shape/reference/audit.md: expected holistic order Focal → Compass → Flywheel → Soul")
+    errors.append("product-judgement/reference/audit.md: expected holistic order Focal → Compass → Flywheel → Soul")
 
-require_text("shape/reference/audit.md", "N/E—Skill not installed", "uninstalled-scale verdict")
-require_text("shape/reference/audit.md", "This wrapper supersedes local output instructions", "local-output supersession")
-require_text("README.md", "a scale whose Skill is not installed alongside Shape", "third permitted N/E use")
+require_text("product-judgement/reference/audit.md", "N/E—Skill not installed", "uninstalled-scale verdict")
+require_text("product-judgement/reference/audit.md", "This wrapper supersedes local output instructions", "local-output supersession")
+require_text("README.md", "a scale whose Skill is not installed alongside Product Judgement", "third permitted N/E use")
 
 
 # The behavioral fixtures have a runner. It spends real model tokens, so it must

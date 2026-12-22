@@ -36,7 +36,7 @@ the person came to do or learn, even for a wording or timing question.
 <a id="shared-first-principles"></a>
 
 <!-- BEGIN SHARED: first-principles -->
-**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Shape review, each specialist uses the shared context and flags dependencies outside its scope.
+**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Product Judgement review, each specialist uses the shared context and flags dependencies outside its scope.
 <!-- END SHARED: first-principles -->
 
 Place all requests beside the benefits they enable. Which commitment
@@ -49,7 +49,7 @@ building for experts.
 <a id="shared-consult"></a>
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Product Judgement may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
@@ -69,7 +69,7 @@ building for experts.
 <a id="shared-score-key"></a>
 
 <!-- BEGIN SHARED: score-key -->
-**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Shape prints it once for all reviewers and devices. Omit it when nothing is scored.
+**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Product Judgement prints it once for all reviewers and devices. Omit it when nothing is scored.
 
 > **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
 
@@ -176,18 +176,18 @@ Flywheel owns the reason to return, preference and advocacy. Soul owns expressiv
 
 For a consult, use **Quick decision** above. Answer the question directly. Flag an overlooked cost or protection if it changes the decision, then stop.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) loads Flywheel for a cross-scale audit, run the full four-play diagnosis in [reference/review.md](#source-flywheel-reference-review-md) on the evidence supplied. Never ask a framing question or stall. For a gap, write `not shown` and name the fastest check. Never hand a cross-scale request back to Shape. Put sibling-owned findings in its **Handoffs** section. Do not read [reference/examples.md](#source-flywheel-reference-examples-md), apply Flywheel's Voice, opening or re-run instructions, or print the local template. Shape owns the response and any detailed passes requested.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](https://github.com/kvncnls/product-judgement/blob/main/product-judgement/SKILL.md) loads Flywheel for a cross-scale audit, run the full four-play diagnosis in [reference/review.md](#source-flywheel-reference-review-md) on the evidence supplied. Never ask a framing question or stall. For a gap, write `not shown` and name the fastest check. Never hand a cross-scale request back to Product Judgement. Put sibling-owned findings in its **Handoffs** section. Do not read [reference/examples.md](#source-flywheel-reference-examples-md), apply Flywheel's Voice, opening or re-run instructions, or print the local template. Product Judgement owns the response and any detailed passes requested.
 
-For each audience, outcome and device, preserve the native scores, rationales, totals or N/E rules, ceilings, severity and locators. Include the earliest evidenced loss, value and return evidence, conversion quality and any successful finite exit. Keep material details that do not fit Shape's wrapper in the working notes. Read a play's reference only when needed to ground the next change.
+For each audience, outcome and device, preserve the native scores, rationales, totals or N/E rules, ceilings, severity and locators. Include the earliest evidenced loss, value and return evidence, conversion quality and any successful finite exit. Keep material details that do not fit Product Judgement's wrapper in the working notes. Read a play's reference only when needed to ground the next change.
 
 - **No argument** → explain the wheel and the four plays briefly, then ask: diagnosing an existing product, or designing a relationship stage?
 - **Single-stage or single-outcome diagnosis** → keep the value question in Flywheel and flag wider dependencies.
-- **Whole-app or cross-scale request** → hand off once to [Shape](https://github.com/kvncnls/product-judgement/blob/main/shape/SKILL.md) when several owners must decide together.
+- **Whole-app or cross-scale request** → hand off once to [Product Judgement](https://github.com/kvncnls/product-judgement/blob/main/product-judgement/SKILL.md) when several owners must decide together.
 - **`diagnose` / `audit` / `review` of the product or relationship** → load and follow [reference/review.md](#source-flywheel-reference-review-md). A full diagnosis evaluates all four plays, scores every supported play 0–4, reports `/16` only when all four are evaluable, and selects the earliest evidenced leak. A request explicitly limited to one stage uses the same rubric but reports that play `/4` with no fabricated `/16` total. Both modes require evidence-based rationales, P0–P3 issues, and exact **Screen · Flow · State · Lifecycle** locators.
 - **`build` (a relationship stage or change to design)** → establish the user outcome, first value and cadence, then select the stage and read [reference/build.md](#source-flywheel-reference-build-md). Use its focused change format for a bounded request. For a whole stage, an explicit Stage Spec request or a complex handoff, use [reference/stage-spec.md](#source-flywheel-reference-stage-spec-md).
 - **A question about one play** → read that play's reference file.
 
-Read the [diagnosis example](#source-flywheel-reference-examples-md) for a standalone audit or the [Stage Spec example](#source-flywheel-reference-build-example-md) for a full proposal. Skip both for quick advice, focused changes and Shape's audit.
+Read the [diagnosis example](#source-flywheel-reference-examples-md) for a standalone audit or the [Stage Spec example](#source-flywheel-reference-build-example-md) for a full proposal. Skip both for quick advice, focused changes and Product Judgement's audit.
 
 ---
 
@@ -284,13 +284,13 @@ Do not multiply a score by confidence. A recording can strongly establish what h
 <!-- BEGIN SHARED: reconciliation -->
 ### Scope and ownership
 
-For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Shape, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
+For each device, keep distinct tasks and roles separate when they change the outcome. Mark an unrelated review area `Outside scope` with the reason. An applicable judgment lacking evidence is `N/E—insufficient evidence`. Preserve targeted review rules. Under Product Judgement, an applicable reviewer that cannot be loaded is `N/E—Skill not installed`. None of these earns a score.
 
 **Find defects before assigning scores.** Group symptoms by the smallest change that would fix them. Within this Skill, assign each defect to the one criterion that best describes what failed. Keep all observed effects in that finding. Before lowering another criterion, ask **if we fixed the first problem, what separate defect would remain?** Name that defect and its evidence in the second reason. Otherwise set that cause aside and judge the other criterion on the remaining observations. Never score the imagined repair.
 
 Across Skills, each reviewer can score a distinct observed consequence of the same cause. Give the cause one repair and one primary owner. Drop advice that depends on a removed step.
 
-Under Shape, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Shape without starting another consultation.
+Under Product Judgement, reuse the filtered role, goal and evidence. Report changes or conflicts in that account once. Keep the native assessments, strengths and supported effects for every relevant unit. Attach the role and device to the existing Screen · Flow · State · Lifecycle locator when they affect the finding. Return sibling issues to Product Judgement without starting another consultation.
 
 Verify each handoff up to the last observed event. Distinguish a local message, service receipt, fulfillment and the recipient's use. Keep unverified effects in validation, without severity or score deductions.
 <!-- END SHARED: reconciliation -->
@@ -335,7 +335,7 @@ Use the five distinctions in [Flywheel](#source-flywheel-skill-md) to trace one 
 
 For recurring jobs, trace the next occasion and show what makes this product worth choosing again. Look for another useful result, whether from reliable repeated service or accumulated work. State what remains unverified. Separate fresh outcomes from recovery, repeated checks, forced activity and reminders. For finite jobs, trace completion, handoff and exit instead. For unknown cadence, give the check that would establish whether another occasion exists.
 
-Keep this assessment **unscored**. Report design evidence separately from observed outcomes. Missing longitudinal data alone cannot lower a design score or prove retention. An observed barrier before first value can support an Activation finding. If delivery or use was never tested and no other evidence supports the downstream judgment, mark it N/E. In a targeted review, include only the links relevant to the requested play. Under Shape, pass the findings through its evidence and coverage notes.
+Keep this assessment **unscored**. Report design evidence separately from observed outcomes. Missing longitudinal data alone cannot lower a design score or prove retention. An observed barrier before first value can support an Activation finding. If delivery or use was never tested and no other evidence supports the downstream judgment, mark it N/E. In a targeted review, include only the links relevant to the requested play. Under Product Judgement, pass the findings through its evidence and coverage notes.
 
 ## Conversion assessment
 
@@ -461,7 +461,7 @@ In a full diagnosis, Trust, Activation, Value Realization and Relationship add u
 <a id="shared-bands"></a>
 
 <!-- BEGIN SHARED: bands -->
-Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Shape runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
+Freeze the evidence-backed integers first. For each complete scorecard run `python3 scripts/score_band.py <reviewer> <scores...>` from the Skill folder, using the lowercase specialist name and native order. Product Judgement runs it separately for each specialist and device. For a consequential Focal comprehension failure add `--comprehension-failed`. Use the returned band verbatim. Sum the scores and divide by the number of criteria for the average. Recalculate after any change. Incomplete or single-play reviews omit all three.
 
 If execution or the script is unavailable, including in a Markdown bundle, stop at the **first matching** row. Use the exact average and round only its display to one decimal.
 
@@ -557,7 +557,7 @@ For each scored dimension state its evidence strength. Unknown or insufficient e
 ## Next
 - **Now**: **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage> · <the change at the leaking stage>
 - **After it moves**: **At:** screen: <exact touchpoint> · flow: <named flow or transition> · state: <exact app state> · lifecycle: <exact relationship stage> · <what becomes worth doing once that stage holds>
-- **Hand off**: **At:** screen: <exact touchpoint or `not shown`> · flow: <named flow or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact relationship stage or `not shown`> · <isolated screen structure → Focal; isolated multi-screen path → Compass; isolated expressive moment treatment → Soul; one cross-owner decision → Shape; "None" if all of it is Flywheel's>
+- **Hand off**: **At:** screen: <exact touchpoint or `not shown`> · flow: <named flow or transition or `not shown`> · state: <exact app state or `not shown`> · lifecycle: <exact relationship stage or `not shown`> · <isolated screen structure → Focal; isolated multi-screen path → Compass; isolated expressive moment treatment → Soul; one cross-owner decision → Product Judgement; "None" if all of it is Flywheel's>
 ```
 
 Filling it:

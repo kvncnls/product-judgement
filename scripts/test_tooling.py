@@ -53,7 +53,7 @@ class ToolingTests(unittest.TestCase):
 
     def test_holistic_audit_rejects_reordered_reviewers(self):
         self.check_rejected_edit(
-            "shape/reference/audit.md",
+            "product-judgement/reference/audit.md",
             lambda text: text.replace("1. **Focal**", "1. **Compass**").replace(
                 "2. **Compass**", "2. **Focal**"
             ),
@@ -112,13 +112,13 @@ class ToolingTests(unittest.TestCase):
 
     def test_contract_check_is_read_only_and_sync_repairs_it(self):
         for name, path, other in (
-            ("score-key", "shape/SKILL.md", "focal/SKILL.md"),
-            ("first-principles", "shape/SKILL.md", "soul/SKILL.md"),
-            ("bands", "flywheel/reference/review.md", "shape/reference/audit.md"),
+            ("score-key", "product-judgement/SKILL.md", "focal/SKILL.md"),
+            ("first-principles", "product-judgement/SKILL.md", "soul/SKILL.md"),
+            ("bands", "flywheel/reference/review.md", "product-judgement/reference/audit.md"),
             ("evidence", "focal/reference/review.md", "compass/reference/review.md"),
-            ("context", "focal/SKILL.md", "shape/SKILL.md"),
-            ("reconciliation", "focal/reference/review.md", "shape/reference/audit.md"),
-            ("severity", "shape/reference/audit.md", "soul/reference/review.md"),
+            ("context", "focal/SKILL.md", "product-judgement/SKILL.md"),
+            ("reconciliation", "focal/reference/review.md", "product-judgement/reference/audit.md"),
+            ("severity", "product-judgement/reference/audit.md", "soul/reference/review.md"),
         ):
             with self.subTest(fragment=name):
                 self.check_contract_repair(path, name, other)
@@ -149,29 +149,29 @@ class ToolingTests(unittest.TestCase):
 
     def test_calculator_sync_repairs_missing_and_stale_standalone_copies(self):
         canonical = (self.checkout / "scripts/score_band.py").read_bytes()
-        shape = self.checkout / "shape/scripts/score_band.py"
+        generalist = self.checkout / "product-judgement/scripts/score_band.py"
         focal = self.checkout / "focal/scripts/score_band.py"
         try:
-            shape.unlink()
+            generalist.unlink()
             focal.write_bytes(b"# out of date\n")
             check = self.run_tool("sync_contracts.py", "--check")
             self.assertNotEqual(check.returncode, 0)
-            self.assertIn("shape/scripts/score_band.py", check.stderr)
+            self.assertIn("product-judgement/scripts/score_band.py", check.stderr)
             self.assertIn("focal/scripts/score_band.py", check.stderr)
-            self.assertFalse(shape.exists())
+            self.assertFalse(generalist.exists())
             self.assertEqual(focal.read_bytes(), b"# out of date\n")
             sync = self.run_tool("sync_contracts.py")
             self.assertEqual(sync.returncode, 0, sync.stderr)
-            for skill in ("focal", "compass", "flywheel", "soul", "shape"):
+            for skill in ("focal", "compass", "flywheel", "soul", "product-judgement"):
                 self.assertEqual((self.checkout / skill / "scripts/score_band.py").read_bytes(), canonical)
             self.assertFalse((self.checkout / "signal/scripts/score_band.py").exists())
         finally:
             focal.write_bytes(canonical)
-            shape.write_bytes(canonical)
+            generalist.write_bytes(canonical)
 
     def test_empty_canonical_contract_never_erases_installed_guidance(self):
         contract = self.checkout / "contracts/context.md"
-        skill = self.checkout / "shape/SKILL.md"
+        skill = self.checkout / "product-judgement/SKILL.md"
         original, installed = contract.read_bytes(), skill.read_bytes()
         try:
             contract.write_bytes(b"  \n")

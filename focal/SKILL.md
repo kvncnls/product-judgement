@@ -24,7 +24,7 @@ your recommendation. A clearer verb alone cannot resolve a misleading
 grouping.
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Shape may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
+**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Product Judgement may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
 
 **Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
 
@@ -40,7 +40,7 @@ grouping.
 <!-- END SHARED: context -->
 
 <!-- BEGIN SHARED: score-key -->
-**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Shape prints it once for all reviewers and devices. Omit it when nothing is scored.
+**When reporting scores**, include this line once before the first scored row, even for a single criterion. In a coordinated audit, Product Judgement prints it once for all reviewers and devices. Omit it when nothing is scored.
 
 > **Scoring** · Each criterion needs at least 3/4 (strong). Anything lower is poor design. 4/4 is exemplary.
 
@@ -80,7 +80,7 @@ color or spacing systems, motion implementation, research, purely editorial
 page architecture, backend work, or the path across screens. Hand
 cross-screen navigation to [Compass](../compass), activation/value/return
 leaks to [Flywheel](../flywheel), memorable treatment to [Soul](../soul),
-and cross-scale audits to [Shape](../shape).
+and cross-scale audits to [Product Judgement](../product-judgement).
 
 **Establish the goal before classifying.** Identify who arrived, why now,
 and what observable result would count as success. Separate that outcome
@@ -149,7 +149,7 @@ exceptions. Skip decorative regions unless they interfere.
 **If we had all of today’s requirements on day one, would we still design this screen this way?**
 
 <!-- BEGIN SHARED: first-principles -->
-**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Shape review, each specialist uses the shared context and flags dependencies outside its scope.
+**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Product Judgement review, each specialist uses the shared context and flags dependencies outside its scope.
 <!-- END SHARED: first-principles -->
 
 Set the current layout aside. Which facts, choices and actions belong
@@ -243,9 +243,9 @@ Test the busiest decision with a novice and the repeat path with an expert where
 
 ## Routing
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Shape](../shape/SKILL.md) loads Focal for a cross-scale audit, treat the pass as review over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Shape during this pass. Do not read [reference/examples.md](reference/examples.md) in this mode.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](../product-judgement/SKILL.md) loads Focal for a cross-scale audit, treat the pass as review over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Product Judgement during this pass. Do not read [reference/examples.md](reference/examples.md) in this mode.
 
-For each screen and device, include the unscored purpose, action and prediction checks with any comprehension cap. Pass intent assumptions, missing capabilities, control findings and interaction blockers through Shape's existing evidence, issues and coverage notes. Only a full standalone review prints Focal's Affordances section.
+For each screen and device, include the unscored purpose, action and prediction checks with any comprehension cap. Pass intent assumptions, missing capabilities, control findings and interaction blockers through Product Judgement's existing evidence, issues and coverage notes. Only a full standalone review prints Focal's Affordances section.
 
 For standalone work, honor an explicit mode. Otherwise follow the request,
 even when a screenshot or code accompanies a narrow question.

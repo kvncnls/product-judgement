@@ -48,11 +48,11 @@ class EvaluationHelperTests(unittest.TestCase):
         standalone = EVAL.load_fixtures(EVAL.FIXTURE_PATH)
         integrated = EVAL.load_integration_fixtures(str(ROOT / "tests/integration.yml"))
         cases = {c["id"]: c for c in standalone + integrated}
-        for skill in ("focal", "compass", "flywheel", "soul", "shape"):
+        for skill in ("focal", "compass", "flywheel", "soul", "product-judgement"):
             for left, right in (("cause-one", "cause-two"), ("evidence-missing", "evidence-present")):
                 with self.subTest(skill=skill, pair=left):
                     first, second = (cases[f"pair-{skill}-{suffix}"] for suffix in (left, right))
-                    if skill == "shape":
+                    if skill == "product-judgement":
                         for field in ("prompt", "project", "omit_skills"):
                             self.assertEqual(first.get(field), second.get(field))
                         start, extended = (" ".join(c["window"].split()) for c in (first, second))
@@ -113,7 +113,7 @@ class EvaluationHelperTests(unittest.TestCase):
         rows = EVAL.expand_integration_rows(cases)
         self.assertTrue(all(ok for _, ok in EVAL.candidate_prompt_leak_selftest(rows)))
         paired = [row for row in rows if row["id"] == "bare-design"]
-        self.assertEqual([row["prompt"] for row in paired], ["Review this design $shape"] * 2)
+        self.assertEqual([row["prompt"] for row in paired], ["Review this design $product-judgement"] * 2)
         self.assertEqual(len({row["integration_context_sha256"] for row in paired}), 1)
         self.assertEqual({row["integration_arm"]["id"] for row in paired}, {"folders", "bundle"})
         checkout = [row for row in rows if row["id"] in ("repeat-checkout", "missing-soul")]
@@ -159,14 +159,14 @@ class EvaluationHelperTests(unittest.TestCase):
             rows = EVAL.expand_integration_rows([{**case, **field}])
             self.assertTrue(all(not ok for _, ok in EVAL.candidate_prompt_leak_selftest(rows)))
 
-    def test_shape_uses_the_collection_plugin_namespace(self):
+    def test_generalist_uses_the_collection_plugin_namespace(self):
         rows = EVAL.expand_rows(
             EVAL.load_fixtures(EVAL.FIXTURE_PATH), EVAL.default_options(), EVAL.load_plugin_name()
         )
-        shape = [row for row in rows if row["skill"] == "shape"]
-        self.assertTrue(shape)
-        for row in shape:
-            self.assertEqual(row["prompt"], "/product-judgement:shape " + row["ablation_prompt"])
+        generalist = [row for row in rows if row["skill"] == "product-judgement"]
+        self.assertTrue(generalist)
+        for row in generalist:
+            self.assertEqual(row["prompt"], "/product-judgement:product-judgement " + row["ablation_prompt"])
 
     def test_prompt_and_excerpt_self_checks_pass(self):
         self.assertTrue(all(ok for _label, ok in EVAL.excerpt_selftest()))

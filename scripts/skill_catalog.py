@@ -1,7 +1,8 @@
 """The full installation includes two unscored roles alongside four UX reviewers."""
 
 REVIEWERS = ("focal", "compass", "flywheel", "soul")
-SKILLS = [*REVIEWERS, "signal", "shape"]
+GENERALIST = "product-judgement"
+SKILLS = [*REVIEWERS, "signal", GENERALIST]
 
 # Shared scoring scenarios expand only over reviewers. Challenge scenarios
 # exercise the first interview turn in the single-response evaluation harness.
@@ -10,5 +11,5 @@ MODES = {
     "soul": ("audit", "build", "consult", "explore", "review"),
     "shared": ("audit", "build"),
     "signal": ("brief", "consult", "challenge", "explore"),
-    "shape": ("audit", "design", "explore", "consult", "challenge"),
+    GENERALIST: ("audit", "design", "explore", "consult", "challenge"),
 }

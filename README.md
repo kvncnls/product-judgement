@@ -1,8 +1,10 @@
 # Product Judgement
 
-Product Judgement helps you decide what to build, review an existing experience and choose what to improve first. Use any of the six skills independently. Each folder works with no runtime build step.
+**Shape the whole experience.**
 
-**Have a design?** Select a frame or open the project and ask `Review this design $shape`. Shape starts with what a person can see, then checks what the code does when it’s available. You can start without a brief.
+Start with [Product Judgement](./product-judgement) to decide what belongs in your product, integrate a feature or review the whole experience. You can also use any of the five specialists independently. Each folder works with no runtime build step.
+
+**Have a design?** Select a frame or open the project and ask `Review this design $product-judgement`. Product Judgement starts with what a person can see, then checks what the code does when it’s available. You can start without a brief.
 
 **Still deciding whether to build it?** Use Signal to weigh the evidence, compare alternatives and choose the smallest useful next step.
 
@@ -12,8 +14,8 @@ Product Judgement helps you decide what to build, review an existing experience 
 
 | Skill | What it does | When to use it |
 | --- | --- | --- |
+| [**Product Judgement**](./product-judgement) | Reviews the design, traces the matching code and recommends what to change first. | How well does this experience work? Which design should we try? |
 | [**Signal**](./signal) | Tests the case for investing against what people do today. | Should we build this, run a smaller test or spend the time elsewhere? |
-| [**Shape**](./shape) | Reviews the design, traces the matching code and recommends what to change first. | How well does this experience work? Which design should we try? |
 | [**Focal**](./focal) | Checks whether people can see what matters, recognize an action and predict its effect. | Does this button do what its label promises? |
 | [**Compass**](./compass) | Follows the path from the starting point to the outcome, including wrong turns and recovery. | Can someone finish, check the result or safely pick up where they left off? |
 | [**Flywheel**](./flywheel) | Checks what people gain, how soon they get it and whether another visit is useful. | Can visitors tell if this is for them? What would bring them back? |
@@ -21,7 +23,7 @@ Product Judgement helps you decide what to build, review an existing experience 
 
 **What counts as a good experience?**
 
-A holistic audit considers **Focal → Compass → Flywheel → Soul** in that order. Shape assesses the areas that apply, reports the findings separately for each device and ranks fixes by their consequences. **Signal and Shape are unscored.** Focal, Compass and Soul each score up to **12**. Flywheel scores up to **16**, or **4** for one targeted play. There’s no combined product score.
+A holistic audit considers **Focal → Compass → Flywheel → Soul** in that order. Product Judgement assesses the areas that apply, reports the findings separately for each device and ranks fixes by their consequences. **Signal and Product Judgement are unscored.** Focal, Compass and Soul each score up to **12**. Flywheel scores up to **16**, or **4** for one targeted play. There’s no combined product score.
 
 **Every criterion must score at least 3/4 (Strong).** A lower score means poor design in that area. A 4/4 is exemplary. Fix critical (P0) and major (P1) issues before release regardless of the total.
 
@@ -44,7 +46,7 @@ Each score needs supporting evidence. If a required criterion can't be evaluated
 For all six skills from this checkout, run `./scripts/install.sh`. For the default branch, select the skills by name with the [Skills CLI](https://skills.sh/docs/cli). Use pnpm 11 or newer with `minimumReleaseAge` at 1,440 minutes or higher.
 
 ```sh
-pnpm dlx skills@1.10.0 add kvncnls/product-judgement --skill signal shape focal compass flywheel soul
+pnpm dlx skills@1.10.0 add kvncnls/product-judgement --skill product-judgement signal focal compass flywheel soul
 ```
 
 Published installers and tagged archives include the skills present in that release. The interactive installer lets you choose the tools, skills and installation location.
@@ -74,7 +76,7 @@ codex plugin marketplace add kvncnls/product-judgement
 codex plugin add product-judgement@product-judgement
 ```
 
-**Upgrading from an earlier release?** Product Judgement remains the collection and plugin name. Reinstall [Signal](./signal) and [Shape](./shape) from the updated source. In Claude Code, use `/signal` and `/shape` for folder installs or `/product-judgement:signal` and `/product-judgement:shape` for the plugin. Check older copies for local edits before retiring them.
+**Upgrading from Shape?** The coordinating Skill is now `product-judgement`. Reinstall from the updated source. Change `$shape` to `$product-judgement` in saved prompts. In Claude Code, replace `/shape` with `/product-judgement` for folder installs or `/product-judgement:shape` with `/product-judgement:product-judgement` for plugin installs. The installer still accepts `--skill shape` and selects the new name. Check older copies for local edits before retiring them.
 
 If you installed links using `./scripts/install.sh`, rerun it from the same checkout with the same agent and scope. After installing each replacement, the script retires only links pointing to that skill's former path in this checkout. It preserves custom copies and links to other checkouts.
 
@@ -91,7 +93,7 @@ git clone https://github.com/kvncnls/product-judgement.git
 cd product-judgement && ./scripts/install.sh
 ```
 
-Then ask for an audit: `audit this dashboard with Focal`, or `audit this app with Shape`.
+Then ask for an audit: `audit this dashboard with Focal`, or `audit this app with Product Judgement`.
 
 Using Claude Desktop, Claude.ai, ChatGPT, or another agent? See [Install](#install) for uploads, single-file bundles, project-scoped setups, and the script that covers everything else.
 
@@ -100,10 +102,10 @@ Using Claude Desktop, Claude.ai, ChatGPT, or another agent? See [Install](#insta
 Suppose a game directory has a **Play now** button that opens a details page. A visitor wants to find a game they can play with a friend. The team is considering personalized recommendations.
 
 - **Signal** compares that investment with a simpler alternative, such as showing which games support inviting friends. The decision depends on whether the problem is finding a game or judging fit.
-- **Shape** starts at the card and traces the click. **Focal** owns the misleading label. If returning from the details page also clears the visitor’s filters, **Compass** owns that separate problem.
+- **Product Judgement** starts at the card and traces the click. **Focal** owns the misleading label. If returning from the details page also clears the visitor’s filters, **Compass** owns that separate problem.
 - **Flywheel** checks whether the visitor learned enough to choose. An outbound click alone cannot establish that both friends started playing. **Soul** checks whether details such as save feedback help without interrupting the next choice.
 
-Shape can recommend fixing the label now while leaving the investment decision open. It gives each cause one owner, preserves consequences supported by evidence and drops recommendations that no longer apply.
+Product Judgement can recommend fixing the label now while leaving the investment decision open. It gives each cause one owner, preserves consequences supported by evidence and drops recommendations that no longer apply.
 
 ## Scope
 
@@ -120,8 +122,8 @@ Use **Consult** for a short recommendation. Each of the four UX reviewers also s
 
 | Skill | Build output | Audit-style output | Local conclusion |
 |---|---|---|---|
+| [**Product Judgement**](./product-judgement) | One proposal that shows how the changes work together in Design, or a comparison in Explore | **Holistic audit** with a decision summary, applicable native scorecards, shared coverage, one owner per issue and prioritized changes with Screen · Flow · State · Lifecycle locators | What can proceed and what should be improved first? |
 | [**Signal**](./signal) | Decision brief or opt-in interview | Unscored assumptions and next test | What deserves investment? |
-| [**Shape**](./shape) | One proposal that shows how the changes work together in Design, or a comparison in Explore | **Holistic audit** with a decision summary, applicable native scorecards, shared coverage, one owner per issue and prioritized changes with Screen · Flow · State · Lifecycle locators | What can proceed and what should be improved first? |
 | [**Focal**](./focal) | A focused screen change with its rationale and check, or a full [Screen Spec](./focal/reference/screen-spec.md) with information, disclosure, controls, hierarchy and states | **Screen review** with a rationale for Information Architecture, Progressive Disclosure and Visual Hierarchy. Total `/12` when all three are supported. Standalone reviews group control findings and verification steps alongside prioritized fixes. | Does the screen satisfy **One Screen, One Clear Intent**? |
 | [**Compass**](./compass) | A focused route change with its rationale and check, or a full [Flow Spec](./compass/reference/flow-spec.md) with routes, effort, orientation, recovery and outcomes | **Flow review**—three-discipline `/12` scorecard with per-discipline rationales, issues, up to three top moves, and structural/executional next steps, all located by Screen · Flow · State · Lifecycle | Is the user **Never Lost**? |
 | [**Flywheel**](./flywheel) | A focused change to what people are asked to do and when, or a full [Stage Spec](./flywheel/reference/stage-spec.md) covering first value, cadence, outcomes, requests and exits | **Diagnosis**—a full four-play scan with `/16` only when every play is evaluable, or one targeted `/4` stage review. It identifies the earliest supported loss separately from the most important repair. | Where does progress toward the intended outcome break down, if an evidenced leak exists? |
@@ -135,15 +137,15 @@ For Flywheel, a **leak** is an evidenced loss of progress toward the intended ou
 
 If all of today’s requirements were known on day one, would the experience still work this way? Focal asks what belongs on the screen. Compass checks where the paths should meet or branch. Flywheel asks when a commitment is justified. Soul considers what gives the whole experience character and where restraint helps.
 
-Shape asks the question across the whole task before the specialist reviews and again with their suggestions combined. It can recommend a broader change when that explains a local problem. It also identifies the smallest useful step and what should keep working. The scores always describe the current experience.
+Product Judgement asks the question across the whole task before the specialist reviews and again with their suggestions combined. It can recommend a broader change when that explains a local problem. It also identifies the smallest useful step and what should keep working. The scores always describe the current experience.
 
 ### How the skills work together
 
-Use a specialist for a focused question. Shape brings in other reviewers only when they can change the decision or protect the user’s outcome. It checks prior research against the current audience, task and version. If a product assumption still matters, Shape can consult Signal for that question. It asks you only for a missing fact that would prevent useful advice.
+Use a specialist for a focused question. Product Judgement brings in other reviewers only when they can change the decision or protect the user’s outcome. It checks prior research against the current audience, task and version. If a product assumption still matters, Product Judgement can consult Signal for that question. It asks you only for a missing fact that would prevent useful advice.
 
 The reviewers share the user’s goal, current alternative, first benefit, observable success and constraints. They preserve the source and limits of each claim. Repeating a hypothesis adds no evidence. Assign each cause to the criterion that best describes the observed failure. Within one review, a second deduction needs a separate defect that survives the first repair. Each specialist can still report a distinct, evidenced consequence.
 
-Shape separates three decisions. Is the opportunity worth pursuing? Is the experience ready for the intended use? What can proceed now? A working prototype might justify a pilot while demand for a production rollout remains uncertain.
+Product Judgement separates three decisions. Is the opportunity worth pursuing? Is the experience ready for the intended use? What can proceed now? A working prototype might justify a pilot while demand for a production rollout remains uncertain.
 
 A review starts with observation. Use test data or a sandbox for consequential actions. A review alone does not authorize a purchase, submission, invitation, deletion or access change. Separate a local confirmation from service receipt, fulfillment and the recipient’s actual use.
 
@@ -182,9 +184,9 @@ Build proposals are unscored. A focused change explains what to do, who benefits
 
 Start with what people could see and do. Within one Skill, count a defect once. Before lowering another criterion, name a separate problem that would remain after the first repair. A pass also needs evidence. For example, a clear preview can show that someone knows what to edit. To judge Continuity, check whether their selections survive the trip back from editing.
 
-Add the scores for each complete assessment. The total is `/12` for Focal, Compass, and Soul and `/16` for Flywheel. All 3s give **9/12** or **12/16** respectively. A targeted Flywheel review reports just the selected play **/4**, with no total, average or band. Shape preserves the separate results.
+Add the scores for each complete assessment. The total is `/12` for Focal, Compass, and Soul and `/16` for Flywheel. All 3s give **9/12** or **12/16** respectively. A targeted Flywheel review reports just the selected play **/4**, with no total, average or band. Product Judgement preserves the separate results.
 
-Each installed reviewer and Shape includes the same standalone calculator. From a Skill folder, run `python3 scripts/score_band.py flywheel 2 1 1 2` to check a complete Flywheel scorecard. The result is **Broken** at exactly 1.5. For Focal, add `--comprehension-failed` when a consequential comprehension failure is verified. In a text-only bundle, use the first matching rule before rounding the displayed average to one decimal place.
+Each installed reviewer and Product Judgement includes the same standalone calculator. From a Skill folder, run `python3 scripts/score_band.py flywheel 2 1 1 2` to check a complete Flywheel scorecard. The result is **Broken** at exactly 1.5. For Focal, add `--comprehension-failed` when a consequential comprehension failure is verified. In a text-only bundle, use the first matching rule before rounding the displayed average to one decimal place.
 
 | Band | Rule |
 |---|---|
@@ -195,7 +197,7 @@ Each installed reviewer and Shape includes the same standalone calculator. From 
 
 A consequential comprehension failure also caps Focal at **Solid**. A higher score elsewhere cannot cancel a weak criterion. Release readiness depends separately on severity and coverage.
 
-`N/E` means **not evaluated**, not zero. Use `Outside scope` for an unrelated area and `N/E—insufficient evidence` for an applicable judgment the evidence cannot support. A missing variant does not automatically invalidate a dimension. Targeted Flywheel reviews may mark other plays `N/E—outside targeted scope`. For an applicable review, a scale whose Skill is not installed alongside Shape uses `N/E—Skill not installed`. When a required dimension is unevaluable, report supported findings and the evidence check. Omit the native total, average, common band and weakest-dimension ceiling for that assessment. Keep unknown behavior in validation.
+`N/E` means **not evaluated**, not zero. Use `Outside scope` for an unrelated area and `N/E—insufficient evidence` for an applicable judgment the evidence cannot support. A missing variant does not automatically invalidate a dimension. Targeted Flywheel reviews may mark other plays `N/E—outside targeted scope`. For an applicable review, a scale whose Skill is not installed alongside Product Judgement uses `N/E—Skill not installed`. When a required dimension is unevaluable, report supported findings and the evidence check. Omit the native total, average, common band and weakest-dimension ceiling for that assessment. Keep unknown behavior in validation.
 
 ### Scores must explain themselves
 
@@ -231,7 +233,7 @@ Six concepts remain separate in every audit.
 
 Check P0 first. For P1 versus P2, name the observed consequence and what recovery actually achieved. Repeated withdrawals from a key action because its consequences are unclear warrant P1 even if an alternative exists. Extra steps people reliably clear to finish safely with their result intact warrant P2. Escalate when the steps materially obstruct the outcome. Frequency alone cannot decide. State the observed reach without extrapolating. Keep untested paths unassessed. Reserve “no issue” for assessed paths.
 
-Every audit declares **Coverage** with a four-part implementation locator: **Screen** (the exact UI surface), **Flow** (the named journey or transition, or `screen-local`), **State** (the exact rendered or system condition), and **Lifecycle** (the exact user/product moment). Every issue, top move, Next item, handoff, and Shape priority change carries the same four fields, so the reader can open the right place and reproduce how and when the condition occurs. Here, lifecycle means the user's journey or relationship with the product (first run, pre-value activation, recurring use, interruption/resume, re-entry, lapse), not a software release phase. Never use only `the dashboard` or `onboarding`; if a field is not evidenced, write `not shown` and name the validating check instead of inventing behavior.
+Every audit declares **Coverage** with a four-part implementation locator: **Screen** (the exact UI surface), **Flow** (the named journey or transition, or `screen-local`), **State** (the exact rendered or system condition), and **Lifecycle** (the exact user/product moment). Every issue, top move, Next item, handoff, and Product Judgement priority change carries the same four fields, so the reader can open the right place and reproduce how and when the condition occurs. Here, lifecycle means the user's journey or relationship with the product (first run, pre-value activation, recurring use, interruption/resume, re-entry, lapse), not a software release phase. Never use only `the dashboard` or `onboarding`; if a field is not evidenced, write `not shown` and name the validating check instead of inventing behavior.
 
 Every audit also states its evidence **Basis** and the fastest test, behavior, or metric that would confirm its most consequential uncertain claim.
 
@@ -239,16 +241,16 @@ Every audit also states its evidence **Basis** and the fastest test, behavior, o
 
 Ask for a quick opinion for one decision, a design proposal for a change, or an audit for a review with scores. To compare alternatives, ask to explore them against the same task. Consultations, proposals and comparisons are unscored.
 
-The slash-command examples below use **Claude Code folder installs**. With the Claude Code plugin, prefix the Skill name with `product-judgement:`, for example `/product-judgement:focal` or `/product-judgement:shape`. In other agents, ask for the Skill by name or use the agent's own picker or invocation syntax.
+The slash-command examples below use **Claude Code folder installs**. With the Claude Code plugin, prefix the Skill name with `product-judgement:`, for example `/product-judgement:focal` or `/product-judgement:product-judgement`. In other agents, ask for the Skill by name or use the agent's own picker or invocation syntax.
 
 ### Before there is a design
 
 ```text
 /signal Should we personalize game recommendations? What could we test first?
 /signal Interview me one question at a time about how visitors choose a game.
-/shape Explore a filter, a curated list and a guided picker for finding a game to play with a friend.
-/shape Design a flow that lets people skip the picker and browse immediately.
-/shape Give me a quick opinion on whether to ask for player count before showing results.
+/product-judgement Explore a filter, a curated list and a guided picker for finding a game to play with a friend.
+/product-judgement Design a flow that lets people skip the picker and browse immediately.
+/product-judgement Give me a quick opinion on whether to ask for player count before showing results.
 ```
 
 ### From Figma or Paper
@@ -267,7 +269,7 @@ A frame can show a button's label and selected state. Use a working version to c
 
 ### From the codebase (recommended)
 
-Open the project or point to the relevant route. Shape checks the visible design, follows the matching implementation to its last verifiable effect, then checks project notes and earlier briefs. A quick question can go straight to the relevant specialist.
+Open the project or point to the relevant route. Product Judgement checks the visible design, follows the matching implementation to its last verifiable effect, then checks project notes and earlier briefs. A quick question can go straight to the relevant specialist.
 
 ```text
 /focal Check whether “Play now” starts a game or opens another page.
@@ -276,14 +278,14 @@ Open the project or point to the relevant route. Shape checks the visible design
 /soul Review the feedback after a game is saved, including repeat saves and reduced motion.
 ```
 
-For a review across the whole experience, give Shape the task and the devices in scope.
+For a review across the whole experience, give Product Judgement the task and the devices in scope.
 
 ```text
-/shape Audit finding a multiplayer game, checking its details and starting it. Compare desktop and mobile.
-/shape Revisit our pilot. Which changes helped people choose a game, and what evidence would justify a rollout?
+/product-judgement Audit finding a multiplayer game, checking its details and starting it. Compare desktop and mobile.
+/product-judgement Revisit our pilot. Which changes helped people choose a game, and what evidence would justify a rollout?
 ```
 
-Shape distinguishes `Outside scope` from missing evidence and an unavailable reviewer. On a page that answers a product question, Flywheel can assess the answer and Soul the first impression. A working calculator brings Focal into scope. Compass applies where there is a route to follow. A missing applicable reviewer gets `N/E—Skill not installed` and makes the combined recommendation provisional. With fewer than two applicable reviewers available for a cross-area request, Shape offers the available focused review.
+Product Judgement distinguishes `Outside scope` from missing evidence and an unavailable reviewer. On a page that answers a product question, Flywheel can assess the answer and Soul the first impression. A working calculator brings Focal into scope. Compass applies where there is a route to follow. A missing applicable reviewer gets `N/E—Skill not installed` and makes the combined recommendation provisional. With fewer than two applicable reviewers available for a cross-area request, Product Judgement offers the available focused review.
 
 Share the context that could change the recommendation. A product brief, support requests, usability observations, analytics or a technical constraint can explain why a design works the way it does. The skills flag assumptions when evidence is missing.
 
@@ -294,7 +296,7 @@ Each Skill is a folder with a `SKILL.md` at its root, which is the shape Claude 
 | Environment | How it installs | Invocation |
 |---|---|---|
 | Any agent below, in one command | `npx product-judgement` | Ask for the Skill by name |
-| Claude Code | Plugin, from this repository | Ask for the Skill by name; Claude Code also supports `/product-judgement:shape`, `/product-judgement:focal`, etc. |
+| Claude Code | Plugin, from this repository | Ask for the Skill by name; Claude Code also supports `/product-judgement:product-judgement`, `/product-judgement:focal`, etc. |
 | Cursor | Folder install from this repository | Ask for the Skill by name after running the Cursor install command below |
 | Codex | Plugin, from this repository | Ask for the Skill by name |
 | Claude Desktop, Claude.ai | Upload a Skill `.zip` | Ask for the Skill by name |
@@ -331,9 +333,9 @@ cd product-judgement
 ./scripts/install.sh --agent cursor
 ```
 
-The default install creates links from `~/.cursor/skills/` to the cloned repository, so pulling the repository updates the installed Skills. Add `--copy` for standalone copies, or use `--scope project` to install into `.cursor/skills/` for one project. Restart Cursor after installation, then ask for Signal, Shape, Focal, Compass, Flywheel, or Soul by name.
+The default install creates links from `~/.cursor/skills/` to the cloned repository, so pulling the repository updates the installed Skills. Add `--copy` for standalone copies, or use `--scope project` to install into `.cursor/skills/` for one project. Restart Cursor after installation, then ask for Signal, Product Judgement, Focal, Compass, Flywheel, or Soul by name.
 
-In Claude Code, plugin Skills use namespaced commands such as `/product-judgement:shape` and `/product-judgement:focal`. Folder installs use bare Skill names such as `/shape` and `/focal`. Other agents expose their own picker or invocation syntax; asking for Focal by name also makes the intended lens clear. Use [the install script](#any-other-agent-or-a-project-scoped-install) for folder installs.
+In Claude Code, plugin Skills use namespaced commands such as `/product-judgement:product-judgement` and `/product-judgement:focal`. Folder installs use bare Skill names such as `/product-judgement` and `/focal`. Other agents expose their own picker or invocation syntax; asking for Focal by name also makes the intended lens clear. Use [the install script](#any-other-agent-or-a-project-scoped-install) for folder installs.
 
 Update or remove an installed plugin with its own tooling:
 
@@ -350,7 +352,7 @@ Claude.ai takes a Skill as a `.zip` whose root is the Skill folder. Follow the [
 
 The published `v1.0.0` ZIPs predate the frontmatter compatibility fix. Do not use those archives for uploads. A newer release must pass the archive checks before replacing this source-build recommendation.
 
-Enable **Code execution and file creation** in Settings → Capabilities, then upload the `.zip` under Settings → Capabilities → Skills. Repeat for each Skill you want. Install Shape and all four UX reviewers for full audit coverage. Add Signal for discovery.
+Enable **Code execution and file creation** in Settings → Capabilities, then upload the `.zip` under Settings → Capabilities → Skills. Repeat for each Skill you want. Install Product Judgement and all four UX reviewers for full audit coverage. Add Signal for discovery.
 
 ### ChatGPT, custom GPTs, and other single-file environments
 
@@ -360,7 +362,7 @@ Some tools accept only one Markdown file. [`bundles/all.md`](./bundles/all.md) i
 cp bundles/all.md ~/Desktop/product-judgement.md
 ```
 
-Upload it as a ChatGPT Project or custom GPT knowledge file, or attach it to a Claude Project. For the coordinating Skill, upload [`bundles/shape.md`](./bundles/shape.md); for a foundational Skill, use its own bundle, such as `bundles/focal.md`, and ask for that Skill when needed. Prefer native Skill installation when supported so references load only for the selected mode. Avoid appending a full bundle to `AGENTS.md` or another always-loaded rules file: doing so loads the methodology on unrelated requests and removes progressive disclosure.
+Upload it as a ChatGPT Project or custom GPT knowledge file, or attach it to a Claude Project. For the coordinating Skill, upload [`bundles/product-judgement.md`](./bundles/product-judgement.md); for a foundational Skill, use its own bundle, such as `bundles/focal.md`, and ask for that Skill when needed. Prefer native Skill installation when supported so references load only for the selected mode. Avoid appending a full bundle to `AGENTS.md` or another always-loaded rules file: doing so loads the methodology on unrelated requests and removes progressive disclosure.
 
 ### Any other agent, or a project-scoped install
 
@@ -414,7 +416,7 @@ pnpm dlx skills add kvncnls/product-judgement --skill focal -g
 Check for upstream changes with `pnpm dlx skills check`, then update this collection's six globally installed Skills:
 
 ```bash
-pnpm dlx skills update -g shape focal compass flywheel soul signal
+pnpm dlx skills update -g product-judgement focal compass flywheel soul signal
 ```
 
 Rerun the full `skills add` command when an update reports a failure, when a new Skill is added to the repository, when an agent link is missing, or when an installation predates the CLI lock record. Use `pnpm dlx skills list -g` to inspect what is installed.
@@ -425,7 +427,7 @@ The [offline calibration guide](tests/README.md#score-calibration) explains how 
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep each skill’s role clear. Signal tests the premise. Focal owns the screen, Compass the journey, Flywheel the outcome and Soul the craft. Shape brings those perspectives together to compare options and decide what to change first.
+Issues and pull requests are welcome. Keep each skill’s role clear. Signal tests the premise. Focal owns the screen, Compass the journey, Flywheel the outcome and Soul the craft. Product Judgement brings those perspectives together to compare options and decide what to change first.
 
 The installed Skills stay pure Markdown and have no runtime build step. See [the contributor guide](./CONTRIBUTING.md) for maintainer setup, verification, bundle generation, and releases.
 

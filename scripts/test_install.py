@@ -82,7 +82,7 @@ class InstallerTest:
         return self.project_root / ".claude" / "skills" / skill
 
     def legacy_target(self) -> Path:
-        return self.target("product-judgement")
+        return self.target("shape")
 
     def assert_success(self, result: subprocess.CompletedProcess[str], message: str = "installer should succeed"):
         self.assert_(result.returncode == 0, f"{message}\nstdout: {result.stdout}\nstderr: {result.stderr}")
@@ -119,23 +119,42 @@ class InstallerTest:
             self.assert_((self.source_root / skill / "SKILL.md").is_file(), f"{skill} source should remain")
         self.assert_("removed" in uninstall.stdout, "uninstall should report removed links")
 
-    def test_legacy_product_judgement_link_is_migrated_only_when_owned(self) -> None:
+    def test_shape_install_flag_selects_only_product_judgement(self) -> None:
+        args = self.project_arguments() + ["--skill", "shape"]
+        result = self.assert_success(self.invoke(args))
+        self.assert_("product-judgement" in result.stderr, "old selector should explain the new name")
+        current = self.target("product-judgement")
+        self.assert_equal([current], list(current.parent.iterdir()))
+        self.assert_equal(current.resolve(), (self.source_root / current.name).resolve())
+
+    def test_shape_migration_keeps_old_link_when_new_name_is_taken(self) -> None:
+        current = self.target("product-judgement")
+        current.mkdir(parents=True)
+        custom = current / "SKILL.md"
+        custom.write_text("local custom skill", encoding="utf-8")
+        old = self.legacy_target()
+        old.symlink_to(self.source_root.resolve() / "shape")
+        self.assert_failure(self.invoke(self.project_arguments() + ["--skill", current.name]))
+        self.assert_(old.is_symlink(), "conflict must leave the old link intact")
+        self.assert_equal("local custom skill", custom.read_text(encoding="utf-8"))
+
+    def test_legacy_shape_link_is_migrated_only_when_owned(self) -> None:
         skills_root = self.project_root / ".claude" / "skills"
         skills_root.mkdir(parents=True)
         legacy = self.legacy_target()
-        legacy.symlink_to(Path(os.path.realpath(self.source_root)) / "product-judgement")
+        legacy.symlink_to(Path(os.path.realpath(self.source_root)) / "shape")
 
         result = self.assert_success(
             self.invoke(self.project_arguments()),
-            "a legacy link from this checkout should migrate to Shape",
+            "a legacy link from this checkout should migrate to Product Judgement",
         )
         self.assert_(not self.path_present(legacy), "owned legacy link should be removed")
-        shape = self.target("shape")
-        self.assert_(shape.is_symlink(), "Shape should be installed as a link")
-        self.assert_equal(os.path.realpath(self.source_root / "shape"), os.path.realpath(shape))
+        generalist = self.target("product-judgement")
+        self.assert_(generalist.is_symlink(), "Product Judgement should be installed as a link")
+        self.assert_equal(os.path.realpath(self.source_root / "product-judgement"), os.path.realpath(generalist))
         self.assert_("removed" in result.stdout, "legacy migration should report removal")
 
-        external = self.temporary_root / "other-checkout" / "nested" / "product-judgement"
+        external = self.temporary_root / "other-checkout" / "nested" / "shape"
         external.parent.mkdir(parents=True)
         legacy.symlink_to(external)
         self.assert_success(
@@ -158,7 +177,7 @@ class InstallerTest:
     def test_renamed_links_are_migrated_only_when_owned(self) -> None:
         skills_root = self.project_root / ".claude" / "skills"
         skills_root.mkdir(parents=True)
-        migrations = (("crux", "signal"), ("weave", "shape"))
+        migrations = (("crux", "signal"), ("weave", "product-judgement"))
 
         for old_skill, _ in migrations:
             self.target(old_skill).symlink_to(Path(os.path.realpath(self.source_root)) / old_skill)
@@ -233,7 +252,7 @@ class InstallerTest:
         self.assert_(old_destination.is_symlink(), "the owned old link must remain after a conflict")
         self.assert_equal(str(Path(os.path.realpath(self.source_root)) / "crux"), os.readlink(old_destination))
         self.assert_equal("conflicting install\n", keep_me.read_text(encoding="utf-8"))
-        self.assert_(not self.path_present(self.target("shape")), "no unrelated renamed Skill should be installed")
+        self.assert_(not self.path_present(self.target("product-judgement")), "no unrelated renamed Skill should be installed")
 
     def test_copy_install_tracks_content_updates_and_refuses_customization(self) -> None:
         arguments = self.project_arguments() + ["--copy"]

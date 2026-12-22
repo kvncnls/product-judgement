@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Judgement"
+  short_description: "Shape the whole experience as your product evolves"
+  default_prompt: "Use $product-judgement to review this experience and recommend what to keep, change or leave out."

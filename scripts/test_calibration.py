@@ -113,10 +113,10 @@ class ScoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             scoring.compare(self.data, self.run)
 
-    def test_shape_has_no_composite_band(self):
-        self.assertNotIn("shape", canonical.DIMENSIONS)
+    def test_generalist_has_no_composite_band(self):
+        self.assertNotIn("product-judgement", canonical.DIMENSIONS)
         with self.assertRaises(ValueError):
-            canonical.band_for("shape", [4, 4, 4])
+            canonical.band_for("product-judgement", [4, 4, 4])
 
 
 class ScoreBandCLITests(unittest.TestCase):
@@ -135,7 +135,7 @@ class ScoreBandCLITests(unittest.TestCase):
         self.assertEqual(result.stdout, "Broken\n")
 
     def test_first_matching_band_in_each_standalone_install(self):
-        for name in (*scoring.DIMENSIONS, "shape"):
+        for name in (*scoring.DIMENSIONS, "product-judgement"):
             for last, expected in (("2", "Broken"), ("3", "Significant rework")):
                 with self.subTest(skill=name, last=last):
                     result = subprocess.run(
@@ -155,9 +155,9 @@ class ScoreBandCLITests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, "Solid\n")
 
-    def test_cli_rejects_shape_and_noncanonical_scores(self):
+    def test_cli_rejects_generalist_and_noncanonical_scores(self):
         for arguments in (
-            ("shape", "4", "4", "4"),
+            ("product-judgement", "4", "4", "4"),
             ("focal", "4", "4", "4.0"),
             ("focal", "4", "4", "5"),
             ("focal", "4", "4"),

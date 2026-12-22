@@ -22,7 +22,7 @@ const SKILLS = [
   { value: 'compass', label: 'compass', hint: 'Never lost across a journey' },
   { value: 'flywheel', label: 'flywheel', hint: 'Earn the next valuable step' },
   { value: 'soul', label: 'soul', hint: 'Creative direction and critique for UI and graphic design.' },
-  { value: 'shape', label: 'shape', hint: 'Design and improve the whole product experience' },
+  { value: 'product-judgement', label: 'product-judgement', hint: 'Shape the whole experience' },
 ]
 
 function run(args) {

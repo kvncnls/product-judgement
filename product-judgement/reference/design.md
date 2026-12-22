@@ -2,7 +2,7 @@
 
 ## Define success before proposing a surface
 
-Use [Shape's discovery sequence](../SKILL.md) before proposing changes to an existing experience. Preserve the first impression and check it against the relevant implementation before deciding whether to consult Signal or ask for context. For a new experience, start with the supplied situation and any evidence of today's alternative.
+Use [Product Judgement's discovery sequence](../SKILL.md) before proposing changes to an existing experience. Preserve the first impression and check it against the relevant implementation before deciding whether to consult Signal or ask for context. For a new experience, start with the supplied situation and any evidence of today's alternative.
 
 Give a short account of who needs what, why now, what the product can deliver and what success would look like. Distinguish the business aim. Would a person still have achieved their goal if they declined? Identify any assumption that changes the proposal and what would settle it. Keep an unverified opportunity separate from a demonstrated problem.
 

@@ -11,7 +11,7 @@ For each assumption Signal records **Supported / Contradicted / Unknown** separa
 
 The [decision brief](SKILL.md#decision-brief) recommends **proceed, test first, reshape, hold or stop**. It names the user outcome, business objective when known, current alternative, evidence, tradeoff and what could reverse the decision. The appropriate commitment might be a small fix, a prototype, a pilot or ongoing delivery.
 
-Share the brief with Shape when it covers the same audience and task. Signal carries forward the scope of the recommendation and its conditions. For example, a recommendation to try a pilot leaves rollout open. If Shape asks about one assumption, Signal answers that question without starting an interview or routing the work elsewhere.
+Share the brief with Product Judgement when it covers the same audience and task. Signal carries forward the scope of the recommendation and its conditions. For example, a recommendation to try a pilot leaves rollout open. If Product Judgement asks about one assumption, Signal answers that question without starting an interview or routing the work elsewhere.
 
 When a comparison would help, Signal can plan parallel experiments against the same baseline. With prototyping in scope, an available **Design Lab** can run the working comparison and preserve it. Signal can also use a manual comparison or an isolated prototype on its own.
 

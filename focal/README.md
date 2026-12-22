@@ -73,7 +73,7 @@ Focal does not own:
 - the placement of memorable or expressive moments—that is [Soul](https://github.com/kvncnls/product-judgement/tree/main/soul);
 - typography, color, spacing systems, animation implementation, purely editorial page architecture, or backend work. Functional decisions inside a marketing, guide or documentation page—such as a calculator, form or plan picker—remain in scope.
 
-Use [Shape](https://github.com/kvncnls/product-judgement/tree/main/shape) when the question crosses several of those scales.
+Use [Product Judgement](https://github.com/kvncnls/product-judgement/tree/main/product-judgement) when the question crosses several of those scales.
 
 ## Install and update
 
@@ -126,7 +126,7 @@ Point the agent at a frame, screenshot, component, route, prototype or running p
 - **Goal, Coverage and Basis** explain whose job is being assessed, the scope of the evidence, material gaps and a confirming check.
 - **Comprehension** checks purpose, action and predicted result independently for each device.
 - **Scorecard**—Information Architecture, Progressive Disclosure, and Visual Hierarchy scored `0–4`, with the native `/12` total only when all three dimensions are evaluable.
-- **Affordances** groups unmet needs, cues, interpretations and verified outcomes in a standalone audit. Each cause affects at most one discipline. A verified interaction failure can block release even if it falls outside all three rubrics. Shape uses its own combined report.
+- **Affordances** groups unmet needs, cues, interpretations and verified outcomes in a standalone audit. Each cause affects at most one discipline. A verified interaction failure can block release even if it falls outside all three rubrics. Product Judgement uses its own combined report.
 - **Issues**—P0–P3 findings with exact locators and concrete fixes.
 - **Top moves**—up to three high-leverage changes; fewer when fewer are justified.
 - **Next**—structural-before-executional sequencing and any Compass, Flywheel, or Soul handoff.
