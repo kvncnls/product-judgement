@@ -14,6 +14,8 @@ $product-judgement Audit the search experience on desktop and mobile.
 
 For a Claude Code folder install use `/product-judgement`. In the Claude Code plugin use `/product-judgement:product-judgement`. This Skill replaces Shape.
 
+[Compare the five shared modes and see example prompts](./SKILL.md). Only Signal offers Brief and Challenge.
+
 ## What changes when a product grows?
 
 If we knew all of today's requirements on day one, would we still design it this way? A new Alerts tab might duplicate saved searches. An optional alert on a saved search can reuse the filters while ordinary saving stays silent. If a team shares searches, a person's notification choices may still need to stay private.

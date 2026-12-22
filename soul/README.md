@@ -8,6 +8,8 @@ Soul gives creative direction and critique for apps, marketing pages, posters, i
 
 > Explore generously. Select deliberately. Refine relentlessly. Ship what belongs.
 
+[Compare the five shared modes and see example prompts](./SKILL.md). Only Signal offers Brief and Challenge.
+
 ## Start with your question
 
 | Try asking | What you can expect |

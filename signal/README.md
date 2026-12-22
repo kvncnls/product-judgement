@@ -10,6 +10,8 @@ Signal is **always unscored**. Evidence status (`Supported`, `Contradicted` or
 `Unknown`) stays separate from evidence strength (`Strong`, `Moderate`, `Weak`
 or `Unknown`). No mode produces a numeric score, total, average or band.
 
+Signal shares Consult, Explore, Build, Review and Audit with the other five skills. It also offers **Brief** and **Challenge**. [Compare all seven modes with examples](./SKILL.md).
+
 ## Modes
 
 - **Consult** — a short recommendation, tradeoff and check.
