@@ -93,7 +93,7 @@ work it saves and suggest trying a call that needs no follow-up. The answer stay
 ### Build a screen
 
 ```text
-/focal build a checkout screen for a food-delivery app
+/focal Design a checkout screen for a food-delivery app.
 ```
 
 A [focused change](./reference/build.md) gets a concrete design, the reason
@@ -117,7 +117,7 @@ See [an example with optional follow-up scheduling](./reference/build-example.md
 ### Review a screen
 
 ```text
-/focal review this import preview
+/focal What’s confusing about this import preview? What would you change first?
 ```
 
 An ordinary review says what works, what gets in the way, what to change first
@@ -128,7 +128,7 @@ a register or state inventory. See [the compact review guide](./reference/critiq
 ### Explore alternatives
 
 ```text
-/focal explore whether this control belongs in the existing editor
+/focal Compare putting this control in the editor with keeping it in settings.
 ```
 
 Focal holds the same task, content, constraints and failure case steady while
@@ -138,11 +138,10 @@ the [exploration guide](./reference/explore.md) for a small experiment plan.
 ### Audit a screen
 
 ```text
-/focal audit this dashboard
+/focal Give me a formal audit of this dashboard.
 ```
 
-Use `audit` only for a formal audit, scorecard or a
-matched prior scored review. A plain request to review is unscored.
+Ask for an audit when you need a scorecard or a comparison with a previous scored review. Everyday feedback is unscored.
 
 Point the agent at a frame, screenshot, component, route, prototype or running product. Focal leads with the biggest consequence for the user and explains what to fix first or preserve. It checks purpose, action and predicted result separately on each device. A consequential comprehension failure caps the band at Solid. Compare revisions within each device against a matched baseline.
 

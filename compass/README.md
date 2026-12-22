@@ -63,7 +63,7 @@ and a way to check the advice, without scoring the journey.
 ## Build a journey
 
 ```text
-/compass build a license renewal journey for first-time and returning applicants. The city decides after submission.
+/compass Design a license renewal journey for first-time and returning applicants. The city decides after submission.
 ```
 
 Share the goal, starting points, constraints and known service capabilities when available. A [focused change](./reference/build.md) gets a proposed route, the reason for it, the affected behavior and a way to check it. When implementation is part of the request, Compass applies those decisions during the work.
@@ -73,7 +73,7 @@ For a whole journey, a complex handoff or an explicit request, the [full Flow Sp
 ## Review a journey
 
 ```text
-/compass review how people return to an unfinished application
+/compass Where might people lose their place when they return to an unfinished application?
 ```
 
 An ordinary review says what works, what gets in the way, what to change first
@@ -83,7 +83,7 @@ journey type, full map or state inventory. Reviews are unscored.
 ## Explore route alternatives
 
 ```text
-/compass explore whether pickup should branch before address entry
+/compass Compare offering pickup before address entry with offering it afterward.
 ```
 
 Compass holds the same person, start, task, content and failure case steady,
@@ -93,7 +93,7 @@ the [exploration guide](./reference/explore.md) for a small experiment plan.
 ## Audit a journey
 
 ```text
-/compass audit how applicants find out whether their renewal was received after a connection loss.
+/compass Run a formal audit of how applicants confirm receipt of a renewal after a connection loss.
 ```
 
 Provide the screens, routes or observations you have. Compass compares **information scent** (what the available choices suggest) with the actual landing. It separates a person's observed expectations from an interpretation of a screenshot. An unexplained exit alone cannot distinguish a failed journey from an informed choice to stop.
