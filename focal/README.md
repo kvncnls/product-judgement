@@ -6,15 +6,7 @@
 
 Ask Focal about a button, a new feature or an entire screen. It checks what people need to do, spots problems with the proposed approach and explains what to change or keep in terms of the task. You can describe the problem in your own words.
 
-Focal has five standalone modes: **consult** for one decision, **build** for
-a concrete screen change, **review** for an ordinary unscored critique,
-**explore** for meaningful alternatives and **audit** for an explicit formal
-scorecard. Everyday help stays short; deeper references are available when
-the decision needs them.
-
 “One clear intent” does not mean one action, one content block, or one possible user goal. A task screen usually has one primary action. A hub can offer many ranked destinations. An exploration surface can foreground many items. Focal asks whether the screen has one legible reason for bringing those elements together and an action model that fits the kind of screen it is.
-
-[Compare the five shared modes and see example prompts](./SKILL.md). Only Signal offers Brief and Challenge.
 
 ## The method
 
@@ -40,7 +32,7 @@ Focal also asks whether the interface can reduce unnecessary choices by recogniz
 
 > If we had all of today’s requirements on day one, would we still design this screen this way?
 
-Focal asks this in consults, builds and reviews under [Information Architecture](./SKILL.md#information-architecture). A team adding follow-up scheduling to a call log might start with a separate task form. Designed together, the two capabilities can share the contact and call details. A rep who wants a reminder can choose a date while logging the call. A rep logging a wrong number can finish as before.
+Focal checks this under [Information Architecture](./SKILL.md#information-architecture). A team adding follow-up scheduling to a call log might start with a separate task form. Designed together, the two capabilities can share the contact and call details. A rep who wants a reminder can choose a date while logging the call. A rep logging a wrong number can finish as before.
 
 In a build, Focal explains how the feature fits and what existing work it saves. In a review, it checks what the current structure costs people and which familiar paths to protect. A dedicated control can be the right choice when it makes an action easier to find, safer or accessible.
 
@@ -96,8 +88,7 @@ The examples below use `/focal` for a Claude Code folder install. With the Claud
 
 “Where should we put the button for scheduling a follow-up?” is enough.
 Focal can suggest an optional date beside the call outcome, explain whose
-work it saves and suggest trying a call that needs no follow-up. A consult
-stays brief and unscored.
+work it saves and suggest trying a call that needs no follow-up. The answer stays brief and unscored.
 
 ### Build a screen
 

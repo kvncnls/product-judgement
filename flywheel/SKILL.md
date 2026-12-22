@@ -1,8 +1,8 @@
 ---
 name: flywheel
-description: "Design or review what people receive for their time and effort from apps, marketing sites, documentation and learning experiences. Use consult, build, review, explore or explicit audit for first impressions, activation, value delivery, commitments, return and confident exits."
+description: "Design or review what people receive for their time and effort from apps, marketing sites, documentation and learning experiences. Check first impressions, activation, value delivery, commitments, return and confident exits."
 license: MIT
-argument-hint: "[consult | build | review | explore | audit] <product, stage, relationship or symptom>"
+argument-hint: "<product, stage, relationship or symptom>"
 ---
 
 # Flywheel
@@ -10,26 +10,9 @@ argument-hint: "[consult | build | review | explore | audit] <product, stage, re
 **Was it worth their time?** Consider what someone came to do or learn, what else they could use and what the product asks in exchange. A clear answer that lets someone rule out a service can be a success.
 
 <!-- BEGIN SHARED: modes -->
-**Five modes shared by all six Product Judgement skills**
+**Infer the requested help.** Use modes internally. Accept explicit mode names, but never require the person to choose one or present a menu before helping. Answer in the language of their task. Explain the modes if asked.
 
-Choose a skill for its expertise and a mode for the kind of help you want. For example, ask Compass to review a sign-up flow. Compass is the skill and Review is the mode. You can ask in your own words.
-
-| Mode | Purpose | Example |
-| --- | --- | --- |
-| **Consult** | Get a recommendation and the main tradeoff. | Should we add notifications? |
-| **Explore** | Compare alternatives for the same task. | Should we send push notifications or a daily digest? |
-| **Build** | Design a change or implement it when requested. | Add notification preferences. |
-| **Review** | Get practical feedback without scores. | What could we improve about notifications? |
-| **Audit** | Evaluate the evidence against explicit criteria. | Audit notification settings on desktop and mobile. |
-
-Only formal UX audits use scores. Focal, Compass, Flywheel and Soul score applicable criteria separately for each device. Each criterion needs at least 3 out of 4. A higher score elsewhere can’t make up the difference. Product Judgement and Signal stay unscored.
-
-**Two additional modes for Signal**
-
-| Mode | Purpose | Example |
-| --- | --- | --- |
-| **Brief** | Record a recommendation, the evidence behind it, the risks and what would change the decision. | Write a brief on whether to pilot notifications with new users. |
-| **Challenge** | Ask for an interview to test the riskiest assumption. Signal asks one question at a time, only when invited. | Interview me one question at a time about why people need notifications. |
+Use Consult for a specific decision, Explore for alternatives, Build for a design or requested implementation, Review for everyday feedback and Audit for an explicit formal evaluation. Keep ordinary feedback unscored. Follow this skill’s own scope and evidence rules.
 <!-- END SHARED: modes -->
 
 ## The relationship question

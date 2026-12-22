@@ -8,25 +8,17 @@ judgment in plain language.
 
 Signal is **always unscored**. Evidence status (`Supported`, `Contradicted` or
 `Unknown`) stays separate from evidence strength (`Strong`, `Moderate`, `Weak`
-or `Unknown`). No mode produces a numeric score, total, average or band.
+or `Unknown`). You’ll get the evidence behind the recommendation and the questions that remain open.
 
-Signal shares Consult, Explore, Build, Review and Audit with the other five skills. It also offers **Brief** and **Challenge**. [Compare all seven modes with examples](./SKILL.md).
+## When you’re still figuring out what to build
 
-## Modes
+- “Interview me about this idea, one question at a time. Challenge my assumptions.”
+- “Write a decision brief explaining whether we should build this, what evidence supports it and what could change our minds.”
+- “What’s the smallest experiment we could run to find out if this is worth building?”
 
-- **Consult** — a short recommendation, tradeoff and check.
-- **Build** — a bounded scope and reversible change or pilot, with success,
-  guardrails, ownership and stop conditions.
-- **Review** — an ordinary, unscored critique of what to keep, change or test.
-- **Explore** — meaningful alternatives against the same current baseline,
-  including a no-new-feature direction where credible.
-- **Audit** — an explicit formal evidence and investment brief, never a score.
-- **Brief** — a reusable decision brief on request or for a consequential
-  choice: proceed, test first, reshape, hold or stop.
-- **Challenge** — a one-question-at-a-time interview only when requested.
+Signal only starts an interview when you ask for one. You can also ask it to compare alternatives, critique an existing proposal or audit the evidence behind an investment decision.
 
-Every mode applies the day-one question: if today's requirements were known at
-the beginning, would we still design the product this way? Check cumulative
+If we knew all of today’s requirements on day one, would we still design the product this way? Check cumulative
 complexity, maintenance and removal, and what people who skip the proposed
 feature keep.
 

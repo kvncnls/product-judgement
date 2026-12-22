@@ -8,21 +8,15 @@ Does the result justify what people spend in time, money, effort and attention? 
 
 Flywheel finds where a product loses value and decides which relationship stage to fix first. Establish the intended cadence and success outcome before judging return, frequency, conversion or engagement. Recurring products may need return and advocacy. Finite or infrequent services may succeed through completion, safe handoff and exit. Flywheel does not buy attention or prescribe a growth channel.
 
-[Compare the five shared modes and see example prompts](./SKILL.md). Only Signal offers Brief and Challenge.
+## Start with a question
 
-## Modes
+- “Do people get a useful result before we ask them to create an account?”
+- “Compare asking for a referral now with waiting until the first successful import.”
+- “Design a smaller trial and tell me how we’ll know whether it helped.”
 
-- **Consult** — a short, unscored recommendation with its tradeoff and check.
-- **Build** — an unscored relationship change with scope, first value, earned
-  asks, guardrails and a smallest pilot or validation check.
-- **Review** — an ordinary, unscored critique of what works, what costs the
-  person, what to preserve and what to repair first.
-- **Explore** — meaningful alternatives against the same task and baseline,
-  including a no-new-feature or no-new-ask direction where credible.
-- **Audit** — an explicit formal diagnosis using the native four-play rubric
-  and `/16` rules in [reference/review.md](reference/review.md).
+Ask for a [formal audit](reference/review.md) when you need scores and the evidence behind them.
 
-Every mode applies the relationship question from day one. Check cumulative
+Check cumulative
 complexity, maintenance, support, the path for people who skip the feature and
 whether a finite service should end cleanly instead of manufacturing return.
 
@@ -51,7 +45,7 @@ A **relationship leak** is the first point where momentum materially drops again
 
 > If we designed the relationship with the user from day one, would we still ask them to do this, at this moment?
 
-Flywheel applies this question in consults, builds and reviews. An invitation
+An invitation
 can help an author who needs a reviewer. The same invitation stacked with a
 survey and an upgrade can make it hard to get back to the draft. Flywheel
 explains what to keep, what can wait and what someone can still do if they
@@ -122,7 +116,7 @@ See the [locked diagnosis output](./reference/review.md#output-format) and the c
 
 Try “Should we ask people to refer a colleague after their first import?”
 Flywheel checks whether the person has received a useful result yet and
-whether sharing would help anyone. A consult gives a short recommendation,
+whether sharing would help anyone. You’ll get a short recommendation,
 the main tradeoff and a check that could change it.
 
 ### Build a relationship stage

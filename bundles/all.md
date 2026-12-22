@@ -19,7 +19,7 @@ Choose consult, build, review, explore or audit from the request. Everyday revie
 name: product-judgement
 description: "Shape the whole experience. Start here to decide what belongs in a product, integrate a new feature, simplify an existing design, compare alternatives or audit UX. Use with an idea, selected design, prototype or working app. Check visible cues against implementation and coordinate Signal, Focal, Compass, Flywheel and Soul when relevant."
 license: MIT
-argument-hint: "[consult | build | review | explore | audit] <product, idea, design or decision>"
+argument-hint: "<product, idea, design or decision>"
 ---
 
 # Product Judgement
@@ -29,26 +29,9 @@ argument-hint: "[consult | build | review | explore | audit] <product, idea, des
 <a id="shared-modes"></a>
 
 <!-- BEGIN SHARED: modes -->
-**Five modes shared by all six Product Judgement skills**
+**Infer the requested help.** Use modes internally. Accept explicit mode names, but never require the person to choose one or present a menu before helping. Answer in the language of their task. Explain the modes if asked.
 
-Choose a skill for its expertise and a mode for the kind of help you want. For example, ask Compass to review a sign-up flow. Compass is the skill and Review is the mode. You can ask in your own words.
-
-| Mode | Purpose | Example |
-| --- | --- | --- |
-| **Consult** | Get a recommendation and the main tradeoff. | Should we add notifications? |
-| **Explore** | Compare alternatives for the same task. | Should we send push notifications or a daily digest? |
-| **Build** | Design a change or implement it when requested. | Add notification preferences. |
-| **Review** | Get practical feedback without scores. | What could we improve about notifications? |
-| **Audit** | Evaluate the evidence against explicit criteria. | Audit notification settings on desktop and mobile. |
-
-Only formal UX audits use scores. Focal, Compass, Flywheel and Soul score applicable criteria separately for each device. Each criterion needs at least 3 out of 4. A higher score elsewhere can’t make up the difference. Product Judgement and Signal stay unscored.
-
-**Two additional modes for Signal**
-
-| Mode | Purpose | Example |
-| --- | --- | --- |
-| **Brief** | Record a recommendation, the evidence behind it, the risks and what would change the decision. | Write a brief on whether to pilot notifications with new users. |
-| **Challenge** | Ask for an interview to test the riskiest assumption. Signal asks one question at a time, only when invited. | Interview me one question at a time about why people need notifications. |
+Use Consult for a specific decision, Explore for alternatives, Build for a design or requested implementation, Review for everyday feedback and Audit for an explicit formal evaluation. Keep ordinary feedback unscored. Follow this skill’s own scope and evidence rules.
 <!-- END SHARED: modes -->
 
 <a id="shared-first-principles"></a>
@@ -457,9 +440,9 @@ When results arrive, repeat the same task and most consequential failure case wh
 
 ---
 name: signal
-description: "Decide which real product problem or opportunity deserves investment now. Use for discovery, idea validation, competing requests, scope, reversible pilots, parallel experiments or revisiting a decision after results. Challenge mode interviews one question at a time on explicit request."
+description: "Decide which real product problem or opportunity deserves investment now. Use for discovery, idea validation, competing requests, scope, reversible pilots, parallel experiments or revisiting a decision after results. Ask for an interview to test assumptions one question at a time."
 license: MIT
-argument-hint: "[consult | build | review | explore | audit | brief | challenge] <problem, opportunity, decision or results>"
+argument-hint: "<problem, opportunity, decision or results>"
 ---
 
 # Signal
@@ -873,7 +856,7 @@ pilot can justify a limited tool while broad rollout remains undecided.
 name: focal
 description: "Decide what belongs on a screen. Review or design controls, labels, forms and dashboards. Check affordances, signifiers, hierarchy and whether people can predict who can act and what will change."
 license: MIT
-argument-hint: "[consult | build | review | explore | audit] <screen, file, or description>"
+argument-hint: "<screen, file, or description>"
 ---
 
 # Focal
@@ -1895,7 +1878,7 @@ constraint or evidence check, not an invented implementation detail.
 name: compass
 description: "Help people find their way, avoid needless work and recover across screens and states. Use for navigation, forms, search, task lists, handoffs and journeys."
 license: MIT
-argument-hint: "[consult | build | review | explore | audit] <flow, journey, or description>"
+argument-hint: "<flow, journey, or description>"
 ---
 
 # Compass
@@ -2761,9 +2744,9 @@ Compare the last verified result with the original goal. If another person or se
 
 ---
 name: flywheel
-description: "Design or review what people receive for their time and effort from apps, marketing sites, documentation and learning experiences. Use consult, build, review, explore or explicit audit for first impressions, activation, value delivery, commitments, return and confident exits."
+description: "Design or review what people receive for their time and effort from apps, marketing sites, documentation and learning experiences. Check first impressions, activation, value delivery, commitments, return and confident exits."
 license: MIT
-argument-hint: "[consult | build | review | explore | audit] <product, stage, relationship or symptom>"
+argument-hint: "<product, stage, relationship or symptom>"
 ---
 
 # Flywheel
@@ -3945,7 +3928,7 @@ gets a constraint or evidence check, not an invented implementation detail.
 name: soul
 description: "Give creative direction and critique for apps, interactions, marketing pages, posters, illustrations and visual identities. Use to find what could be distinctive, explain why a design works, compare alternatives or decide what to keep, push or simplify. Also handles formal product experience audits."
 license: MIT
-argument-hint: "[consult | review | explore | build | audit] <work or creative decision>"
+argument-hint: "<work or creative decision>"
 ---
 
 # Soul
