@@ -39,7 +39,7 @@ Map the core journey and record every candidate:
 
 Then rank each on **magnitude** (how meaningful), **frequency** (how often, when repeat use is intended), **distinctiveness** (does this product create it in a way others do not), **visibility** (does the user recognize it), **shareability** (is there a natural artifact), and **commercial relevance** (does it support an authorized deeper use or payment). For a finite or infrequent service, rank completion quality, handoff, and safe exit instead of inventing a recurring frequency or next ask.
 
-Prioritize consequential gaps by the repair rules in [Flywheel](../SKILL.md). A large, verified benefit that goes unnoticed is a candidate for clearer feedback.
+Prioritize consequential gaps by the repair rules in [the diagnosis guide](diagnosis.md). A large, verified benefit that goes unnoticed is a candidate for clearer feedback.
 
 ## Make value visible
 

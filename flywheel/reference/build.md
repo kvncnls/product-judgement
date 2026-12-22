@@ -3,7 +3,9 @@
 Use [Flywheel](../SKILL.md) to make the relationship decision for every
 build. Work from the person, their current alternative and the useful result
 they need. If implementation is in scope, apply the decision while building
-and check the result. Builds are unscored.
+and check the result. Builds are unscored. Define the audience, task, device,
+time window and deliberate exclusions before proposing a pilot; preserve a
+clear path for people who skip the change.
 
 ## Five moves
 
@@ -27,6 +29,16 @@ and check the result. Builds are unscored.
    recovery and productive effort. Name the relevant states, natural cadence
    and a realistic check. For a finite or infrequent service, test completion,
    handoff and safe exit instead of inventing a return loop.
+
+## Scope and pilot
+
+For a bounded pilot, state the baseline, included audience and task, first
+usable benefit, success and failure rules, guardrails, owner and observation
+window. Include the cost to support, maintain and remove the change. Name what
+people who decline keep and the condition to expand, reshape, repeat or stop.
+Label simulations, manual help and unrun checks. A prototype can establish
+feasibility or comprehension; it cannot establish adoption, conversion or
+lasting value by itself.
 
 ## Focused change
 

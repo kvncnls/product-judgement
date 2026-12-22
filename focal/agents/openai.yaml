@@ -1,4 +1,4 @@
 interface:
   display_name: "Focal"
   short_description: "Decide what belongs on a screen and what should stand out"
-  default_prompt: "Use $focal to help me design or improve this screen. Explain what to change or keep, why it matters to the person using it and how to check the result."
+  default_prompt: "Use $focal to review this screen. What might someone miss or misunderstand, and what should I keep or change first?"

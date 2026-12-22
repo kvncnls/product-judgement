@@ -1,4 +1,4 @@
-# Compass Review: the three discipline flow audit
+# Compass formal journey audit
 
 Review the journey from the person's starting point to the last verified
 result. Check the requested concern, then look for a more consequential
@@ -102,7 +102,7 @@ Use the narrowest defensible locator supported by the evidence. If one field is 
 
 ## Adjust for journey type
 
-Use the first match in the [journey types table](../SKILL.md#registers-journey-types).
+Use the first match in the [journey types table](journeys.md#journey-types).
 Assess progress and recovery for that type. Check each distinct branch on
 its own terms. A task list can show progress through task statuses, while
 exploration needs a way home. Judge saving, expiry and re-entry only when

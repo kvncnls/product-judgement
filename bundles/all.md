@@ -4,7 +4,7 @@
 
 All six Skills in one file. Signal examines the premise. Product Judgement coordinates design and four UX reviews.
 
-Use just the relevant sections for a consultation, idea challenge, design or comparison. In a holistic audit consider Focal → Compass → Flywheel → Soul in order and assess the applicable areas. Common uses include a ChatGPT Project or custom GPT knowledge file, a Claude Project, or a single rules file. If your agent supports multi-file Skills, install the Skill folders instead so references load on demand.
+Choose consult, build, review, explore or audit from the request. Everyday reviews are unscored. Use only relevant sections. In a holistic audit consider Focal → Compass → Flywheel → Soul in order and assess the applicable areas. Common uses include a ChatGPT Project or custom GPT knowledge file, a Claude Project, or a single rules file. If your agent supports multi-file Skills, install the Skill folders instead so references load on demand.
 
 ---
 
@@ -19,52 +19,86 @@ Use just the relevant sections for a consultation, idea challenge, design or com
 name: product-judgement
 description: "Shape the whole experience. Start here to decide what belongs in a product, integrate a new feature, simplify an existing design, compare alternatives or audit UX. Use with an idea, selected design, prototype or working app. Check visible cues against implementation and coordinate Signal, Focal, Compass, Flywheel and Soul when relevant."
 license: MIT
-argument-hint: "[consult | design | challenge | explore | audit] <product decision or flow>"
+argument-hint: "[consult | build | review | explore | audit] <product, idea, design or decision>"
 ---
 
 # Product Judgement
 
-**Shape the whole experience.**
-
-Product Judgement coordinates the decision and stays **unscored**. Respect the requested scope, deliverable and settled choices. “Review this design $product-judgement” is enough to start when the subject can be identified. A brief or previous Signal run is optional.
-
-> **If we had all of today’s requirements on day one, would we still design this product experience this way?**
+**Shape the whole experience.** Bring product judgment back into building. Help someone decide what belongs, how the pieces should work together and when to stop. A person new to design can start here with an idea, a selected view or a working product.
 
 <a id="shared-first-principles"></a>
 
 <!-- BEGIN SHARED: first-principles -->
-**Design from first principles.** Start from the outcome, constraints and settled decisions. Compare the proposed solution with what works today, including for people who skip it. In a review, use alternatives to guide repairs and judge only the observed experience. In a Product Judgement review, each specialist uses the shared context and flags dependencies outside its scope.
+**Make the experience as simple as the person's needs allow, and as delightful as the moment deserves.**
+
+**Design from first principles.** What is the person trying to do? If we knew all of today's requirements on day one, would we design it this way? Consider the surrounding experience even for a small change. Compare keeping, extending, combining or removing what exists with adding something new. Preserve distinct paths when goals, permissions or consequences differ.
+
+**Earn complexity.** Walk the result for someone using the change and someone skipping it. What must each now learn, notice, decide or repeat? Protect familiarity, access, informed choice and recovery. Look for a detail that could bring relief, confidence or pleasure. Keeping the current design can be the right call.
+
+**Develop judgment.** Explain the decisive tradeoff through something the person can see or try. Challenge a proposed solution while honoring the goal and settled constraints. If an alternative changes an explicit requirement or leaves a consequential choice to the user, surface it before substituting. In reviews, use alternatives to guide repairs. Judge only the experience in evidence.
 <!-- END SHARED: first-principles -->
 
-Product Judgement owns the answer across screens, journeys, commitments and moments. Apply it in quick advice, design and reviews, even without a feature history. Keep a focused answer short. Mention a wider change only when it changes the decision at hand.
+## Understand before judging
 
-**When reviewing an existing design, inspect the project in this order.**
+Match the depth to the decision. For a new idea, start from what people do today. For an existing design, even without a brief or feature history, inspect in this order.
 
-1. Open the selected view by itself and note the visible promise.
-2. List the project files. Follow the matching action in source to its last effect. Search by label, route, feature or handler name. An exact copy search can miss a handler in a prototype. A screenshot or text capture can have matching code beside it.
-3. Then read project notes, research or prior briefs. Compare the requirement with the promise and actual effect before deciding whether Signal or a question is needed.
+1. **See what it promises.** Open the selected view first. Use only the setup needed to find it. What would someone think they can do here, where would they start and what would they expect to happen? Point to the cues. Your interpretation cannot establish what people actually understood.
+2. **Check what it does.** Look for matching files even beside a screenshot. Follow the label, component, route or handler through permissions, state, recovery and the last verifiable effect. Try safe interactions. A local “Sent” message can mask a simulated handoff. Cite the relevant code or test for behavior claims. If only code is available, try rendering first. If only a design is available or in scope, explain that limit and proceed.
+3. **Check the context.** Compare that first impression and actual behavior with relevant requirements, research or prior decisions. Match audience, task, version and device. Discard unrelated context. A signup button shows emphasis, not a visitor's motive. Distinguish what each person wants, what the product can deliver and who acts next.
 
-In the review, cite the implementation file or test and what it establishes. Use “design only” when the scope excludes implementation, access is unavailable or a targeted search found no matching source. Say which applies. Keep any context already supplied distinct from the visible cues.
+If a gap could change the answer, inspect the behavior or identify the smallest useful check. Consult Signal on a disputed product premise, including during quick advice, when it could change the investment, scope or direction. Pass the evidence and strongest alternative. Ask one focused question only if the requester must resolve a consequential choice before useful work can proceed. Continue with independent findings.
+
+## Give the help requested
+
+Infer the intent from ordinary language. Respect an explicit mode. A narrow question stays narrow even with a whole project attached.
+
+- **Consult.** Answer the decision directly. If the request is about a button and the real problem is a redundant step, say so. Explain the smallest useful change.
+- **Build or design.** Use the [design guide](#source-product-judgement-reference-design-md). Show one integrated experience with real content, what happens on failure and what existing behavior must survive. When implementation is requested, make and verify the change in the project. A design request alone calls for a proposal.
+- **Review.** “Review this design” means everyday critique. Lead with the most consequential observation or opportunity, what to preserve and why. Give a practical improvement and a way to check it, or explain why you'd leave it alone. State serious blockers and material unknowns plainly. Separate observed defects from optional ideas. Skip scorecards and specialist reports.
+- **Explore.** Use the [exploration guide](#source-product-judgement-reference-design-md) to make the real tradeoff visible. A different organizing idea can be more useful than several layouts. Compare fairly, recommend a direction when warranted and leave creative choices with the designer unless delegated.
+- **Audit.** An explicit audit, scorecard, benchmark of UX quality or request for scores uses the [formal audit](#source-product-judgement-reference-audit-md). Separate evaluation of the current design from any proposed change. Only audits report scores.
+
+An explicit request for an interview or “grill me” challenge uses [Signal's interview](#source-signal-reference-challenge-md), one question at a time. If unavailable, ask about the most consequential uncertainty and wait. For investment alone use Signal's decision guidance. A request to critique a premise can be answered directly. Respect a settled decision to build.
 
 <a id="shared-consult"></a>
 
 <!-- BEGIN SHARED: consult -->
-**Consult.** Give a concise recommendation, its evidence or assumption, the main tradeoff and a check that could change it. Skip standalone templates, scores and calibration examples. When coordinating a user's request, Product Judgement may consult a relevant owner if the answer could change the recommendation. A skill receiving a consultation answers the caller directly and stops there. Never start a chain of consultations. Formal audits keep their own rules.
+**Consult.** Lead with a short recommendation, its evidence or assumption, the main tradeoff and what could change it. Skip templates and scores. A consulted specialist answers the caller directly and stops. No chain of consultations.
 
-**Experience first.** Name the user's job. Prefer removing work or extending an existing behavior when that serves the job. Explain whose effort a shortcut saves and where the cost moves, including maintenance. Preserve informed choice, accessibility, recovery and safety. Protect the details that make the core experience work.
-
-**Explore when uncertain.** For a novel interaction or a choice that depends on feel, compare two or three meaningfully different approaches against the same task, realistic content and failure case. Include the current or simplest viable approach. Identify what to try side by side and what would change the choice. Build disposable prototypes only when requested or in scope. Skip the exercise for a settled decision or a routine fix.
+**Explore.** When a decision depends on feel or an uncertain mechanism, compare meaningful alternatives on the same task, realistic content and relevant failure case. Include today's approach or the simplest viable one. Explain what each gains and what would settle the choice. Skip forced variants for settled edits. Prototype only when in scope.
 <!-- END SHARED: consult -->
+
+## Bring the work together
+
+Before seeking advice, sketch the simplest whole experience that meets today's requirements. Treat it as a hypothesis. Start with whichever question could change the most work. Outside formal audits, use only the expertise that can change the decision or protect the outcome.
+
+| Question | Specialist |
+|---|---|
+| What need warrants a change and what is worth committing to now? | [Signal](#source-signal-skill-md) |
+| Can people find what matters, recognize who can act and predict the effect? | [Focal](#source-focal-skill-md) |
+| Can they get there, change course, recover and verify the result? | [Compass](#source-compass-skill-md) |
+| What do they get for what we ask of them, even if they never return? | [Flywheel](#source-flywheel-skill-md) |
+| What could make this feel distinctive, rewarding or reassuring? | [Soul](#source-soul-skill-md) |
+
+Use the available installed Skills or included bundle sections. Share the relevant facts, assumptions and limits once. Preserve any conditions on a prior decision. Don't claim unavailable reviews. Answer directly when consulted by another Skill.
+
+**Walk the combined result again.** Would we still design it this way if every need had arrived together? Keep supported observations, drop repairs to steps that disappear and resolve competing advice into one direction. Explain significant reversals. Separate the ideal design from the first worthwhile change and check the familiar path as well as the new one.
+
+For example, a team wants an alert wizard, an email prompt and a new Alerts tab. If people already save searches privately, try an optional alert on that search using its filters. Keep ordinary saving silent. If a colleague can manage shared searches but cannot subscribe others, keep each person's notification choice private and separate.
 
 <a id="shared-context"></a>
 
 <!-- BEGIN SHARED: context -->
-**Shared context.** Work independently or reuse the relevant context supplied. Keep only what affects this decision. Identify the person, trigger, task, underlying goal, first benefit, observable success and current alternative. Distinguish the product's responsibility, business objective and constraints. Separate materially different roles, devices or stages. Use these as working notes. No intake form or prior review is required.
+**Shared context.** Work independently or reuse relevant context. Keep only what affects the decision. Consider who arrived, why now, their goal, current alternative, first benefit and observable success. Separate product responsibilities and business aims. Distinguish roles, devices and stages where they matter. No intake form.
 
-**Carry evidence forward.** Preserve the source, scope and limits of a consequential claim, whether observed, required or inferred. Keep its status (Supported, Contradicted or Unknown) separate from evidence strength (Strong, Moderate, Weak or Unknown). A repeated assumption gains no support. When new evidence changes a claim, flag the conflict, what changed and which decisions need another look. Share only the relevant facts and open questions.
+**Evidence.** Separate observations, requirements and inferences. Preserve source, scope and limits. For consequential claims distinguish status (Supported, Contradicted or Unknown) from evidence strength (Strong, Moderate, Weak or Unknown). Repetition adds no support. Flag conflicts once and revisit only affected decisions.
 
-**Safe verification.** Default to observation. Use a sandbox, test data or a simulation for consequential actions. A review alone never authorizes a real purchase, submission, invitation, deletion or change to someone else's access. Without authorization for that effect, stop before it, state the last verified event and propose the safest check. A simulated success cannot establish real delivery.
+**Safe verification.** Observe by default. Use test data or simulation for consequential actions. A review never authorizes a purchase, submission, invitation, deletion or access change. Without authorization stop before that effect. State the last verified event and safest check. Simulation cannot prove delivery.
 <!-- END SHARED: context -->
+
+## Formal audits only
+
+Product Judgement stays **unscored**. Follow the audit guide in full. Consider Focal → Compass → Flywheel → Soul in order. Keep applicable assessments, evidence, gaps and release blockers per device. Give one repair owner to a shared cause. Signal is optional and unscored. For an explicitly single-area audit use the specialist's own scope and report. Never combine totals into a product grade.
 
 <a id="shared-score-key"></a>
 
@@ -75,56 +109,6 @@ In the review, cite the implementation file or test and what it establishes. Use
 
 Start each criterion unscored. Cite what earns a pass. Within one reviewer, assign each defect to one criterion and explain what must change to reach 3. A higher score elsewhere cannot offset it. Leave unsupported judgments N/E. Keep release severity separate.
 <!-- END SHARED: score-key -->
-
-**Formal audits.** Evaluate the experience people encounter, including interruptions. Use the [audit guide](#source-product-judgement-reference-audit-md) to decide which reviewers apply, what each can verify and what people experience. Assign the repair after those judgments. Use the day-one alternative to improve the design. Give each device its own verdict and scores. A blocker on any supported path applies to the release.
-
-## Understand before judging
-
-Apply the inspection order above even when a brief is supplied. Scale the investigation to the decision. Keep a quick answer short.
-
-1. **First impression.** Use the selected frame, screenshot, prototype, running view or relevant entry point. Use only the setup information necessary to open it. Who appears to benefit? What does it offer, where would someone start and what would they expect to receive? Name the cues. This interpretation cannot establish actual user comprehension.
-2. **Implementation.** Check the relevant components, handlers, routes, permissions, state changes and result or handoff. Exercise safe representative interactions where possible. Look for alternate ways to reach the goal. Preserve discrepancies, including capabilities that only became apparent in source.
-3. **Filter the evidence.** Define the requested audience, entry and endpoint. Check prior Signal briefs and other sources against that task, role, state, version and date. Carry forward only claims that apply here. Exclude other journeys from the context passed to reviewers. If a constraint crosses audiences, verify it applies to this task independently. Keep mismatched versions separate when comparing design and implementation.
-4. **Form a working understanding.** Use the shared context above. For each distinct job or role, trace the first benefit through observable success, which can include informed decline, filing a request or a successful exit. At a handoff, record what each person needs and which event transfers responsibility. For a consequential inference, consider the strongest plausible alternative. A prominent signup button establishes emphasis. It cannot establish that people came to register.
-
-If a source is unavailable, use what remains. With only a design, keep behavior unverified. With only code, try to render the relevant view first. If that is infeasible, label the walkthrough as code-based and leave first impressions untested. A new idea may have no existing experience. Never imply an inspection occurred. If the subject itself remains ambiguous after checking available context, ask which design or route to review.
-
-**Before consulting specialists**, imagine the simplest experience that meets today’s requirements together. Preserve meaningful differences between roles, permissions, risks and goals. Check the ordinary task and the changed one. Treat this first idea as a hypothesis. Specialists can change it.
-
-## Decide when more context matters
-
-After the available checks, ask for **each decision** whether another plausible answer would change the goal, route, recommendation, priority, release judgment or commitment. If the answer is no, proceed. A known blocker can be reported while demand remains unknown.
-
-- **Evidence already suffices.** Proceed when you can explain who benefits, what success means and why the recommendation holds across plausible interpretations. Scope this to the choice at hand. A missing brief alone never triggers Signal or an interview.
-- **Behavior is uncertain.** Inspect or test the specific gap. If inaccessible, name the fastest check. Leave unsupported behavior out of defects, fixes and scores.
-- **A product premise could change the choice.** When coordinating the user's request, use [Signal](#source-signal-skill-md) in consult mode if available, even for quick advice. Give it the single disputed claim, evidence, plausible alternative and decision at stake. This applies to uncertain need, value over the alternative, scope or competing investments. Signal cannot supply missing evidence. If unavailable, keep the premise explicit and the affected advice conditional.
-- **Only the requester can resolve a consequential fact or priority.** Ask one focused question only if the decision cannot usefully proceed without it. Explain what the answer changes. Otherwise give conditional guidance and continue with supported work. Never start an automatic interview.
-
-Pass the same filtered context to each relevant reviewer. Preserve Signal's applicable claim status, evidence strength, source, limits, decision, commitment and conditions. Show material assumptions once so the user can correct them. Ask reviewers to flag conflicting evidence and affected judgments. When a claim changes, update the shared account and revisit only dependent findings. Treat unresolved disagreements as conditional choices with a distinguishing check.
-
-## Route by intent
-
-- **Consult** for a quick opinion or tradeoff. If another skill requested input, answer it directly without further routing. For the user's own question, coordinate any necessary input and return one concise recommendation. No interview, formal scorecard or implementation unless requested.
-- **Challenge** only for an explicit interview or request to be grilled. Use [Signal](#source-signal-skill-md) and its interview guide, one question per turn. If unavailable, ask about the most consequential missing evidence, wait for the answer, and close with the remaining risk and smallest test. Never imply that a missing skill was run.
-- **Design** for a new experience or proposed change, including “build” when the requested output is a design. **Explore** when the user wants alternatives or a novel interaction needs comparison. Follow [Design and exploration](#source-product-judgement-reference-design-md). Give one proposal or comparison, without scoring ideas. A request for code still belongs to the host implementation workflow.
-- **Audit** by default for a general review of an existing design or product, including one complex flow. Follow [the audit contract](#source-product-judgement-reference-audit-md). Send an explicitly single-area review to its owner with the relevant context. Keep the owner's scope and output rules. For example, a request to score only Flywheel Activation stays a targeted `/4` review. In a mixed request assess the existing experience separately from the proposed change.
-- **Idea only.** For a decision about whether to invest, use Signal's decision brief if available. If the user already chose to build or asked for a design, honor that request and examine only open assumptions that could change the scope.
-
-## Who owns the decision?
-
-| Question | Consult |
-| --- | --- |
-| What warrants a change, who would switch, and what could disprove it? | [Signal](#source-signal-skill-md) |
-| Can someone understand the decision, recognize the action and predict the result? | [Focal](#source-focal-skill-md) |
-| Can they act, recover and leave with the right context and reasonable effort? | [Compass](#source-compass-skill-md) |
-| Does the experience deliver value, earn a commitment and support the intended outcome? | [Flywheel](#source-flywheel-skill-md) |
-| Where does craft make a working interaction more useful or distinctive? | [Soul](#source-soul-skill-md) |
-
-Outside a formal audit, start with the unresolved question whose answer could invalidate the most work. Involve another owner only if its answer could change the decision or safeguard the outcome. Stop when the choice is clear. In a holistic audit consider **Focal → Compass → Flywheel → Soul** in that order. A reviewer can have relevant evidence even when another Skill owns the fix. Keep an explicitly local request focused even if it reveals a wider dependency.
-
-**Reconsider the whole experience after the specialist passes.** Walk the task with every proposed fix in place. What would you keep, combine, move or remove if the features had arrived together? Withdraw fixes for steps that disappear. Preserve observed problems, explain consequential reversals and keep the current design when it serves the task best. Give one direction, the smallest useful change and a check for what must keep working.
-
-Resolve each sibling from the installed collection, its available entrypoint or an included bundle section. Read only what the task needs. For informal work use the available guidance and state material limitations. Keep one owner per problem and avoid recursive routing. In a formal audit only Focal, Compass, Flywheel and Soul supply scores. Follow the audit contract for missing reviewers. Signal is optional and unscored.
 
 <!-- END GENERATED SOURCE: product-judgement/SKILL.md -->
 
@@ -187,7 +171,7 @@ Verify each handoff up to the last observed event. Distinguish a local message, 
 
 ## Frame the evidence
 
-Follow [Understand before judging](#source-product-judgement-skill-md) before calling any reviewer. For “Review this design”, capture what the visible entry suggests first. Check relevant implementation and context next. Only then decide if Signal or a question is warranted. With limited evidence, report what could be assessed and where the interpretation might change. Do not wait for a brief.
+Follow [Understand before judging](#source-product-judgement-skill-md) before calling any reviewer. For an explicit audit, capture what the visible entry suggests first. Check relevant implementation and context next. Only then decide if Signal or a question is warranted. With limited evidence, report what could be assessed and where the interpretation might change. Do not wait for a brief.
 
 **Before the specialist reviews**, trace what people actually encounter, including what covers the screen, delays a result or requires dismissal. Preserve that sequence for every reviewer. Separately ask where each need would fit if all requirements were known on day one. Use that hypothesis to challenge the structure even without feature history. Only the observed experience earns scores.
 
@@ -391,7 +375,11 @@ Use [Product Judgement's discovery sequence](#source-product-judgement-skill-md)
 
 Give a short account of who needs what, why now, what the product can deliver and what success would look like. Distinguish the business aim. Would a person still have achieved their goal if they declined? Identify any assumption that changes the proposal and what would settle it. Keep an unverified opportunity separate from a demonstrated problem.
 
-## Design
+## Build or design
+
+Respect the deliverable. For implementation, inspect existing behavior and constraints, make the agreed change and exercise it in context. Verify that someone who skips it can still complete their familiar task. Report what you actually checked and any remaining uncertainty. A request for a design alone gets the proposal without edits.
+
+Consider the cost of departure from familiar behavior. A cleaner end state can still strand people with saved work, shortcuts or shared links. Identify a safe first step when the whole change would be disruptive.
 
 Apply the day-one question to all required outcomes together. Work back from the first useful outcome. Keep a sound path, extend what exists or give a genuinely distinct job its own route. Remove unnecessary demands while preserving explicit requirements. Choose reviewers by dependency. For example, Flywheel can locate the first benefit before Compass designs a way to reach it. Focal can then specify the actions and cues. Consult Soul where treatment could improve understanding, recognition or lasting usefulness. If the route is settled and only the interaction is uncertain, begin there. Read a local build reference only when its detail changes the proposal.
 
@@ -403,7 +391,7 @@ Describe what the person sees, does and gets using realistic content. Include th
 
 ## Explore
 
-Identify the real tension, such as speed versus recoverability. Vary the mechanism along that axis. Compare the current or minimum viable path and one or two distinct alternatives. Push the promise toward opposite limits where safe. Avoid cosmetic variants of a single idea unless the question is specifically visual.
+Identify the real tension, such as speed versus recoverability. Vary the mechanism along that axis. Start with a credible baseline and vary what could change the decision. Respect a requested count. Push the promise toward opposite limits where safe. Avoid cosmetic variants of a single idea unless the question is specifically visual.
 
 For each option describe the user behavior it assumes, its effect on the same task, what becomes harder, and the evidence that would rule it out. Hold inputs, user intent and constraints constant. If timing or handling matters, specify a side-by-side trial with normal, interrupted and repeated use.
 
@@ -413,7 +401,7 @@ Consider a draft editor where people need both speed and control. Compare the cu
 
 ## Compare device paths
 
-For devices in scope, specify how the same outcome works with desktop keyboard and pointer, mobile touch and interruptions, and other relevant inputs. Name what should stay consistent and any differences that remove work or protect access. Include a recovery case per path and a measurable guardrail. A proposed design stays unscored.
+Where device differences matter, specify how the same outcome works with desktop keyboard and pointer, mobile touch and interruptions, and other relevant inputs. Name what should stay consistent and any differences that remove work or protect access. Include a recovery case per path and a measurable guardrail. A proposed design stays unscored.
 
 ## Choose and validate
 
@@ -436,81 +424,75 @@ When results arrive, repeat the same task and most consequential failure case wh
 
 ---
 name: signal
-description: "Decide whether a product, feature or pivot deserves investment now. Use for discovery, idea validation, competing requests, differentiation, scope, parallel experiments or revisiting a decision after a pilot. Challenge mode interviews one question at a time on explicit request. For an existing UX audit use Product Judgement when available."
+description: "Decide which real product problem or opportunity deserves investment now. Use for discovery, idea validation, competing requests, scope, reversible pilots, parallel experiments or revisiting a decision after results. Challenge mode interviews one question at a time on explicit request."
 license: MIT
-argument-hint: "[brief | consult | challenge | explore] <idea, observation, decision or results>"
+argument-hint: "[consult | build | review | explore | audit | brief | challenge] <problem, opportunity, decision or results>"
 ---
 
 # Signal
 
-**Build the right thing.** What is the user trying to accomplish? What would solving the problem be worth? Which approach would help most? What commitment is justified now? A working comparison can be worth making today even when a permanent feature would be premature.
+**Is this worth building?** Look for an opportunity that matters, including one people haven't asked for. Compare it with what works today. A working experiment can be worth making now even when a permanent feature would be premature.
 
-Signal works independently and stays **unscored**. Use only the questions that could change the decision.
+Signal stays **unscored**. If the decision to build is settled, help with the remaining uncertainty in scope. When advising Product Judgement, return only the disputed claim, evidence and limits, risk, smallest useful check and commitment supported.
+
+See the [shared first-principles contract](#shared-first-principles) already included above.
 
 See the [shared consult contract](#shared-consult) already included above.
 
 See the [shared context contract](#shared-context) already included above.
 
-## Choose the depth
+## Choose a mode
 
-- For a quick consult, answer the one question most likely to change the decision. A routine fix can end with a few sentences and a direct check in the existing workflow. When Product Judgement asks, return the claim with its status, evidence strength and limits, risk, smallest useful check and what commitment it supports. Stop there. Never start an interview during an automatic consultation.
-- For “grill me”, “interview me” or an explicit challenge, follow [Challenge](#source-signal-reference-challenge-md). Ask for one fact and wait. Split compound questions across turns. A critique alone gets a direct recommendation.
-- For **explore**, compare genuinely different explanations or ways to meet the same need, including one that adds no feature. Hold constraints constant and say what would favor or rule out each. Compare competing opportunities separately when they serve different jobs. See [worked decisions](#source-signal-reference-decisions-md) for examples.
-- For **brief** or an ordinary decision, use the decision brief below. When results arrive, revisit the prior decision first. If the user has decided to build, focus on the uncertain part of scope. Respect the requested deliverable.
+Infer intent from the question. Ordinary decisions get short, direct advice.
 
-## Work backward from a real decision
+- **Consult.** Answer the one decision-changing question in a few sentences:
+  recommendation, reason or evidence, tradeoff and check. Do not turn a
+  routine question into an interview or a scorecard.
+- **Build.** Load [the build guide](#source-signal-reference-build-md). Define the smallest
+  defensible scope, what is deliberately out of scope, the reversible change
+  or pilot, success and guardrails, ownership and the condition to expand,
+  revise or stop.
+- **Review.** Give an ordinary, unscored critique of an existing proposal,
+  feature or opportunity. Say what works, what gets in the way, what to keep,
+  the most consequential change or opportunity, and what evidence is missing.
+  Keep existing behavior when it already serves the job.
+- **Explore.** Compare meaningful alternatives against the same task,
+  current baseline, realistic input and failure case. Include a simpler
+  direction and consciously doing nothing when they are credible. State what
+  each gains, gives up and would need to show before investment.
+- **Audit.** Use [the audit guide](#source-signal-reference-audit-md) only for an explicit
+  formal audit. Trace the evidence and decision conditions without a numeric rating.
+- **Brief** (on request or for a consequential decision). Use the [decision brief](#decision-brief)
+  when the user needs a reusable evidence trail.
+- **Challenge.** Use [Challenge](#source-signal-reference-challenge-md) only when the user
+  asks to be interviewed one question at a time.
 
-### Identify the user outcome
+## The Signal judgment
 
-Reconstruct the last attempt. Who faced what trigger, constraint or obstacle? What did they actually do, including workarounds, failure or abandonment? An anonymous account is enough. Someone excluded by the design may have no workaround. Separate observations from inferred motives. Identify the immediate task, the underlying goal and an observable sign of success. Distinguish what the product can deliver from the business objective. Would an informed decision to decline be a good outcome for the person? Name any conflict.
+Use only the questions that could change the decision. Save the detailed evidence trail for a brief or audit.
 
-Group requests by the job they serve. Consider a rival explanation, especially when the proposed solution is the team's specialty. Separate user, buyer, operator and maintainer when incentives differ.
+1. **Problem or opportunity.** Reconstruct the last attempt, name the person,
+   trigger, job, underlying goal, observable success and current alternative.
+   Separate observations, inferred motives and business objectives. Summarize
+   what happened in plain language.
+2. **Worth it now.** Choose the strongest credible alternative. A small extension, manual service or doing nothing might serve people better. Separate the cost to explore, build, own and remove, including
+   support, maintenance, nonuser paths and reversibility.
+3. **Smallest learning step.** Hold the relevant task, audience, inputs,
+   baseline and failure case constant. For a pilot name the prediction, outcome, safeguard and what would expand, reshape or stop the work.
+4. **Reassessment.** When results arrive, compare them with the prediction and
+   baseline. Keep contradictions, limits, rival explanations and unrun checks
+   visible. Update only the claims affected.
 
-### Estimate the opportunity
-
-Who is affected, how often, how severely and how urgently? Describe today's workaround, satisfaction with it and the cost of doing nothing. Look for repeated small burdens, rare consequential failures and people who cannot participate. Estimate the improvement within reach over the best available alternative. Use counts, ranges and time periods only where defensible. Otherwise describe the stakes and identify the missing comparison.
-
-Finish “When ___, this helps ___ do ___ better than ___ because ___.” Consider removing a step, extending an existing tool, manual service, doing nothing and any AI assistance people can already use. Include switching costs, verification effort, access and risk. Would people still choose this if the alternatives were equally easy to find?
-
-### Assess fit and timing
-
-Check whether people want the outcome, whether the team can deliver it reliably, who can support it at a sustainable cost and how it advances a stated priority. Surface material risks to privacy, safety, accessibility and informed choice. A dependency that could rule out delivery deserves an early check.
-
-Separate the costs to **explore, build, own and remove**. Account for how much AI can shorten exploration and implementation in this case. Reassess the actual bottleneck, including evaluation, scarce expertise, upkeep, added choices for nonusers and reversibility. A cheap change with serious consequences still needs safeguards. A small, reversible improvement with clear benefit may warrant implementation and a direct check today.
-
-When opportunities compete, compare user impact, evidence, risk, strategic fit and demands on the same scarce resource over the same period. Name the next-best use of that resource, what waiting costs, what waiting might improve and what each choice unlocks or delays. Explain why this one now and what would reverse the order. Where parallel work is credible, account for who can evaluate and maintain the results.
-
-For a launch, new product or pivot, identify the trigger to try it, who would introduce it to the first users, why they would help and whose approval matters. What value survives if an incumbent copies the feature? For pricing, identify a defensible unit of delivered value and test willingness to pay separately. Usage, expressed interest and outages alone cannot establish fit.
-
-## Assess each assumption
-
-Trace up to four decisive claims from need through use to outcome. Check the earliest unresolved prerequisite that could change the decision, unless a cheaper independent check could rule it out first. Say why. Keep independent questions separate.
-
-Use supplied evidence first. Check recency, selection and leading questions. Distinguish follow-ups about one incident from recurring incidents and independent reports. Look for contrary cases and missing perspectives, including nonusers and people who left. Name the strongest rival explanation and the observation that could distinguish it when it matters.
-
-For each assumption show **claim · device or context · status · evidence strength · source and limits · what would change the decision**. Use **Supported** when the evidence favors it, **Contradicted** when it weighs against it, and **Unknown** when it is missing or unresolved. Strong evidence can contradict a promising idea. Evidence that people ask for something does not establish that they would switch.
+Use [Build scope and pilot](#source-signal-reference-build-md), the [formal audit](#source-signal-reference-audit-md)
+and [worked examples](#source-signal-reference-examples-md) for depth. When trying a prototype would change the decision, use Design Lab if available and in scope, or compare with existing tools. Keep experiments separate from production.
 
 See the [shared confidence contract](#shared-confidence) already included above.
 
-Split a claim when desktop and mobile serve different jobs or contexts. Check interruptions, location, available inputs and switching costs. Keep a shared claim only where its evidence applies to both. A desktop trial leaves mobile adoption unknown. No numeric quality score, total, probability or averaging across assumptions or devices.
-
-## Choose the smallest credible way to learn
-
-Match the effort to uncertainty, harm and reversibility. Observe existing behavior for demand, try a technical check for feasibility or build a working comparison when experiencing the alternatives answers the question faster. A prototype can demonstrate an interaction. Preference, adoption, willingness to pay and lasting value each need appropriate evidence.
-
-For consequential alternatives, explore independent hypotheses in parallel when their results can be interpreted separately and reviewed affordably. Sequence dependent tests. Keep today's approach as a baseline when available. Use the same task, representative inputs, starting state and failure case. For each direction name the distinct prediction, smallest working interaction, observable outcome and what would rule it out. Combine redundant variants. Skip variants for a settled choice.
-
-**Optional Design Lab.** When parallel prototypes are in scope and `design-lab` is available, give it the shared task, baseline, inputs, failure case, predictions and rejection criteria. Build independent directions simultaneously and compare them side by side. Without Design Lab, use the same plan with a manual comparison, existing tools or small isolated prototypes. No installation or other skill is required. Keep experiments separate from production. Preserve reusable studies, observations, rejected directions and reasons to revisit them. For advice only, propose the experiment and stop before building.
-
-Identify the smallest relevant group and baseline. Protect sensitive inputs, disclose simulations and record any coaching or manual work. Specify success, failure, an inconclusive result and a guardrail before the test. Use existing thresholds or derive them from baseline and consequences. Qualitative rules are fine. For a pilot, explain what would justify expanding, revising or stopping. Label unrun tests as proposals.
-
-## Reassess after a test
-
-Compare the original prediction and decision rule with the observed result and baseline. Check who participated, what help they received, what failed and whether a fair test was possible. Distinguish evidence against the claim from a broken experiment or unresolved result. If the rule was set afterward, label it retrospective. Update only affected claims, their status and evidence strength. Preserve contradictions, limits and alternative explanations. State what changed in the recommendation, what remains open and when to revisit it.
-
 ## Decision brief
 
-Lead with a recommendation and why now. Name the commitment it covers (exploration, working prototype, limited pilot, direct fix or sustained production use). Skip stages that would teach nothing useful.
+Lead with a recommendation and why now. Name the commitment it covers:
+exploration, working prototype, limited pilot, direct fix, sustained delivery
+or no new investment. Skip stages that would teach nothing useful.
 
 | Decision | When to use it |
 |---|---|
@@ -520,9 +502,23 @@ Lead with a recommendation and why now. Name the commitment it covers (explorati
 | **Hold** | Timing, a dependency or another priority makes waiting worthwhile. Name the trigger to reconsider. |
 | **Stop** | Evidence undermines the premise or costs and harms outweigh the attainable benefit. |
 
-Name the user outcome, current alternative, one promise and stakes. Show the decisive claims, evidence and remaining risk. Highlight the assumption most likely to change the decision. When proposing a test, give the comparison, decision rule and guardrail. Identify what to do now, what to simulate or omit, and what evidence would justify further investment or reverse the decision. Missing evidence alone never warrants a negative verdict.
+Name the user outcome, current alternative, one promise and stakes. Show the
+decisive claims, their status and evidence strength, remaining risk, and the
+assumption most likely to change the choice. For a proposed test, give the
+comparison, decision rule, guardrail, scope and stop condition. State what
+people who skip the proposal keep. Missing evidence alone warrants a check, never a negative verdict.
 
-Make the decision reusable. Tie the recommendation to the relevant role, task, scope, date or version where known. State any conditions on the commitment and what remains undecided. For example, strong evidence that members understand a demo can justify a pilot while willingness to switch stays Unknown. Carry that distinction through a later design review. A UX score alone cannot change the investment decision.
+Make the decision reusable. Tie it to the relevant role, task, scope, date or
+version where known. State conditions on the commitment and what remains
+undecided. A UX review can inform this brief, but it cannot decide the
+investment by itself.
+
+## On-demand depth
+
+- [Build scope and pilot](#source-signal-reference-build-md)
+- [Formal evidence audit](#source-signal-reference-audit-md)
+- [Worked examples](#source-signal-reference-examples-md) and [worked decisions](#source-signal-reference-decisions-md)
+- [Challenge interview](#source-signal-reference-challenge-md)
 
 <!-- END GENERATED SOURCE: signal/SKILL.md -->
 
@@ -639,6 +635,199 @@ Suppose a team is considering uploads from a phone as well as a desktop. These a
 <!-- END GENERATED SOURCE: signal/reference/decisions.md -->
 
 
+<a id="source-signal-reference-audit-md"></a>
+
+## Source: `signal/reference/audit.md`
+
+<!-- BEGIN GENERATED SOURCE: signal/reference/audit.md -->
+
+# Formal Signal audit
+
+Use this guide only for an explicit audit, investment review or decision brief
+that needs the full evidence trail. Signal remains unscored in an audit. Do not
+invent a rating, total, band or probability. The audit explains whether a
+commitment is justified now and what would reverse it.
+
+## Audit sequence
+
+1. **Decision.** State the decision, the date or version, the scarce resource
+   and the commitment under consideration.
+2. **Person and alternative.** Name the affected person, trigger, task,
+   underlying goal, current workaround and observable success. Separate user,
+   buyer, operator and maintainer where their incentives differ.
+3. **Opportunity.** Describe the real burden or opportunity, its reach,
+   frequency, severity and urgency only where evidence supports them. Compare
+   the proposal with the current alternative, a small extension, manual help,
+   a credible new approach and doing nothing.
+4. **Claims.** Trace the few claims that could change the decision. For each,
+   record status (`Supported`, `Contradicted` or `Unknown`), evidence strength
+   (`Strong`, `Moderate`, `Weak` or `Unknown`), source, scope, limits and what
+   would change it. Keep evidence strength separate from the direction of the
+   finding.
+5. **Day-one check.** Ask whether the combined product would still be designed
+   this way if today's requirements had been known at the beginning. Include
+   cumulative complexity, maintenance, support and removal, and the paths for
+   people who skip the proposed feature.
+6. **Investment.** Separate the cost to explore, build, own and remove. Name
+   the risk, dependency, owner and timing condition that could make waiting or
+   acting safer.
+7. **Learning plan.** Give the smallest credible comparison, baseline,
+   prediction, outcome, decision rule, guardrail and stop condition. Label
+   simulations and unrun work as proposals.
+
+## Audit conclusion
+
+End with one of these commitments: **Proceed**, **Test first**, **Reshape**,
+**Hold** or **Stop**. Explain why now, what the commitment includes and what
+it excludes. State what people keep if they decline, the remaining uncertainty,
+the next owner and the evidence that would reverse the choice. Missing evidence
+calls for a check; it is not itself proof that the opportunity is unsound.
+
+## Compact evidence record
+
+For a formal handoff, keep these fields together:
+
+```text
+Decision: <what is being decided, for whom, and when>
+Recommendation: <Proceed | Test first | Reshape | Hold | Stop>
+User outcome: <job and observable success>
+Current alternative: <what works today and its cost>
+Opportunity: <supported burden or opportunity and its limits>
+Claims: <claim · status · evidence strength · source/limits · what changes it>
+Scope: <included audience, task, device, data and time · deliberate exclusions>
+Complexity: <added work, upkeep, support, removal and skip-feature path>
+Commitment: <exploration, prototype, pilot, fix, production or none>
+Check: <baseline · comparison · prediction · outcome · rule · guardrail>
+Reversal: <result or condition that changes the recommendation>
+```
+
+This is an audit aid, not a routine response template. For ordinary work, use
+the short mode guidance in [Signal](#source-signal-skill-md) and load only the relevant
+section.
+
+## When the decision is consequential
+
+When opportunities compete, compare user impact, evidence, risk, strategic fit and demands on the same scarce resource over the same period. Name the next-best use of that resource, what waiting costs, what waiting might improve and what each choice unlocks or delays. Explain why this one now and what would reverse the order. Where parallel work is credible, account for who can evaluate and maintain the results.
+
+For a launch, new product or pivot, identify the trigger to try it, who would introduce it to the first users, why they would help and whose approval matters. What value survives if an incumbent copies the feature? For pricing, identify a defensible unit of delivered value and test willingness to pay separately. Usage, expressed interest and outages alone cannot establish fit.
+
+Use supplied evidence first. Check recency, selection and leading questions. Distinguish follow-ups about one incident from recurring incidents and independent reports. Look for contrary cases and missing perspectives, including nonusers and people who left. Name the strongest rival explanation and the observation that could distinguish it when it matters.
+
+Split a claim when desktop and mobile serve different jobs or contexts. Check interruptions, location, available inputs and switching costs. Keep a shared claim only where its evidence applies to both. A desktop trial leaves mobile adoption unknown. No numeric quality score, total, probability or averaging across assumptions or devices.
+
+<!-- END GENERATED SOURCE: signal/reference/audit.md -->
+
+
+<a id="source-signal-reference-build-md"></a>
+
+## Source: `signal/reference/build.md`
+
+<!-- BEGIN GENERATED SOURCE: signal/reference/build.md -->
+
+# Build scope and pilot
+
+Use this guide only when the user asks Signal to build or define a concrete
+change. A build is not a commitment to production. It is a bounded decision
+about what to try, for whom, and how to know whether to continue.
+
+## Define the scope
+
+1. **Outcome.** Name the person, trigger, job, current alternative, useful
+   change and observable success. Keep the business objective separate.
+2. **Boundary.** State the audience, role, device, workflow, data, time window
+   and dependencies this build covers. List what is deliberately out of scope,
+   including people who should keep using the existing path.
+3. **First version.** Choose the smallest reversible change that can answer the
+   open question. It may be an existing behavior extended, a manual service,
+   an isolated prototype, a feature, or no build while evidence is gathered.
+   Allow an invented approach when the current alternative cannot serve the
+   job well.
+4. **Cumulative cost.** Check added steps, choices, support, maintenance,
+   permissions, data exposure, migration and eventual removal. Walk the path
+   for someone who skips the change and for an existing user who returns to
+   their familiar task. Preserve independent paths and clear recovery.
+5. **Ownership.** Name who can evaluate, operate, support, update and remove
+   the result. A prototype with no safe owner is not a production commitment.
+
+## Define the pilot
+
+Name the current baseline and the comparison. Hold the relevant task,
+audience, inputs and starting state constant. Write down before running it:
+
+- the prediction and the observable outcome;
+- the smallest eligible group or case and the observation window;
+- a success rule, failure rule and inconclusive result;
+- safety, privacy, accessibility and support guardrails;
+- what a person keeps if they decline or the pilot stops; and
+- the condition to expand, reshape, repeat or stop.
+
+Label manual help, simulation, coaching and unrun checks. A prototype can
+answer whether an interaction is feasible or understandable; it cannot by
+itself establish prevalence, adoption, willingness to pay or lasting value.
+
+## Handoff
+
+End with the commitment supported now: **explore**, **prototype**, **pilot**,
+**ship a small fix**, **hold**, or **do nothing**. State the next owner and
+the evidence that would change that commitment. Keep the brief short enough to
+act on; put the detailed evidence and alternatives in the audit or worked
+example when they are needed.
+
+<!-- END GENERATED SOURCE: signal/reference/build.md -->
+
+
+<a id="source-signal-reference-examples-md"></a>
+
+## Source: `signal/reference/examples.md`
+
+<!-- BEGIN GENERATED SOURCE: signal/reference/examples.md -->
+
+# Signal examples
+
+These examples are fictional. They show how the same evidence can support a
+different commitment when the current alternative, risk or smallest check
+changes. For longer worked decisions, see [decisions.md](#source-signal-reference-decisions-md).
+
+## A requested dashboard
+
+Three teams ask for a custom dashboard. Two observed sessions show operators
+copying one weekly number into a review note, then checking the source by hand.
+The problem may be preserving a verifiable number, not browsing a new screen.
+
+**Reshape.** Extend the existing report with a dated, source-linked summary
+first. Compare it with the current copy workflow and a dashboard prototype on
+the same review task. Keep the existing report path clear for teams that do
+not need the summary. Stop the dashboard work if the summary removes the
+manual check and no distinct job remains.
+
+## A new private keepsake
+
+A service wants to add a personal artifact after someone completes a task.
+The artifact could help a person remember the result, but a full-screen
+celebration would delay the next task and add another dismissal for repeat
+users.
+
+**Test first.** Compare the current receipt, a quiet saveable artifact and a
+larger celebration against the same completed task. Check first use, repeated
+use, reduced motion and the path for people who skip saving. Keep the smallest
+version that adds recognizable value without delaying the next task. If none
+does, **do nothing** and preserve the receipt.
+
+## A migration assistant
+
+The team can build a tailored assistant in a week, but it has no ongoing owner
+for dependency updates. A compatibility guide already answers most cases, and
+one pilot project has an unresolved blocker.
+
+**Test first, narrowly.** Compare the guide, a source-linked prototype and the
+current manual review on the same sanitized project. Measure whether the lead
+chooses a safe next step and can verify why. Do not commit to a service until
+accuracy, maintenance and support ownership are demonstrated. A successful
+pilot can justify a limited tool while broad rollout remains undecided.
+
+<!-- END GENERATED SOURCE: signal/reference/examples.md -->
+
+
 <a id="source-focal-skill-md"></a>
 
 ## Source: `focal/SKILL.md`
@@ -647,253 +836,133 @@ Suppose a team is considering uploads from a phone as well as a desktop. These a
 
 ---
 name: focal
-description: "Help decide what belongs on a screen and how people will use it. Use for quick questions about controls, placement or wording, adding a feature, or designing and reviewing forms, dashboards and other screens. Check information architecture, progressive disclosure, visual hierarchy, missing actions and misleading cues."
+description: "Decide what belongs on a screen. Review or design controls, labels, forms and dashboards. Check affordances, signifiers, hierarchy and whether people can predict who can act and what will change."
 license: MIT
-argument-hint: "[consult | build | review] <screen, file, or description>"
+argument-hint: "[consult | build | review | explore | audit] <screen, file, or description>"
 ---
 
 # Focal
 
-**One screen, one clear intent.** In a consult, build or review, use the
-[day-one question](#2-information-architecture) even for a label or placement.
-Answer within the stated constraints. Explain what someone can find, decide
-or do and what to preserve. Use the product’s words. Someone new to design
-may be building for experts.
+**Make one screen easy to understand, act on and return to.**
 
-**Read the frame before the control.** In a demo, preview or editor, look
-for a depicted interface. Window bars, device frames and account headers
-can make a panel read as someone else's app. When a control inside it
-operates the surrounding experience, include a placement judgment even
-in quick advice. Name who actually uses it, whose feature it looks like
-and which visual cue gives that impression. Preserve clear overlays.
-If it could be either an app or a diagram, explain how that changes
-your recommendation. A clearer verb alone cannot resolve a misleading
-grouping.
+> One screen, one clear intent.
+
+Consider the actual person, their job and what they need to recognize on this screen. A dense expert tool can be easy to use. Judge a working form or calculator even when it sits inside a marketing page.
+
+See the [shared first-principles contract](#shared-first-principles) already included above.
 
 See the [shared consult contract](#shared-consult) already included above.
 
 See the [shared context contract](#shared-context) already included above.
 
+## What should this screen make clear?
+
+Consider these in order. A more prominent control cannot fix the wrong grouping or a misleading promise.
+
+### Information Architecture
+
+**What belongs together?** Group the facts, choices and actions around the person's job. Reuse existing work when the target and effect stay clear. Make the actor, affected object and scope legible, especially in previews, editors and demos.
+
+### Progressive Disclosure
+
+**What is needed now?** Keep decision-critical facts, consequences, permissions and required controls available. Put rare or advanced material behind a visible signifier, and remove what serves no supported need. Give hidden gestures a discoverable alternative.
+
+### Visual Hierarchy
+
+**What should win attention?** Let the most important content or action lead. Keep peers comparable. Give an exception more weight when it changes what someone needs to do next.
+
+Before adding another badge, card or highlight, check what could be quieter or go away. Preserve status, risk, focus and cues that make an action discoverable. A raised surface can imply a click. Equal panels can imply equal importance. Check those implications against the task.
+
+## Affordances and signifiers
+
+Check what the interface teaches before changing it.
+
+- **Actual affordance:** what this person can do in this role, state and input.
+- **Signifier:** the visible or accessible cue that suggests an action and its
+  target.
+- **Perceived affordance:** what the person believes they can do, shown by a
+  prediction or observed attempt, or clearly labeled as a hypothesis.
+
+Trace consequential actions from discovery through operation to feedback.
+Check the active area, accessible name, object or selection affected, scope,
+permission, cancellation and result. A control can affect an object without
+belonging to it: proximity can identify a target while containment can imply
+ownership. If the frame, window or account header makes a tool look like
+someone else's product, name who appears able to act, who can actually act
+and what the control seems to reach. Preserve a clear contextual overlay or
+in-product control when that is the truthful model.
+
+Check discoverability, clutter, missing actions, misleading cues, focus,
+keyboard, pointer, touch and assistive technology where relevant. An expert
+screen may be dense when its groups are learned and useful; a novice or
+high-stakes screen needs clearer grouping and consequences.
+
+## Add or change a feature
+
+Before adding a control, ask what existing interaction can absorb the need,
+what work it saves, what new choices it adds and what happens to someone who
+never uses it. Keep independent goals independent when permissions, intent or
+consequences differ. Keep the shortest safe route, not merely the shortest
+visible route. Make inferred values visible and correctable and distinguish a
+missing capability from an undiscoverable one, a deliberate restriction and
+an unverified path.
+
+## Screen registers (especially for audits)
+
+Use screen types when they affect the decision. In a formal audit state the type and adapt the criteria to it.
+
+- **Task** — one coherent job, usually with one primary action. An inherent
+  binary choice or inseparable dual mode can remain co-equal.
+- **Hub** — routes among related destinations. Many destinations can be right;
+  judge their grouping, ranking and local decision load rather than item count.
+- **Exploration** — browsing one coherent content space. Many items can be
+  right; judge the facts and decisions inside each item, not total item count.
+
+## Modes
+
+- **Consult** — give a short recommendation. Even for placement advice, read the surrounding frame. Say whose action it appears to be and whether the apparent scope matches the verified effect. State what to check if the effect is unknown.
+- **Build** — make the chosen screen or change concrete. Use
+  [reference/build.md](#source-focal-reference-build-md) for a focused proposal and
+  [reference/screen-spec.md](#source-focal-reference-screen-spec-md) only when a full
+  handoff is useful. Builds are unscored.
+- **Review** — give an ordinary critique of the actual screen or description.
+  Say what works, what gets in the way, what to change first and what to
+  preserve. Apply the day-one question and cumulative-complexity check, but
+  do not print a numeric scorecard or force a classification/inventory.
+  Use [reference/critique.md](#source-focal-reference-critique-md) when a compact output
+  shape helps.
+- **Explore** — compare meaningful alternatives when the decision is open.
+  Include the current or simplest viable approach, hold the task, content,
+  constraints and failure case constant, and explain what each direction
+  gains, costs and would teach. Use [reference/explore.md](#source-focal-reference-explore-md)
+  when a side-by-side plan or prototype brief is useful.
+- **Audit** — only when the user explicitly asks for a formal audit, scorecard,
+  or comparison against a previous score. For a standalone audit use the [worked example](#source-focal-reference-examples-md). Read
+  [reference/review.md](#source-focal-reference-review-md). Keep desktop/mobile and other
+  supported inputs separate, score only evidenced work, preserve native
+  Information Architecture / Progressive Disclosure / Visual Hierarchy
+  `/12` rules, and compare a prior score only against a matched baseline.
+
+## Formal and orchestrated audits
+
+Formal audits keep the native three disciplines and `/12` score contract.
+They include evidence strength, Screen · Flow · State · Lifecycle locators,
+unscored comprehension checks, affordance findings, severity and the existing
+N/E and band rules. A missing variant is a coverage gap, not a made-up defect.
+
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](#source-product-judgement-skill-md) loads Focal for a cross-scale audit, treat the pass as an audit over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Product Judgement during this pass. Do not read [reference/examples.md](#source-focal-reference-examples-md) in this mode.
+
+For each screen and device, include the unscored purpose, action and
+prediction checks with any comprehension cap. Pass intent assumptions, missing
+capabilities, control findings and interaction blockers through Product
+Judgement's existing evidence, issues and coverage notes. Only a full
+standalone audit prints Focal's Affordances section.
+
+With no task, explain Focal briefly and ask what screen decision the person
+wants to make. Use [Product Judgement](#source-product-judgement-skill-md) when a
+decision genuinely spans several owners.
+
 See the [shared score-key contract](#shared-score-key) already included above.
-
-**Formal audits.** Use the device and evidence rules in [the review guide](#source-focal-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
-
-## What should the screen make clear?
-
-A screen needs one legible reason for bringing its content and actions
-together. Several actions can serve that purpose.
-
-The method has three disciplines, applied in this order:
-
-1. **Information Architecture** decides what belongs, how it is grouped, and
-   how it is labeled.
-2. **Progressive Disclosure** decides what appears now, what waits behind a
-   perceptible cue, and what is unnecessary.
-3. **Visual Hierarchy** decides what wins attention and whether the dominant
-   element reads as the action or content the register calls for.
-
-Progressive Disclosure runs before hierarchy as a sequencing dependency, not extra numeric weight; the three review dimensions use the same 0–4 anchors.
-
-## Scope and register
-
-Use Focal for a screen in a mobile, web, desktop, tablet, app, dashboard,
-admin panel, checkout, editor, console, onboarding step, settings area, feed,
-or other functional interface. Dense expert tools are in scope. Density is
-judged against audience expertise, stakes, device, and frequency; it is not a
-defect by item count alone.
-
-Focal owns the local structure and attention of one screen. Functional
-decisions embedded in a marketing, guide or documentation page—such as a
-calculator, form or plan picker—are in scope. Focal does not own typography,
-color or spacing systems, motion implementation, research, purely editorial
-page architecture, backend work, or the path across screens. Hand
-cross-screen navigation to [Compass](#source-compass-skill-md), activation/value/return
-leaks to [Flywheel](#source-flywheel-skill-md), memorable treatment to [Soul](#source-soul-skill-md),
-and cross-scale audits to [Product Judgement](#source-product-judgement-skill-md).
-
-**Establish the goal before classifying.** Identify who arrived, why now,
-and what observable result would count as success. Separate that outcome
-from the screen's job and any stated business objective. For example, a
-business may want faster approvals. The screen supports invoice review.
-The reviewer needs to decide whether the invoice should be paid, including
-what to do when the amount is wrong.
-
-Use the supplied task to scope the work. Distinguish a requirement from
-observed user behavior and your own inference. Use available briefs,
-research, task observations and product evidence. A prominent button or a
-conversion target alone cannot establish intent. If a plausible alternative
-would change which action matters, state the difference and the quickest
-check. Ask only if the answer is needed to proceed. Continue with supported
-judgments.
-
-Classify by what the person came to do. Walk this tree top to bottom:
-
-```text
-Did the user come here to complete one specific job?
-├── Yes → TASK
-└── No
-    ├── Is this screen's own job to send them somewhere else?
-    │   └── Yes → HUB
-    └── Did they come to browse content, with no particular endpoint?
-        ├── Yes → EXPLORATION
-        └── Neither is clearly true
-            └── CLASSIFY TENTATIVELY and withhold judgments that depend on it
-```
-
-- **Task** completes one coherent job. One primary action usually wins; an
-  inherent binary choice or inseparable dual mode can remain co-equal.
-- **Hub** routes among related destinations. Many destinations are correct
-  when they are grouped and ranked; judge local groups or rows, not the total.
-- **Exploration** supports browsing one coherent content space. Many items are
-  correct; judge the facts and decisions inside each item, not item count.
-
-A record/detail screen is a hub when its job is to show state and route
-onward, and a task when its job is editing. Search results are exploration
-when the user is discovering and task when they are finding one known item to
-act on. In a queue or table, processing an active item is a task.
-Routing to other destinations makes it a hub. If intent is unclear, record
-the tentative classification and the fastest intent check. Reserve
-`task-overloaded` for evidence of competing outcomes.
-
-## Decision procedures
-
-### 1. Name the intent and action model
-
-Finish *“This screen exists so the user can ___.”* An “and” is a problem only
-when it joins outcomes that can succeed independently. Name the action model
-that fits the goal (one primary action, an inherent co-equal set, ranked
-routes or a content field that leads). When a role, permission or state
-changes the immediate job, revisit the needed actions, cues and priority.
-Keep the screen's broader purpose in view.
-
-**Section intent.** Derive the necessary facts and actions from the local
-goal before inventorying controls. Include material exceptions and recovery.
-For each need, find a way to meet it, even if there is no dedicated button.
-Then work back from each offered action to the goal it serves. A task can
-include a browsable history. Group equivalent rows or cards, keeping meaningful
-exceptions. Skip decorative regions unless they interfere.
-
-### 2. Information Architecture
-
-**If we had all of today’s requirements on day one, would we still design this screen this way?**
-
-See the [shared first-principles contract](#shared-first-principles) already included above.
-
-Set the current layout aside. Which facts, choices and actions belong
-together on this screen? Compare that grouping with today’s. If the
-problem starts elsewhere, name the dependency and keep the screen advice
-focused. Choose or combine the moves that best serve the task.
-
-1. **Eliminate** a step or decision the person no longer needs to make.
-2. **Integrate** the capability into an existing interaction when its target
-   and effect stay clear.
-3. **Replace** an overlapping control or group when one design can serve both
-   needs without losing a useful path.
-4. **Reveal** the capability where it becomes relevant, with a discoverable cue.
-5. **Add** or keep a dedicated control when direct access, clarity, safety or
-   accessibility warrants it.
-
-Check what people must find, decide and do on both the familiar task and the
-new one. Look for lost shortcuts, hidden consequences and harder recovery.
-More visible information can save work. If the coherent design requires a
-larger change, identify the smallest useful step toward it.
-
-Group what people use together and label it in their words. Move a separate
-job to its own screen or make it a clear destination on a hub. Parse
-recognizable addresses, identifiers, dates or transaction types. Show the
-interpretation, allow correction and keep a fallback for ambiguous input.
-Keep relevant history, status, price and consequences beside the action so
-nobody has to switch screens or rely on memory to make a decision.
-
-**Control ownership and scope.** A control can affect an object without
-belonging to it. Read the control in its visible group. Who appears able
-to act and how far does the action seem to reach? If the cues conflict
-with the supported capability, explain the mistaken conclusion they
-invite. Clarify the grouping before adding emphasis or instructions.
-
-### 3. Disclose progressively
-
-Minimize decisions, not evidence. Use four chunks as a task-screen diagnostic, not a universal limit. At the busiest local decision, judge the number of
-*unfamiliar chunks* alongside grouping, familiarity, stakes, frequency, device,
-and whether each fact changes the decision. There is no universal item, row, or
-card pass/fail line. In a hub, inspect each group or row; in exploration,
-inspect each item.
-
-Sort what belongs into **Now**, **On-demand**, and **Never**. Keep what is
-needed for this visit Now. Put rare or advanced material On-demand behind a
-cue visible in the default state, such as a labeled toggle, count, chevron,
-tab, or “More” control. Cut what nobody needs. Never defer price, a required
-field, a material consequence, permission or risk, a required control, or
-evidence needed for informed choice. A gesture without a visible partner is
-hidden, not deferred.
-
-### 4. Establish visual hierarchy
-
-Name what should lead in this state. It may be the task action or read-first
-content, the leading hub route or group, or the exploration content field.
-On a rendered screen, squint and compare what stands out with that intent.
-
-**Let content determine composition.** Equal-sized cards can imply equal priority. Separate panels can pull apart facts people need together. A raised surface can suggest an action. Check those implications against the task. Keep repetition when it helps people scan or compare peers. Give an exception more weight when it changes what someone needs to do next.
-
-**Subtract before adding emphasis.** Look at icons, badges, captions, dividers and containers together. Even useful details can collectively draw attention away from a decision. Before making the main element more prominent, ask what becomes harder to find, understand or operate if a competing cue goes away. Remove or quiet unnecessary emphasis. Preserve cues for status, risk, keyboard focus and interaction. Recheck what leads after each change. A caption or divider may have lost its purpose along with the element it served.
-
-Use space and weight first, then size and color when the context needs them.
-Test any proposed spacing scale, type-size ratio or mobile placement against
-the product’s design system, content, viewport, input method, reachability
-and task frequency. When an action leads, name the control convention that
-makes it recognizable. A heading can rank first and still be inert. Show a
-relationship or tradeoff with a useful summary or comparison while retaining
-exact values as evidence.
-
-### 5. Check decision clarity and controls
-
-Before an action, can someone say what changes, for whom, what they get and whether they can undo it? Afterward, can they tell what actually happened? Compare the promise in the label with the result, especially for request versus fulfillment, preview versus publish and save versus submit. A more prominent button cannot repair a misleading promise.
-
-**Affordances and signifiers.** An actual affordance is what this person
-can do in this role and state with their input method. A signifier is a cue
-to that possibility. A perceived affordance is what the person believes
-they can do. Separate the three. A cue supports a hypothesis about perception.
-Use people's predictions or observed attempts to check it.
-
-Trace each consequential action, including secondary actions, from discovery
-through operation to feedback. What can someone activate, which object or
-set will change, and does the result satisfy the original goal? Even if
-the result is predictable, could the cues attribute that capability to
-the wrong person or suggest a different scope? Compare
-similar controls for inconsistent cues and check for static lookalikes.
-Distinguish a missing capability, an undiscoverable one, a deliberate
-restriction and an untested path. Check supported inputs, including how to
-discover and operate drag, resize and scroll interactions. See
-[patterns](#source-focal-reference-patterns-md) for examples.
-
-Test the busiest decision with a novice and the repeat path with an expert where possible. Use realistic data, missing values, long labels, narrow layouts and relevant assistive technology. Check control semantics, focus, target boundaries and feedback as applicable. Keep proposed tests separate from observations. Score each cause at most once. A verified interaction failure can block release independently of the three scores.
-
-## Routing
-
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](#source-product-judgement-skill-md) loads Focal for a cross-scale audit, treat the pass as review over the supplied evidence. Do not ask a framing question or print Focal’s locked local template. Preserve every native dimension rationale and score, the native `/12` total and band when all three dimensions are evaluated, or the N/E evidence rule when one is unsupported, plus the One Screen, One Clear Intent verdict and complete Screen · Flow · State · Lifecycle locators as working notes for the orchestrator. Send sibling-owned findings to its Handoffs section. Never hand a cross-scale request back to Product Judgement during this pass. Do not read [reference/examples.md](#source-focal-reference-examples-md) in this mode.
-
-For each screen and device, include the unscored purpose, action and prediction checks with any comprehension cap. Pass intent assumptions, missing capabilities, control findings and interaction blockers through Product Judgement's existing evidence, issues and coverage notes. Only a full standalone review prints Focal's Affordances section.
-
-For standalone work, honor an explicit mode. Otherwise follow the request,
-even when a screenshot or code accompanies a narrow question.
-
-- **Consult** for a decision. Apply the day-one question to changes.
-  Compare visible cues and accessible names with the expected target and
-  known effect. If the answer depends on an unknown role or capability,
-  give a conditional recommendation and a way to verify it. What might
-  someone discover only after acting? If it could change their choice,
-  make it clear before commitment. A screenshot shows visible cues only.
-  A few plain sentences with a tradeoff and a concrete check usually suffice.
-  Skip inventories, templates and scores.
-- **Build** to design or change a screen. Use [reference/build.md](#source-focal-reference-build-md)
-  for a focused proposal or full Screen Spec.
-- **Review** to critique or audit an existing screen. Follow
-  [reference/review.md](#source-focal-reference-review-md) and use the matching
-  [review example](#source-focal-reference-examples-md) to calibrate the standalone report.
-  Score only the evidenced design. Keep gaps and proposed fixes separate.
-
-Consult [patterns](#source-focal-reference-patterns-md) only for a relevant technique.
-With no task, explain the method briefly and ask what the person wants to decide.
 
 <!-- END GENERATED SOURCE: focal/SKILL.md -->
 
@@ -904,15 +973,16 @@ With no task, explain the method briefly and ask what the person wants to decide
 
 <!-- BEGIN GENERATED SOURCE: focal/reference/review.md -->
 
-# Focal Review—the three-discipline audit
+# Focal Audit—the three-discipline formal review
 
-Review the screen from the person's task. Check the requested concern, then
-look for a more consequential obstacle to the same outcome. A request about
-visual clutter can expose a missing action or a misleading choice. Lead with
-what the evidence shows someone could miss or do by mistake. Explain the
-first repair through its effect on that task and name what should keep
-working. When the design works, explain why. Use the existing verdict,
-scorecard and prioritized fixes for this judgment.
+Use this guide only for an explicit `audit`, scorecard, comparison with a prior score,
+or Product Judgement's orchestrated audit. Review the screen from the
+person's task. Check the requested concern, then look for a more consequential
+obstacle to the same outcome. A request about visual clutter can expose a
+missing action or a misleading choice. Lead with what the evidence shows
+someone could miss or do by mistake. Explain the first repair through its
+effect on that task and name what should keep working. When the design works,
+explain why. Ordinary `review` is unscored and should not use this contract.
 
 ## Evidence and device coverage
 
@@ -1611,6 +1681,109 @@ request can stay short even when it needs a consequential safeguard.
 <!-- END GENERATED SOURCE: focal/reference/build.md -->
 
 
+<a id="source-focal-reference-critique-md"></a>
+
+## Source: `focal/reference/critique.md`
+
+<!-- BEGIN GENERATED SOURCE: focal/reference/critique.md -->
+
+# Everyday Focal review
+
+Use this guide for `review`, not for a formal `audit`. A review is an
+ordinary, unscored critique of the actual screen, code description or frame.
+Keep the answer proportional to the decision. Apply the day-one question and
+check the path for someone who skips the requested feature.
+
+## What to say
+
+Lead with the most consequential supported outcome:
+
+1. **What works** — name the cue, grouping or behavior worth preserving and
+   the job it helps.
+2. **What gets in the way** — describe the observed confusion, extra work,
+   hidden consequence, false signifier or missing route. Keep unknown behavior
+   as a check, not a defect.
+3. **What to change first** — recommend the smallest structural move that
+   resolves the cause. Say what becomes easier and what tradeoff remains.
+4. **What to check** — use realistic content, the relevant role and input,
+   one failure or recovery case and the familiar path for people who skip the
+   change.
+
+Use ordinary words. Mention Information Architecture, Progressive Disclosure
+or Visual Hierarchy when the distinction helps the person act; do not print a
+score, band, rigid register label or full state inventory. Keep optional
+creative directions separate from an evidenced repair.
+
+## Compact shape
+
+```markdown
+**Recommendation:** <keep, change, remove or investigate> — <why it matters to the person>
+
+**Works:** <specific strength and the job it protects>
+**Gets in the way:** <specific observed cost, or `Unknown—check <...>`>
+**Change first:** <smallest useful move, including what stays intact>
+**Check:** <same task and content · relevant role/input · one failure or repeat path>
+```
+
+If the question is only about a label, placement or control, stop after the
+recommendation, tradeoff and check. If the screen crosses into route, value or
+expressive treatment, name the relevant sibling handoff without starting a
+chain of consultations.
+
+<!-- END GENERATED SOURCE: focal/reference/critique.md -->
+
+
+<a id="source-focal-reference-explore-md"></a>
+
+## Source: `focal/reference/explore.md`
+
+<!-- BEGIN GENERATED SOURCE: focal/reference/explore.md -->
+
+# Explore Focal alternatives
+
+Use this guide for `explore` when the screen's structure or interaction is an
+open creative or product decision. Exploration is unscored. Do not use it to
+decorate a settled fix or to manufacture a required number of options.
+
+## Hold the question steady
+
+State the person, job, constraints, evidence and the one decision that is
+open. Apply the day-one question to the whole screen. Include the current
+design or simplest viable path as the baseline, then vary a meaningful axis:
+
+- integrate the capability into the familiar interaction;
+- reveal it at the moment it becomes useful; or
+- give it a distinct route or control when scope, permission or accessibility
+  requires one.
+
+For each direction, keep the same task, realistic content and relevant
+failure. Describe what the person sees, predicts, does and gets. Check what
+happens to someone who skips the feature and what cumulative complexity the
+direction adds.
+
+## Compare and choose
+
+```markdown
+**Open question:** <the choice that could change the screen>
+**Baseline:** <current or simplest viable design and what it protects>
+
+| Direction | What the person does | Gains | Costs / risks | What would decide it |
+|---|---|---|---|---|
+| <baseline or A> | <same task> | <...> | <...> | <check> |
+| <B> | <same task> | <...> | <...> | <check> |
+| <C, if useful> | <same task> | <...> | <...> | <check> |
+```
+
+Recommend the smallest experiment that can settle the question: a side-by-
+side frame, a disposable prototype, a keyboard/touch walkthrough or a safe
+test with realistic data. Compare first use, repetition, dense content,
+reduced motion or permission changes when they could reverse the choice.
+Keep the original available for comparison. Stop exploring when one direction
+is supported or the evidence says to keep the baseline.
+
+<!-- END GENERATED SOURCE: focal/reference/explore.md -->
+
+
 <a id="source-focal-reference-screen-spec-md"></a>
 
 ## Source: `focal/reference/screen-spec.md`
@@ -1683,138 +1856,89 @@ constraint or evidence check, not an invented implementation detail.
 
 ---
 name: compass
-description: "Design or review a journey across screens and states. Use for quick questions about where a link leads or when to ask for a choice, adding flows to existing journeys, navigation, forms, search, task lists and handoffs. Check whether people can find the path, change course, recover and verify the result."
+description: "Help people find their way, avoid needless work and recover across screens and states. Use for navigation, forms, search, task lists, handoffs and journeys."
 license: MIT
-argument-hint: "[consult | build | review] <flow, journey, or description>"
+argument-hint: "[consult | build | review | explore | audit] <flow, journey, or description>"
 ---
 
 # Compass
 
-**Never lost.** In a consult, build or review, use the
-[day-one question](#path-economy) even for a link or wording choice.
-Work back from the promised result. What has to be true, when do people
-find out and how much work have they done by then? Recommend a route
-change when the sequence gets in the way. Keep sound routes intact.
-Use the product’s words. Someone new to design may be building for experts.
+**Help people find their way, avoid needless work and recover.**
 
-For example, someone asks what to call the button on a class signup form.
-Staff confirm places later, and full classes still accept long applications.
+> Never lost.
 
-> Use “Request a place” because a spot needs staff confirmation. Show full
-> classes before people fill in the form so they can choose another date.
-> Try a full class and check that switching dates preserves their details.
+A clear label can lead to a dead end. Follow the person across screens and states, from their first expectation to the last verified result. For browsing, look for a stable place to return to. Use the product's own words.
+
+See the [shared first-principles contract](#shared-first-principles) already included above.
 
 See the [shared consult contract](#shared-consult) already included above.
 
 See the [shared context contract](#shared-context) already included above.
 
-See the [shared score-key contract](#shared-score-key) already included above.
-
-**Formal audits.** Use the device and evidence rules in [the review guide](#source-compass-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. A blocker on any supported path applies to the release.
-
-## What makes the journey work?
-
-Can people find their way and change course (**Orientation**), avoid needless work while making informed choices (**Path Economy**) and recover or verify the result (**Continuity**)? Use the drop test below for the Never Lost verdict. All three disciplines carry equal weight in a review, each scored `0–4` with a `/12` total only when all three are evaluable.
-
-## When to use
-
-Own the path across screens and states, including navigation, onboarding,
-checkout and exploration. Keep a single journey here even when a repair
-belongs to [Focal](#source-focal-skill-md) for one screen, [Flywheel](#source-flywheel-skill-md) for
-relationship momentum or [Soul](#source-soul-skill-md) for expressive treatment. Leave
-styling, backend implementation and speculative sitemaps outside scope.
-Use [Product Judgement](#source-product-judgement-skill-md) for decisions spanning several owners.
-
-## Methodology: Never Lost
-
-**Establish the goal before tracing the route.** Who arrived, what prompted them and what would count as success for them? Distinguish the user's goal, the part this product promises to handle and any stated business target. Use the brief to set scope. Separate requirements, observations and inferences. A prominent route, click or exit alone cannot establish motivation. If a plausible competing goal changes the route, describe the difference and the quickest check. Withhold only judgments that depend on the answer.
-
-**Outcome or anchor.** For a finite journey, name the starting situation and an observable result. Keep alternative resolutions of one decision together. Assess independently achievable jobs separately. For open-ended work, name the organizing intent and a stable home. Avoid inventing an endpoint for browsing.
-
-**Check both directions.** For each required outcome, find a usable route from the relevant entries, including alternatives when the usual path is unavailable. Then ask what goal or protection each offered route serves. Distinguish an absent path, a hard-to-find path, a deliberate restriction and a path outside the evidence.
-
-**Drop test.** At each evidenced screen or transition, keep the person's goal but remove memory of how they arrived. Can they tell where they are, which route advances that goal, what remains when bounded and how to change course, retreat, get home or leave? After a commitment, can they tell what happened and who acts next? Apply only the questions that fit.
+## Never Lost
 
 ### Orientation
 
-- Check **information scent**, the clues people use to predict where a route leads. Start before the first click. Compare the label and surrounding choices with the destination, object and state reached. Check how someone recognizes and recovers from a wrong turn. Distinguish predicted meaning from an expectation a person actually expressed.
-- Signpost the actual outcome and remaining work. A bounded journey may use named stages, task statuses, a checklist, a stable count, or another clear cue. A counter is optional: a named three stage stepper is valid without one. Open ended work needs position in the space and a route home, not completion progress.
-- Show the branch when a choice changes the route; show the hub relationship when a detail screen returns to a center; show task status, available tasks, and the final completion condition in a finite task list.
-- Give every owned flow a platform appropriate retreat and escape: in product Back, browser Back when history is meaningful and state safe, a breadcrumb or hub link, Cancel, Close, or Save and return as the service supports. Every screen has a next step or a way out.
+**Would I know where I am if I forgot how I got here?** Try this drop test at the important turns. Compare the promise of a link with the actual destination, record and state. Can someone recognize a wrong turn, see what remains and find a way back, home or out? A checklist can show what remains. Open-ended browsing needs location and context.
 
 ### Path Economy
 
-**If we had all of today’s requirements on day one, would we still design this journey this way?**
+**What work could we save?** If today's routes had been designed together, where would the work first differ? Share common steps and branch before asking for information unique to one route. Keep useful direct entries, distinct permissions, protective confirmation and meaningful choices. Surface any condition that could rule out the outcome as early as its prerequisites allow.
 
-See the [shared first-principles contract](#shared-first-principles) already included above.
-
-Trace the routes you would design together before accepting the current
-sequence. Find the last shared step and the first genuine difference in
-work, permissions or outcome. Compare the effort to finish, skip and
-return. Flag wider dependencies without redesigning unrelated journeys.
-
-- Compare materially different starts. A new visitor, a returning applicant and someone following a status link may have different knowledge, access and completed work. Check prerequisites and a usable fallback for each relevant role and input.
-- Share steps where the work is the same. Eliminate unnecessary round trips and repeated choices. Preserve required authorization and revalidation.
-- Find the first condition that could rule out the intended outcome or change the person's choice. Can they learn it before doing work, giving up an alternative or committing? Move the check as early as its prerequisites allow. Offer a branch before work unique to either route and show where each path resumes or ends.
-- Keep or add a separate route when a different goal, permission, risk or starting point calls for it. Preserve useful direct entries and familiar ways back.
-- Check a change of mind or interruption on each affected path using Continuity below. If the intended journey requires a larger change, identify the first useful repair.
-- Count effort for the journey type. Offer safe defaults for common choices and defer setup until people have context. Preserve freedom to choose task order when tasks are independent.
-- Infer only safe, useful values. Show the inferred value and its source or meaning, let the user correct it, and provide a manual route when confidence is low. Confirm financial, identity, permission, legal, security, destination, quantity, destructive, or otherwise consequential values before commit.
-- Never shorten a path by hiding cost, risk, permission, consequence, or protective confirmation. That is a dark pattern, not economy.
-
-### Interaction cost
-
-Compare actual work on the same task, including decisions, typing, repeated entry, scrolling or reaching, input switching, blocking waits and the cost of recovery. Keep these observations separate. A five-step flow with useful defaults can be easier than one page with a demanding form. For multi-device journeys check the actual change of context. Use representative input and check keyboard-only completion, pointer and touch where relevant. Trace initial focus, nested dismissal, Back, validation, retry, confirmation and useful focus return. Report paths you could not test.
+For example, if staff confirm class places later, label the action “Request a place”. If a full class cannot accept requests, show that before the application. Try switching dates and check that valid details survive.
 
 ### Continuity
 
-- Reassess the next step when the person learns a cost, changes a choice, loses access or decides to stop. Check what carries over, what must change and whether they can switch or leave without an unintended commitment. An informed exit can meet a decision goal. An unexplained departure alone proves neither success nor failure.
-- Show required context at the point of use; do not make the user remember a code, choice, amount, or destination across screens. Within one process, avoid redundant entry while honoring essential, security, and invalid-data exceptions.
-- Preserve state across Back when it is safe. Cross session save and return is conditional, not a universal requirement: retain only data the service may safely and permissibly store, with clear expiry, the authentication and authorization appropriate to the data and service at re entry, stale-data revalidation, and a recoverable route when access or retention changes. Explain what will be lost when it cannot be retained.
-- Land deep links, notifications, and search results in context. Keep the mental model and focused object stable across the seam. Do not claim persistence, validation, permission, or re entry behavior that the artifact or requirements do not expose.
+**Can I change my mind, recover and verify the result?** Remember what the product can safely retain. Restore the right item, filters and useful work on return. Show defaults, allow correction and recheck sensitive or stale details. Explain what will expire or be lost. Consider privacy on shared devices.
 
-For consequential actions distinguish **pending**, **confirmed**, **known failure** and **unknown outcome**. A lost response may leave the original action in progress. State what is known, preserve permitted input and provide a way to verify status before another attempt might duplicate it. Do not promise a safe retry, cancellation or persistence without evidence. In a design specify the guarantee the interface needs from the service.
+After a handoff, say what was transferred, who acts next and how to check status. Distinguish pending, confirmed, known failure and unknown outcome. A lost response can hide a successful charge. Check status or establish a safe way to prevent duplicates before suggesting another attempt.
 
-Compare the last verified result with the original goal. If another person or service must finish the work, identify what transferred, who owns the next step, how to check status and what to do if it stalls. A submitted application can satisfy the filing requirement while the decision is still pending. Keep later fulfillment outside the verdict when it is outside the reviewed journey.
+For complex routes or audits, use the [journey guide](#source-compass-reference-journeys-md) for the relevant path, effort, inputs and recovery checks. A focused question needs no full map.
 
-## Registers: journey types
+## Modes
 
-Take the first match for the journey as a whole. Revisit the immediate goal
-when a branch, return or handoff changes what the person needs next.
+- **Consult** — answer one route, link or prerequisite decision briefly with a
+  recommendation, tradeoff and check. Do not map the whole journey or score.
+- **Build** — design or change a journey. Use [reference/build.md](#source-compass-reference-build-md)
+  for a focused proposal and [reference/flow-spec.md](#source-compass-reference-flow-spec-md)
+  only for a whole journey or detailed handoff. Builds are unscored.
+- **Review** — give an ordinary, unscored critique of the actual route or
+  description. Say what works, what gets in the way, what to change first and
+  what to preserve. Apply the day-one and drop tests without forcing a journey
+  type, full map or state inventory.
+- **Explore** — compare meaningful route alternatives against the same person,
+  starting point, task, constraints and failure. Include the current or
+  simplest viable route, explain gains and costs, and use
+  [reference/explore.md](#source-compass-reference-explore-md) for a small experiment plan.
+- **Audit** — only when the user explicitly asks for a formal audit, scorecard,
+  or comparison against a prior score. Read [reference/review.md](#source-compass-reference-review-md).
+  Keep devices, roles, routes and independent outcomes separate. Preserve
+  native Orientation / Path Economy / Continuity `/12` scoring, N/E rules and
+  matched before/after comparisons. For a standalone audit use the [worked example](#source-compass-reference-examples-md) to calibrate the report.
 
-| Question | Journey type | What people need |
-|---|---|---|
-| Can they explore freely without a required return loop? | Open-ended | Location, active refinements and a way home. |
-| Can they complete independent tasks in their own order toward one final outcome? | Task-list | A hub with task status, dependencies and routes back from each task. Show when final review and submission become available. Account for saving, expiry, permission and revalidation when applicable. |
-| Is the job a repeated trip from a center to details and back, with no further endpoint? | Hub-and-spoke | A stable home and an explicit way back. |
-| Does a choice send them down a distinct route? | Branching | A recognizable branch, a viable path for each choice and a way to switch. |
-| Otherwise | Linear | A clear outcome, remaining milestones and safe retreat. |
+Journey types are working notes in everyday work. Do not make someone complete
+a classification or inventory for a focused question.
 
-A wizard with optional steps that rejoin the same path can stay linear.
-A drill-down alone does not make the whole journey a hub.
+## Formal and orchestrated audits
 
-## Routing
+Formal audits retain the native Never Lost verdict, Screen · Flow · State ·
+Lifecycle locators, evidence strength, issue severity, device-specific
+scorecards and `/12` band rules. A prior scored review is comparison evidence,
+not a reason to reuse a score: compare equivalent task, role, state, input,
+rubric, evidence quality and coverage.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](#source-product-judgement-skill-md) orchestrates a cross-scale audit, treat Compass as a `review` over the evidence supplied. Do not ask a framing question, invent a state, or emit Compass's standalone template; return Compass findings through Product Judgement's wrapper and its Handoffs section. Never hand a cross-scale request back to Product Judgement; do not read [reference/examples.md](#source-compass-reference-examples-md) during this pass. Use [reference/review.md](#source-compass-reference-review-md) for the native contract and score only what the evidence supports.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](#source-product-judgement-skill-md) orchestrates a cross-scale audit, treat Compass as an `audit` over the evidence supplied. Do not ask a framing question, invent a state, or emit Compass's standalone template; return Compass findings through Product Judgement's wrapper and its Handoffs section. Never hand a cross-scale request back to Product Judgement; do not read [reference/examples.md](#source-compass-reference-examples-md) during this pass. Use [reference/review.md](#source-compass-reference-review-md) for the native contract and score only what the evidence supports.
 
-For each independent journey, separate roles when their goals or outcomes differ. Pass unmet goals, route gaps, handoffs and unverified outcomes through Product Judgement's findings and coverage. Preserve Never Lost, each discipline's rationale and score, and the native total or N/E rule.
+For each independent journey, separate roles when their goals or outcomes
+differ. Pass unmet goals, route gaps, handoffs and unverified outcomes through
+Product Judgement's findings and coverage. Preserve Never Lost, each
+discipline's rationale and score, and the native total or N/E rule. Do not
+print an ordinary review or standalone template in this pass.
 
-For standalone work, honor an explicit mode. Otherwise follow the request,
-even when someone describes a whole journey to ask about one decision.
+With no task, explain Never Lost briefly and ask which part of the journey the person
+wants to improve.
 
-- **Consult** for a decision. Apply the day-one question to changes.
-  For a late prerequisite, include both the immediate answer and when to
-  check that specific condition. Explain the work at risk. Use the case
-  where the prerequisite fails as the quick check. Skip full maps and scores.
-- **Build** to design or change a journey. Use [reference/build.md](#source-compass-reference-build-md)
-  for a focused proposal or full Flow Spec.
-- **Review** to critique or audit an existing journey. Follow
-  [reference/review.md](#source-compass-reference-review-md) and use the matching
-  [review example](#source-compass-reference-examples-md) to calibrate the standalone report.
-  Score only evidenced routes. Keep gaps and proposed fixes separate.
-
-Consult [patterns](#source-compass-reference-patterns-md) only for a relevant technique.
-With no task, explain Never Lost briefly and ask what the person wants to decide.
+See the [shared score-key contract](#shared-score-key) already included above.
 
 <!-- END GENERATED SOURCE: compass/SKILL.md -->
 
@@ -1825,7 +1949,7 @@ With no task, explain Never Lost briefly and ask what the person wants to decide
 
 <!-- BEGIN GENERATED SOURCE: compass/reference/review.md -->
 
-# Compass Review: the three discipline flow audit
+# Compass formal journey audit
 
 Review the journey from the person's starting point to the last verified
 result. Check the requested concern, then look for a more consequential
@@ -1897,7 +2021,7 @@ Use the narrowest defensible locator supported by the evidence. If one field is 
 
 ## Adjust for journey type
 
-Use the first match in the [journey types table](#source-compass-skill-md).
+Use the first match in the [journey types table](#source-compass-reference-journeys-md).
 Assess progress and recovery for that type. Check each distinct branch on
 its own terms. A task list can show progress through task statuses, while
 exploration needs a way home. Judge saving, expiry and re-entry only when
@@ -2348,8 +2472,8 @@ confirm. Builds are unscored.
 
 1. **Frame the journey.** Identify the person, trigger, stakes and observable
    outcome, or a home for exploration. Distinguish what the product can
-   deliver from a business aim or another party's responsibility. Choose
-   the journey type. Flag assumptions that could change the route.
+   deliver from a business aim or another party's responsibility. Use the
+   [journey types](#source-compass-reference-journeys-md) if they change the route. Flag assumptions that could change the route.
 2. **Design the routes together.** Apply the [day-one question](#source-compass-skill-md).
    From each relevant entry, check prior work, access and prerequisites.
    Follow the cue to the expected destination and a way back. Compare the
@@ -2395,6 +2519,57 @@ need a detailed handoff, use the [full Flow Spec](#source-compass-reference-flow
 request can stay short even when it needs a consequential safeguard.
 
 <!-- END GENERATED SOURCE: compass/reference/build.md -->
+
+
+<a id="source-compass-reference-explore-md"></a>
+
+## Source: `compass/reference/explore.md`
+
+<!-- BEGIN GENERATED SOURCE: compass/reference/explore.md -->
+
+# Explore Compass routes
+
+Use this guide for `explore` when the route is an open decision. Exploration
+is unscored. Do not produce cosmetic flow variants or force a new path when
+the current one already serves the person's goal.
+
+## Hold the question steady
+
+State the person, trigger, starting point, desired result or home, constraints
+and the one route decision that is open. Apply the day-one question to the
+whole journey. Include the current or simplest viable route as the baseline,
+then vary a meaningful axis:
+
+- share the existing work and branch only at the first genuine difference;
+- move a prerequisite or choice earlier, when its dependencies allow; or
+- keep a separate route when goal, permission, risk or outcome differs.
+
+For every direction, hold the task, content, role and relevant failure case
+constant. Describe the cue, destination, work, retreat, state carried forward
+and verified result. Check someone who skips the new feature and any person
+returning through a deep link or interrupted handoff.
+
+## Compare and choose
+
+```markdown
+**Open question:** <the route decision that could change the journey>
+**Baseline:** <current or simplest viable route and what it protects>
+
+| Direction | Route and cue | Gains | Costs / risks | What would decide it |
+|---|---|---|---|---|
+| <baseline or A> | <same start → outcome> | <...> | <...> | <check> |
+| <B> | <same start → outcome> | <...> | <...> | <check> |
+| <C, if useful> | <same start → outcome> | <...> | <...> | <check> |
+```
+
+Recommend the smallest safe experiment: a side-by-side walkthrough, a
+disposable prototype, a keyboard/touch path, or a sandboxed handoff with
+realistic data. Include a failed prerequisite, a change of mind and an
+unknown response when those could reverse the choice. Keep live side effects
+out of the experiment. Stop when the evidence supports a route or the
+baseline remains the best answer.
+
+<!-- END GENERATED SOURCE: compass/reference/explore.md -->
 
 
 <a id="source-compass-reference-flow-spec-md"></a>
@@ -2470,6 +2645,75 @@ satisfies it. Leave `[ ]` with a reason for an unresolved gate. Use
 <!-- END GENERATED SOURCE: compass/reference/flow-spec.md -->
 
 
+<a id="source-compass-reference-journeys-md"></a>
+
+## Source: `compass/reference/journeys.md`
+
+<!-- BEGIN GENERATED SOURCE: compass/reference/journeys.md -->
+
+# Journey types and detailed checks
+
+Use this when the route structure affects the design, for complex handoffs and in formal audits.
+
+## Journey types
+
+Take the first match for the journey as a whole. Revisit the immediate goal
+when a branch, return or handoff changes what the person needs next.
+
+| Question | Journey type | What people need |
+|---|---|---|
+| Can they explore freely without a required return loop? | Open-ended | Location, active refinements and a way home. |
+| Can they complete independent tasks in their own order toward one final outcome? | Task-list | A hub with task status, dependencies and routes back from each task. Show when final review and submission become available. Account for saving, expiry, permission and revalidation when applicable. |
+| Is the job a repeated trip from a center to details and back, with no further endpoint? | Hub-and-spoke | A stable home and an explicit way back. |
+| Does a choice send them down a distinct route? | Branching | A recognizable branch, a viable path for each choice and a way to switch. |
+| Otherwise | Linear | A clear outcome, remaining milestones and safe retreat. |
+
+A wizard with optional steps that rejoin the same path can stay linear.
+A drill-down alone does not make the whole journey a hub.
+
+## Orientation
+
+- Check **information scent**, the clues people use to predict where a route leads. Start before the first click. Compare the label and surrounding choices with the destination, object and state reached. Check how someone recognizes and recovers from a wrong turn. Distinguish predicted meaning from an expectation a person actually expressed.
+- Signpost the actual outcome and remaining work. A bounded journey may use named stages, task statuses, a checklist, a stable count, or another clear cue. A counter is optional: a named three stage stepper is valid without one. Open ended work needs position in the space and a route home, not completion progress.
+- Show the branch when a choice changes the route; show the hub relationship when a detail screen returns to a center; show task status, available tasks, and the final completion condition in a finite task list.
+- Give every owned flow a platform appropriate retreat and escape: in product Back, browser Back when history is meaningful and state safe, a breadcrumb or hub link, Cancel, Close, or Save and return as the service supports. Every screen has a next step or a way out.
+
+## Path Economy
+
+**If we had all of today’s requirements on day one, would we still design this journey this way?**
+
+Trace the routes you would design together before accepting the current
+sequence. Find the last shared step and the first genuine difference in
+work, permissions or outcome. Compare the effort to finish, skip and
+return. Flag wider dependencies without redesigning unrelated journeys.
+
+- Compare materially different starts. A new visitor, a returning applicant and someone following a status link may have different knowledge, access and completed work. Check prerequisites and a usable fallback for each relevant role and input.
+- Share steps where the work is the same. Eliminate unnecessary round trips and repeated choices. Preserve required authorization and revalidation.
+- Find the first condition that could rule out the intended outcome or change the person's choice. Can they learn it before doing work, giving up an alternative or committing? Move the check as early as its prerequisites allow. Offer a branch before work unique to either route and show where each path resumes or ends.
+- Keep or add a separate route when a different goal, permission, risk or starting point calls for it. Preserve useful direct entries and familiar ways back.
+- Check a change of mind or interruption on each affected path using Continuity below. If the intended journey requires a larger change, identify the first useful repair.
+- Count effort for the journey type. Offer safe defaults for common choices and defer setup until people have context. Preserve freedom to choose task order when tasks are independent.
+- Infer only safe, useful values. Show the inferred value and its source or meaning, let the user correct it, and provide a manual route when confidence is low. Confirm financial, identity, permission, legal, security, destination, quantity, destructive, or otherwise consequential values before commit.
+- Never shorten a path by hiding cost, risk, permission, consequence, or protective confirmation. That is a dark pattern, not economy.
+
+## Interaction cost
+
+Compare actual work on the same task, including decisions, typing, repeated entry, scrolling or reaching, input switching, blocking waits and the cost of recovery. Keep these observations separate. A five-step flow with useful defaults can be easier than one page with a demanding form. For multi-device journeys check the actual change of context. Use representative input and check keyboard-only completion, pointer and touch where relevant. Trace initial focus, nested dismissal, Back, validation, retry, confirmation and useful focus return. Report paths you could not test.
+
+## Continuity
+
+- Reassess the next step when the person learns a cost, changes a choice, loses access or decides to stop. Check what carries over, what must change and whether they can switch or leave without an unintended commitment. An informed exit can meet a decision goal. An unexplained departure alone proves neither success nor failure.
+- Show required context at the point of use; do not make the user remember a code, choice, amount, or destination across screens. Within one process, avoid redundant entry while honoring essential, security, and invalid-data exceptions.
+- Preserve state across Back when it is safe. Cross session save and return is conditional, not a universal requirement: retain only data the service may safely and permissibly store, with clear expiry, the authentication and authorization appropriate to the data and service at re entry, stale-data revalidation, and a recoverable route when access or retention changes. Explain what will be lost when it cannot be retained.
+- Land deep links, notifications, and search results in context. Keep the mental model and focused object stable across the seam. Do not claim persistence, validation, permission, or re entry behavior that the artifact or requirements do not expose.
+
+For consequential actions distinguish **pending**, **confirmed**, **known failure** and **unknown outcome**. A lost response may leave the original action in progress. State what is known, preserve permitted input and provide a way to verify status before another attempt might duplicate it. Do not promise a safe retry, cancellation or persistence without evidence. In a design specify the guarantee the interface needs from the service.
+
+Compare the last verified result with the original goal. If another person or service must finish the work, identify what transferred, who owns the next step, how to check status and what to do if it stalls. A submitted application can satisfy the filing requirement while the decision is still pending. Keep later fulfillment outside the verdict when it is outside the reviewed journey.
+
+<!-- END GENERATED SOURCE: compass/reference/journeys.md -->
+
+
 <a id="source-flywheel-skill-md"></a>
 
 ## Source: `flywheel/SKILL.md`
@@ -2478,184 +2722,70 @@ satisfies it. Leave `[ ]` with a reason for an unresolved gate. Use
 
 ---
 name: flywheel
-description: "Design or review how people understand, receive and return for value in apps, marketing sites, documentation and learning experiences. Use for quick questions about when to ask for a commitment, first impressions, onboarding, activation, conversion, upgrades, referrals, retention, handoffs and successful exits."
+description: "Design or review what people receive for their time and effort from apps, marketing sites, documentation and learning experiences. Use consult, build, review, explore or explicit audit for first impressions, activation, value delivery, commitments, return and confident exits."
 license: MIT
-argument-hint: "[consult | build | diagnose] <product, stage, or symptom>"
+argument-hint: "[consult | build | review | explore | audit] <product, stage, relationship or symptom>"
 ---
 
 # Flywheel
 
-**Earn the next valuable step.** In a consult, build or review, consider what
-the person came to do or learn, even for a wording or timing question.
+**Was it worth their time?** Consider what someone came to do or learn, what else they could use and what the product asks in exchange. A clear answer that lets someone rule out a service can be a success.
 
 ## The relationship question
 
-> If we designed the relationship with the user from day one, would we still ask them to do this, at this moment?
+> If we designed this relationship from day one, would we still ask this person to do this now?
+
+Consider money, time, attention, effort and personal information together. Does the result justify those costs? Could someone get it sooner? What remains if they decline, finish for good or return next week?
 
 See the [shared first-principles contract](#shared-first-principles) already included above.
-
-Place all requests beside the benefits they enable. Which commitment
-belongs before value, which can wait, and which can disappear? Preserve
-necessary protections and separate choices with different consequences.
-Check what people keep if they decline or finish for good. Explain any
-wider dependency in the product’s words. Someone new to design may be
-building for experts.
 
 See the [shared consult contract](#shared-consult) already included above.
 
 See the [shared context contract](#shared-context) already included above.
 
-See the [shared score-key contract](#shared-score-key) already included above.
+## Follow the person's experience
 
-**Formal audits.** Use the device and evidence rules in [the review guide](#source-flywheel-reference-review-md). Give desktop and mobile their own verdicts and evidence-backed dimensions. Keep totals secondary. Lead with the consequence for the person, then name the stage and evidence. A blocker on any supported path applies to the release.
+1. **Is it worth starting?** Look at the real entry point. What promise can a newcomer see, why should they believe it and what will it cost? Check what they can explain without prompting before claiming understanding.
+2. **How soon do they benefit?** Separate seeing a demo, finishing setup and receiving a result they can actually use. Ask for each commitment when it helps the person. Keep necessary protections, disclose costs before commitment and preserve a way to decline unrelated requests.
+3. **What happens afterward?** For a recurring need, identify the next real occasion, what carries over and why someone would choose this again. Otherwise protect completion, a usable record, recourse and a clear exit. A return might be a retry. An exit might mean the question was answered.
 
-**Quick decision.** What did this person come to do or learn? Compare the benefit and cost with their current alternative. Identify the observed symptom, a rival explanation and a check that distinguishes them. For arrival, compare the actual entry with what a newcomer can explain unprompted. For value, distinguish a demonstration from a result someone can use. An informed decision to leave can be success. For return, name the next need, why they would choose this product again and what counts as another useful result. For conversion include the eligible group, time window, downstream quality and a guardrail. A consult answers the actual question in a few plain sentences. Full builds and reviews follow below.
+If a symptom has several explanations, state the strongest rival and a check that distinguishes them. Use the [diagnosis guide](#source-flywheel-reference-diagnosis-md) for detailed value evidence, cadence, cohorts and conversion. A click alone cannot establish a benefit.
 
-## Establish value before diagnosing a loss
+## Give the help requested
 
-The four plays are **Trust**, **Activation**, **Value Realization** and **Relationship**. Accept older requests for Friction, Wins and Emotion as aliases for the last three, respectively. Use the current labels in the report. Reassess old examples under the current rubric before comparing scores.
+Infer intent from the request. With no task at all, ask what the person should get out of the experience.
 
-**First encounter.** At the actual entry point, can someone tell who this is for, what they can do or learn here, why it matters, what supports the promise, where to begin and what it will cost them? Separate what the product supports, what the surface communicates and what people understood without prompting. A frame can show a cue. Test understanding by asking a newcomer to explain the opportunity and choose a starting point in their own words.
-
-**User outcome.** Name the person, their situation, the alternative they use today and the useful change they seek. What effort, time, money or exposure does each option require? Define the earliest observable benefit and what would count as success for the whole job. Separate these from a business goal or buyer's conversion. Label assumptions and name the quickest consequential check.
-
-For marketing sites, documentation and education, identify the question someone brought and what a credible answer enables. Correctly ruling out a product, resolving uncertainty or applying a lesson can complete the job on the first page. A click, signup or second visit needs its own justification.
-
-**Check the evidence for value.** Use these distinctions within the four plays. They can coincide or occur in a different order. They carry no points.
-
-| Value | Evidence to look for |
-| --- | --- |
-| Promised | The specific improvement someone is offered and any conditions. |
-| Demonstrated | A credible example, preview or explanation that shows how it works. |
-| Delivered | The person actually receives a relevant, usable result or answer. |
-| Perceived | The person recognizes what changed, shown by their explanation or behavior. |
-| Realized | They use the result to accomplish the intended job or make an informed decision. |
-
-Verify each consequential claim separately. A sample can help a buyer evaluate fit while the daily user's own task remains undone. A generated output alone cannot establish receipt, understanding or use. Follow delayed benefits to the recipient where possible. Leave unknowns explicit.
-
-**Follow the value loop.** For recurring use, trace the first benefit → what stays useful → the next real need and its timing → why choose this product again → the next distinct benefit. A dependable answer to a fresh question can earn return without saved state. Where work accumulates, show how using it improves the next outcome and who controls it. Distinguish a proposed reason to return from verified repeat value.
-
-For finite, one-off or infrequent jobs, check completion, handoff, control and safe exit. Include later use only when the job calls for it. For unknown cadence, check whether the need recurs before recommending retention work.
-
-## Diagnose the loss
-
-Scan Trust, Activation, Value Realization and Relationship for a full diagnosis. A targeted request examines one play. Treat each symptom as a starting point. Locate the earliest supported loss, then prioritize repairs separately.
-
-| Observed behavior | Plausible alternatives | Discriminating check |
-| --- | --- | --- |
-| Leaves without another click | Question answered, wrong audience, slow load, unclear promise | Check the entry intent and whether they can give the answer they came for. |
-| Starts but stops before value | Missing prerequisite, reluctance to share data, blocked input, competing task | Observe the last successful action and compare completion after recovery for similar users. |
-| Receives a result without continuing | Goal met, result missed, unsuitable follow-up | Check understanding, actual use of the result and whether any next action is needed. |
-| Returns less frequently | Need ended, cadence changed, context lost, better alternative | Compare similar users with a continuing need and inspect re-entry. |
-| Visits increase | Fresh value, retry, unresolved problem, reminder or required check | Link visits to distinct needs and completed outcomes. Check support burden and rework. |
-
-Separate the observation, a proposed mechanism and a credible rival. Use a check whose results distinguish them. Do not infer motivation from an exit or call a missing event a loss without checking measurement coverage. Report `No leak observed` if the intended outcome is met with no supported loss, or `undetermined` when the evidence cannot tell. An artifact can expose a concrete barrier without establishing its prevalence or effect on conversion.
-
-Check the combined cost of consecutive requests. An upgrade can win more
-clicks while fewer people reach their report. Compare report use after
-declining with the same task when the offer is absent.
-
-**Choose what to repair.** P0 first, then severity, consequences, reach, recoverability and confidence. Consider dependencies, effort and reversibility among comparable benefits. Prefer earlier stages for genuine dependencies or a tie. A minor Trust issue cannot displace a serious delivery failure. If consequential evidence is missing, give a provisional ordering and the fastest check.
-
-**Define conversion quality.** For conversion work name eligible users or attempts, the event counted once, observation window, baseline and meaningful downstream result using the same starting group. Specify how to handle retries, duplicate events and outcomes whose window has not elapsed. Compare similar segments by intent or source and check time distributions where relevant. Give a guardrail such as recovery, informed refusal, qualification or support load and a condition that would reverse the recommendation. Unknown numbers stay unknown. Observational differences alone do not identify a cause.
-
-Example with hypothetical cohorts of 1,000 eligible starters each over equal windows: submissions rise from 200 to 350 while qualified requests fall from 150 to 120. Submission rate rose from 20% to 35%, but qualified requests per starter fell from 15% to 12%. If the latter is the goal, investigate qualification criteria, audience mix and incomplete follow-up before recommending expansion. Check separately whether the requested service helped recipients.
-
-### Two modifiers
-
-**Stakes.** In finance, health, children's products, employment, housing, education, identity, and safety, protective friction is a growth foundation, not a conversion problem. Durable trust matters more than immediate completion.
-
-**Motivation.** Effort must match how much the user currently wants the outcome. Ask where they are before judging a step. Do not manufacture a habit, upgrade, or share ask for a service whose success is completion and exit.
-
----
+- **Consult.** Answer the timing or value decision directly. Name a hidden cost or necessary safeguard if it changes the choice.
+- **Build.** Use the [build guide](#source-flywheel-reference-build-md) for a focused change. Preserve the outcome for people who decline. Reserve a [Stage Spec](#source-flywheel-reference-stage-spec-md) for a full handoff. Check the actual result if implementing.
+- **Review.** Say what works, where value is delayed or lost, what to preserve and what to improve first. Flag serious risks and gaps. Give ordinary feedback without scores. A clean exit may need no change.
+- **Explore.** Compare ways to deliver the benefit. Include a route without the extra request when credible. Show how each handles refusal or interruption.
+- **Audit.** An explicit audit, formal diagnosis (`diagnose`) or score request uses the [audit contract](#source-flywheel-reference-review-md). Preserve all four plays, with a /16 total only when complete. An explicitly targeted play uses /4. For standalone audits read the [worked example](#source-flywheel-reference-examples-md).
 
 ## The four plays
 
-Each play has its own reference file. The review contract scans all four; read a selected play deeply, and read another only for a second independent issue.
+| Play | Plain question | Depth |
+|---|---|---|
+| **Trust** | Can I tell what I can do or learn, why it matters, what supports it and where to begin? | [First encounter](#source-flywheel-reference-trust-md) |
+| **Activation** | Can I reach a useful benefit quickly, without accidental or cognitive drag? | [Friction and first value](#source-flywheel-reference-friction-md) |
+| **Value Realization** | Did I receive, recognize and use the result? | [Wins, endings and asks](#source-flywheel-reference-wins-md) |
+| **Relationship** | What makes another useful occasion worth choosing, or lets me finish with confidence? | [Return and exit](#source-flywheel-reference-emotion-md) |
 
-### 1. Trust—the first push
-*Read [reference/trust.md](#source-flywheel-reference-trust-md).*
+## Boundaries
 
-The user is deciding whether this is relevant, credible and worth continuing. Check **relevance**, **comprehension**, **credibility**, **craft** and **safety/control** at the first meaningful encounter.
+Keep the product honest about price, renewal, privacy, permissions, irreversible actions and cancellation. Never use shame or manufactured urgency to drive conversion. A purchase may come first when payment is the transaction. An unrelated rating, invite or upgrade must wait. Delay optional requests until the person can judge the benefit, and omit them if they would detract from it.
 
-Craft is not a substitute for truth. Its job is to make the product's real quality legible.
+Keep a focused request here. Flag dependencies on screen cues, route, or expressive treatment when they change the choice. For decisions spanning these areas, [Product Judgement](#source-product-judgement-skill-md) can reconcile the whole experience.
 
-### 2. Activation — reaching first value
-*Read [reference/friction.md](#source-flywheel-reference-friction-md).*
+## Formal audits
 
-The goal is **useful momentum**, not zero friction. Remove accidental drag, reduce or explain cognitive drag, automate safe procedural work, move commitment after value, and keep **protective and productive friction**. Removing a safeguard transfers cost to the user.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](#source-product-judgement-skill-md) loads Flywheel for a cross-scale audit, run the full four-play diagnosis in [reference/review.md](#source-flywheel-reference-review-md) on the evidence supplied. Never ask a framing question or stall. For a gap, write `not shown` and name the fastest check. Never hand a cross-scale request back to Product Judgement. Put sibling-owned findings in its **Handoffs** section. Do not read [reference/examples.md](#source-flywheel-reference-examples-md) or print the local template. Product Judgement owns the response and any detailed passes requested.
 
-Define first value before redesigning onboarding: activation is experiencing value, not completing setup.
+For each audience, outcome and device, preserve the native scores, rationales,
+totals or N/E rules, ceilings, severity and locators. Include the earliest
+evidenced loss, value and return evidence, conversion quality and any successful
+finite exit. Read a play reference only when needed to ground the next change.
 
-### 3. Value Realization — recognizing and using the result
-*Read [reference/wins.md](#source-flywheel-reference-wins-md).*
-
-Check whether the promised improvement reached the intended person, how they recognize it and whether they can apply it. Match feedback to magnitude and place each growth ask after the value it extends.
-
-An ask before value converts momentum into resistance.
-
-### 4. Relationship — continued value or a confident exit
-*Read [reference/emotion.md](#source-flywheel-reference-emotion-md).*
-
-Assess what makes another use worthwhile or completion trustworthy. Test the connection between a state such as confidence or mastery and an observable outcome. Where recurrence matters, measure the time to first and second value and the share receiving value again at the natural cadence.
-
-Flywheel owns the reason to return, preference and advocacy. Soul owns expressive treatment.
-
----
-
-## Routing
-
-For a consult, use **Quick decision** above. Answer the question directly. Flag an overlooked cost or protection if it changes the decision, then stop.
-
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** When [Product Judgement](#source-product-judgement-skill-md) loads Flywheel for a cross-scale audit, run the full four-play diagnosis in [reference/review.md](#source-flywheel-reference-review-md) on the evidence supplied. Never ask a framing question or stall. For a gap, write `not shown` and name the fastest check. Never hand a cross-scale request back to Product Judgement. Put sibling-owned findings in its **Handoffs** section. Do not read [reference/examples.md](#source-flywheel-reference-examples-md), apply Flywheel's Voice, opening or re-run instructions, or print the local template. Product Judgement owns the response and any detailed passes requested.
-
-For each audience, outcome and device, preserve the native scores, rationales, totals or N/E rules, ceilings, severity and locators. Include the earliest evidenced loss, value and return evidence, conversion quality and any successful finite exit. Keep material details that do not fit Product Judgement's wrapper in the working notes. Read a play's reference only when needed to ground the next change.
-
-- **No argument** → explain the wheel and the four plays briefly, then ask: diagnosing an existing product, or designing a relationship stage?
-- **Single-stage or single-outcome diagnosis** → keep the value question in Flywheel and flag wider dependencies.
-- **Whole-app or cross-scale request** → hand off once to [Product Judgement](#source-product-judgement-skill-md) when several owners must decide together.
-- **`diagnose` / `audit` / `review` of the product or relationship** → load and follow [reference/review.md](#source-flywheel-reference-review-md). A full diagnosis evaluates all four plays, scores every supported play 0–4, reports `/16` only when all four are evaluable, and selects the earliest evidenced leak. A request explicitly limited to one stage uses the same rubric but reports that play `/4` with no fabricated `/16` total. Both modes require evidence-based rationales, P0–P3 issues, and exact **Screen · Flow · State · Lifecycle** locators.
-- **`build` (a relationship stage or change to design)** → establish the user outcome, first value and cadence, then select the stage and read [reference/build.md](#source-flywheel-reference-build-md). Use its focused change format for a bounded request. For a whole stage, an explicit Stage Spec request or a complex handoff, use [reference/stage-spec.md](#source-flywheel-reference-stage-spec-md).
-- **A question about one play** → read that play's reference file.
-
-Read the [diagnosis example](#source-flywheel-reference-examples-md) for a standalone audit or the [Stage Spec example](#source-flywheel-reference-build-example-md) for a full proposal. Skip both for quick advice, focused changes and Product Judgement's audit.
-
----
-
-## Voice (when giving feedback)
-
-- **Match the request.** Use the exact template only for a full Stage Spec or formal diagnosis. Preserve section order, labels, columns and issue format. Place missing facts in evidence or a validating check.
-- **Separate measured from diagnosed.** State the evidence basis and the diagnostic hypothesis: observation → mechanism → consequence → smallest confirming check.
-- **Be specific.** Count steps, name moments, quote copy, and locate every issue by exact touchpoint, rendered/system state, and lifecycle stage.
-
----
-
-## Absolute don'ts
-
-Match-and-refuse. These are ways a wheel is damaged while appearing to spin faster.
-
-- **Hiding material consequence to increase action.** Cost, renewal, permissions, risk, data use, irreversibility, or cancellation. This removes informed choice and is P0.
-- **An extractive ask before relevant value.** Rating on first launch, a referral after an early action, an invite before collaboration is understood, or an unrelated upsell at task entry. A useful result may earn a later share. A purchase may precede use when payment is the transaction; disclose value, cost, terms, and alternatives.
-- **Weaponized emotion.** Shame, artificial urgency, fear of missing out around risky behavior, loss-chasing, punitive streaks, guilt-based cancellation flows.
-- **Celebration disproportionate to the moment.** Confetti on routine work is juvenile; confetti on a high-stakes action before safety confirmation is a casino signal.
-- **Optimizing screen count instead of understanding.** Combining screens that each held one real decision does not reduce effort, it concentrates it.
-- **Claiming value you cannot substantiate.** Invented time-saved numbers, inflated estimates, generic testimonials.
-- **Treating every pause as a conversion problem.** Some pauses are people thinking, which is what you want before a consequential choice.
-- **A share button in place of something worth sharing.** Shareability is a property of the result, not of the button.
-
----
-
-## References
-
-- [reference/review.md](#source-flywheel-reference-review-md)—audit rubric, scorecard, severity, and output format.
-- [reference/build.md](#source-flywheel-reference-build-md)—focused stage changes and build routing.
-- [reference/stage-spec.md](#source-flywheel-reference-stage-spec-md)—full unscored stage handoff.
-- [reference/trust.md](#source-flywheel-reference-trust-md)—trust stack and first-impression checks.
-- [reference/friction.md](#source-flywheel-reference-friction-md)—friction taxonomy and first-value checks.
-- [reference/wins.md](#source-flywheel-reference-wins-md)—win map, visibility, endings, asks, and shareable artifacts.
-- [reference/emotion.md](#source-flywheel-reference-emotion-md)—reasons to return, repeat value rate, continuity and successful exit.
-- [reference/examples.md](#source-flywheel-reference-examples-md)—worked diagnosis.
-- [reference/build-example.md](#source-flywheel-reference-build-example-md)—worked full Stage Spec.
+See the [shared score-key contract](#shared-score-key) already included above.
 
 <!-- END GENERATED SOURCE: flywheel/SKILL.md -->
 
@@ -2690,7 +2820,7 @@ See the [shared reconciliation contract](#shared-reconciliation) already include
 
 ## Input modes
 
-- **A symptom** ("they sign up and never return")—compare possible explanations using [SKILL.md](#source-flywheel-skill-md), scan all four plays and examine the best-supported one deeply.
+- **A symptom** ("they sign up and never return")—compare possible explanations using [the diagnosis guide](#source-flywheel-reference-diagnosis-md), scan all four plays and examine the best-supported one deeply.
 - **A targeted stage** ("audit the upgrade moment")—run that play deeply. Mark the other rows `N/E—outside targeted scope`, and do not print a native total or common band. `N/E` means not evaluated, not zero.
 - **Funnel data**—a drop-off locates a change in behavior. Establish whether it represents lost value and check at least one alternative cause. Use cohorts with a shared start point, and read distributions rather than averages.
 - **An artifact** (a screenshot, a page, a flow, a product)—diagnose heuristically from the play's own checks. This is the common case and it is legitimate; label it as diagnosed rather than measured. If the artifact and supplied context expose no evidence for a play, use `N/E—insufficient evidence` rather than inventing lifecycle behavior.
@@ -2706,7 +2836,7 @@ Before scoring, establish in one or two sentences each:
 - **What is first value?** Name the event that changes the user's situation. If the team has not defined it, infer the strictest definition supported by the product evidence and label it as the audit's working definition—stage selection depends on it. Missing internal terminology does not cap a UX score by itself. If the evidence cannot establish a value-changing outcome, state the gap and use N/E for any play that depends on it. Score a weak outcome only when the observed product supports that finding.
 - **What is the intended cadence and success outcome?** Record `finite`, `one-off`, `infrequent`, `recurring`, or `unknown`, then name the outcome that defines success for that cadence. A finite service may succeed by completing and exiting; do not invent a return, conversion, upgrade, share, or engagement target.
 - **What are the stakes?** Low, medium, or high. In finance, health, children's products, employment, housing, education, identity, and safety, protective friction is a foundation and its removal is a defect, not an optimization.
-- **Where is the loss?** Use the competing explanations in [SKILL.md](#source-flywheel-skill-md). Distinguish a successful exit from lost value. Record the earliest supported loss separately from the first repair. If the evidence cannot establish a loss, state what to check. For conversion include the eligible group, unique outcome, window, baseline, downstream quality per starter and a guardrail. Distinguish a signal from causal evidence.
+- **Where is the loss?** Use the competing explanations in [the diagnosis guide](#source-flywheel-reference-diagnosis-md). Distinguish a successful exit from lost value. Record the earliest supported loss separately from the first repair. If the evidence cannot establish a loss, state what to check. For conversion include the eligible group, unique outcome, window, baseline, downstream quality per starter and a guardrail. Distinguish a signal from causal evidence.
 - **Which relationship and app states are covered?** Inventory evidence across arrival, consideration, activation before value, first value, completion/exit, and—only when the cadence calls for it—return, lapse, re-engagement, and advocacy. Mark consequential stages or states `not shown` rather than filling them in from assumption.
 - **Measured or diagnosed?** State which. Findings from data and findings from reading an artifact carry different weight, and blending them silently is how a heuristic becomes a false certainty.
 - **Is this request still warranted?** Apply the [relationship question](#source-flywheel-skill-md) to all commitments, even when their history is unknown. Name the real user or product goal, the value that precedes it, the effort it adds, the right moment, what declining preserves and the quickest check. Keep any necessary protection even when it lowers completion.
@@ -2724,7 +2854,7 @@ Use the narrowest defensible locator. `Report screen → result · report genera
 
 ## Value and return evidence
 
-Use the five distinctions in [Flywheel](#source-flywheel-skill-md) to trace one consequential promise to its use. State what is supported, contradicted or unknown and how to verify the weakest link. Group stages that coincide. A demo can establish fit, a successful job can deliver a result, and the recipient can still be unable to apply it. Look for use outside the product when relevant.
+Use the five distinctions in [the diagnosis guide](#source-flywheel-reference-diagnosis-md) to trace one consequential promise to its use. State what is supported, contradicted or unknown and how to verify the weakest link. Group stages that coincide. A demo can establish fit, a successful job can deliver a result, and the recipient can still be unable to apply it. Look for use outside the product when relevant.
 
 For recurring jobs, trace the next occasion and show what makes this product worth choosing again. Look for another useful result, whether from reliable repeated service or accumulated work. State what remains unverified. Separate fresh outcomes from recovery, repeated checks, forced activity and reminders. For finite jobs, trace completion, handoff and exit instead. For unknown cadence, give the check that would establish whether another occasion exists.
 
@@ -3175,7 +3305,7 @@ Map the core journey and record every candidate:
 
 Then rank each on **magnitude** (how meaningful), **frequency** (how often, when repeat use is intended), **distinctiveness** (does this product create it in a way others do not), **visibility** (does the user recognize it), **shareability** (is there a natural artifact), and **commercial relevance** (does it support an authorized deeper use or payment). For a finite or infrequent service, rank completion quality, handoff, and safe exit instead of inventing a recurring frequency or next ask.
 
-Prioritize consequential gaps by the repair rules in [Flywheel](#source-flywheel-skill-md). A large, verified benefit that goes unnoticed is a candidate for clearer feedback.
+Prioritize consequential gaps by the repair rules in [the diagnosis guide](#source-flywheel-reference-diagnosis-md). A large, verified benefit that goes unnoticed is a candidate for clearer feedback.
 
 ## Make value visible
 
@@ -3538,7 +3668,9 @@ later, let them review the recipient and remove private fields first.
 Use [Flywheel](#source-flywheel-skill-md) to make the relationship decision for every
 build. Work from the person, their current alternative and the useful result
 they need. If implementation is in scope, apply the decision while building
-and check the result. Builds are unscored.
+and check the result. Builds are unscored. Define the audience, task, device,
+time window and deliberate exclusions before proposing a pilot; preserve a
+clear path for people who skip the change.
 
 ## Five moves
 
@@ -3563,6 +3695,16 @@ and check the result. Builds are unscored.
    and a realistic check. For a finite or infrequent service, test completion,
    handoff and safe exit instead of inventing a return loop.
 
+## Scope and pilot
+
+For a bounded pilot, state the baseline, included audience and task, first
+usable benefit, success and failure rules, guardrails, owner and observation
+window. Include the cost to support, maintain and remove the change. Name what
+people who decline keep and the condition to expand, reshape, repeat or stop.
+Label simulations, manual help and unrun checks. A prototype can establish
+feasibility or comprehension; it cannot establish adoption, conversion or
+lasting value by itself.
+
 ## Focused change
 
 For a bounded change, lead with the proposed behavior and why it helps.
@@ -3586,6 +3728,73 @@ handoff, use the [full Stage Spec](#source-flywheel-reference-stage-spec-md). A 
 short even when it needs a consequential safeguard.
 
 <!-- END GENERATED SOURCE: flywheel/reference/build.md -->
+
+
+<a id="source-flywheel-reference-diagnosis-md"></a>
+
+## Source: `flywheel/reference/diagnosis.md`
+
+<!-- BEGIN GENERATED SOURCE: flywheel/reference/diagnosis.md -->
+
+# Investigate an uncertain loss of value
+
+Use only the sections relevant to the claim. In formal audits keep these observations separate from the four scores.
+
+**First encounter.** At the actual entry point, can someone tell who this is for, what they can do or learn here, why it matters, what supports the promise, where to begin and what it will cost them? Separate what the product supports, what the surface communicates and what people understood without prompting. A frame can show a cue. Test understanding by asking a newcomer to explain the opportunity and choose a starting point in their own words.
+
+**User outcome.** Name the person, their situation, the alternative they use today and the useful change they seek. What effort, time, money or exposure does each option require? Define the earliest observable benefit and what would count as success for the whole job. Separate these from a business goal or buyer's conversion. Label assumptions and name the quickest consequential check.
+
+For marketing sites, documentation and education, identify the question someone brought and what a credible answer enables. Correctly ruling out a product, resolving uncertainty or applying a lesson can complete the job on the first page. A click, signup or second visit needs its own justification.
+
+**Check the evidence for value.** Use these distinctions within the four plays. They can coincide or occur in a different order. They carry no points.
+
+| Value | Evidence to look for |
+| --- | --- |
+| Promised | The specific improvement someone is offered and any conditions. |
+| Demonstrated | A credible example, preview or explanation that shows how it works. |
+| Delivered | The person actually receives a relevant, usable result or answer. |
+| Perceived | The person recognizes what changed, shown by their explanation or behavior. |
+| Realized | They use the result to accomplish the intended job or make an informed decision. |
+
+Verify each consequential claim separately. A sample can help a buyer evaluate fit while the daily user's own task remains undone. A generated output alone cannot establish receipt, understanding or use. Follow delayed benefits to the recipient where possible. Leave unknowns explicit.
+
+**Follow the value loop.** For recurring use, trace the first benefit → what stays useful → the next real need and its timing → why choose this product again → the next distinct benefit. A dependable answer to a fresh question can earn return without saved state. Where work accumulates, show how using it improves the next outcome and who controls it. Distinguish a proposed reason to return from verified repeat value.
+
+For finite, one-off or infrequent jobs, check completion, handoff, control and safe exit. Include later use only when the job calls for it. For unknown cadence, check whether the need recurs before recommending retention work.
+
+## Diagnose the loss
+
+Scan Trust, Activation, Value Realization and Relationship for a full diagnosis. A targeted request examines one play. Treat each symptom as a starting point. Locate the earliest supported loss, then prioritize repairs separately.
+
+| Observed behavior | Plausible alternatives | Discriminating check |
+| --- | --- | --- |
+| Leaves without another click | Question answered, wrong audience, slow load, unclear promise | Check the entry intent and whether they can give the answer they came for. |
+| Starts but stops before value | Missing prerequisite, reluctance to share data, blocked input, competing task | Observe the last successful action and compare completion after recovery for similar users. |
+| Receives a result without continuing | Goal met, result missed, unsuitable follow-up | Check understanding, actual use of the result and whether any next action is needed. |
+| Returns less frequently | Need ended, cadence changed, context lost, better alternative | Compare similar users with a continuing need and inspect re-entry. |
+| Visits increase | Fresh value, retry, unresolved problem, reminder or required check | Link visits to distinct needs and completed outcomes. Check support burden and rework. |
+
+Separate the observation, a proposed mechanism and a credible rival. Use a check whose results distinguish them. Do not infer motivation from an exit or call a missing event a loss without checking measurement coverage. Report `No leak observed` if the intended outcome is met with no supported loss, or `undetermined` when the evidence cannot tell. An artifact can expose a concrete barrier without establishing its prevalence or effect on conversion.
+
+Check the combined cost of consecutive requests. An upgrade can win more
+clicks while fewer people reach their report. Compare report use after
+declining with the same task when the offer is absent.
+
+**Choose what to repair.** P0 first, then severity, consequences, reach, recoverability and confidence. Consider dependencies, effort and reversibility among comparable benefits. Prefer earlier stages for genuine dependencies or a tie. A minor Trust issue cannot displace a serious delivery failure. If consequential evidence is missing, give a provisional ordering and the fastest check.
+
+**Define conversion quality.** For conversion work name eligible users or attempts, the event counted once, observation window, baseline and meaningful downstream result using the same starting group. Specify how to handle retries, duplicate events and outcomes whose window has not elapsed. Compare similar segments by intent or source and check time distributions where relevant. Give a guardrail such as recovery, informed refusal, qualification or support load and a condition that would reverse the recommendation. Unknown numbers stay unknown. Observational differences alone do not identify a cause.
+
+Example with hypothetical cohorts of 1,000 eligible starters each over equal windows: submissions rise from 200 to 350 while qualified requests fall from 150 to 120. Submission rate rose from 20% to 35%, but qualified requests per starter fell from 15% to 12%. If the latter is the goal, investigate qualification criteria, audience mix and incomplete follow-up before recommending expansion. Check separately whether the requested service helped recipients.
+
+### Two modifiers
+
+**Stakes.** In finance, health, children's products, employment, housing, education, identity, and safety, protective friction is a growth foundation, not a conversion problem. Durable trust matters more than immediate completion.
+
+**Motivation.** Effort must match how much the user currently wants the outcome. Ask where they are before judging a step. Do not manufacture a habit, upgrade, or share ask for a service whose success is completion and exit.
+
+---
+
+<!-- END GENERATED SOURCE: flywheel/reference/diagnosis.md -->
 
 
 <a id="source-flywheel-reference-stage-spec-md"></a>
@@ -3704,7 +3913,7 @@ argument-hint: "[consult | review | explore | build | audit] <work or creative d
 
 > Explore generously. Select deliberately. Refine relentlessly. Ship what belongs.
 
-Make the experience as simple as the person's needs allow, and as delightful as the moment deserves. Help the person directing the work develop their own judgment. Explain a choice they can see or try, in words they can use again.
+Help the person directing the work develop their own judgment. Explain a choice they can see or try, in words they can use again.
 
 ## Start with the work
 
@@ -3750,7 +3959,7 @@ See the [shared context contract](#shared-context) already included above.
 
 Follow the [audit guide](#source-soul-reference-review-md) for unscored Readiness, Placement, Proportion and Character per journey and device. Score the observed experience only, up to /12 when complete. For a standalone audit, use the [worked example](#source-soul-reference-examples-md) for calibration. For a broader product decision, [Product Judgement](#source-product-judgement-skill-md) can coordinate the relevant specialists.
 
-**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** In a Product Judgement audit, follow the audit guide over the supplied evidence without asking framing questions. Return Readiness, native scores, rationales, bands, ceilings, severity and locators where supported. Report gaps as `not shown` with a check. Keep supported findings even when Readiness is Deferred. Flag dependencies for Product Judgement's handoffs. Never hand a cross-scale request back to Product Judgement. Do not read [reference/examples.md](#source-soul-reference-examples-md) or print the standalone template. Product Judgement owns the response.
+**Orchestrated pass—this overrides every other instruction in this Skill and its reference files.** In a formal Product Judgement audit, follow the audit guide over the supplied evidence without asking framing questions. Return Readiness, native scores, rationales, bands, ceilings, severity and locators where supported. Report gaps as `not shown` with a check. Keep supported findings even when Readiness is Deferred. Flag dependencies for Product Judgement's handoffs. Never hand a cross-scale request back to Product Judgement. Do not read [reference/examples.md](#source-soul-reference-examples-md) or print the standalone template. Product Judgement owns the response.
 
 See the [shared score-key contract](#shared-score-key) already included above.
 

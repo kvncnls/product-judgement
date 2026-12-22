@@ -6,7 +6,11 @@ Use [Product Judgement's discovery sequence](../SKILL.md) before proposing chang
 
 Give a short account of who needs what, why now, what the product can deliver and what success would look like. Distinguish the business aim. Would a person still have achieved their goal if they declined? Identify any assumption that changes the proposal and what would settle it. Keep an unverified opportunity separate from a demonstrated problem.
 
-## Design
+## Build or design
+
+Respect the deliverable. For implementation, inspect existing behavior and constraints, make the agreed change and exercise it in context. Verify that someone who skips it can still complete their familiar task. Report what you actually checked and any remaining uncertainty. A request for a design alone gets the proposal without edits.
+
+Consider the cost of departure from familiar behavior. A cleaner end state can still strand people with saved work, shortcuts or shared links. Identify a safe first step when the whole change would be disruptive.
 
 Apply the day-one question to all required outcomes together. Work back from the first useful outcome. Keep a sound path, extend what exists or give a genuinely distinct job its own route. Remove unnecessary demands while preserving explicit requirements. Choose reviewers by dependency. For example, Flywheel can locate the first benefit before Compass designs a way to reach it. Focal can then specify the actions and cues. Consult Soul where treatment could improve understanding, recognition or lasting usefulness. If the route is settled and only the interaction is uncertain, begin there. Read a local build reference only when its detail changes the proposal.
 
@@ -18,7 +22,7 @@ Describe what the person sees, does and gets using realistic content. Include th
 
 ## Explore
 
-Identify the real tension, such as speed versus recoverability. Vary the mechanism along that axis. Compare the current or minimum viable path and one or two distinct alternatives. Push the promise toward opposite limits where safe. Avoid cosmetic variants of a single idea unless the question is specifically visual.
+Identify the real tension, such as speed versus recoverability. Vary the mechanism along that axis. Start with a credible baseline and vary what could change the decision. Respect a requested count. Push the promise toward opposite limits where safe. Avoid cosmetic variants of a single idea unless the question is specifically visual.
 
 For each option describe the user behavior it assumes, its effect on the same task, what becomes harder, and the evidence that would rule it out. Hold inputs, user intent and constraints constant. If timing or handling matters, specify a side-by-side trial with normal, interrupted and repeated use.
 
@@ -28,7 +32,7 @@ Consider a draft editor where people need both speed and control. Compare the cu
 
 ## Compare device paths
 
-For devices in scope, specify how the same outcome works with desktop keyboard and pointer, mobile touch and interruptions, and other relevant inputs. Name what should stay consistent and any differences that remove work or protect access. Include a recovery case per path and a measurable guardrail. A proposed design stays unscored.
+Where device differences matter, specify how the same outcome works with desktop keyboard and pointer, mobile touch and interruptions, and other relevant inputs. Name what should stay consistent and any differences that remove work or protect access. Include a recovery case per path and a measurable guardrail. A proposed design stays unscored.
 
 ## Choose and validate
 

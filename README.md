@@ -2,14 +2,17 @@
 
 **Shape the whole experience.**
 
-Start with [**Product Judgement**](./product-judgement) (`$product-judgement`). Use it to decide what belongs in a product, fit a new feature into an existing experience, compare alternatives or review what you’ve built.
+Bring product judgment back into building. Make the experience as simple as the person's needs allow, and as delightful as the moment deserves.
+
+Start with [**Product Judgement**](./product-judgement) (`$product-judgement`). Use it to decide what belongs in a product, fit a new feature into an existing experience, compare alternatives or review what you’ve built. No brief or prior review is required.
 
 ```text
-$product-judgement We want PDF export. Where does it belong if people already download CSV?
-$product-judgement Review this design. What would you keep, combine or remove?
+$product-judgement We keep adding features. If we'd known all this on day one, how would you design it?
+$product-judgement Review this screen. What would you keep? What should change first?
+$product-judgement Build PDF export into the report without slowing down people who use CSV.
 ```
 
-Product Judgement checks what the design suggests against what actually happens, then recommends one direction. It draws on five specialists when their advice could change the decision. You can also use any specialist on its own. Each folder works with no runtime build step.
+Product Judgement considers the whole task, checks what the design promises against what actually happens and recommends one direction. It draws on five specialists when their expertise could change the decision. Each Skill also works independently with no runtime build step.
 
 [Quick install](#quick-install) · [What each skill returns](#what-each-skill-returns) · [How to use](#how-to-use) · [Scoring and evidence](#shared-audit-contract)
 
@@ -24,14 +27,16 @@ Product Judgement checks what the design suggests against what actually happens,
 | [**Flywheel**](./flywheel)<br><code>flywheel</code> | Make the experience worthwhile. | Do people get enough value for what we ask of them, even if they never return? |
 | [**Soul**](./soul)<br><code>soul</code> | Find what makes it special. | What could make this feel distinctive, and where would restraint work better? |
 
-**What counts as a good experience?**
+**Ask for a review to get practical feedback. Ask for an audit when you need formal evaluation.** Everyday reviews are unscored.
+
+<details>
+<summary>How formal UX audits work</summary>
 
 A holistic audit considers **Focal → Compass → Flywheel → Soul** in that order. Product Judgement assesses the areas that apply, reports the findings separately for each device and ranks fixes by their consequences. **Signal and Product Judgement are unscored.** Focal, Compass and Soul each score up to **12**. Flywheel scores up to **16**, or **4** for one targeted play. There’s no combined product score.
 
 **Every criterion must score at least 3/4 (Strong).** A lower score means poor design in that area. A 4/4 is exemplary. Fix critical (P0) and major (P1) issues before release regardless of the total.
 
-<details>
-<summary>See the criteria and compare two scores of 9/12</summary>
+**What the scores mean**
 
 - **Focal** scores information architecture, progressive disclosure and visual hierarchy. Can people find what matters and tell what to do next?
 - **Compass** scores orientation, path economy and continuity. Do people know where they are, avoid unnecessary steps and keep their place?
@@ -96,7 +101,7 @@ git clone https://github.com/kvncnls/product-judgement.git
 cd product-judgement && ./scripts/install.sh
 ```
 
-Then ask for an audit: `audit this dashboard with Focal`, or `audit this app with Product Judgement`.
+Then try `Review this design $product-judgement`.
 
 Using Claude Desktop, Claude.ai, ChatGPT, or another agent? See [Install](#install) for uploads, single-file bundles, project-scoped setups, and the script that covers everything else.
 
@@ -121,24 +126,23 @@ Bring the task, constraints and any evidence you have. The skills distinguish ob
 
 ## What each Skill returns
 
-Use **Consult** for a short recommendation. Each of the four UX reviewers also supports **Build** for a proposal with unscored checks and **Audit** for an evidence-based review. Signal stays unscored throughout.
+The same question can call for different kinds of help. No special syntax is necessary.
 
-| Skill | Build output | Audit-style output | Local conclusion |
-|---|---|---|---|
-| [**Product Judgement**](./product-judgement) | One proposal that shows how the changes work together in Design, or a comparison in Explore | **Holistic audit** with a decision summary, applicable native scorecards, shared coverage, one owner per issue and prioritized changes with Screen · Flow · State · Lifecycle locators | What can proceed and what should be improved first? |
-| [**Signal**](./signal) | Decision brief or opt-in interview | Unscored assumptions and next test | What deserves investment? |
-| [**Focal**](./focal) | A focused screen change with its rationale and check, or a full [Screen Spec](./focal/reference/screen-spec.md) with information, disclosure, controls, hierarchy and states | **Screen review** with a rationale for Information Architecture, Progressive Disclosure and Visual Hierarchy. Total `/12` when all three are supported. Standalone reviews group control findings and verification steps alongside prioritized fixes. | Does the screen satisfy **One Screen, One Clear Intent**? |
-| [**Compass**](./compass) | A focused route change with its rationale and check, or a full [Flow Spec](./compass/reference/flow-spec.md) with routes, effort, orientation, recovery and outcomes | **Flow review**—three-discipline `/12` scorecard with per-discipline rationales, issues, up to three top moves, and structural/executional next steps, all located by Screen · Flow · State · Lifecycle | Is the user **Never Lost**? |
-| [**Flywheel**](./flywheel) | A focused change to what people are asked to do and when, or a full [Stage Spec](./flywheel/reference/stage-spec.md) covering first value, cadence, outcomes, requests and exits | **Diagnosis**—a full four-play scan with `/16` only when every play is evaluable, or one targeted `/4` stage review. It identifies the earliest supported loss separately from the most important repair. | Where does progress toward the intended outcome break down, if an evidenced leak exists? |
-| [**Soul**](./soul) | Creative direction, [critique](./soul/reference/examples.md) or a focused design for a product, campaign, illustration or visual identity. A full [Moment Spec](./soul/reference/moment-spec.md) is available for complex interactions. | Everyday reviews are unscored. A **formal product audit** assesses Readiness separately from Placement, Proportion and Character (up to 12 points). | What should people feel or remember, and what makes it specific to this work? |
+| Intent | Example | Result |
+|---|---|---|
+| Consult | Should saved searches send alerts? | A recommendation, the key tradeoff and what might change it. |
+| Build | Add optional alerts to saved searches. | One design that fits what exists, or a verified change when implementation is requested. |
+| Review | Review how alerts work today. | What works, where people struggle and what to improve first, without scores. |
+| Explore | Compare an alert on each search with a single digest. | Meaningfully different options tried against the same need, including the cost to people who skip them. |
+| Audit | Audit alert setup on desktop and mobile. | Coverage, evidence, prioritized findings and applicable specialist scores, with gaps called out. |
 
-For Flywheel, a **leak** is an evidenced loss of progress toward the intended outcome: people may leave before reaching value, fail to recognize value, or stop returning when recurring use serves their goal. Judge this against the product's cadence. A finite or infrequent service can succeed through safe completion, handoff, and exit; lack of return alone is not a leak.
+Signal stays unscored. It can scope a test, review a premise or audit an investment decision. Ask explicitly for an interview to take it one question at a time. A formal UX audit evaluates the existing experience. Proposals, creative taste and Product Judgement itself never receive grades.
 
 ## Shared audit contract
 
 ### Design from first principles
 
-If all of today’s requirements were known on day one, would the experience still work this way? Focal asks what belongs on the screen. Compass checks where the paths should meet or branch. Flywheel asks when a commitment is justified. Soul considers what gives the whole experience character and where restraint helps.
+If all of today’s requirements were known on day one, would the experience still work this way? Signal checks whether a change is worth making. Focal asks what belongs on the screen. Compass checks where the paths should meet or branch. Flywheel asks when a commitment is justified. Soul considers what gives the whole experience character and where restraint helps.
 
 Product Judgement asks the question across the whole task before the specialist reviews and again with their suggestions combined. It can recommend a broader change when that explains a local problem. It also identifies the smallest useful step and what should keep working. The scores always describe the current experience.
 
@@ -242,7 +246,7 @@ Every audit also states its evidence **Basis** and the fastest test, behavior, o
 
 ## How to use
 
-Ask for a quick opinion for one decision, a design proposal for a change, or an audit for a review with scores. To compare alternatives, ask to explore them against the same task. Consultations, proposals and comparisons are unscored.
+Ask for a quick opinion for one decision, a design proposal for a change, or an audit for a review with scores. To compare alternatives, ask to explore them against the same task. Everyday reviews, consultations, proposals and comparisons are unscored.
 
 The slash-command examples below use **Claude Code folder installs**. With the Claude Code plugin, prefix the Skill name with `product-judgement:`, for example `/product-judgement:focal` or `/product-judgement:product-judgement`. In other agents, ask for the Skill by name or use the agent's own picker or invocation syntax.
 
@@ -281,7 +285,7 @@ Open the project or point to the relevant route. Product Judgement checks the vi
 /soul Review the feedback after a game is saved, including repeat saves and reduced motion.
 ```
 
-For a review across the whole experience, give Product Judgement the task and the devices in scope.
+For a formal audit across the whole experience, give Product Judgement the task and the devices in scope.
 
 ```text
 /product-judgement Audit finding a multiplayer game, checking its details and starting it. Compare desktop and mobile.
@@ -294,7 +298,7 @@ Share the context that could change the recommendation. A product brief, support
 
 ## Install
 
-Each Skill is a folder with a `SKILL.md` at its root, which is the shape Claude Code, Cursor, Codex, and Gemini CLI all read. Pick the row that matches where you work.
+Each Skill is a folder with a `SKILL.md` at its root, which is the format Claude Code, Cursor, Codex, and Gemini CLI all read. Pick the row that matches where you work.
 
 | Environment | How it installs | Invocation |
 |---|---|---|

@@ -31,11 +31,12 @@ def main(argv: list[str]) -> int:
         (f"{skill}/reference/review.md", [*AUDIT, "anchors"]) for skill in REVIEWERS
     ]
     targets.append(("product-judgement/reference/audit.md", AUDIT))
-    targets.append(("signal/SKILL.md", ["confidence"]))
     for skill in SKILLS:
-        fragments = ["consult", "context"]
+        fragments = ["first-principles", "consult", "context"]
         if skill in REVIEWERS or skill == "product-judgement":
-            fragments.extend(["first-principles", "score-key"])
+            fragments.append("score-key")
+        elif skill == "signal":
+            fragments.append("confidence")
         targets.append((f"{skill}/SKILL.md", fragments))
 
     canonical: dict[str, str] = {}

@@ -44,7 +44,7 @@ Verify each handoff up to the last observed event. Distinguish a local message, 
 
 ## Frame the evidence
 
-Follow [Understand before judging](../SKILL.md) before calling any reviewer. For “Review this design”, capture what the visible entry suggests first. Check relevant implementation and context next. Only then decide if Signal or a question is warranted. With limited evidence, report what could be assessed and where the interpretation might change. Do not wait for a brief.
+Follow [Understand before judging](../SKILL.md) before calling any reviewer. For an explicit audit, capture what the visible entry suggests first. Check relevant implementation and context next. Only then decide if Signal or a question is warranted. With limited evidence, report what could be assessed and where the interpretation might change. Do not wait for a brief.
 
 **Before the specialist reviews**, trace what people actually encounter, including what covers the screen, delays a result or requires dismissal. Preserve that sequence for every reviewer. Separately ask where each need would fit if all requirements were known on day one. Use that hypothesis to challenge the structure even without feature history. Only the observed experience earns scores.
 
