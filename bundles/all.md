@@ -4,7 +4,7 @@
 
 All six Skills in one file. Signal examines the premise. Product Judgement coordinates design and four UX reviews.
 
-Choose consult, build, review, explore or audit from the request. Everyday reviews are unscored. Use only relevant sections. In a holistic audit consider Focal → Compass → Flywheel → Soul in order and assess the applicable areas. Common uses include a ChatGPT Project or custom GPT knowledge file, a Claude Project, or a single rules file. If your agent supports multi-file Skills, install the Skill folders instead so references load on demand.
+Infer the kind of help the person wants from their question. Accept plain language without asking them to choose a mode. Everyday reviews are unscored. Use only relevant sections. In a holistic audit consider Focal → Compass → Flywheel → Soul in order and assess the applicable areas. Common uses include a ChatGPT Project or custom GPT knowledge file, a Claude Project, or a single rules file. If your agent supports multi-file Skills, install the Skill folders instead so references load on demand.
 
 ---
 

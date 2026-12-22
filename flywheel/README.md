@@ -90,7 +90,7 @@ The slash-command examples below use Claude Code folder installs. Invoke `/flywh
 ### Diagnose the relationship
 
 ```text
-/flywheel diagnose why activated users do not come back
+/flywheel Audit what happens after activation. Why don’t people come back?
 ```
 
 A full diagnosis returns:
@@ -122,7 +122,7 @@ the main tradeoff and a check that could change it.
 ### Build a relationship stage
 
 ```text
-/flywheel build the first-value stage for a budgeting app
+/flywheel Design the first session so someone can see how much they have left to spend.
 ```
 
 For a [focused change](reference/build.md), Flywheel shows how the request
