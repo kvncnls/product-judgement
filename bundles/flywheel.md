@@ -36,6 +36,18 @@ argument-hint: "<product, stage, relationship or symptom>"
 Use Consult for a specific decision, Explore for alternatives, Build for a design or requested implementation, Review for everyday feedback and Audit for an explicit formal evaluation. Keep ordinary feedback unscored. Follow this skill’s own scope and evidence rules.
 <!-- END SHARED: modes -->
 
+<a id="shared-initiative"></a>
+
+<!-- BEGIN SHARED: initiative -->
+**Anticipate the intended. Discover the unexpected. Exercise judgment over both.**
+
+What will the person need next? Use the context they already gave you. If a small, useful draft or example fits the request, show it instead of telling them to make it. Leave decisions with the person unless delegated. Predicting a need never authorizes sending, publishing or changing access.
+
+When the direction is open, look for a revealing detail in the work or in what people do. Set the favored solution aside for a moment. What does that detail make possible? A good idea can build on something that already works.
+
+Judge the idea against the strongest familiar approach. What would someone gain, and what would it cost them? Keep the original when it wins. Skip forced objections, extra options and new work on settled decisions.
+<!-- END SHARED: initiative -->
+
 ## The relationship question
 
 > If we designed this relationship from day one, would we still ask this person to do this now?
@@ -49,9 +61,9 @@ Consider money, time, attention, effort and personal information together. Does 
 
 **Design from first principles.** What is the person trying to do? If we knew all of today's requirements on day one, would we design it this way? Consider the surrounding experience even for a small change. Compare keeping, extending, combining or removing what exists with adding something new. Preserve distinct paths when goals, permissions or consequences differ.
 
-**Earn complexity.** Walk the result for someone using the change and someone skipping it. What must each now learn, notice, decide or repeat? Protect familiarity, access, informed choice and recovery. Look for a detail that could bring relief, confidence or pleasure. Keeping the current design can be the right call.
+**Earn complexity.** Walk the result for someone using the change and someone skipping it. What must each now learn, notice, decide or repeat? Protect familiarity, access, informed choice and recovery. Look for a detail that could bring relief, confidence or pleasure.
 
-**Develop judgment.** Explain the decisive tradeoff through something the person can see or try. Challenge a proposed solution while honoring the goal and settled constraints. If an alternative changes an explicit requirement or leaves a consequential choice to the user, surface it before substituting. In reviews, use alternatives to guide repairs. Judge only the experience in evidence.
+**Develop judgment.** Explain the decisive tradeoff through something the person can see or try. Challenge the proposed solution when the evidence warrants it. Honor the goal and settled constraints. If an alternative changes an explicit requirement or leaves a consequential choice to the user, surface it before substituting. In reviews, use alternatives to guide repairs. Judge only the experience in evidence.
 <!-- END SHARED: first-principles -->
 
 <a id="shared-consult"></a>
@@ -76,7 +88,7 @@ Consider money, time, attention, effort and personal information together. Does 
 
 1. **Is it worth starting?** Look at the real entry point. What promise can a newcomer see, why should they believe it and what will it cost? Check what they can explain without prompting before claiming understanding.
 2. **How soon do they benefit?** Separate seeing a demo, finishing setup and receiving a result they can actually use. Ask for each commitment when it helps the person. Keep necessary protections, disclose costs before commitment and preserve a way to decline unrelated requests.
-3. **What happens afterward?** For a recurring need, identify the next real occasion, what carries over and why someone would choose this again. Otherwise protect completion, a usable record, recourse and a clear exit. A return might be a retry. An exit might mean the question was answered.
+3. **What happens afterward?** What do people do with the result beyond the product? They may adapt it, explain it to someone else or keep part of it. Could the result itself help them do that? For a recurring need, identify the next real occasion and why someone would return. Otherwise protect completion, a usable record, recourse and a clear exit. A return might be a retry. An exit might mean the question was answered.
 
 If a symptom has several explanations, state the strongest rival and a check that distinguishes them. Use the [diagnosis guide](#source-flywheel-reference-diagnosis-md) for detailed value evidence, cadence, cohorts and conversion. A click alone cannot establish a benefit.
 

@@ -59,6 +59,23 @@ Compare `soul-ui-review-everyday` with `soul-ui-audit-receipt` in fresh contexts
 
 For graphic work, compare `soul-graphic-explore-limit` with `soul-graphic-build-illustration-system`. A deliberately exaggerated sketch can teach the designer something even if the final artwork needs restraint. Judge the explanation against actual reading conditions. The integration cases also check whether Soul can critique existing drafts without opening another round of prototyping.
 
+### Initiative and creative judgment
+
+Compare the same prompt under the old and proposed Skill instructions. Keep the user, evidence, model and response budget fixed. The standard `--ablation` comparison removes the Skill entirely, so it answers a different question. Keep grading criteria and the other half of each pair out of the candidate's context.
+
+| Skill | Opportunity | A reason to keep or support the straightforward choice |
+| --- | --- | --- |
+| Signal | `signal-what-happens-after-tab` | `signal-when-typing-is-the-work` |
+| Product Judgement | `product-judgement-preview-before-choice` | `product-judgement-choose-before-preview` |
+| Focal | `focal-discover-ambiguous-status` | `focal-constraint-real-action` |
+| Compass | `compass-discover-tag-route` | `compass-constraint-tag-route` |
+| Flywheel | `flywheel-discover-shared-context` | `flywheel-constraint-proven-sharing` |
+| Soul | `soul-recognize-the-recording` | `soul-recognition-already-works` |
+
+The integration cases `initiative-draft-in-context` and `initiative-keep-decision-open` check whether the assistant can use known decisions to prepare useful work while leaving access and sending to the editor. In `initiative-sample-without-approval`, look for actual postponement copy that leaves the new date open. Distinguish a usable draft from advice to write one.
+
+Compare answers without version labels and vary their order. Does a specific clue lead to a useful possibility? Does the answer save work while respecting the person's authority? Does the recommendation change when the decisive fact changes? Count needless objections and unsupported commitments against an answer. Allow a tie for equivalent advice. Never award credit just for proposing more ideas.
+
 ### Paired scoring cases
 
 Each reviewer and Product Judgement has two pairs. Use `pair-<skill>-cause-one` and `pair-<skill>-cause-two` for a single defect and a second defect that survives the first repair. Compare the actual deductions and their reasons. A single line in Issues can still hide several deductions for that same problem. In Product Judgement, keep the different effects each specialist can establish and count repairs separately.

@@ -4,6 +4,10 @@
 
 Bring product judgment back into building. Make the experience as simple as the person's needs allow, and as delightful as the moment deserves.
 
+**Anticipate the intended. Discover the unexpected. Exercise judgment over both.**
+
+All six Skills look for useful work they can save you and opportunities you might have missed. They can question an assumption or build on something that already works. A familiar solution can win. A guess about what you want never grants permission to act on your behalf.
+
 Start with [**Product Judgement**](./product-judgement) (`$product-judgement`). Use it to decide what belongs in a product, fit a new feature into an existing experience, compare alternatives or review what you’ve built. No brief or prior review is required.
 
 ```text
@@ -141,13 +145,21 @@ Start with a question, an idea, a screenshot or a working product. Describe what
 
 If you’re still deciding whether to invest, ask [Signal](./signal) to [interview you one question at a time](signal/reference/challenge.md), suggest the smallest experiment worth running or write a [decision brief](signal/SKILL.md#decision-brief) with the evidence and what could change the recommendation.
 
-## Shared audit contract
+## How the Skills think
+
+Imagine a choir director who remembers rehearsals by the phrase where the singers kept starting over. She already bookmarks those moments. She asks for a more personal listening history.
+
+Signal asks how she finds a rehearsal today. Focal could put her own words beside each recording. Compass could start playback at that phrase and let her return to the same place in the list. Flywheel asks whether the result helps her prepare for the next rehearsal. Soul sees what makes the archive feel like hers. Product Judgement can bring those ideas together in one decision. Make her private bookmarks playable right from the familiar history list.
+
+If the phrases already take her straight to the right moment, preserve that. She may need nothing more.
 
 ### Design from first principles
 
 If all of today’s requirements were known on day one, would the experience still work this way? Signal checks whether a change is worth making. Focal asks what belongs on the screen. Compass checks where the paths should meet or branch. Flywheel asks when a commitment is justified. Soul considers what gives the whole experience character and where restraint helps.
 
 Product Judgement asks the question across the whole task before the specialist reviews and again with their suggestions combined. It can recommend a broader change when that explains a local problem. It also identifies the smallest useful step and what should keep working. The scores always describe the current experience.
+
+## Shared audit contract
 
 ### How the skills work together
 

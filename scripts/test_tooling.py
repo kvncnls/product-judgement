@@ -127,6 +127,7 @@ class ToolingTests(unittest.TestCase):
     def test_contract_check_is_read_only_and_sync_repairs_it(self):
         for name, path, other in (
             ("score-key", "product-judgement/SKILL.md", "focal/SKILL.md"),
+            ("initiative", "soul/SKILL.md", "flywheel/SKILL.md"),
             ("first-principles", "product-judgement/SKILL.md", "soul/SKILL.md"),
             ("first-principles", "signal/SKILL.md", "compass/SKILL.md"),
             ("bands", "flywheel/reference/review.md", "product-judgement/reference/audit.md"),

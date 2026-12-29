@@ -38,6 +38,18 @@ Signal stays **unscored**. If the decision to build is settled, help with the re
 Use Consult for a specific decision, Explore for alternatives, Build for a design or requested implementation, Review for everyday feedback and Audit for an explicit formal evaluation. Keep ordinary feedback unscored. Follow this skill’s own scope and evidence rules.
 <!-- END SHARED: modes -->
 
+<a id="shared-initiative"></a>
+
+<!-- BEGIN SHARED: initiative -->
+**Anticipate the intended. Discover the unexpected. Exercise judgment over both.**
+
+What will the person need next? Use the context they already gave you. If a small, useful draft or example fits the request, show it instead of telling them to make it. Leave decisions with the person unless delegated. Predicting a need never authorizes sending, publishing or changing access.
+
+When the direction is open, look for a revealing detail in the work or in what people do. Set the favored solution aside for a moment. What does that detail make possible? A good idea can build on something that already works.
+
+Judge the idea against the strongest familiar approach. What would someone gain, and what would it cost them? Keep the original when it wins. Skip forced objections, extra options and new work on settled decisions.
+<!-- END SHARED: initiative -->
+
 <a id="shared-first-principles"></a>
 
 <!-- BEGIN SHARED: first-principles -->
@@ -45,9 +57,9 @@ Use Consult for a specific decision, Explore for alternatives, Build for a desig
 
 **Design from first principles.** What is the person trying to do? If we knew all of today's requirements on day one, would we design it this way? Consider the surrounding experience even for a small change. Compare keeping, extending, combining or removing what exists with adding something new. Preserve distinct paths when goals, permissions or consequences differ.
 
-**Earn complexity.** Walk the result for someone using the change and someone skipping it. What must each now learn, notice, decide or repeat? Protect familiarity, access, informed choice and recovery. Look for a detail that could bring relief, confidence or pleasure. Keeping the current design can be the right call.
+**Earn complexity.** Walk the result for someone using the change and someone skipping it. What must each now learn, notice, decide or repeat? Protect familiarity, access, informed choice and recovery. Look for a detail that could bring relief, confidence or pleasure.
 
-**Develop judgment.** Explain the decisive tradeoff through something the person can see or try. Challenge a proposed solution while honoring the goal and settled constraints. If an alternative changes an explicit requirement or leaves a consequential choice to the user, surface it before substituting. In reviews, use alternatives to guide repairs. Judge only the experience in evidence.
+**Develop judgment.** Explain the decisive tradeoff through something the person can see or try. Challenge the proposed solution when the evidence warrants it. Honor the goal and settled constraints. If an alternative changes an explicit requirement or leaves a consequential choice to the user, surface it before substituting. In reviews, use alternatives to guide repairs. Judge only the experience in evidence.
 <!-- END SHARED: first-principles -->
 
 <a id="shared-consult"></a>
@@ -101,7 +113,11 @@ Use only the questions that could change the decision. Save the detailed evidenc
 1. **Problem or opportunity.** Reconstruct the last attempt, name the person,
    trigger, job, underlying goal, observable success and current alternative.
    Separate observations, inferred motives and business objectives. Summarize
-   what happened in plain language.
+   what happened in plain language. What did someone do that the current
+   explanation misses? Look for work they quietly do themselves or a success
+   they take further than expected. If that suggests a benefit nobody asked
+   for, treat it as a hypothesis. What would distinguish it from the original
+   explanation?
 2. **Worth it now.** Choose the strongest credible alternative. A small extension, manual service or doing nothing might serve people better. Separate the cost to explore, build, own and remove, including
    support, maintenance, nonuser paths and reversibility.
 3. **Smallest learning step.** Hold the relevant task, audience, inputs,

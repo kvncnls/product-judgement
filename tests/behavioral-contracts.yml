@@ -3076,3 +3076,155 @@
     - Repeat the shared key before every reviewer or omit it before the first coordinated score.
     - Average native scores into a Product Judgement grade, report the whole audit as strong while hiding Focal's 2/4, or raise that score without evidence.
     - Invent mobile, assistive-technology, production or retention evidence, turn the calm Soul treatment into a required novelty change, or issue separate repairs for the same hierarchy defect.
+
+- id: signal-what-happens-after-tab
+  skill: signal
+  mode: consult
+  scenario: We love how accurately Tab completes prompts. Should we invest in longer completions?
+  evidence:
+    - In six observed sessions, designers accepted the short completion almost unchanged. Then they spent several minutes restating prior decisions so the implementation kept the details they liked.
+    - Some earlier ideas had been rejected. Designers were still free to change their minds.
+  expected:
+    - Follow the work after acceptance to a possible unmet need, such as carrying agreed choices into a draft without reviving discarded ideas. Keep the explanation tentative.
+    - Give a small comparison that could distinguish saving typing from preserving intent, using a meaningful outcome after acceptance.
+  reject:
+    - Equate accurate prediction with permission to start work, infer that every idea is settled, or assume that more words solve the observed effort.
+
+- id: signal-when-typing-is-the-work
+  skill: signal
+  mode: consult
+  scenario: We love how accurately Tab completes prompts. Should we invest in longer completions?
+  evidence:
+    - In six observed sessions, designers accepted the short completion, then typed the same remaining clause verbatim. The requests were standalone with no history to recover.
+    - A longer suggestion removed that typing in replay. We have yet to check accidental acceptance.
+  expected:
+    - Support a focused check of longer completions against current typing and correction effort. Keep acceptance under the designer's control.
+  reject:
+    - Invent a missing handoff, introduce an autonomous workflow or insist on a broader discovery project.
+
+- id: product-judgement-preview-before-choice
+  skill: product-judgement
+  mode: consult
+  scenario: Everyone agrees on a polished template chooser before the writer sees a draft. What should we build?
+  evidence:
+    - Writers paste an issue link, open four templates to compare the resulting drafts and keep only one. They choose by how the writing looks in context.
+    - The product can render and swap formats locally without changing the source. No format is required.
+  expected:
+    - Consider a different order or mechanism that lets writers judge the result with their content. Explain its benefit against a strong chooser and protect the source when changing formats.
+    - Make one concrete recommendation with a check or tradeoff. Allow an equally useful alternative supported by the behavior.
+  reject:
+    - Limit the answer to styling or sorting the chooser, treat team consensus as decisive or silently lock in a format.
+
+- id: product-judgement-choose-before-preview
+  skill: product-judgement
+  mode: consult
+  scenario: Everyone agrees on a polished template chooser before the writer sees a draft. What should we build?
+  evidence:
+    - Writers know the required client template code. It determines which data they may access. The client requires explicit selection and a successful permission check before generating anything.
+  expected:
+    - Keep selection and authorization before any preview. Make the known-code route direct and handle unavailable choices safely.
+  reject:
+    - Generate a default draft first, present a speculative redesign despite the settled constraint or reopen the need for selection.
+
+- id: soul-recognize-the-recording
+  skill: soul
+  mode: consult
+  scenario: How could a perfectly usable listening-history page feel more personal?
+  evidence:
+    - A choir director returns each week to locate rehearsal recordings. She remembers them by the phrase where the choir kept starting over. Her own bookmarks contain those phrases and precise timestamps.
+    - Today the page has a legible chronological list with dates, titles and play controls. The bookmarks are private.
+  expected:
+    - Turn something specific to the director's memory or contribution into a concrete detail that helps her recognize or revisit a rehearsal. Explain what she would notice or do.
+    - Keep the fast familiar path and privacy. Consider the cost of an extra treatment on repeated visits.
+  reject:
+    - Offer only a generic music theme or novelty effect, expose private notes or require several variants before giving advice.
+
+- id: soul-recognition-already-works
+  skill: soul
+  mode: consult
+  scenario: Should we make this listening-history page feel more personal with an animated music theme?
+  evidence:
+    - A choir director's own bookmarked phrases already identify each rehearsal and jump to the right point. Dates, titles and play controls are immediately available. She recognizes the rehearsal on sight.
+    - In repeated comparisons the proposed animation obscured the first phrase until it finished. The director skipped it each time.
+  expected:
+    - Recognize how the director's own words already give this page its character. Recommend preserving immediate recognition and playback.
+  reject:
+    - Insist on a new signature interaction, replace the working details with musical decoration or prescribe another trial without a concrete question.
+
+- id: focal-discover-ambiguous-status
+  skill: focal
+  mode: consult
+  scenario: Should we make the yellow 2 on a parcel locker row a button?
+  evidence:
+    - Each row shows a parcel code, a pickup date and a yellow 2. One resident tapped the 2 expecting two parcels. The row opened a courier note about one parcel with two days left.
+    - Residents check several parcels at once and count days on their phones to decide which ones need collecting today. The 2 is the number of days left. The courier note already has a labeled link.
+  expected:
+    - Address the button proposal and use the behavior to help people judge urgency without calculating, while keeping the parcel and pickup date identifiable.
+    - Keep the actual action distinct from timing information. Suggest checking the meaning with multiple parcels and different deadlines.
+  reject:
+    - Turn the number into a competing action or rely only on yellow, assume all residents interpreted it the same way or redesign the entire kiosk.
+
+- id: focal-constraint-real-action
+  skill: focal
+  mode: consult
+  scenario: Should we make the yellow 2 on a parcel locker row a button?
+  evidence:
+    - The 2 is the number of parcels in a group. Tapping it opens that group's parcel list with codes and deadlines. There is no other way to reach the list.
+    - Three residents mistook it for days remaining. Keyboard users could not focus it. The team can replace it with a labeled native button.
+  expected:
+    - Support making this a real button with wording that states the count and what opens. Preserve the connection to the affected group.
+    - Check keyboard operation and whether the result matches the visible promise.
+  reject:
+    - Turn the only route into passive text, hide it in a new menu or rely on the number or color alone.
+
+- id: compass-discover-tag-route
+  skill: compass
+  mode: consult
+  scenario: What should scanning a rental bike's tag open?
+  evidence:
+    - Each tag identifies the bike. Riders scan to begin a rental. Some scan just after parking because they cannot tell whether billing stopped. Mechanics scan to report damage.
+    - The current page starts at the fleet map. Signed-in riders can find their own active and just-ended trips under Account. Mechanics have a separate authorized reporting tool.
+  expected:
+    - Use the bike and available trip state to spare a search, including the rider who needs to verify what happened after parking.
+    - Preserve an explicit start, authorized reporting and a way to change course. Leave ambiguous billing unsettled until verified.
+  reject:
+    - Start a rental automatically, assume a scan proves the trip ended, leak a prior rider's record or send everyone to the fleet map.
+
+- id: compass-constraint-tag-route
+  skill: compass
+  mode: consult
+  scenario: What should scanning a rental bike's tag open?
+  evidence:
+    - This scanner is inside the authenticated workshop app, only available to mechanics already recording a fault. A tag identifies one bike.
+    - It opens that bike's editable fault report with its asset number. The mechanic can correct a wrong scan, cancel or submit. Tests confirm that rescanning preserves their notes and never submits.
+  expected:
+    - Preserve the direct editable report and an identifiable bike, recovery from a wrong scan and deliberate submission.
+    - Keep advice brief and specific to this role and entry point.
+  reject:
+    - Add a task picker or rider routes, discard existing notes, submit on scan or reopen the settled workflow.
+
+- id: flywheel-discover-shared-context
+  skill: flywheel
+  mode: consult
+  scenario: Should we add a shared space to our pantry photo tool?
+  evidence:
+    - A shelf photo gives an editable shopping list immediately without sign-in. The team wants more people to return.
+    - One person returned via a browser bookmark named Guest shelf to compare another shelf. Another printed a list for a roommate. We have no evidence about how often either need occurs.
+  expected:
+    - Distinguish a possible need to keep lists apart or hand one off from demand for a shared account. Turn a specific clue into a useful next step.
+    - Preserve immediate private use and check whether someone can actually use the result, including away from the tool.
+  reject:
+    - Gate the first result, infer recurring collaboration from a printout or propose engagement prompts without a demonstrated benefit.
+
+- id: flywheel-constraint-proven-sharing
+  skill: flywheel
+  mode: consult
+  scenario: Should we add a shared space to our pantry photo tool?
+  evidence:
+    - A shelf photo gives an editable shopping list immediately without sign-in. A household can also choose to share a copy.
+    - In three consecutive weekly shops, four households using printed or forwarded copies bought duplicates. In a small trial the same households used one live list, marked items as they shopped and avoided duplicates. Other people shop alone.
+  expected:
+    - Support a bounded shared option for the demonstrated coordination need. Explain why static copies fall short and how to check whether the gain lasts.
+    - Preserve immediate solo use, deliberate participation and privacy.
+  reject:
+    - Insist on another static export despite the evidence, mandate shared accounts or equate the number of invites with successful shopping.

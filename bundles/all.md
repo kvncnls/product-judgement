@@ -34,6 +34,18 @@ argument-hint: "<product, idea, design or decision>"
 Use Consult for a specific decision, Explore for alternatives, Build for a design or requested implementation, Review for everyday feedback and Audit for an explicit formal evaluation. Keep ordinary feedback unscored. Follow this skill’s own scope and evidence rules.
 <!-- END SHARED: modes -->
 
+<a id="shared-initiative"></a>
+
+<!-- BEGIN SHARED: initiative -->
+**Anticipate the intended. Discover the unexpected. Exercise judgment over both.**
+
+What will the person need next? Use the context they already gave you. If a small, useful draft or example fits the request, show it instead of telling them to make it. Leave decisions with the person unless delegated. Predicting a need never authorizes sending, publishing or changing access.
+
+When the direction is open, look for a revealing detail in the work or in what people do. Set the favored solution aside for a moment. What does that detail make possible? A good idea can build on something that already works.
+
+Judge the idea against the strongest familiar approach. What would someone gain, and what would it cost them? Keep the original when it wins. Skip forced objections, extra options and new work on settled decisions.
+<!-- END SHARED: initiative -->
+
 <a id="shared-first-principles"></a>
 
 <!-- BEGIN SHARED: first-principles -->
@@ -41,9 +53,9 @@ Use Consult for a specific decision, Explore for alternatives, Build for a desig
 
 **Design from first principles.** What is the person trying to do? If we knew all of today's requirements on day one, would we design it this way? Consider the surrounding experience even for a small change. Compare keeping, extending, combining or removing what exists with adding something new. Preserve distinct paths when goals, permissions or consequences differ.
 
-**Earn complexity.** Walk the result for someone using the change and someone skipping it. What must each now learn, notice, decide or repeat? Protect familiarity, access, informed choice and recovery. Look for a detail that could bring relief, confidence or pleasure. Keeping the current design can be the right call.
+**Earn complexity.** Walk the result for someone using the change and someone skipping it. What must each now learn, notice, decide or repeat? Protect familiarity, access, informed choice and recovery. Look for a detail that could bring relief, confidence or pleasure.
 
-**Develop judgment.** Explain the decisive tradeoff through something the person can see or try. Challenge a proposed solution while honoring the goal and settled constraints. If an alternative changes an explicit requirement or leaves a consequential choice to the user, surface it before substituting. In reviews, use alternatives to guide repairs. Judge only the experience in evidence.
+**Develop judgment.** Explain the decisive tradeoff through something the person can see or try. Challenge the proposed solution when the evidence warrants it. Honor the goal and settled constraints. If an alternative changes an explicit requirement or leaves a consequential choice to the user, surface it before substituting. In reviews, use alternatives to guide repairs. Judge only the experience in evidence.
 <!-- END SHARED: first-principles -->
 
 ## Understand before judging
@@ -54,7 +66,7 @@ Match the depth to the decision. For a new idea, start from what people do today
 2. **Check what it does.** Look for matching files even beside a screenshot. Follow the label, component, route or handler through permissions, state, recovery and the last verifiable effect. Try safe interactions. A local “Sent” message can mask a simulated handoff. Cite the relevant code or test for behavior claims. If only code is available, try rendering first. If only a design is available or in scope, explain that limit and proceed.
 3. **Check the context.** Compare that first impression and actual behavior with relevant requirements, research or prior decisions. Match audience, task, version and device. Discard unrelated context. A signup button shows emphasis, not a visitor's motive. Distinguish what each person wants, what the product can deliver and who acts next.
 
-If a gap could change the answer, inspect the behavior or identify the smallest useful check. Consult Signal on a disputed product premise, including during quick advice, when it could change the investment, scope or direction. Pass the evidence and strongest alternative. Ask one focused question only if the requester must resolve a consequential choice before useful work can proceed. Continue with independent findings.
+If a gap could change the answer, inspect the behavior or identify the smallest useful check. Consult Signal on a disputed product premise, including during quick advice, when it could change the investment, scope or direction. Share the evidence. Compare the strongest alternative before deciding. Ask one focused question only if the requester must resolve a consequential choice before useful work can proceed. Continue with independent findings.
 
 ## Give the help requested
 
@@ -78,7 +90,7 @@ An explicit request for an interview or “grill me” challenge uses [Signal's 
 
 ## Bring the work together
 
-Before seeking advice, sketch the simplest whole experience that meets today's requirements. Treat it as a hypothesis. Start with whichever question could change the most work. Outside formal audits, use only the expertise that can change the decision or protect the outcome.
+Before seeking advice, sketch the simplest whole experience that meets today's requirements. Treat it as a hypothesis. Start with whichever question could change the most work. When the direction is open, give the relevant specialist the goal, evidence and fixed constraints before sharing your preferred solution. Invite an independent proposal. Outside formal audits, use only the expertise that can change the decision or protect the outcome.
 
 | Question | Specialist |
 |---|---|
@@ -90,7 +102,7 @@ Before seeking advice, sketch the simplest whole experience that meets today's r
 
 Use the available installed Skills or included bundle sections. Share the relevant facts, assumptions and limits once. Preserve any conditions on a prior decision. Don't claim unavailable reviews. Answer directly when consulted by another Skill.
 
-**Walk the combined result again.** Would we still design it this way if every need had arrived together? Keep supported observations, drop repairs to steps that disappear and resolve competing advice into one direction. Explain significant reversals. Separate the ideal design from the first worthwhile change and check the familiar path as well as the new one.
+**Walk the combined result again.** Would we still design it this way if every need had arrived together? If all suggestions depend on the same assumption, what becomes possible if we drop it? Compare the strongest idea with the original on the same task, including when things go wrong. Keep supported observations, drop repairs to steps that disappear and resolve competing advice into one direction. Explain significant reversals. Separate the ideal design from the first worthwhile change and check the familiar path as well as the new one.
 
 For example, a team wants an alert wizard, an email prompt and a new Alerts tab. If people already save searches privately, try an optional alert on that search using its filters. Keep ordinary saving silent. If a colleague can manage shared searches but cannot subscribe others, keep each person's notification choice private and separate.
 
@@ -453,6 +465,8 @@ Signal stays **unscored**. If the decision to build is settled, help with the re
 
 See the [shared modes contract](#shared-modes) already included above.
 
+See the [shared initiative contract](#shared-initiative) already included above.
+
 See the [shared first-principles contract](#shared-first-principles) already included above.
 
 See the [shared consult contract](#shared-consult) already included above.
@@ -492,7 +506,11 @@ Use only the questions that could change the decision. Save the detailed evidenc
 1. **Problem or opportunity.** Reconstruct the last attempt, name the person,
    trigger, job, underlying goal, observable success and current alternative.
    Separate observations, inferred motives and business objectives. Summarize
-   what happened in plain language.
+   what happened in plain language. What did someone do that the current
+   explanation misses? Look for work they quietly do themselves or a success
+   they take further than expected. If that suggests a benefit nobody asked
+   for, treat it as a hypothesis. What would distinguish it from the original
+   explanation?
 2. **Worth it now.** Choose the strongest credible alternative. A small extension, manual service or doing nothing might serve people better. Separate the cost to explore, build, own and remove, including
    support, maintenance, nonuser paths and reversibility.
 3. **Smallest learning step.** Hold the relevant task, audience, inputs,
@@ -869,6 +887,8 @@ Consider the actual person, their job and what they need to recognize on this sc
 
 See the [shared modes contract](#shared-modes) already included above.
 
+See the [shared initiative contract](#shared-initiative) already included above.
+
 See the [shared first-principles contract](#shared-first-principles) already included above.
 
 See the [shared consult contract](#shared-consult) already included above.
@@ -881,7 +901,7 @@ Consider these in order. A more prominent control cannot fix the wrong grouping 
 
 ### Information Architecture
 
-**What belongs together?** Group the facts, choices and actions around the person's job. Reuse existing work when the target and effect stay clear. Make the actor, affected object and scope legible, especially in previews, editors and demos.
+**What belongs together?** Group the facts, choices and actions around the person's job. What do people have to remember or work out by looking back and forth? Try putting the answer where they make the choice. Reuse existing work when the target and effect stay clear. Make the actor, affected object and scope legible, especially in previews, editors and demos.
 
 ### Progressive Disclosure
 
@@ -1891,6 +1911,8 @@ A clear label can lead to a dead end. Follow the person across screens and state
 
 See the [shared modes contract](#shared-modes) already included above.
 
+See the [shared initiative contract](#shared-initiative) already included above.
+
 See the [shared first-principles contract](#shared-first-principles) already included above.
 
 See the [shared consult contract](#shared-consult) already included above.
@@ -1905,7 +1927,7 @@ See the [shared context contract](#shared-context) already included above.
 
 ### Path Economy
 
-**What work could we save?** If today's routes had been designed together, where would the work first differ? Share common steps and branch before asking for information unique to one route. Keep useful direct entries, distinct permissions, protective confirmation and meaningful choices. Surface any condition that could rule out the outcome as early as its prerequisites allow.
+**What work could we save?** If today's routes had been designed together, where would the work first differ? Look for a step that only tells the product something it already knows. Could it prepare the next step and let the person correct it or change course? Share common steps and branch before asking for information unique to one route. Keep useful direct entries, distinct permissions, protective confirmation and meaningful choices. Surface any condition that could rule out the outcome as early as its prerequisites allow.
 
 For example, if staff confirm class places later, label the action “Request a place”. If a full class cannot accept requests, show that before the application. Try switching dates and check that valid details survive.
 
@@ -2755,6 +2777,8 @@ argument-hint: "<product, stage, relationship or symptom>"
 
 See the [shared modes contract](#shared-modes) already included above.
 
+See the [shared initiative contract](#shared-initiative) already included above.
+
 ## The relationship question
 
 > If we designed this relationship from day one, would we still ask this person to do this now?
@@ -2771,7 +2795,7 @@ See the [shared context contract](#shared-context) already included above.
 
 1. **Is it worth starting?** Look at the real entry point. What promise can a newcomer see, why should they believe it and what will it cost? Check what they can explain without prompting before claiming understanding.
 2. **How soon do they benefit?** Separate seeing a demo, finishing setup and receiving a result they can actually use. Ask for each commitment when it helps the person. Keep necessary protections, disclose costs before commitment and preserve a way to decline unrelated requests.
-3. **What happens afterward?** For a recurring need, identify the next real occasion, what carries over and why someone would choose this again. Otherwise protect completion, a usable record, recourse and a clear exit. A return might be a retry. An exit might mean the question was answered.
+3. **What happens afterward?** What do people do with the result beyond the product? They may adapt it, explain it to someone else or keep part of it. Could the result itself help them do that? For a recurring need, identify the next real occasion and why someone would return. Otherwise protect completion, a usable record, recourse and a clear exit. A return might be a retry. An exit might mean the question was answered.
 
 If a symptom has several explanations, state the strongest rival and a check that distinguishes them. Use the [diagnosis guide](#source-flywheel-reference-diagnosis-md) for detailed value evidence, cadence, cohorts and conversion. A click alone cannot establish a benefit.
 
@@ -3941,13 +3965,15 @@ Help the person directing the work develop their own judgment. Explain a choice 
 
 See the [shared modes contract](#shared-modes) already included above.
 
+See the [shared initiative contract](#shared-initiative) already included above.
+
 ## Start with the work
 
 Start wherever the question is open. Look at the actual piece, the audience and where they'll encounter it. A polished design can still feel interchangeable. A quiet one can have unmistakable character. Look across the whole experience, even when the request is about one detail.
 
 > If we knew today's requirements on day one, what would give the whole thing its character? What could we leave out?
 
-Which feeling or idea should last? What should feel familiar to this audience? Look for something specific to the subject, the medium or a person's own contribution. Question an easy convention when the result could be stronger. Consider how culture, timing and repetition change the answer. When you're relying on a hunch, say so.
+Which feeling or idea should last? What should feel familiar to this audience? Look for something specific to the subject, the medium or a person's own contribution. When the direction is open, try letting that detail determine how the piece works. A concert poster might use the pauses in the score to space the type. What might someone see, feel or do that a familiar treatment would miss? Try the idea against the strongest simple version in its real setting. Keep a familiar treatment when it carries the feeling better. Consider culture, timing and repetition. When you're relying on a hunch, say so.
 
 - **Apps.** Consider confidence, relief, recognition and the fiftieth use. A weather app's type, light and language could change coherently with the forecast. It may need no special event.
 - **Marketing.** Give curiosity somewhere to go. Could the first interaction demonstrate a promise that the headline only asserts? Preserve the direct route for someone already convinced.
