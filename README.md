@@ -449,6 +449,8 @@ The [offline calibration guide](tests/README.md#score-calibration) explains how 
 
 ## Contributing
 
+Please [report security vulnerabilities privately](./SECURITY.md).
+
 Issues and pull requests are welcome. Keep each skill’s role clear. Signal tests the premise. Focal owns the screen, Compass the journey, Flywheel the outcome and Soul the craft. Product Judgement brings those perspectives together to compare options and decide what to change first.
 
 The installed Skills stay pure Markdown and have no runtime build step. See [the contributor guide](./CONTRIBUTING.md) for maintainer setup, verification, bundle generation, and releases.

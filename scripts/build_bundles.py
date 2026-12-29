@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate single-file Skill bundles from the canonical source folders.
+"""Generate single-file Skill bundles from the Skill folders and root LICENSE.
 
 Bundles are build artifacts. Edit the Skill folders and rerun this script;
 never edit a file under ``bundles/`` directly.
@@ -257,11 +257,17 @@ def render_sources(files: list[str]) -> list[str]:
     return [source_section(path, files, shared_seen) for path in files]
 
 
+def render_document(intro: str, files: list[str]) -> str:
+    content = "\n\n".join([intro, *render_sources(files)]).rstrip()
+    notice = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    return f"{content}\n\n## License\n\n{notice}"
+
+
 def render_bundle(name: str, config: dict[str, object]) -> str:
     files = config["files"]
     if not isinstance(files, list):
         raise TypeError(f"Bundle source list for {name} is not a list")
-    return "\n\n".join([header(name, config), *render_sources(files)]).rstrip() + "\n"
+    return render_document(header(name, config), files)
 
 
 def render_combined() -> str:
@@ -272,7 +278,7 @@ def render_combined() -> str:
         if not isinstance(configured, list):
             raise TypeError(f"Bundle source list for {name} is not a list")
         files.extend(configured)
-    return "\n\n".join([combined_header(), *render_sources(files)]).rstrip() + "\n"
+    return render_document(combined_header(), files)
 
 
 def main(argv: list[str]) -> int:

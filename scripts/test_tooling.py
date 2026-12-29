@@ -124,6 +124,36 @@ class ToolingTests(unittest.TestCase):
         finally:
             target.write_bytes(original)
 
+    def test_bundles_include_one_root_license_and_refresh_after_edit(self):
+        license_path = self.checkout / "LICENSE"
+        original_license = license_path.read_bytes()
+        bundle_names = ("signal", "focal", "compass", "flywheel", "soul", "product-judgement", "all")
+        bundle_paths = [self.checkout / "bundles" / f"{name}.md" for name in bundle_names]
+        originals = {path: path.read_bytes() for path in bundle_paths}
+
+        try:
+            for path, content in originals.items():
+                self.assertEqual(content.count(original_license), 1, path)
+
+            updated_license = original_license.rstrip(b"\n") + b"\n\nTemporary tooling-test notice.\n"
+            license_path.write_bytes(updated_license)
+            check = self.run_tool("build_bundles.py", "--check")
+            self.assertNotEqual(check.returncode, 0, check.stdout + check.stderr)
+            for name in bundle_names:
+                self.assertIn(f"bundles/{name}.md", check.stderr + check.stdout)
+
+            regenerate = self.run_tool("build_bundles.py")
+            self.assertEqual(regenerate.returncode, 0, regenerate.stdout + regenerate.stderr)
+            for path in bundle_paths:
+                self.assertEqual(path.read_bytes().count(updated_license), 1, path)
+
+            current = self.run_tool("build_bundles.py", "--check")
+            self.assertEqual(current.returncode, 0, current.stdout + current.stderr)
+        finally:
+            license_path.write_bytes(original_license)
+            for path, content in originals.items():
+                path.write_bytes(content)
+
     def test_contract_check_is_read_only_and_sync_repairs_it(self):
         for name, path, other in (
             ("score-key", "product-judgement/SKILL.md", "focal/SKILL.md"),
